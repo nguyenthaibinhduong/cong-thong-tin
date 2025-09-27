@@ -1,0 +1,45 @@
+<?php
+$blocktitle = $block->name;
+$blocksubtitle = $block->subname;
+$blockContent = $block->getContent();
+$htmlPath = $this->basePath('html');
+?>
+<section
+    class="py-[120px] md:py-[90px] sm:py-[80px] bg-no-repeat bg-center bg-cover bg-no-repeat bg-fixed relative z-10
+    before:absolute before:left-0 before:top-0 before:w-full before:h-full before:bg-[#111F0B] before:opacity-[0.6] before:-z-10"
+    <?php echo ($blockconfig['image']??'') ? 'style="background-image:url(\'' . $blockconfig['image'] . '\')"' : '' ?>
+    >
+    <div class="wraper">
+        <div class="grid grid-cols-12 justify-center">
+            <div class="col-span-12">
+                <div class="text-center">
+                    <?php if ($blocktitle): ?>
+                        <h2 class="font-normal underline capitalize text-[#F78914]
+                            mb-12 text-8xl sm:text-3xl md:text-[70px] md:mb-2  ">
+                            “<span class="text-white"><?php echo $blocktitle ?></span>”</h2>
+                    <?php endif; ?>
+                    <?php if ($blocksubtitle): ?>
+                        <h3
+                            class="font-normal text-7xl text-white mb-7 xl:text-4xl sm:text-3xl sm:mb-4 col:text-xl font-heading-font">
+                            - <?php echo $blocksubtitle ?> -</h3>
+                    <?php endif ?>
+                     <?php if ($blockContent): ?>
+                            <div class="mb-5 text-white"><?php echo $blockContent ?></div>
+                        <?php endif; ?>
+                    <?php if ($blockconfig['buttonTitle'] ?? ''): ?>
+                        <div class="btns">
+                            <a href="<?php echo $blockconfig['url'] ?? 'javascript:;' ?>"
+                               class="theme-btn bg-[#F78914] after:bg-[#f78914ec] hover:after:bg-[#f78914ec]"><?php echo $blockconfig['buttonTitle'] ?> <i class="ti-arrow-right" aria-hidden="true"></i></a>
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="absolute left-[40px] bottom-[40px] max-w-[170px] -z-10 md:left-5 md:bottom-5">
+        <img src="<?php echo $htmlPath ?>/assets/images/offer/1.svg" alt="" class=" xl:max-w-[60%] md:max-w-[50%]">
+    </div>
+    <div class="absolute right-10 top-10 max-w-[170px] text-right -z-10 md:right-0 md:top-5">
+        <img src="<?php echo $htmlPath ?>/assets/images/offer/2.svg" alt="" class=" xl:max-w-[60%] md:max-w-[50%]">
+    </div>
+</section>

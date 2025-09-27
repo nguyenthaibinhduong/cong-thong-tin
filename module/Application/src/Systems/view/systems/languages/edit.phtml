@@ -1,0 +1,85 @@
+
+<?php
+$title = $this->translate('Update Language');
+$this->headTitle($this->translate($title));
+$currentRouter = $this->Utils()->getCurrentRouter();
+$counterLanguages = count($configs);
+$maxLine = floor(1000 / ($counterLanguages + 1));
+
+$countAllKey = count($allKeys);
+?><div class="card">
+    <div class="card-inner">
+        <h5 class="card-title"><?php echo $title ?></h5>
+        <?php if ($countAllKey): ?>
+            <div class="nk-block mb-3">
+                <div class="card card-stretch">
+                    <div class="card-inner-group">
+                        <div class="card-inner p-0">
+                            <div class="nk-tb-list nk-tb-ulist is-compact orderdetailcontainer">
+                                <div class="nk-tb-item nk-tb-head">
+
+                                    <div class="nk-tb-col"><?php echo $this->translate('Default Word') ?></div>
+
+                                    <?php foreach (array_keys($configs) as $configKey): ?>
+                                        <div class="nk-tb-col"><span class="sub-text"><?php echo $configKey ?></span></div>
+                                    <?php endforeach; ?>
+                                    <div class="nk-tb-col"><span class="sub-text"><?php echo $this->translate('Action') ?></span></div>
+                                </div>
+                                <?php
+                                if ($maxLine):
+                                    $i = 0;
+                                    foreach (array_values($allKeys) as $i => $key):
+                                        ?>
+                                        <form method="post" onsubmit="return App.updateRowLanguage(this, event)" class="nk-tb-item row_orderdetail">
+                                            <div class="nk-tb-col tb-col-md">
+                                                <input name="key[]" value="<?php echo $key ?>" placeholder="key" class="form-control"/>
+                                            </div>
+                                            <?php foreach (array_keys($configs) as $configKey): ?>
+                                                <div class="nk-tb-col tb-col-md">
+                                                    <input name="<?php echo $configKey ?>[]" placeholder="<?php echo $configKey ?>" value="<?php echo (isset($configs[$configKey][$key])) ? htmlentities($configs[$configKey][$key]) : '' ?>" placeholder="" class="form-control"/>
+                                                </div>
+                                            <?php endforeach; ?>
+                                            <div class="nk-tb-col nk-tb-col-tools d-flex flex-row">
+
+                                                <button class="btn btn-outline-success mr-2" type="submit"><?php echo $this->translate('Save') ?></button>
+                                                <button class="btn btn-outline-danger"  name="delete" type="submit"> <?php echo $this->translate('Delete') ?></button>
+                                            </div>
+                                        </form><!-- .nk-tb-item -->
+                                    <?php endforeach; ?>
+
+                                    <?php
+                                endif;
+                                ?>
+                            </div><!-- .nk-tb-list -->
+
+                        </div><!-- .card-inner -->
+
+                    </div>
+                </div><!-- .card-inner-group -->
+            </div><!-- .card -->
+
+
+            <?php
+        endif;
+        ?>
+        <a href="<?php echo $this->url('home/languages') ?>" class="btn btn-outline-info"><i class="fa fa-reply"></i> <?php echo $this->translate('Back to list') ?></a>
+        <div class="d-inline">
+            <a href="javascript:;" class="btn btn-success" onclick="App.addRowLanguage(this);" ><i class="fa fa-plus"></i> <?php echo $this->translate('Add') ?></a>
+            <form method="post" onsubmit="return App.updateRowLanguage(this, event)" class="nk-tb-item row_orderdetail hidden d-none">
+                <div class="nk-tb-col tb-col-md">
+                    <input name="key[]" value="" placeholder="key" class="form-control"/>
+                    <input name="new" value="1"  type="hidden"/>
+                </div>
+                <?php foreach (array_keys($configs) as $configKey): ?>
+                    <div class="nk-tb-col tb-col-md">
+                        <input name="<?php echo $configKey ?>[]" placeholder="<?php echo $configKey ?>" value="" placeholder="" class="form-control"/>
+                    </div>
+                <?php endforeach; ?>
+                <div class="nk-tb-col nk-tb-col-tools">
+                    <button class="btn btn-outline-success" type="submit"><?php echo $this->translate('Save') ?></button>
+                    <button class="btn btn-outline-danger"  name="delete" type="submit"><?php echo $this->translate('Delete') ?></button>
+                </div>
+            </form><!-- .nk-tb-item -->
+        </div>
+    </div>
+</div>

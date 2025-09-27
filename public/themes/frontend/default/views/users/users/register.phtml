@@ -1,0 +1,113 @@
+<?php
+$this->partial('blocks/seo', ['title' => $title, 'desc' => $settings['general']['metadesc'], 'ogurl' => $this->url(null, [], ['force_canonical' => true]), 'keywords' => $settings['general']['metakey'], 'img' => $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $settings['media']['logo_invert']]);
+$htmlPath = $this->basePath('html');
+$this->url('home');
+$logo = $settings['media']['mediapath'] . '/' . $settings['media']['logo'];
+$cities = $this->Entity()->getCitiesOptions();
+?>
+<div class="w-full overflow-hidden flex items-center min-h-[100vh] p-[100px_0]">
+    <div class="wraper">
+        <form class="w-[1170px] md:w-[600px] sm:w-[500px] col:w-full flex flex-wrap bg-white m-auto shadow-[0px_14px_60px_rgba(0,0,0,0.06)] rounded-[10px]
+              overflow-hidden lg:w-[900px]" action="" method="post"  enctype="multipart/form-data">
+            <div class="w-1/2 md:w-full bg-[#1a384c] flex flex-col justify-between min-h-[600px] text-center
+                 p-[50px] col:p-[30px_10px]">
+                <div class="flex justify-between items-center  flex-wrap">
+                    <a href="<?php echo $this->url('home'); ?>">
+                        <img src="<?php echo $logo ?>" alt="" class='w-20' />
+                    </a>
+                    <a href="<?php echo $this->url('home/login'); ?>" class="h-[40px] bg-[#fff] px-[20px] flex  items-center justify-center capitalize text-[#062265]
+                       border-white border-[2px] transition-all hover:bg-transparent  hover:text-white">
+                        <span class=""><?php echo $this->translate('Login'); ?></span>
+                    </a>
+                </div>
+                <div class="text-center mx-auto">
+                    <img src="<?php echo $htmlPath ?>/assets/images/login.png" alt="">
+                </div>
+                <div class="max-w-[150px]">
+                    <a href="<?php echo $this->url('home'); ?>" class="h-[40px] bg-[#fff] px-[20px] flex  items-center justify-center capitalize text-[#062265]
+                       border-white border-[2px] transition-all hover:bg-transparent hover:text-white">
+                        <span class=""><?php echo $this->translate('Back to home'); ?></span>   
+                    </a>
+                </div>
+            </div>
+            <div
+                class="w-1/2 md:w-full p-12 sm:p-8 min-h-[600px] flex flex-col justify-center">
+                <h2 class="text-[30px] mb-[10px] text-[#273958] font-heading-font font-semibold uppercase"><?php echo $this->translate('Register'); ?></h2>
+                <p class="text-[15px] mb-[40px] text-[#687693] leading-[20px]"><?php echo $this->translate('Register an account to use full features'); ?>!</p>
+                <div>
+                    <div class="flex flex-wrap">
+                        <div class="w-1/2 sm:w-full pr-3 sm:pr-0">
+                            <label for='fullname' class="text-[#687693] text-[15px] block"><?php echo $this->translate('Fullname'); ?></label>
+                            <input type="text" id="fullname" name="name" required="" placeholder="<?php echo $this->translate('Please enter your name') ?>"
+                                   class="rounded-[2px] w-full mb-[15px] pl-[20px] h-[60px] border-[#e5e5e5] border-[1px] block focus:outline-0" />
+                        </div>
+                        <div class="w-1/2 sm:w-full  pl-3 sm:pl-0">
+                            <label for='emaill' class="text-[#687693] text-[15px] block"><?php echo $this->translate('Email'); ?></label>
+                            <input type="text" id="email"  name="email" placeholder="<?php echo $this->translate('Please enter your email') ?>"
+                                   class="rounded-[2px] w-full mb-[15px] pl-[20px] h-[60px] border-[#e5e5e5] border-[1px] block focus:outline-0" />
+                        </div>
+                    </div>
+                    <div class="w-full relative">
+                        <label for='referralBy' class="text-[#687693] text-[15px] block"><?php echo $this->translate('Referraler'); ?></label>
+                        <input type="text" id="referralBy"  name="referralCode" placeholder="0987654321"
+                               class="rounded-[2px] w-full mb-[15px] pl-[20px] h-[60px] border-[#e5e5e5] border-[1px] block focus:outline-0"
+                               value="<?php echo $_COOKIE['referral']??''?>"
+                               />
+                        <span class="absolute right-[10px] top-[45px]">
+                            <button class="btn btn-default reveal6" type="button">
+                                <i class="far fa-id-badge"></i>
+                            </button>
+                        </span>
+                        <p><?php echo $this->translate('Please enter phone number or code of your referrer'); ?></p>
+                    </div>
+                    <div class="w-full">
+                        <label for='phonenumber' class="text-[#687693] text-[15px] block"><?php echo $this->translate('Phone'); ?></label>
+                        <input type="text" id="phonenumber" required="" name="phone" placeholder="<?php echo $this->translate('Please enter your phone number') ?>"
+                               class="rounded-[2px] w-full mb-[15px] pl-[20px] h-[60px] border-[#e5e5e5] border-[1px] block focus:outline-0" />
+                    </div>
+                    <div class="w-full relative">
+                        <label for='password' class="text-[#687693] text-[15px] block"><?php echo $this->translate('Password'); ?></label>
+                        <input type="password" value="" placeholder='••••••••' name="password" id="password" class="pwd6 relative rounded-[2px] w-full mb-[15px] pl-[20px] h-[60px] border-[#e5e5e5]
+                               border-[1px] block focus:outline-0" />
+                        <span class="absolute right-[10px] top-[45px]">
+                            <button class="btn btn-default reveal6" type="button">
+                                <i class="ti-eye" id="togglePassword"></i>
+                            </button>
+                        </span>
+                    </div>
+                    <div class="w-full">
+                        <label for='city' class="text-[#687693] text-[15px] block"><?php echo $this->translate('City'); ?></label>
+                        <select name="city" id="city" class="w-full rounded-[2px] w-full mb-[15px] pl-[20px] h-[60px] border-[#e5e5e5] border-[1px] block focus:outline-0" >
+                            <?php foreach ($cities as $city): ?>
+                                <option value="<?php echo $city['value'] ?>" ><?php echo $city['label'] ?></option>
+                            <?php endforeach ?>
+                        </select>
+
+                    </div>
+                    <div class="w-full">
+                        <label for='address' class="text-[#687693] text-[15px] block"><?php echo $this->translate('Address'); ?></label>
+                        <input type="text" id="address" name="address" placeholder="<?php echo $this->translate('Please enter your address') ?>"
+                               class="rounded-[2px] w-full mb-[15px] pl-[20px] h-[60px] border-[#e5e5e5] border-[1px] block focus:outline-0" />
+                    </div>
+
+                    <div class="w-full flex justify-between items-center">
+                        <div class="input-box">
+                            <input type="checkbox" id="accept" name="accept" value="1" required />
+                            <label for="accept" class="text-[#676B79] font-medium text-[16px]"><?php echo $this->translate('I have read and agree to the policies and terms of use of this website'); ?></label>
+                        </div>
+                    </div>
+                    <div class="w-full">
+                        <button type="submit" class=" h-[45px] bg-[#2979FE] text-[16px] p-[10px_20px] text-center flex
+                                items-center mt-[20px] w-full
+                                justify-center capitalize text-[#fff]
+                                border-[#2979FE] border-[2px] transition-all hover:bg-transparent hover:text-[#2979FE]
+                                "><?php echo $this->translate('Register'); ?></button>
+                    </div>
+                </div>
+                <p class="text-[16px] text-[#687693] text-center"><?php echo $this->translate('You have an account?'); ?>
+                    <a href="<?php echo $this->url('home/login'); ?>" class='text-blue-700'><?php echo $this->translate('Login here'); ?></a>
+                </p>
+            </div>
+        </form>
+    </div>
+</div>

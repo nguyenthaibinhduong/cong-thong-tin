@@ -1,0 +1,65 @@
+ <!-- start wpo-page-title -->
+        <section
+            class="relative bg-[url(../images/page-title.jpg)] bg-no-repeat bg-center bg-cover min-h-[450px] flex justify-center flex-col z-10
+                sm:min-h-[250px]  before:absolute before:left-0 before:top-0 before:w-full before:h-full before:bg-[#040128] before:-z-10 before:opacity-[0.65]">
+            <div class="wraper">
+                <div class="grid grid-cols-12">
+                    <div class="col-span-12">
+                        <div class="text-center">
+                            <h2
+                                class="text-[60px] text-white leading-[60px]m mt-[-10px] mb-5 font-heading-font font-medium sm:text-[30px] sm:leading-[35px] sm:mb-[10px]">
+                                404</h2>
+                            <ol class="wpo-breadcumb-wrap">
+                                <li
+                                    class="inline-block px-1 pr-[15px] text-white relative text-xl sm:text-lg 
+                                after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-[8px] after:h-[8px] after:bg-white after:rounded-[50%]">
+                                    <a href="index.html"
+                                        class="text-white text-lg transition-all hover:text-[#F78914]">Home</a>
+                                </li>
+                                <li class="inline-block px-1 pr-[15px] text-white relative text-xl sm:text-lg">404</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div> <!-- end row -->
+            </div> <!-- end container -->
+        </section>
+        <!-- end page-title -->
+
+        <!-- start page-error -->
+        <section class="relative pt-[120px] pb-[120px] md:py-[80px] overflow-hidden z-1 text-center">
+            <div class="wraper">
+                <div class="">
+                    <div class="mx-auto text-center">
+                        <img class="max-w-full mx-auto" src="assets/images/error-404.png" alt>
+                    </div>
+                    <div class="mt-[70px] px-[200px] md:mt-[50px] md:px-[100px] sm:p-0">
+                        <h3 class="text-[#062856] text-[30px] mb-[35px] font-base-font font-semibold">Oops! Page
+                            Not
+                            Found!
+                        </h3>
+                        <p class="text-[#666] text-[16px] mb-[30px] leading-[22px]">We’re sorry but we can’t
+                            seem to
+                            find the page you requested. This might be because
+                            you have typed the web address incorrectly.</p>
+                        <a href="index.html" class="theme-btn">Back
+                            to home</a>
+                    </div>
+                </div> <!-- end row -->
+            </div> <!-- end container -->
+        </section>
+<div class="sns-404 index">
+    <div id="sns_content" class="wrap layout-m">
+        <div class="container">
+            <div class="row">
+                <div class="content">
+                    <h1>500</h1>
+                    <h2><?php echo $this->translate('This page not be found') ?></h2>
+                    <p><?php echo $this->translate('Sorry but the page you are looking for does not exist, have been removed or name changed') ?>.
+                        <?php echo sprintf($this->translate('You try check the link or back to %s'),'<a href="/">'.$this->translate('Home')).'</a>' ?>
+                     </p>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

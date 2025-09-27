@@ -1,0 +1,16 @@
+.flex{
+    display: flex;
+}
+.generate-input{
+    margin-right: 10px;
+    max-width: 300px;
+}
+.icon-move{
+    text-align: end;
+    font-size: 20px;
+    cursor: move;
+
+}
+.c-pointer{
+    cursor: pointer;
+}

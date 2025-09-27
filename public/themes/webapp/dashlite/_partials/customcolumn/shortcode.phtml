@@ -1,0 +1,18 @@
+<?php
+
+    
+    $inline = ($inline ?? false);
+    echo (!$inline) ? "<div class=\"nk-tb-col {$className}\">" : '';
+     $parent = (method_exists($item, 'getTranslateOf'))?$item->getTranslateOf():null;
+    if (($item instanceof \AppEntity\AppCategories)):
+        
+       
+        if ($item->getContentType() == 'banner'):
+            echo ($parent) ? '<code>[position id="' . $parent->getId() . '"]</code>' : '<code>[position id="' . $item->getId() . '"]</code>';
+        elseif ($item->getContentType() == 'post'):
+            echo ($parent) ? '<code>[posts catid="' . $parent->getId() . '"]</code>' : '<code>[posts catid="' . $item->getId() . '"]</code>';
+        endif;
+    elseif (($item instanceof \AppEntity\AppBlocks)):
+        echo ($parent) ? '<code>[block id="' . $parent->getId() . '"]</code>' : '<code>[block id="' . $item->getId() . '"]</code>';
+    endif;
+    echo (!$inline) ? '</div>' : '';

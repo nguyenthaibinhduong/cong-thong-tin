@@ -1,0 +1,41 @@
+<?php
+$_categories = $this->Entity()->getPostCategories();
+if ($_categories):
+    ?>
+    <div class="form-group col-xs-12 autowidth" data-toggle="tooltip" data-placement="top" title="">
+        <label><?php echo $this->translate('Post categories') ?></label>
+        <select class="form-control selectpicker" name="category">
+            <option value=""><?php echo $this->translate('All') ?></option>
+            <?php foreach ($_categories as $category): ?>
+                <option value="<?php echo $category['id'] ?>" <?php echo (isset($currentQuery['category']) && ($currentQuery['category'] == $category['id'])) ? 'selected' : '' ?>><?php echo $category['name'] ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <?php
+endif;
+$_Author = $this->Entity()->getPostAuthor();
+if ($_Author):
+    ?>
+    <div class="form-group col-xs-12 autowidth" data-toggle="tooltip" data-placement="top" title="">
+        <label><?php echo $this->translate('Author') ?></label>
+        <select class="form-control selectpicker" name="author">
+            <option value=""><?php echo $this->translate('All') ?></option>
+            <?php foreach ($_Author as $author): ?>
+                <option value="<?php echo $author['id'] ?>" <?php echo (isset($currentQuery['author']) && ($currentQuery['author'] == $author['id'])) ? 'selected' : '' ?>><?php echo $author['name'] ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <?php
+endif;
+?>
+<div class="daterange-wrap">
+    <div class="form-group col-xs-12 autowidth" data-toggle="tooltip" data-placement="top" title="">
+        <label><?php echo $this->translate('From date') ?></label>
+        <input type="text" name="from-date" value="<?php echo isset($currentQuery['from-date']) ? $currentQuery['from-date'] : ""; ?>" class="form-control datefrom datepicker daterange" />
+    </div>
+
+    <div class="form-group col-xs-12 autowidth" data-toggle="tooltip" data-placement="top" title="">
+        <label><?php echo $this->translate('To date') ?></label>
+        <input type="text" name="to-date" value="<?php echo isset($currentQuery['to-date']) ? $currentQuery['to-date'] : ""; ?>" class="form-control dateto datepicker daterange" />
+    </div>
+</div>

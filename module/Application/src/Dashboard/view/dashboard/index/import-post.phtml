@@ -1,0 +1,34 @@
+<?php
+$this->headTitle($title = $this->translate('Import Post'));
+?>
+<div class="container-fluid">
+    <div class="nk-content-inner">
+        <div class="nk-content-body bg-white p-3">
+
+            <div class="row">
+                <div class="col-xs-12">
+
+                    <form method="post" enctype="multipart/form-data" action="" class="mb-3">
+                        <div class="form-group ">
+                            <label>Chọn file xml download từ wordpress. </label>
+                            <input type="file" name="posts" />
+                            <p>Lưu ý: Sẽ cần chỉnh 1 số thông số sau nếu lượng data quá lớn</p>
+                            <ol>
+                                <li>Tăng thời gian execution lên 5 phút( chỉnh max_execution_time=300 trong file php.ini)</li>
+                                <li>Tăng Ram sử dụng lên từ 512M đến 1024M ( chỉnh memory_limit=512M trong file php.ini)</li>
+                                <li>Tăng dung lượng upload lên > dung lượng file upload ( chỉnh upload_max_filesize=20M và post_max_size=20M trong file php.ini)</li>
+                                <li>Cho phép quyền ghi cho thư mục data ( chmod -Rf 0777 data/)</li>
+                                <li>Import Bài viết và trang trước khi import thư viện</li>
+                                <li>Cần download toàn bộ files/folder trong thư mục uploads của wordpress vào thư mục <b class="text-danger"><?php echo $settings['media']['mediapath']; ?></b></li>
+                            </ol>
+                        </div>
+                        <button type="submit" class="btn btn-warning"><?php echo $this->translate('Import') ?></button>
+                    </form>
+                    <p class="text-danger"><?php echo $this->translate('Only use the functions below only after you imported the posts from wordpress'); ?></p>
+                    <a href="/admin?addExcerptToPost" class="btn btn-info"><?php echo $this->translate('Add Excerpt To Post'); ?></a>
+                    <a href="/admin?downloadImageFromPost" class="btn btn-primary"><?php echo $this->translate('Download Images From Post'); ?></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

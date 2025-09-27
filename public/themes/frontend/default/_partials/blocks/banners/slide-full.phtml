@@ -1,0 +1,100 @@
+<?php
+if ($totalBanner = count($banners)) :
+//    $locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'en'])) ? $_COOKIE['flang'] : 'vi';
+    ?>
+    <div class="relative">
+        <!-- start hero-slider -->
+        <section class="bg-[#131313] w-full h-[900px]  lg:h-[680px]
+                 md:h-[600px] sm:h-[500px]  relative z-[1] overflow-hidden
+                 ">
+            <div class="swiper-container w-full h-full absolute left-0 top-0">
+                <div class="swiper-wrapper">
+                    <?php
+                    foreach ($banners as $banner) :
+                        $titleEntity = $banner->getName();
+                        $contentEntity = $banner->getContent();
+//                        if ($locale != 'vi') :
+//                            $_banner = $this->Entity('getTranslateEntity', $banner, $locale);
+//                            if ($_banner) :
+//                                $titleEntity = $_banner->getName();
+//                                $contentEntity = $_banner->getContent();
+//                            endif;
+//                        endif;
+                        $fullImg = $banner->getFullimage();
+                        $mobile = $banner->getMobileimage();
+                        $_bannerSettings = $banner->settings;
+                        $bannerSettings = ($_bannerSettings) ? json_decode($_bannerSettings, true) : [];
+                        $img = ($fullImg) ? $fullImg : (($mobile) ? $mobile : null);
+//                        if ($mobile) :
+//                            $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $mobile;
+//                            $resized_mobile = $this->Media('resize', ['width' => 480, 'source' => $imagesrc]);
+//                        elseif ($fullImg) :
+//                            $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $fullImg;
+//                            $resized_mobile = $this->Media('resize', ['width' => 480, 'source' => $imagesrc]);
+//                        endif;
+
+                        $url = $banner->getUrl();
+                        ?>
+                        <div class="swiper-slide">
+                            <div class="slide-inner slide-bg-image before:absolute before:left-0
+                                 before:top-0 before:w-full before:h-full before:bg-[#040128] before:opacity-[0.6] pt-[35px] lg:pt-0"
+                                 data-background="/<?php echo $fullImg; ?>">
+                                <!-- <div class="gradient-overlay"></div> -->
+                                <div class="wraper">
+                                    <div class="relative h-[900px] lg:h-[680px]  md:h-[600px] sm:h-[500px]">
+                                        <div class="max-w-[720px] lg:w-[600px] md:w-full  absolute top-1/2 left-0 transform  -translate-y-1/2 pb-[175px] lg:pb-0">
+
+                                            <div data-swiper-parallax="200" class="wpo-hero-title-top">
+                                                <p class="text-[25px] col:text-[16px] text-white font-base-font capitalize
+                                                   mb-[30px] font-normal tracking-[2px]">“<span
+                                                        class="text-[#F78914]"><?php echo $banner->name ?></span>”
+                                                </p>
+                                            </div>
+                                            <?php if ($bannerSettings['subtitle'] ?? ''): ?>                                         
+                                                <div data-swiper-parallax="300" class="slide-title">
+                                                    <h2 class="font-heading-font font-normal uppercase leading-[90px] mt-[10px] mb-[25px]
+                                                        lg:text-[50px] md:text-[40px] md:leading-[55px] text-6xl md:text-2xl
+                                                        col:leading-[35px] text-white col:mb-[20px]"><?php echo $bannerSettings['subtitle'] ?>
+                                                    </h2>
+                                                </div>
+                                            <?php endif; ?>
+                                            <?php if ($contentEntity) : ?>
+                                                <div data-swiper-parallax="400" class="slide-text text-xl text-white font-base-font leading-[35px] mb-[40px] md:text-base col:mb-[30px]">
+                                                         <?php echo $contentEntity ?>
+                                                </div>
+                                            <?php endif ?>
+                                            <?php if ($url) : ?>
+                                                <div data-swiper-parallax="500" class="slide-btn">
+
+                                                    <a href="<?php echo $url ?>" rel="noreferrer" title="<?php echo $titleEntity ?>" class="btn theme-btn" target="_blank">
+                                                        <?php echo $this->translate('View more'); ?>
+                                                    </a>
+
+                                                </div>
+                                            <?php endif ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div> <!-- end slide-inner -->
+                        </div> <!-- end swiper-slide -->
+                    <?php endforeach; ?>
+                </div>
+                <!-- end swiper-wrapper -->
+
+                <!-- swipper controls -->
+                <?php if ($totalBanner > 1): ?>
+                    <div class="swiper-pagination"></div>
+                <?php endif ?>
+                <?php if ($totalBanner > 1): ?>
+                    <div class="swiper-prev swiper-button-prev"></div>
+                    <div class="swiper-next swiper-button-next"></div>
+                <?php endif; ?>
+            </div>
+            <!-- end of wpo-hero-slide-section-->
+        </section>
+        <!-- end of orico-hero-features  -->
+    </div>
+    <?php
+
+
+endif;

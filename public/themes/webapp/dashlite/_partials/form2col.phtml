@@ -1,0 +1,201 @@
+<?php
+echo $this->form()->openTag($form);
+if (!isset($item)):
+    $item = null;
+endif;
+if (!isset($currentQuery)):
+    $currentQuery = [];
+endif;
+if (!isset($mediaSettings)):
+    $mediaSettings = $this->Config()->getSettings('media');
+endif;
+
+$listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter);
+?>
+<div class="row" >
+    <?php
+    $left = '';
+    $right = '';
+    $tabs = [];
+    $cards = [];
+    foreach ($form as $element):
+
+        if (($type = strtolower($element->getAttribute('type'))) == 'hidden'):
+            echo $this->formElement($element);       // <-- Magic!
+            echo $this->formElementErrors($element);
+        else:
+            $attributes = $element->getAttributes();
+
+            $class = ($attributes && isset($attributes['data-class'])) ? $attributes['data-class'] : 'col-sm-3';
+            $col = ($attributes && isset($attributes['data-col'])) ? $attributes['data-col'] : 'left';
+            if (!in_array($col, ['left', 'right'])):
+                $col = 'left';
+            endif;
+            $desc = ($attributes && isset($attributes['data-desc'])) ? $attributes['data-desc'] : '';
+            $name = $element->getName();
+            $partial = ($attributes && isset($attributes['data-partial'])) ? $attributes['data-partial'] : '';
+            if ($col == 'left'):
+                $tab = $attributes['data-tab'] ?? '';
+                $card = ($attributes['data-card'] ?? '');
+
+                if ($tab && !isset($tabs[$tab])):
+                    $tabs[$tab] = [
+                        'tab' => $attributes['data-tab'],
+                        'label' => $attributes['data-tab-label'],
+                        'content' => ''
+                    ];
+                elseif ($card && !isset($cards[$card])):
+                    $cards[$card] = [
+                        'card' => $attributes['data-card'],
+                        'label' => $attributes['data-card-label'],
+                        'content' => ''
+                    ];
+                endif;
+                if ($partial):
+                    $_content = $this->partial($partial, ['class' => $class, 'desc' => $desc, 'element' => $element, 'item' => $item, 'mediaSettings' => $mediaSettings]);
+                    $left .= $_content;
+                    if (isset($tabs[$tab])):
+                        $tabs[$tab]['content'] .= $_content;
+                    elseif (isset($cards[$card])):
+                        $cards[$card]['content'] .= $_content;
+                    endif;
+                else:
+                    $_content = $this->partial('field', [
+                        'class' => $class,
+                        'name' => $name,
+                        'type' => $type,
+                        'desc' => $desc,
+                        'element' => $element,
+                        'item' => $item,
+                        'listRoute' => $listRoute,
+                        'mediaSettings' => $mediaSettings]);
+                    $left .= $_content;
+                    if (isset($tabs[$tab])):
+                        $tabs[$tab]['content'] .= $_content;
+                    elseif (isset($cards[$card])):
+                        $cards[$card]['content'] .= $_content;
+                    endif;
+                endif;
+            else:
+                if ($partial):
+                    $right .= $this->partial($partial, ['class' => $class, 'desc' => $desc, 'element' => $element, 'item' => $item]);
+                else:
+                    $right .= $this->partial('field', [
+                        'class' => $class,
+                        'name' => $name,
+                        'type' => $type,
+                        'desc' => $desc,
+                        'element' => $element,
+                        'item' => $item,
+                        'listRoute' => $listRoute,
+                        'mediaSettings' => $mediaSettings]);
+                endif;
+            endif;
+            ?>
+        <?php
+        endif;
+    endforeach;
+    ?>
+    <div class='col-xs-12 <?php echo ($right) ? 'col-sm-9' : '' ?> col-12'>
+
+
+
+        <?php
+        if ($tabs):
+            ?>
+            <div class="well">
+                <div class="row">
+                    <div class='col-12'>
+                        <ul class="nav nav-tabs " id="tab-form" role="tablist">
+                            <?php
+                            $k = 0;
+                            foreach ($tabs as $tab):
+                                ?>
+                                <li class="nav-item">
+                                    <a class="nav-link <?php echo!($k++) ? 'active' : '' ?>" id="<?php echo $tab['tab'] ?>-tab" data-toggle="tab" href="#<?php echo $tab['tab'] ?>" role="tab" aria-controls="home" aria-selected="true"><?php echo $tab['label'] ?></a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                        <div class="tab-content" id="tab-content-form">
+                            <?php
+                            $k = 0;
+                            foreach ($tabs as $tab):
+                                ?>
+                                <div class="tab-pane fade <?php echo!($k++) ? 'show active' : '' ?>" id="<?php echo $tab['tab'] ?>" role="tabpanel" aria-labelledby="<?php echo $tab['tab'] ?>-tab">
+                                    <div class="card card-body mb-3">
+                                        <div class="row">
+                                            <?php echo $tab['content'] ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <?php
+        elseif ($cards):
+            echo ' <div id="accordion" class=" mb-3">';
+            foreach ($cards as $card):
+                ?>
+                <div class="accordion-item card card-bordered">
+                    <a href="#collapse-<?php echo $card['card'] ?>" class="accordion-head" data-toggle="collapse"  data-target="#collapse-<?php echo $card['card'] ?>" aria-expanded="true" aria-controls="collapse-<?php echo $card['card'] ?>">
+                        <h6 class="title"><?php echo $card['label'] ?></h6>
+                        <span class="accordion-icon"></span>
+                    </a>
+                    <div id="collapse-<?php echo $card['card'] ?>" class="accordion-body collapse show" data-parent="#accordion">
+                        <div class="card-body">
+                            <div class="row">
+                                <?php echo $card['content'] ?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <?php
+            endforeach;
+            echo ' </div>';
+        else:
+            echo '<div class="well"><div class="row">'.$left.'</div></div>';
+        endif;
+        ?>
+    </div>
+    <?php if ($right): ?>
+        <div class='col-xs-12 col-sm-3 col-12'>
+            <div class="well">
+                <div class="row">
+
+                    <?php echo $right ?>
+                </div>
+            </div>
+        </div>
+    <?php endif ?>
+</div>
+
+<?php if (!isset($nocontrol) || !$nocontrol): ?>
+    <div class="row sticky-footer" >
+        <div class="box-text col-xs-12">
+            <div class="control">
+                <button type="submit" class="btn btn-primary btn-submit">
+                    <i class="fa fa-save"></i>
+                    <?php if (!$item): ?>
+                        <?php echo $this->translate('Add') ?>
+                    <?php else: ?>
+                        <?php echo $this->translate('Update') ?>
+                    <?php endif ?>
+                </button>
+                <button type="submit" name="return" class="btn btn-success btn-submit">
+                    <i class="fa fa-cloud-download"></i>
+                    <?php if (!$item): ?>
+                        <?php echo $this->translate('Add and continue') ?>
+                    <?php else: ?>
+                        <?php echo $this->translate('Update and continue') ?>
+                    <?php endif ?>
+                </button>
+
+                <a class="btn btn-default" href="<?php echo $this->url($listRoute, [], ['query' => $currentQuery]) ?>"><i class="fa fa-history"></i> <?php echo $this->translate('Back to list') ?></a>
+            </div>
+        </div>
+    </div>
+<?php endif ?>
+<?php echo $this->form()->closeTag(); ?>

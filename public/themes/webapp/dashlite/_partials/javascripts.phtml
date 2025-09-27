@@ -1,0 +1,22 @@
+<?php
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+//$v = time();
+echo $this->headScript()
+        ->appendFile($this->basePath('/assets/js/bundle.js'))
+        ->appendFile($this->basePath('/../../../vendor/limonte/sweetalert2/dist/sweetalert2.all.min.js'))
+        ->appendFile($this->basePath('/assets/js/bootstrap-tagsinput.min.js'))
+        ->appendFile($this->basePath("/assets/js/lang.{$locale}.js"))
+        ->appendFile($this->basePath('/assets/plugins/tinymce/tinymce.min.js'))
+        ->appendFile($this->basePath('/../../../vendor/puikinsh/gentelella/vendors/moment/min/moment.min.js'))
+        ->appendFile($this->basePath('/../../../vendor/puikinsh/gentelella/vendors/bootstrap-daterangepicker/daterangepicker.js'))
+        ->appendFile($this->basePath('/../../../vendor/eonasdan/bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js'))
+
+
+;
+$this->inlineScript()
+        ->appendFile($this->basePath('/assets/js/scripts.js'))
+        ->appendFile($this->basePath('/assets/js/charts/chart-ecommerce.js'))
+        ->appendFile($this->basePath('/../../../vendor/silviomoreto/bootstrap-select/js/bootstrap-select.min.js'))
+        ->appendFile($this->basePath('/assets/js/custom.js'))
+        ->appendFile('https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js', 'text/javascript')
+;

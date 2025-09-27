@@ -1,0 +1,49 @@
+<?php
+$session = new \Laminas\Session\Container('cart');
+$cart = (array) $session->offsetGet('cart', []);
+?>
+
+<button class="mini-cart-close">
+    <i class="ti-close"></i>
+</button>
+
+<div class="mini-cart-items">
+    <?php if ($cart['products'] ?? []): ?>
+        <?php foreach ($cart['products'] as $pid => $_cproduct): ?>
+            <div class="mini-cart-item clearfix">
+                <?php if ($_cproduct['img'] ?? ''): ?>
+                    <div class="mini-cart-item-image">
+                        <a href="<?php echo $_cproduct['prodlink'] ?>" title="<?php echo $_cproduct['productname'] ?>">
+                            <img src="/<?php echo $_cproduct['img'] ?>"  alt="<?php echo $_cproduct['productname'] ?>"/>
+                        </a>
+                    </div>
+                <?php endif; ?>
+                <div class="mini-cart-item-des">
+                    <a href="<?php echo $_cproduct['prodlink'] ?>" title="<?php echo $_cproduct['productname'] ?>"><?php echo $_cproduct['productname'] ?>
+                        <?php echo ($_cproduct['attributeName'] ?? '') ? '<br/><kbd>' . $_cproduct['attributeName'] . '</kbd>' : '' ?>
+                    </a>
+
+                    <span class="mini-cart-item-price"><?php echo $this->Utils()->numberFormat($_cproduct['productprice'] ?? 0) ?><sup>đ</sup> x <?php echo $this->Utils()->numberFormat($_cproduct['qty'] ?? 0) ?></span>
+                    <span class="mini-cart-item-quantity">
+                        <a href="<?php echo $this->url('home/cart/remove-item-from-cart', [], ['query' => ['id' => $pid]]) ?>" title="<?php echo $this->translate('Remove Product'); ?>"><i class="ti-close"></i></a>
+                    </span>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <div class="text-center">
+            <img src="/assets/images/empty-cart.png" alt="<?php echo $this->translate('Cart empty'); ?>" class="img-fluid mx-auto" width="120" />
+            <i class="fa fa-shopping-bag"></i> <?php echo $this->translate('Cart empty') ?> 
+        </div>
+        <div class="dropdown-cart-action mt-2">
+            <a href="<?php echo $this->url('home/products'); ?>" class="view-cart-btn text-center"><?php echo $this->translate('Continue shopping'); ?></a>
+        </div>
+    <?php endif ?>
+</div>
+<div class="mini-cart-action clearfix">
+    <span class="mini-checkout-price"><?php echo $this->translate('Subtotal'); ?>: <span><?php echo $this->Utils()->numberFormat($cart['cartPriceTotal'] ?? 0) ?><sup>đ</sup></span></span>
+    <div class="mini-btn">
+        <a href="<?php echo $this->url('home/checkout') ?>" class="view-cart-btn s1"><?php echo $this->translate('Checkout'); ?></a>
+        <a href="<?php echo $this->url('home/cart') ?>" class="view-cart-btn"><?php echo $this->translate('View Cart'); ?></a>
+    </div>
+</div>

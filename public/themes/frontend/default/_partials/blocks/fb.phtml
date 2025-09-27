@@ -1,0 +1,17 @@
+<?php
+$type = (!isset($type) || !(in_array($type, ['share', 'like', 'comment']))) ? 'share' : $type;
+$link = (isset($link)) ? $link : '';
+if (APPLICATION_ENV == 'production'):
+    if ($type == 'share'):
+        ?>
+        <div class="fb-share-button" data-href="<?php echo $link ?>" data-layout="button" data-size="large">
+            <a target="_blank" href="https://www.facebook.com/sharer/sharer.php?u=<?php echo $link ?>&amp;src=sdkpreparse" class="fb-xfbml-parse-ignore">Chia sẻ</a>
+        </div>
+    <?php elseif ($type == 'comment'):
+        ?>
+        <div class="fb-comments" data-href="<?php echo $link ?>" data-width="100%" data-numposts="10"></div>
+        <?php
+    endif;
+else:
+    echo '<a href="javascript:;" class="social-icon facebook-'.$type.' text-center inline-block px-2 py-1"><i class="fab fa-facebook"></i></a>';
+endif;

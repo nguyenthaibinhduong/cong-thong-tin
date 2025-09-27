@@ -1,0 +1,199 @@
+<div class="card">
+    <div class="card-inner">
+        <h5 class="card-title"><?php echo $title ?></h5>
+        <div class="row">
+
+            <?php
+            foreach ($form as $element):
+                $element->setAttribute('disabled', true);
+                if (($type = strtolower($element->getAttribute('type'))) == 'hidden'):
+                    echo $this->formElement($element);       // <-- Magic!
+                    echo $this->formElementErrors($element);
+                else:
+                    $class = ($element->getAttribute('data-class')) ?: 'col-sm-3';
+                    $desc = ($element->getAttribute('data-desc')) ?: '';
+                    $name = $element->getName();
+                    $partial = ($element->getAttribute('data-partial')) ?: '';
+                    if ($partial):
+                        echo $this->partial($partial, ['class' => $class, 'desc' => $desc, 'element' => $element, 'item' => $item]);
+                    else:
+                        ?>
+                        <div class="col-xs-12 col-12 <?php echo $class ?>" >
+                            <div class="form-group <?php echo $type ?>">
+                                <?php echo $this->formLabel($element); ?>
+                                <?php if ($type != 'file'): ?>
+                                    <?php echo $this->formElement($element); ?>
+                                <?php endif ?>
+                                <?php echo $this->formElementErrors($element); ?>
+                            </div>
+                            <?php
+                            if ($type == 'file'):
+                                $m = $element->getAttribute('multiple', NULL);
+                                $accept = $element->getAttribute('accept');
+                                if (!isset($mediaSettings)):
+                                    $mediaSettings = $this->Config('custom_config', 'media');
+                                endif;
+                                $accepts = $mediaSettings['media']['allow'];
+                                $type_file = 'image';
+                                $filename = '';
+                                if ($item):
+
+                                    $getfunction = 'get' . ucfirst($name);
+
+                                    if ($accept):
+                                        $_accept = explode('/', $accept);
+                                        if ($_accept[0] == 'image'):
+                                            if ($_accept[1] == '*'):
+                                                $accepts = 'png,jpg,gif,jpeg,svg,webp';
+                                            else:
+                                                $accepts = $_accept[1];
+                                            endif;
+                                        endif;
+                                        $type_file = $_accept[0];
+                                    endif;
+                                    ?>
+
+                                    <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>">Chọn file</a>
+                                    <br/>
+                                    <?php
+                                    if ($media = $item->$getfunction()):
+
+
+                                        $filename = $mediaSettings['media']['mediapath'] . DS . $media;
+
+                                        $ext = strtolower(pathinfo(PATH_ROOT . '/' . $filename, PATHINFO_EXTENSION));
+                                        if (in_array($ext, ['mp3', 'wav', 'ogg'])):
+                                            ?>
+                                            <div class="row form-group">
+                                                <audio controls class="col-xs-12">
+                                                    <source src="/<?php echo $filename ?>" type="audio/<?php echo $ext ?>">
+                                                    Your browser does not support the audio element.
+                                                </audio>
+                                            </div>
+                                            <?php
+                                        elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'svg'])):
+                                            ?>
+                                            <div class="thumbnail"><img class="img-responsive" alt="" src="/<?php echo $filename ?>"></div>
+                                        <?php else:
+                                            ?>
+                                            <div><a href="/<?php echo $filename ?>" target="_blank"><?php echo $media->getName() ?></a></div>
+                                        <?php endif; ?>
+                                    <?php endif; ?>
+
+                                    <input value="<?php echo $name ?>" name="mediafilename[name][]"  type="hidden"/>
+                                    <input value="<?php echo $filename ?>" name="mediafilename[filename][]" class="mediafilename" type="hidden"/>
+
+                                <?php else: ?>
+                                    <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>">Chọn file</a>
+                                    <br/>
+                                    <input value="<?php echo $name ?>" name="mediafilename[name][]"  type="hidden"/>
+                                    <input value="<?php echo $filename ?>" name="mediafilename[filename][]" class="mediafilename" type="hidden"/>
+                                <?php endif; ?>
+                                <label class="checktoremove <?php echo $filename ? 'btn-block' : 'hidden' ?>">
+                                    <input value="1" name="mediafilename[remove][]" class="mediafilename" type="checkbox"/>
+                                    <?php echo $this->translate('Check to remove media') ?>
+                                </label>
+                            <?php endif; ?>
+                            <?php if ($desc): ?>
+                                <div class="text-muted"><?php echo $this->translate($desc) ?></div>
+                            <?php endif ?>
+                        </div>
+                    <?php endif; ?>
+                <?php
+                endif;
+            endforeach;
+            ?>
+        </div>
+        <div class="row mt-3">
+
+
+            <form class="col-xs-12 col-12" method="post" action="<?php echo $this->url('home/contact/reply', ['id' => $item->getId()]) ?>">
+                <div class="panel panel-success">
+                    <div class="panel-heading">
+                        <h5 class="card-title"><?php echo $this->translate('Reply') ?></h5>
+
+                    </div>
+                    <div class="panel-body">
+                        <div class="form-group">
+                            <label><?php echo $this->translate('Subject') ?></label>
+                            <input class="form-control" required="" value="" placeholder="<?php echo $this->translate('Subject') ?>" name="subject" />
+                        </div>
+                        <div class="form-group">
+                            <label><?php echo $this->translate('Message') ?></label>
+                            <textarea class="form-control" required="" rows="5" name="message" placeholder="<?php echo $this->translate('Message') ?>"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <button class="btn btn-success">
+                                <i class="fa fa-envelope"></i> <?php echo $this->translate('Send') ?>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            <?php if (($repliedList = $item->getReply()) && ($repliedList->count())): ?>
+                <div class="table-responsive col-xs-12 col-12">
+                    <table class="table table-bordered jambo_table" >
+                        <thead>
+                            <tr class="headings">
+
+                                <th class="text-center" width="1%"><?php echo $this->translate('No.'); ?></th>
+
+                                <th class="text-left column-title"><?php echo $this->translate('Subject') ?></th>
+                                <th class="text-left column-title"><?php echo $this->translate('Reply by') ?></th>
+                                <th class="text-left column-title"><?php echo $this->translate('Replied at') ?></th>
+                                <th class="text-left column-title"><?php echo $this->translate('Content') ?></th>
+
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php
+                            $itemid = $item->getId();
+                            $settings = $this->Config('custom_config', 'all');
+                            $i = 0;
+                            foreach ($repliedList as $reply):
+                                $id = $reply->getId();
+                                ?>
+                                <tr>
+                                    <td class="text-center">
+                                        <?php echo ++$i; ?>
+                                    </td>
+                                    <td class="text-left">
+                                        <?php
+                                        echo $reply->getName();
+                                        ?>
+                                    </td>
+                                    <td class="text-left">
+                                        <?php
+                                        echo ($createdBy = $reply->getCreatedBy()) ? $createdBy->getName() : ' - ';
+                                        ?>
+                                    </td>
+                                    <td class="text-left">
+                                        <?php
+                                        $created = $reply->getCreated();
+                                        if ($created):
+                                            echo $created->format('d-m-Y H:i');
+                                        else:
+                                            echo '-';
+                                        endif;
+                                        ?>
+                                    </td>
+                                    <td class="text-left">
+                                        <?php
+                                        echo $reply->getMessage();
+                                        ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+
+
+
+                        </tbody>
+                    </table>
+
+                </div>
+                <?php
+            endif;
+            ?>
+        </div>
+    </div>
+</div>

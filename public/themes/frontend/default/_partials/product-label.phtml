@@ -1,0 +1,23 @@
+<?php if ($percentDiscount): ?>
+    <div class="label-group label-group-0">
+        <div class="product-label label-sale"><?php echo $percentDiscount ?>%</div>
+    </div>
+<?php endif; ?>
+<?php
+
+if ($labels && $labels->count()):
+    foreach ($labels as $label):
+   
+        $labelImage = $label->getImage();
+        $customStyle = $label->getCustomStyle();
+        $labelName = $label->getName();
+        ?>
+        <div class="label-group label-group-position-<?php echo $label->getPosition() ?>">
+            <?php if ($labelImage): ?>
+                <img src="/<?php echo $settings['media']['mediapath'] . '/' . $labelImage ?>" style="<?php echo $customStyle ?>"/>
+            <?php else: ?>
+                <span style="<?php echo $customStyle; ?>"><?php echo $labelName ?></span>
+            <?php endif ?>
+        </div>
+    <?php endforeach; ?>
+<?php endif; ?>

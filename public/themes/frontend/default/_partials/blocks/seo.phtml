@@ -1,0 +1,22 @@
+<?php
+$title = (isset($title) && $title) ? $this->translate($title) : '';
+$desc = (isset($desc) && $desc) ? $this->translate($desc) : $title;
+$keywords = (isset($keywords) && $keywords) ? $this->translate($keywords) : '';
+$url = $this->serverUrl(true);
+$keywords .= '';
+$this->headTitle($title);
+$this->headMeta()->appendName('description', $desc);
+$this->headMeta()->appendName('keywords', $keywords);
+$img = (isset($img) && $img) ? $img : $url . $this->basePath('assets/facebook/sharing-facebook.png');
+$this->headMeta()->appendProperty('og:type', 'website');
+$this->headMeta()->appendProperty('og:url', $url);
+$this->headMeta()->appendProperty('og:image', $img . '?v=' . time());
+$this->headMeta()->appendProperty('og:image:alt', $title);
+$this->headMeta()->appendProperty('og:title', $title);
+$this->headMeta()->appendProperty('og:description', $desc);
+$this->headMeta()->appendProperty('fb:app_id', '818540418592672');
+//
+$this->headMeta()->appendProperty('twitter:description', $desc);
+$this->headMeta()->appendProperty('twitter:card', 'summary');
+$this->headMeta()->appendProperty('twitter:title', $title);
+$this->headMeta()->appendProperty('twitter:image', $img . '?v=' . time());

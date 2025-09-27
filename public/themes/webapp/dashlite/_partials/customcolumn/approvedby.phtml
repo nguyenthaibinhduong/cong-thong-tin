@@ -1,0 +1,21 @@
+<?php
+$approvedBy = $item->getApprovedBy();
+if ($approvedBy) :
+    $id = $approvedBy->getId();
+    $name = $approvedBy->getName();
+endif;
+?>
+
+<div class="nk-tb-col">
+    <?php if (isset($id)) : ?>
+
+    <?php
+        echo $name . " (" . $id . ")";
+    else : ?>
+
+        <span class="text-danger">
+            <i class="fa fa-times"></i>
+        </span>
+    <?php endif; ?>
+
+</div>

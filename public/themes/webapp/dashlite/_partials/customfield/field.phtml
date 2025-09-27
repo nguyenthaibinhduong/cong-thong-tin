@@ -1,0 +1,114 @@
+<?php
+$inline = ($inline ?? false);
+echo (!$inline) ? "<div class=\"nk-tb-col\">" : '';
+echo "<div class=\"{$className}\">";
+if (($value['isCheckTranslate'] ?? false) && ($translatOf = $item->getTranslateOf())):
+    $item = $translatOf;
+endif;
+$function = 'get' . ucfirst($key);
+if (method_exists($item, $function)):
+    $nestData = $item->$function();
+    if ($nestData !== null):
+        if (is_object($nestData)):
+            if ($nestData instanceof \AppEntity\AppMedia):
+                echo '<div class="user-avatar xs bg-success mr-1"><span><img height="26" src="/' . $settings['media']['mediapath'] . '/' . $nestData . '" /></span></div>';
+            elseif ($nestData instanceof \DateTime):
+                $format = (isset($value['format'])) ? $value['format'] : 'd-m-Y H:i';
+                echo $nestData->format($format);
+            elseif (($nestData instanceof \DoctrineORMModule\Proxy\__CG__\AppEntity\AppCustomers) || ($nestData instanceof \AppEntity\AppCustomers)):
+                echo $nestData->getName() . ' (' . $nestData->getId() . ')';
+            elseif (method_exists($nestData, 'getName')):
+                echo $nestData->getName() . ' (' . $nestData->getId() . ')';
+            else:
+                if (($nestData instanceof \Doctrine\ORM\PersistentCollection) && $nestData->count()):
+                    $names = [];
+                    foreach ($nestData as $nest):
+                        if (method_exists($nest, 'getName')):
+                            $names[] = $nest->getName();
+                        else:
+                            echo '<pre>';
+                            print_r(get_class_methods($nest));
+                            echo '</pre>';
+                        endif;
+                    endforeach;
+                    echo implode(', ', $names);
+                endif;
+            endif;
+        else:
+            $isUseNumberformat = ($value['numberformat'] ?? false);
+            if (substr($key, 0, 2) == 'is'):
+                ?>
+                <i class="text-<?php echo ($nestData == 1) ? 'success' : 'danger' ?> fa fa-<?php echo ($nestData == 1) ? 'check' : 'times' ?>"></i>
+                <?php
+            elseif (in_array(strtolower($key), ['state', 'approved', 'status', 'featured'])):
+                $nestData = (int) $nestData;
+                ?>
+                <span class="text-<?php
+                if ($nestData === -1):
+                    echo 'danger';
+                elseif ($nestData === 0):
+                    echo 'primary';
+                elseif ($nestData === 1):
+                    echo 'success';
+                elseif ($nestData === 2):
+                    echo 'warning';
+                else:
+                    echo 'info';
+                endif;
+                ?>">
+                          <?php echo (isset($value['text']) && isset($value['text'][$nestData])) ? $this->translate($value['text'][$nestData]) : $nestData; ?>
+                </span>
+                <?php
+            elseif ($key == 'id'):
+                echo (isset($value['prefix']) && $value['prefix']) ? $value['prefix'] . str_pad($nestData, 5, '0', STR_PAD_LEFT) : $nestData;
+            elseif (isset($value['text'])):
+                if (isset($value['text'][$nestData])):
+                    if ($isUseNumberformat):
+                        echo $this->Utils()->numberFormat((float) $value['text'][$nestData]);
+                    else:
+                        echo $this->translate($value['text'][$nestData]);
+                    endif;
+                else:
+                    if ($isUseNumberformat):
+                        echo $this->Utils()->numberFormat((float) $nestData);
+                    else:
+                        echo $nestData;
+                    endif;
+                endif;
+            elseif ($isUseNumberformat):
+                echo $this->Utils()->numberFormat($nestData);
+            elseif (($value['showtype'] ?? '') == 'image'):
+                echo '<div class="user-avatar xs bg-success mr-1"><span><img height="26" alt="" src="/' . $nestData . '" /></span></div>';
+            else:
+                echo ($value['withLevel'] ?? false) ? str_repeat('⟼', (int)$item->level) : '';
+                
+                echo ((isset($valueText)) ? "<b>{$valueText}</b>: {$nestData}<br/>" : $nestData);
+            endif;
+        endif;
+    endif;
+else:
+    echo $key;
+endif;
+if ($value['subfields'] ?? false):
+    $subfieldInline = ($value['subfieldInline'] ?? false);
+    $html = '';
+    foreach ($value['subfields'] as $subfieldKey => $subfieldValue):
+        if (is_numeric($subfieldKey) && is_string($subfieldValue)):
+            $subfieldKey = $subfieldValue;
+        endif;
+        if (isset($subfieldValue['partial']) && $subfieldValue['partial']):
+            $partial = $this->partial($subfieldValue['partial'], array('item' => $item, 'className' => $className, 'inline' => true, 'settings' => $settings));
+            if ($partial):
+                $html .= '<div class="subfield">' . $partial . '</div>';
+            endif;
+        else:
+            $partial = $this->partial('customfield/field', ['item' => $item, 'value' => $subfieldValue, 'key' => $subfieldKey, 'inline' => true, 'className' => $className, 'settings' => $settings]);
+            if ($partial):
+                $html .= '<div class="subfield">' . $partial . '</div>';
+            endif;
+        endif;
+    endforeach;
+    echo ($html) ? '<div class="subfield-inline">' . $html . '</div>' : '';
+endif;
+echo '</div>';
+echo (!$inline) ? '</div>' : '';

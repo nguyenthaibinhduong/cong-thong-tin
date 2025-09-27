@@ -1,0 +1,214 @@
+<?php
+$blocktitle = $block->name;
+$blocksubtitle = $block->subname;
+$blockContent = $block->getContent();
+$htmlPath = $this->basePath('html');
+if ($products):
+    ?>
+    <section class="pb-20 bg-[#F7F6F1] relative z-10 md:pb-12 pt-28 md:pt-24 sm:pt-20 overflow-hidden">
+        <div class="wraper">
+            <div class="grid justify-center">
+                <div class="col-span-8">
+                    <div class="text-center mb-16 md:mb-12 col:mb-10">
+                        <?php if ($blocktitle): ?>
+                            <span
+                                class="capitalize text-xl text-[#6e6e6e] font-heading-font font-normal underline  mb-2 inline-block">“<span
+                                    class="text-[#F78914]"><?php echo $blocktitle ?></span>”</span>
+                            <?php endif; ?>
+                            <?php if ($blocksubtitle): ?>
+                            <h2
+                                class="text-6xl font-heading-font font-medium uppercase mt-5 col:mt-2 text-[#232323] sm:text-3xl col:text"><?php echo $blocksubtitle ?></h2>
+                            <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <div class="tabcontent">
+                <div class="flex flex-wrap">
+                    <?php
+                    foreach ($products as $product):
+                        $saleprice = (float) $product->saleprice;
+                        $price = (float) $product->price;
+                        $hasSaleprice = ($saleprice && $price && ($saleprice != $price));
+                        $link = $this->url('home/products/product', ['alias' => $product->alias]);
+                        $pid = $product->id;
+                        ?>
+                        <div class="w-full lg:w-1/5 sm:w-1/2 p-2 max-w-96">
+                            <div
+                                class="group bg-white p-7 sm:p-2 transition  h-full relative rounded-3xl text-center lg:p-4 md:p-6 
+                                before:absolute before:top-0 before:left-0 before:w-full before:h-full before:z-10 before:bg-[rgba(247,137,20,0.9)] before:rounded-3xl 
+                                before:transition before:opacity-0 before:invisible before:scale-0 hover:before:opacity-100 hover:before:visible hover:before:scale-100">
+                                    <?php if ($img = $product->featuredImage): ?>
+                                    <div
+                                        class="relative bg-[#F3F1EA] rounded-3xl h-56 sm:h-32 flex justify-center flex-col overflow-hidden">
+                                        <div class="w-full h-full">
+                                            <img src="/<?php echo $img ?>" alt="<?php echo $productName = $product->name ?>"
+                                                 class="relative transition group-hover:opacity-[0.6] w-full h-full object-cover">
+                                        </div>
+                                    </div>
+                                <?php endif ?>
+                                <div class="mt-5 transition group-hover:opacity-0">
+                                    <h2>
+                                        <a href="<?php echo $link ?>" class="font-normal text-xl text-[#232323] font-heading-font mb-2 mt-1 transition hover:text-[#F78914]">
+                                            <?php echo $productName ?>
+                                        </a>
+                                    </h2>
+                                    <div class="pb-2">
+                                        <ul class="flex justify-center">
+                                            <?php if ($hasSaleprice): ?>
+                                                <li class="line-through mr-2 text-[#6e6e6e] text-sm font-heading-font font-normal "><?php echo $this->Utils()->numberFormat($price) ?> <sup>đ</sup></li>
+                                                <li class="text-[#F78914] text-sm font-heading-font font-normal"> <?php echo $this->Utils()->numberFormat($saleprice) ?> <sup>đ</sup> </li>
+                                            <?php else: ?>
+                                                <li class="text-white text-sm font-heading-font font-normal"><?php echo $this->Utils()->numberFormat($saleprice || $price) ?> <sup>đ</sup></li>
+                                            <?php endif ?>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div
+                                    class="transition-all text-center absolute top-0 left-0 z-20 scale-0 flex justify-center flex-col w-full h-full group-hover:scale-100">
+                                    <ul class="flex items-center justify-center transition-all mb-5">
+                                        <!--                                        <li class="flex justify-center items-center  transition-all">
+                                                                                    <a href="cart.html"
+                                                                                       class="block w-[45px] h-[45px] leading-[45px] transition-all-all text-white bg-[#f78914] rounded-[50px]
+                                                                                       border-white border-solid border hover:bg-white hover:text-[#F78914] relative group/edit">
+                                                                                        <i class="fi ti-heart" aria-hidden="true"></i>
+                                                                                        <span class="bg-black text-white text-center text-sm rounded-[6px] py-1 px-3 absolute left-1/2 top-[-20px]  opacity-0 invisible
+                                                                                              -translate-y-1/2 -translate-x-1/2 transition-all-all block  w-[120px] before:absolute before:bottom-[-5px] before:left-1/2 
+                                                                                              before:w-[5px] before:h-[5px] before:[clip-path:polygon(0_0,50%_100%,100%_0);] before:bg-black before:border-[#000]
+                                                                                              group-hover/edit:opacity-100 group-hover/edit:visible">Add To
+                                                                                            Wishlist</span>
+                                                                                    </a>
+                                                                                </li>-->
+                                        <li class="flex justify-center items-center ml-2 transition-all">
+                                            <a href="javascript:;" data-url="<?php echo $this->url('home/cart/add-to-cart') ?>" data-id="<?php echo $pid ?>" title="<?php echo $this->translate('Add To Cart'); ?>"  onclick="App.addToCart(this)"
+                                               class="block w-[45px] h-[45px] leading-[45px] transition-all-all text-white bg-transparent rounded-[50px] border-white border-solid border hover:bg-white hover:text-[#F78914] relative group/edit">
+                                                <i class="fi flaticon-shopping-cart" aria-hidden="true"></i>
+                                                <span class="bg-black text-white text-center text-sm rounded-[6px] py-1 px-3 absolute left-1/2 top-[-20px]  opacity-0 invisible
+                                                      -translate-y-1/2 -translate-x-1/2 transition-all-all block  w-[120px] before:absolute before:bottom-[-5px] before:left-1/2 
+                                                      before:w-[5px] before:h-[5px] before:[clip-path:polygon(0_0,50%_100%,100%_0);] before:bg-black before:border-[#000]
+                                                      group-hover/edit:opacity-100 group-hover/edit:visible"><?php echo $this->translate('Add To Cart'); ?></span>
+                                            </a>
+                                        </li>
+                                        <li
+                                            class="flex justify-center items-center ml-2 transition-all">
+                                            <a href="<?php echo $link?>"
+                                                class="block w-[45px] h-[45px] leading-[45px] transition-all-all bg-transparent text-white rounded-[50px] border-white border-solid border hover:bg-white hover:text-[#F78914] relative group/edit">
+                                                <i class="fi ti-eye"></i>
+                                                <span class="bg-black text-white text-center text-sm rounded-[6px] py-1 px-3 absolute left-1/2 top-[-20px]  opacity-0 invisible
+                                                      -translate-y-1/2 -translate-x-1/2 transition-all-all block  w-[120px] before:absolute before:bottom-[-5px] before:left-1/2 
+                                                      before:w-[5px] before:h-[5px] before:[clip-path:polygon(0_0,50%_100%,100%_0);] before:bg-black before:border-[#000]
+                                                      group-hover/edit:opacity-100 group-hover/edit:visible"><?php echo $this->translate('View detail'); ?></span>
+                                            </a>
+                                        </li>
+                                    </ul>
+                                    <h2>
+                                        <a href="<?php echo $link ?>" title="<?php echo $productName?>"
+                                           class="font-normal text-xl text-white mb-2 mt-1 font-heading-font transition-all-all hover:text-white"><?php echo $productName; ?>
+                                        </a>
+                                    </h2>
+                                    <div class="pb-2">
+                                        <ul class="flex justify-center">
+                                            <?php if ($hasSaleprice): ?>
+                                                <li class="line-through mr-2 text-white text-sm font-heading-font font-normal "><?php echo $this->Utils()->numberFormat($price) ?> <sup>đ</sup></li>
+                                                <li class="text-white text-sm font-heading-font font-normal"><?php echo $this->Utils()->numberFormat($saleprice) ?> <sup>đ</sup></li>
+                                            <?php else: ?>
+                                                <li class="text-white text-sm font-heading-font font-normal"><?php echo $this->Utils()->numberFormat($saleprice || $price) ?> <sup>đ</sup></li>
+                                            <?php endif ?>
+                                        </ul>
+                                    </div>
+                                    <a href="javascript:;" data-url="<?php echo $this->url('home/cart/add-to-cart') ?>" data-id="<?php echo $pid ?>" onclick="App.addToCart(this)" title="<?php echo $this->translate('Add To Cart'); ?>" class="p-[10px_25px] bg-white rounded-[50px] text-[#6e6e6e] w-[160px] mx-auto mt-5 inline-block"><?php echo $this->translate('Add To Cart'); ?></a>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        </div>
+        <div class="absolute left-0 bottom-0 -z-10">
+            <img src="<?php echo $htmlPath ?>/assets/images/product/shape-1.png" alt="">
+        </div>
+        <div class="absolute right-0 top-0 -z-10">
+            <img src="<?php echo $htmlPath ?>/assets/images/product/shape-2.png" alt="">
+        </div>
+    </section>
+    <!-- modal section -->
+<!--    <div id="popup-quickview"
+         class="fixed top-0 left-0 z-20 hidden w-full h-full overflow-x-hidden overflow-y-auto bg-[rgba(0,0,0,0.4)]">
+        <div class="max-w-[1120px] my-[200px] mx-auto md:max-w-[500px]">
+            <div
+                class="relative flex flex-col w-full pointer-events-auto bg-white rounded-[10px] overflow-hidden duration-150 ease-in-out">
+                <button class="modal-clous absolute top-0 right-0 w-10 h-10  bg-[#ececec] text-center z-10"><i
+                        class="ti-close text-[24px] leading-10 text-[#b3b3b3]"></i></button>
+                <div class="p-3">
+                    <div class="grid grid-cols-12 items-center">
+                        <div class="col-span-5 md:col-span-12">
+                            <div class="md:w-full">
+                                <img src="assets/images/modal.jpg" alt="" class="w-full">
+                            </div>
+                        </div>
+                        <div class="col-span-7 md:col-span-12">
+                            <div class="md:p-[30px_0] ml-4">
+                                <h5 class="font-bold text-[34px] mb-5 font-heading-font col:text-xl col:mb-0">
+                                    Organic Products</h5>
+                                <h6 class="font-bold text-[28px] mb-[20px] col:text-xl">350.00 USD</h6>
+                                <ul class="flex mb-7">
+                                    <li class="mr-[5px] text-[#8188a9] "><i class="fa fa-star"
+                                                                            aria-hidden="true"></i></li>
+                                    <li class="mr-[5px] text-[#8188a9] "><i class="fa fa-star"
+                                                                            aria-hidden="true"></i></li>
+                                    <li class="mr-[5px] text-[#8188a9] "><i class="fa fa-star"
+                                                                            aria-hidden="true"></i></li>
+                                    <li class="mr-[5px] text-[#8188a9] "><i class="fa fa-star"
+                                                                            aria-hidden="true"></i></li>
+                                    <li class="text-[#8188a9] "><i class="fa fa-star" aria-hidden="true"></i></li>
+                                </ul>
+                                <p class="text-[#676767] text-[16px]">Lorem ipsum dolor sit amet, consectetur
+                                    adipiscing elit. Nunc quis ultrices
+                                    lectus lobortis, dolor et tempus porta, leo mi efficitur ante, in varius
+                                    felis
+                                    sem ut mauris. Proin volutpat lorem inorci sed vestibulum tempus. Lorem
+                                    ipsum
+                                    dolor sit amet, consectetur adipiscing elit. Aliquam
+                                    hendrerit.
+                                </p>
+                                <div class="flex items-center mt-5">
+                                    <div
+                                        class="flex items-center border border-[#6e6e6e] h-[52px] leading-[52px] max-w-[180px] mr-3 px-2 rounded-full">
+                                        <span id="decrease"
+                                              class="w-11 h-11 leading-[44px] text-center border cursor-pointer border-[#6e6e6e] rounded-full text-base font-semibold">-</span>
+                                        <input
+                                            class="w-1/2 h-[52px] text-center border-y-[#6e6e6e] border-x-transparent border"
+                                            type="number" id="number" placeholder="1">
+                                        <span id="increase"
+                                              class="w-11 h-11 leading-[44px] text-center border cursor-pointer border-[#6e6e6e] rounded-full text-base font-semibold">+</span>
+                                    </div>
+                                    <a href="cart.html" class="theme-btn ">Add to cart</a>
+                                </div>
+                                <div class="mt-7 flex items-center">
+                                    <span class="font-normal font-heading-font text-sm text-[#6e6e6e]">Share with :
+                                    </span>
+                                    <ul class="ml-2">
+                                        <li class="inline-block"><a href='#'
+                                                                    class="w-7 h-7 rounded-[100px] leading-7 text-center text-white bg-[#F78914] mr-2 block"><i
+                                                    class="fa fa-facebook"></i></a></li>
+                                        <li class="inline-block"><a href='#'
+                                                                    class="w-7 h-7 rounded-[100px] leading-7 text-center text-white bg-[#F78914] mr-2 block"><i
+                                                    class="fa fa-linkedin"></i></a></li>
+                                        <li class="inline-block"><a href='#'
+                                                                    class="w-7 h-7 rounded-[100px] leading-7 text-center text-white bg-[#F78914] mr-2 block"><i
+                                                    class="fa fa-twitter"></i></a></li>
+                                        <li class="inline-block"><a href='#'
+                                                                    class="w-7 h-7 rounded-[100px] leading-7 text-center text-white bg-[#F78914] mr-2 block"><i
+                                                    class="fa fa-instagram"></i></a></li>
+                                        <li class="inline-block"><a href='#'
+                                                                    class="w-7 h-7 rounded-[100px] leading-7 text-center text-white bg-[#F78914] mr-2 block"><i
+                                                    class="fa fa-youtube-play"></i></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>-->
+<?php endif; ?>

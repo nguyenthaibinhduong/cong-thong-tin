@@ -1,0 +1,21 @@
+<div class="nk-tb-col">
+    <?php
+    $translator = $this->Config()->getSettings('translator');
+    $languages = $translator['languages'];
+    $lang = $item->getLang();
+    ?>
+    <ul class="gx-2 list-inline">
+        <?php foreach ($languages as $k => $language): ?>
+            <li class="list-inline-item">
+                <?php if ($k == $lang): ?>
+                    <a href="<?php echo $this->url($currentRouter . '/edit', ['id' => $item->getId()]) ?>">
+                        <img src="<?php echo $language['flag'] ?>" width="30" class="thumbnail lang active" alt="<?php echo $k ?>" />
+                    </a>
+                <?php else: ?>
+                    <a href="<?php echo $this->url($currentRouter . '/translate', ['id' => $item->getId(), 'lang' => $k]) ?>"><img src="<?php echo $language['flag'] ?>" class="thumbnail lang" width="30" alt="<?php echo $k ?>" /></a>
+                    <?php endif ?>
+            </li>
+        <?php endforeach;
+        ?>
+    </ul>
+</div>

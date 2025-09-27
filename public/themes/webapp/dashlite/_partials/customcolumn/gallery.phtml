@@ -1,0 +1,44 @@
+<div class="nk-tb-col <?php echo $className ?? '' ?>">
+    <div class="gallery-preview pr-4">
+        <?php
+        if (($gallery = $item->getGallery()) && ($medias = $gallery->getMedias()) && ($counter = $medias->count())):
+            $i = 0;
+            foreach ($medias as $media):
+                $attactfile = $media->getMedia();
+                if ($i < 2):
+                    echo '<div class="gallery-item"><img src="/' . $settings['media']['mediapath'] . '/' . $attactfile . '" width="50px"/></div>';
+                    $i++;
+                else:
+                    break;
+                endif;
+            endforeach;
+            echo ($counter > $i) ? '<div class="gallery-item">' . ((($counter - $i) >= 5) ? '+' . ($counter - $i) : '5+') . '</div>' : '';
+        else:
+            echo ' - ';
+        endif;
+        ?>
+    </div>
+    <?php
+    if ($value['subfields'] ?? false):
+        $subfieldInline = ($value['subfieldInline'] ?? false);
+        $html = '';
+        foreach ($value['subfields'] as $subfieldKey => $subfieldValue):
+            if (is_numeric($subfieldKey) && is_string($subfieldValue)):
+                $subfieldKey = $subfieldValue;
+            endif;
+            if (isset($subfieldValue['partial']) && $subfieldValue['partial']):
+                $partial = $this->partial($subfieldValue['partial'], array('item' => $item, 'className' => $className, 'inline' => true, 'settings' => $settings));
+                if ($partial):
+                    $html .= '<div class="subfield">' . $partial . '</div>';
+                endif;
+            else:
+                $partial = $this->partial('customfield/field', ['item' => $item, 'value' => $subfieldValue, 'key' => $subfieldKey, 'inline' => true, 'className' => $className, 'settings' => $settings]);
+                if ($partial):
+                    $html .= '<div class="subfield">' . $partial . '</div>';
+                endif;
+            endif;
+        endforeach;
+        echo ($html) ? '<div class="subfield-inline">' . $html . '</div>' : '';
+    endif;
+    ?>
+</div> 

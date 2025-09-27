@@ -1,0 +1,1162 @@
+<?php
+$this->headTitle($title = $this->translate('Thống kê truy cập'));
+$minYear = 2025;
+$year = (int) date('Y');
+$_dataByDate = [1 => 0, 0, 0, 0, 0, 0, 0];
+$_dataByHour = [1 => 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+$_dataByMonth = [1 => 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+$_dataByPage = [];
+$_dataByPageLabel = ['title' => [], 'uri' => []];
+$_dataByDomain = ['labels' => [], 'datas' => []];
+$_dataByCity = [];
+$_dataByCityLabel = ['city' => [], 'country' => []];
+$_dataByBrowser = [];
+$_dataByBrowserLabel = [];
+$_dataByDay = [];
+$_dataByDayLabel = [];
+$_smonth = (int) ($currentQuery['month'] ?? '');
+$_syear = (int) ($currentQuery['year'] ?? '');
+
+$__smonth = null;
+if ($_smonth && $_syear):
+    $__smonth = new \DateTime();
+    $__smonth->setDate($_syear, $_smonth, 1);
+endif;
+$maxDay = ($__smonth) ? $__smonth->format('t') : 0;
+?>
+<div class="container-fluid">
+    <div class="nk-content-inner">
+        <div class="nk-content-body">
+            <div class="nk-content-body">
+                <div class="nk-block-head nk-block-head-sm">
+                    <div class="nk-block-between">
+                        <div class="nk-block-head-content">
+                            <h3 class="nk-block-title page-title"><?php echo $title ?></h3>
+                        </div><!-- .nk-block-head-content -->
+
+                    </div><!-- .nk-block-between -->
+                </div><!-- .nk-block-head -->
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+                            <div class="card-inner position-relative card-tools-toggle">
+                                <div class="card-title-group">
+                                    <div class="card-tools">
+                                        <div class="form-inline flex-nowrap gx-3">
+                                            <div class="form-wrap ">
+                                                <form >
+                                                    <div class="d-flex gx-3">
+                                                        <div class="px-3">
+                                                            <select name="year" onchange="this.form.submit()" class="form-select form-select-sm" data-search="off"  data-placeholder="Tất cả">
+                                                                <option value="all">Tất cả</option>
+                                                                <?php for ($i = $year; $i >= $minYear; $i--): ?>
+                                                                    <option <?php echo (($currentQuery['year'] ?? '') == $i) ? 'selected' : '' ?> value="<?php echo $i ?>"><?php echo $i ?></option>
+                                                                <?php endfor ?>
+                                                            </select>
+                                                        </div>
+                                                        <?php if ($_syear): ?>
+                                                            <div class="px-3">
+                                                                <select name="month" onchange="this.form.submit()" class="form-select form-select-sm" data-search="off"  data-placeholder="Tất cả">
+                                                                    <option value="all">Tất cả</option>
+                                                                    <?php for ($i = 1; $i <= 12; $i++): ?>
+                                                                        <option <?php echo (($_smonth) == $i) ? 'selected' : '' ?> value="<?php echo $i ?>">Tháng <?php echo $i ?></option>
+                                                                    <?php endfor ?>
+                                                                </select>
+                                                            </div>
+                                                        <?php endif ?>
+                                                        <?php if ($maxDay): ?>
+                                                            <div class="px-3">
+                                                                <select name="date" onchange="this.form.submit()" class="form-select form-select-sm" data-search="off"  data-placeholder="Tất cả">
+                                                                    <option value="all">Tất cả</option>
+                                                                    <?php for ($i = 1; $i <= $maxDay; $i++): ?>
+                                                                        <option <?php echo (($currentQuery['date'] ?? '') == $i) ? 'selected' : '' ?> value="<?php echo $i ?>">Ngày <?php echo $i ?></option>
+                                                                    <?php endfor ?>
+                                                                </select>
+                                                            </div>
+                                                        <?php endif ?>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div><!-- .form-inline -->
+                                    </div><!-- .card-tools -->
+                                    <div class="card-tools mr-n1">
+                                        <div>
+                                            Tổng số lượt xem: <?php echo $visitorStatistic ?><br/>
+                                        </div>
+                                    </div>
+                                </div><!-- .card-title-group -->
+
+                            </div><!-- .card-inner -->
+
+                        </div>
+                    </div><!-- .card-inner-group -->
+                </div>
+                <div class="nk-block">
+
+                    <div class="row g-gs">
+                        <?php
+                        if ($dataByDays):
+                            foreach ($dataByDays as $_data):
+                                $_dataByDayLabel[] = $_data['byday'];
+                                $_dataByDay[] = (int) $_data['total_views'];
+                            endforeach;
+                            ?>
+                            <div class="col-xxl-12 col-sm-12">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="visitor-by-day" id="visitor-by-day"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php
+                        if ($dataByDate):
+                            foreach ($dataByDate as $_data):
+                                $k = (int) $_data['weekday'];
+                                $_dataByDate[$k] = (int) $_data['total_views'];
+                            endforeach;
+                            ksort($_dataByDate);
+                            ?>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="visitor-by-date" id="visitor-by-date"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+
+                        <?php
+                        if ($dataByMonth):
+                            foreach ($dataByMonth as $_data):
+                                $k = (int) $_data['bymonth'];
+                                $_dataByMonth[$k] = (int) $_data['total_views'];
+                            endforeach;
+                            ksort($_dataByMonth);
+                            ?>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="visitor-by-month" id="visitor-by-month"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php
+                        if ($dataByHour):
+                            foreach ($dataByHour as $_data):
+                                $k = (int) $_data['athour'];
+                                $_dataByHour[$k] = (int) $_data['total_views'];
+                            endforeach;
+                            ksort($_dataByHour);
+                            ?>
+                            <div class="col-xxl-12 col-sm-12">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="visitor-by-hour" id="visitor-by-hour"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php
+                        if ($dataByPage):
+
+                            foreach ($dataByPage as $_data):
+                                $_title = explode('|', ($_data['uriTitle'] ?: ''));
+                                $_uri = $_data['uri'] ?: '';
+                                $_dataByPageLabel['title'][] = htmlentities(((strlen($_title[0]) > 15) ? $this->Utils()->wordLimit(['str' => $_title[0], 'limit' => 3]) : $_title[0]), ENT_QUOTES);
+                                $_dataByPageLabel['uri'][] = htmlentities($_title[0], ENT_QUOTES) . '\n' . $_uri;
+                                $_dataByPage[] = (int) $_data['total_views'];
+                            endforeach;
+                            ?>
+                            <div class="col-xxl-12 col-sm-12">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="visitor-by-page" id="visitor-by-page"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php
+                        if ($dataByDomain):
+                            foreach ($dataByDomain as $_data):
+                                $_dataByDomain['labels'][] = $_data['domain'];
+                                $_dataByDomain['datas'][] = (int) $_data['total_views'];
+                            endforeach;
+                            ?>
+                            <div class="col-12 col-sm-8">
+
+                                <div class="bg-white p-3">
+                                    <div style="height: 650px;">
+                                        <canvas class="visitor-by-domain" id="visitor-by-domain"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-sm-4">
+
+                                <div class="bg-white p-3">
+                                    <div style="height: 650px;">
+                                        <canvas class="visitor-by-domain-pie" id="visitor-by-domain-pie"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php
+                        if ($counterDomain = count($dataByBrowser)):
+                            foreach ($dataByBrowser as $_data):
+                                $_dataByBrowserLabel[] = $_data['browser'];
+                                $_dataByBrowser[] = (int) $_data['total_views'];
+                            endforeach;
+                            ?>
+                            <div class="col-xxl-12 col-sm-12">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="visitor-by-browser" id="visitor-by-browser"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php
+                        if ($dataByCity):
+                            foreach ($dataByCity as $_data):
+                                $_city = $_data['city'] ?: 'Unknown';
+                                $_country = $_data['country'] ?: 'Unknown';
+                                $_dataByCityLabel['city'][] = $_city;
+                                $_dataByCityLabel['country'][] = $_country;
+                                $_dataByCity[] = (int) $_data['total_views'];
+                            endforeach;
+                            ?>
+                            <div class="col-xxl-12 col-sm-12">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="visitor-by-city" id="visitor-by-city"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+        const allColors = ['#4FFD76', '#D01452', '#40F884', '#F1D8FF', '#7F0A9D', '#A6707C', '#2B7AF9', '#1596EF', '#D0ADFE', '#D60219', '#58F93C', '#00DBE2', '#66EA03', '#3DFE9F', '#28B779', '#1F1555', '#C5B549', '#BBA59F', '#57A174', '#CB2C55', '#26218A', '#942C57', '#425B1C', '#459EDD', '#52D7F6', '#B35AC0', '#7D8CDA', '#81E23B', '#EAC02E', '#97CAD1', '#fe9c8c'];
+        var $byDay = jQuery('.visitor-by-day');
+        if ($byDay.length) {
+
+
+            var _get_data = {
+                labels: ["<?php echo implode('","', $_dataByDayLabel) ?>"],
+                dataUnit: 'Lượt xem',
+                lineTension: .1,
+                datasets: [{
+                        label: "Theo ngày",
+                        color: "#b695ff",
+                        background: allColors.slice(0, <?php echo count($_dataByDayLabel); ?>),
+                        data: [<?php echo implode(',', $_dataByDay) ?>]
+                    }]
+            };
+            var selectCanvas = document.getElementById('visitor-by-day').getContext("2d");
+            var chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].background,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            var chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+//                                   // stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        var $byDate = jQuery('.visitor-by-date');
+        if ($byDate.length) {
+
+
+            var _get_data = {
+                labels: ['Chủ Nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'],
+                dataUnit: 'Lượt xem',
+                lineTension: .1,
+                datasets: [{
+                        label: "Theo ngày",
+                        color: "#b695ff",
+                        background: allColors.slice(0, <?php echo count($_dataByDate); ?>),
+                        data: [<?php echo implode(',', $_dataByDate) ?>]
+                    }]
+            };
+            var selectCanvas = document.getElementById('visitor-by-date').getContext("2d");
+            var chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].background,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            var chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    // stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        var $byHour = jQuery('.visitor-by-hour');
+        if ($byHour.length) {
+
+
+            var _get_data = {
+                labels: ['0-1 giờ', '1-2 giờ', '2-3 giờ', '3-4 giờ', '4-5 giờ', '5-6 giờ', '6-7 giờ', '7-8 giờ', '8-9 giờ', '9-10 giờ', '10-11 giờ', '11-12 giờ', '12-13 giờ', '13-14 giờ', '14-15 giờ', '15-16 giờ', '16-17 giờ', '17-18 giờ', '18-19 giờ', '19-20 giờ', '20-21 giờ', '21-22 giờ', '22-23 giờ', '23-0 giờ'],
+                dataUnit: 'Lượt xem',
+                lineTension: .1,
+                datasets: [{
+                        label: "Theo giờ",
+                        color: "#b695ff",
+                        background: allColors.slice(0, <?php echo count($_dataByHour); ?>),
+                        data: [<?php echo implode(',', $_dataByHour) ?>]
+                    }]
+            };
+            var selectCanvas = document.getElementById('visitor-by-hour').getContext("2d");
+            var chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].background,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            var chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    // stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        var $byMonth = jQuery('.visitor-by-month');
+        if ($byMonth.length) {
+
+
+            var _get_data = {
+                labels: ['Tháng 01', 'Tháng 02', 'Tháng 03', 'Tháng 04', 'Tháng 05', 'Tháng 06', 'Tháng 07', 'Tháng 08', 'Tháng 09', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+                dataUnit: 'Lượt xem',
+                lineTension: .1,
+                datasets: [{
+                        label: "Theo tháng",
+                        color: "#b695ff",
+                        background: allColors.slice(0, <?php echo count($_dataByMonth); ?>),
+                        data: [<?php echo implode(',', $_dataByMonth) ?>]
+                    }]
+            };
+            var selectCanvas = document.getElementById('visitor-by-month').getContext("2d");
+            var chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].background,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            var chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    // stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#65A6CA", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        var $byPage = jQuery('.visitor-by-page');
+        if ($byPage.length) {
+
+
+            var _get_data = {
+                labels: ["<?php echo implode('","', $_dataByPageLabel['title']) ?>"],
+                dataUnit: 'Lượt xem',
+                lineTension: .1,
+                datasets: [{
+                        label: "Top trang xem nhiều",
+                        color: "#b695ff",
+                        background: allColors.slice(0, <?php echo count($_dataByPage); ?>),
+                        data: [<?php echo implode(',', $_dataByPage) ?>]
+                    }]
+            };
+            var selectCanvas = document.getElementById('visitor-by-page').getContext("2d");
+            var chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].background,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            var chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    ttlabel: ["<?php echo implode('","', $_dataByPageLabel['uri']) ?>"],
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['ttlabel'][tooltipItem[0]['index']];
+//                                return data['labels'][tooltipItem[0]['index']]+'\n'+data['ttlabel'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    // stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#65A6CA", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 8,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        var $byPage = jQuery('.visitor-by-domain');
+        if ($byPage.length) {
+
+
+            var _get_data = {
+                labels: ["<?php echo implode('","', $_dataByDomain['labels']) ?>"],
+                dataUnit: 'Lượt xem',
+                lineTension: .1,
+                datasets: [{
+                        label: "Thống kê theo tên miền",
+                        background: allColors.slice(0, <?php echo count($_dataByDomain['labels']); ?>),
+                        data: [<?php echo implode(',', $_dataByDomain['datas']) ?>]
+                    }]
+            };
+            var selectCanvas = document.getElementById('visitor-by-domain').getContext("2d");
+            var selectCanvasPie = document.getElementById('visitor-by-domain-pie').getContext("2d");
+            var chart_data = [];
+            var chart_data_pie = []
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                     backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].background,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data_pie.push({
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: "#fff",
+                    hoverBorderColor: '#333',
+                    data: _get_data.datasets[i].data,
+                });
+            }
+
+            var chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    // stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#65A6CA", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 8,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+            var chartpie = new Chart(selectCanvasPie, {
+                type: 'pie',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data_pie
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    rotation: -.2,
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']] + ' ' + _get_data.dataUnit;
+                            }
+                        },
+                        backgroundColor: '#eff6ff',
+                        titleFontSize: 13,
+                        titleFontColor: '#6783b8',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#9eaecf',
+                        bodyFontSize: 12,
+                        bodySpacing: 4,
+                        yPadding: 10,
+                        xPadding: 10,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                }
+            });
+        }
+        var $byBrowser = jQuery('.visitor-by-browser');
+        if ($byBrowser.length) {
+
+
+            var _get_data = {
+                labels: ["<?php echo implode('","', $_dataByBrowserLabel) ?>"],
+                dataUnit: 'Lượt xem',
+                lineTension: .1,
+                datasets: [{
+                        label: "Theo trình duyệt",
+                        color: "#b695ff",
+                        background: allColors.slice(0, <?php echo count($_dataByBrowserLabel); ?>),
+                        data: [<?php echo implode(',', $_dataByBrowser) ?>]
+                    }]
+            };
+            var selectCanvas = document.getElementById('visitor-by-browser').getContext("2d");
+            var chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].background,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            var chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    // stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#65A6CA", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        var $byCity = jQuery('.visitor-by-city');
+        if ($byCity.length) {
+
+            var _countries = ["<?php echo implode('","', $_dataByCityLabel['country']) ?>"];
+            var _get_data = {
+                labels: ["<?php echo implode('","', $_dataByCityLabel['city']) ?>"],
+                dataUnit: 'Lượt xem',
+                lineTension: .1,
+                datasets: [{
+                        label: "Theo địa điểm",
+                        color: "#b695ff",
+                         background: allColors.slice(0, <?php echo count($_dataByCityLabel['country']); ?>),
+                        data: [<?php echo implode(',', $_dataByCity) ?>]
+                    }]
+            };
+            var selectCanvas = document.getElementById('visitor-by-city').getContext("2d");
+            var chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].background,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            var chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data,
+                    ttlabel: _countries
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']] + '\n' + data['ttlabel'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    // stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#65A6CA", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+    });
+
+</script>

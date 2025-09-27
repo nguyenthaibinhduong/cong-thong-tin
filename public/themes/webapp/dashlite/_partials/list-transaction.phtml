@@ -1,0 +1,120 @@
+<?php
+$isAllowEditOwn = (isset($isAllowEditOwn)) ? $isAllowEditOwn : false;
+$current_user = $this->identity();
+if ($total > $limit):
+    ?>
+
+    <?php $pagination = $this->partial('pagination', array('route' => $currentRouter, 'page' => $page, 'total' => $total, 'totalPage' => ceil($total / $limit), 'limit' => $limit, 'query' => $currentQuery)); ?>
+
+<?php endif; ?>
+
+<table class="table table-bordered jambo_table" >
+    <thead>
+        <tr class="headings">
+            <?php if ($isAllowDelete): $totalColumns = count($fields) + 2; ?>
+                <th class="text-left" width="1%"><input type="checkbox" id="checkAll" /></th>
+                <?php
+            else: $totalColumns = count($fields) + 1;
+            endif
+            ?>
+            <th class="text-center" width="1%"><?php echo $this->translate('No.'); ?></th>
+            <?php foreach ($fields as $field): ?>
+                <th class="text-left column-title"><?php echo (is_array($field)) ? $field['title'] : $field; ?></th>
+            <?php endforeach; ?>
+            <?php
+            if ($isAllowDelete || $isAllowEdit || $isAllowEditOwn):
+                $totalColumns++;
+                ?>
+                <th class="text-left column-title" width="80px"><?php echo $this->translate('Action'); ?></th>
+            <?php endif; ?>
+            <?php if ($isAllowDelete): ?>
+                <th class="bulk-actions" colspan="<?php echo $totalColumns ?>">
+                    <a class="antoo" style="color:#fff; font-weight:500;">Bulk Actions ( <span class="action-cnt"> </span> ) <i class="fa fa-chevron-down"></i></a>
+                </th>
+            <?php endif; ?>
+        </tr>
+    </thead>
+    <tbody>
+        <?php
+        if ($items):
+            $settings = $this->Config()->getSettings( 'media');
+            $i = (($page - 1) * $limit);
+            foreach ($items as $item):
+                $id = $item->getId();
+                $isAdmin = false;
+                $transaction = $item->getTransaction();
+                if (method_exists($item, 'getIsAdmin')):
+                    $isAdmin = $item->getIsAdmin();
+                endif;
+                ?>
+                <tr>
+                    <?php if ($isAllowDelete): ?>
+                        <td class="text-left">
+                            <input type="checkbox" <?php echo ($isAdmin) ? 'disabled="disabled"' : '' ?> class="ck" name="cid[]" value="<?php echo $id; ?>" />
+                        </td>
+                    <?php endif ?>
+                    <td class="text-center">
+                        <?php echo ++$i; ?>
+                    </td>                    
+                    <?php
+                    foreach ($fields as $key => $value):
+                        if ($key == 'customcolumn'):
+                            if (isset($value['partial']) && $value['partial']):
+                                echo $this->partial($value['partial'], array('item' => $item));
+                            endif;
+                        elseif ($key == 'listfields'):
+                            echo $this->partial('customfield/listfields', array('item' => $item, 'values' => $value['fields']));
+                        else:
+                            ?><td class="text-left">
+                            <?php
+                            $function = 'get' . ucfirst($key);
+                            if (method_exists($item, $function)):
+                                echo $this->partial('customfield/customcolumn', ['key' => $key, 'item' => $item,'id'=>$id,'value'=>$value]);
+                            elseif (method_exists($transaction, $function)):
+                                echo $this->partial('customfield/customcolumn', ['key' => $key, 'item' => $transaction,'id'=>$id,'value'=>$value]);
+                            else:
+                                echo $this->partial('customfield/customcolumn', ['key' => $key, 'item' => $item,'id'=>$id,'value'=>$value]);
+                            endif;
+                            ?>
+                            </td>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                    <?php if ($isAllowDelete || $isAllowEdit || $isAllowEditOwn || (isset($isAllowcheckout) && $isAllowcheckout)): ?>
+                        <td class="text-left nowrap">
+                            <?php if ($isAllowEdit): ?>
+                                <a class="btn btn-info btn-xs" href="<?php echo $this->url($currentRouter . '/edit', ['id' => $id]) ?>" title="<?php echo $this->translate('Edit') ?>" class="text-info"><i class="fa fa-edit"></i> </a>
+                                <?php
+                            elseif ($isAllowEditOwn):
+                                $createdBy = $item->getCreatedBy();
+                                if (!$createdBy || ($createdBy->getId() == $current_user->getId())):
+                                    ?>
+                                    <a class="btn btn-info btn-xs" href="<?php echo $this->url($currentRouter . '/edit-own', ['id' => $id]) ?>" title="<?php echo $this->translate('Edit') ?>" class="text-info"><i class="fa fa-edit"></i> </a>
+                                <?php endif ?>
+                            <?php endif ?>
+                            <?php if (isset($isAllowcheckout) && $isAllowcheckout): ?>
+                                <a class="btn btn-primary btn-xs" href="<?php echo $this->url('home/transactions/checkout', ['id' => $id]) ?>" title="<?php echo $this->translate('Thanh toán ngay') ?>" class="text-danger"><i class="fa fa-money"></i> </a>
+                            <?php endif ?>
+                            <?php if ($isAllowDelete): ?>
+                                <a class="btn btn-danger btn-xs" href="<?php echo $this->url($currentRouter . '/delete', ['id' => $id]) ?>" onclick="return confirm('<?php echo $this->translate('Are you sure delete') ?>')" title="<?php echo $this->translate('Delete') ?>" class="text-danger"><i class="fa fa-trash"></i> </a>
+                            <?php endif ?>
+                        </td>
+                    <?php endif; ?>
+                </tr>
+            <?php endforeach; ?>
+
+
+            <?php
+        endif;
+        ?>
+    </tbody>
+</table>
+<?php if ($isAllowDelete): ?>
+
+    <button class="btn btn-danger" onclick="return confirm('<?php echo $this->translate('Bạn chắc chắn muốn xoá') ?>')" type="submit" formaction="<?php echo $this->url($currentRouter . '/delete') ?>"><i class="fa fa-trash"></i> <?php echo $this->translate('Xoá') ?></button>
+
+<?php endif; ?>
+<?php if ($total > $limit): ?>
+
+    <?php echo $pagination = $this->partial('pagination', array('route' => $currentRouter, 'page' => $page, 'total' => $total, 'totalPage' => ceil($total / $limit), 'limit' => $limit, 'query' => $currentQuery)); ?>
+
+<?php endif; ?>

@@ -1,0 +1,99 @@
+<?php
+$function = 'get' . ucfirst($key);
+if (method_exists($item, $function)):
+    $nestData = $item->$function();
+    if ($nestData !== null):
+        if ($nestData instanceof \DateTime):
+            $format = (isset($value['format'])) ? $value['format'] : 'd-m-Y H:i';
+            echo $nestData->format($format);
+        elseif (is_object($nestData)):
+            if ($nestData instanceof \AppEntity\AppMedia):
+                echo '<img height="40" src="/' . $settings['media']['mediapath'] . '/' . $nestData . '">';
+            elseif (method_exists($nestData, 'getName')):
+                echo $nestData->getName() . ' (' . $nestData->getId() . ')';
+            elseif ($nestData instanceof \AppEntity\AppEwallet):
+                echo $walletcode = $nestData->getCode();
+                ?>
+                <br/>
+                <img width="80px" src="https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=<?php echo $walletcode ?>&choe=UTF-8" title="Qrcode" />
+                <?php
+                $user = $nestData->getUser();
+                echo ' (' . $user->getName() . ' - ' . $user->getId() . ')';
+            else:
+                if (($nestData instanceof \Doctrine\ORM\PersistentCollection) && $nestData->count()):
+                    $names = [];
+                    foreach ($nestData as $nest):
+                        if (method_exists($nest, 'getName')):
+                            $names[] = $nest->getName();
+                        else:
+                            echo '<pre>';
+                            print_r(get_class_methods($nest));
+                            echo '</pre>';
+                        endif;
+                    endforeach;
+                    echo implode(', ', $names);
+                endif;
+            endif;
+        else:
+            if (substr($key, 0, 2) == 'is'):
+                ?>
+                <i class="text-<?php echo ($nestData == 1) ? 'success' : 'danger' ?> fa fa-<?php echo ($nestData == 1) ? 'check' : 'times' ?>"></i>
+                <?php
+            elseif (in_array(strtolower($key), ['state', 'approved', 'status', 'featured'])):
+                $nestData = (int) $nestData;
+                ?>
+                <span class="text-<?php
+                      if ($nestData === -1):
+                          echo 'danger';
+                      elseif ($nestData === 0):
+                          echo 'primary';
+                      elseif ($nestData === 1):
+                          echo 'success';
+                      elseif ($nestData === 2):
+                          echo 'warning';
+                      else:
+                          echo 'info';
+                      endif;
+                      ?>">
+                          <?php echo (isset($value['text']) && isset($value['text'][$nestData])) ? $value['text'][$nestData] : $nestData; ?>
+                </span>
+                <?php
+            elseif ($key == 'id'):
+                echo $value['prefix'] . str_pad($nestData, 5, '0', STR_PAD_LEFT);
+            elseif (isset($value['text'])):
+                if (isset($value['text'][$nestData])):
+                    if (isset($value['numberformat'])):
+                        echo $this->Utils()->numberFormat($value['text'][$nestData]);
+                    else:
+                        echo $value['text'][$nestData];
+                    endif;
+                else:
+                    if (isset($value['numberformat'])):
+                        echo $this->Utils()->numberFormat($nestData);
+                    else:
+                        echo $nestData;
+                    endif;
+                endif;
+            elseif (isset($value['numberformat'])):
+                 echo $this->Utils()->numberFormat($nestData);
+            else:
+                echo $nestData;
+            endif;
+        endif;
+    endif;
+elseif ($key == 'correctAnswer'):
+    echo $this->User()->correctAnswer($item);
+elseif ($key == 'ewallet'):
+    $wallet = $this->User()->getWallet( $item);
+    if ($wallet):
+        echo $walletcode = $wallet->getCode();
+        ?>
+        <br/>
+        <img width="80px" src="https://chart.googleapis.com/chart?chs=300x300&cht=qr&chl=<?php echo $walletcode ?>&choe=UTF-8" title="Qrcode" />
+        <?php
+    else:
+        echo ' - ';
+    endif;
+else:
+    echo '-';
+                            endif;

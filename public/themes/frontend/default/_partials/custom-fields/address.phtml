@@ -1,0 +1,90 @@
+<?php
+$cities = $this->Entity()->getCitiesOptions();
+
+$values = $element->getValue();
+$cityId = $values['city'] ?? '';
+$attributes = $element->getAttributes();
+$isShowMap = $attributes['data-show-map']??false;
+$gmapkey = $config['general']['gmapkey'] ?? '';
+if($isShowMap):
+?>
+<script src="https://maps.googleapis.com/maps/api/js?key=<?php echo $gmapkey ?>&libraries=places"></script>
+<?php endif; ?>
+<div class="col-12 col"> 
+    <div class="form-group select">
+        <label for="select-city"><?php echo $this->translate('City'); ?></label><sup class="text-danger">*</sup>                            
+        <select name="address[city]" class="form-control selectpicker"  data-size="8" data-live-search="1" required="" id="select-city" value="">
+            <option value=""><?php echo $this->translate('Please choose'); ?></option>
+            <?php foreach ($cities as $city): ?>
+            <option value="<?php echo $city['value'] ?>" <?php echo ($cityId && $cityId == $city['value']) ? 'selected' : '' ?>><?php echo $city['label'] ?></option>
+            <?php endforeach ?>
+        </select>
+    </div>
+</div>
+<div class="col-12 col"> 
+    <div class="form-group text">
+        <label for="text-address"><?php echo $this->translate('Address'); ?></label><sup class="text-danger">*</sup>                            
+        <input name="address[address]" class="form-control"  placeholder="<?php echo $this->translate('Address'); ?>" required="" id="text-address" value="<?php echo $values['address'] ?? ''; ?>" />
+    </div>
+</div>
+<?php if($isShowMap): ?>
+<div class="col-12 col"> 
+    <div class="form-group text">
+        <input name="address[lat]" type="hidden" id="address_lat" required value="<?php echo $values['lat'] ?? ''; ?>" />
+        <input name="address[lng]" type="hidden" id="address_lng" required value="<?php echo $values['lng'] ?? ''; ?>" />
+        <input id="autocomplete" class="form-control" type="text" placeholder="Nhập địa chỉ..." />
+        <div id="map" style="height: 400px;margin-bottom: 0"></div>
+    </div>
+</div>
+
+<style>
+    #autocomplete{
+        position: absolute;
+        top:0.5rem;
+        left:1rem;
+        min-width: 300px;
+        width: calc(50% - 2rem);
+        z-index: 1
+    }
+</style>
+<script>
+    var map, marker, autocomplete;
+    function initMap() {
+        map = new google.maps.Map(document.getElementById("map"), {
+            center: {lat: 10.7769, lng: 106.7009},
+            zoom: 13,
+            mapTypeControl: false, // Ẩn Map/Satellite
+            fullscreenControl: false,
+            streetViewControl: false
+        });
+
+        marker = new google.maps.Marker({
+            map,
+            draggable: true
+        });
+
+        autocomplete = new google.maps.places.Autocomplete(document.getElementById("autocomplete"));
+        autocomplete.addListener("place_changed", function () {
+            const place = autocomplete.getPlace();
+            if (!place.geometry)
+                return;
+            console.log('placeplace', place);
+            document.getElementById("address_lat").value = place.geometry.location.lat();
+            document.getElementById("address_lng").value = place.geometry.location.lng();
+            map.setCenter(place.geometry.location);
+            marker.setPosition(place.geometry.location);
+            marker.addListener("dragend", function () {
+                const pos = marker.getPosition();
+                document.getElementById("address_lat").value = pos.lat();
+                document.getElementById("address_lng").value = pos.lng();
+            });
+        });
+
+        map.addListener("click", function (e) {
+            marker.setPosition(e.latLng);
+        });
+    }
+    // Gọi initMap sau khi tải API
+    window.onload = initMap;
+</script>
+<?php endif;?>

@@ -1,0 +1,177 @@
+{
+    "name": "minara.vn/itimer-frontend",
+    "require": {
+        "jquery/jquery": "2.2.4",
+        "jquery/jqueryui": "1.11.4",
+        "limonte/sweetalert2": "v7.0.1",
+        "twbs/bootstrap": "v3.3.7",
+        "fortawesome/font-awesome": "v4.7.x",
+        "eonasdan/bootstrap-datetimepicker": "4.17.42",
+        "moment/moment": "2.29.1",
+        "technovistalimited/bootstrap4-datetimepicker": "4.17.47",
+        "ehynds/jquery-ui-multiselect-widget": "v1.17",
+        "daneden/animate.css": "3.5.2",
+        "amcharts/amcharts3": "3.21.10",
+        "onokumus/metismenu": "v2.7.1",
+        "silviomoreto/bootstrap-select": "v1.12.4",
+        "puikinsh/gentelella": "1.4.0",
+        "facebook/react": "17.0.1"
+    },
+    "repositories": [
+        {
+            "type": "package",
+            "package": {
+                "name": "jquery/jquery",
+                "version": "2.2.4",
+                "dist": {
+                    "url": "http://code.jquery.com/jquery-2.2.4.min.js",
+                    "type": "file"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "jquery/jqueryui",
+                "version": "1.11.4",
+                "dist": {
+                    "url": "http://jqueryui.com/resources/download/jquery-ui-1.11.4.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "limonte/sweetalert2",
+                "version": "v7.0.1",
+                "dist": {
+                    "url": "https://github.com/limonte/sweetalert2/archive/v7.0.1.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "twbs/bootstrap",
+                "version": "3.3.7",
+                "dist": {
+                    "url": "https://github.com/twbs/bootstrap/archive/v3.3.7.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "eonasdan/bootstrap-datetimepicker",
+                "version": "4.17.42",
+                "dist": {
+                    "url": "https://github.com/Eonasdan/bootstrap-datetimepicker/archive/4.17.43.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "technovistalimited/bootstrap4-datetimepicker",
+                "version": "4.17.47",
+                "dist": {
+                    "url": "https://github.com/technovistalimited/bootstrap4-datetimepicker/archive/4.17.47.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "ehynds/jquery-ui-multiselect-widget",
+                "version": "v1.17",
+                "dist": {
+                    "url": "https://github.com/ehynds/jquery-ui-multiselect-widget/archive/v1.17.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "daneden/animate.css",
+                "version": "3.5.2",
+                "dist": {
+                    "url": "https://raw.githubusercontent.com/animate-css/animate.css/main/animate.min.css",
+                    "type": "file"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "amcharts/amcharts3",
+                "version": "3.21.10",
+                "dist": {
+                    "url": "https://github.com/amcharts/amcharts3/archive/3.21.10.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "onokumus/metismenu",
+                "version": "v2.7.1",
+                "dist": {
+                    "url": "https://github.com/onokumus/metismenu/archive/v2.7.1.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "silviomoreto/bootstrap-select",
+                "version": "v1.12.4",
+                "dist": {
+                    "url": "https://github.com/silviomoreto/bootstrap-select/releases/download/v1.12.4/bootstrap-select-1.12.4.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "puikinsh/gentelella",
+                "version": "1.4.0",
+                "dist": {
+                    "url": "https://github.com/puikinsh/gentelella/archive/1.4.0.zip",
+                    "type": "zip"
+                }
+            }
+        },
+        {
+            "type": "package",
+            "package": {
+                "name": "facebook/react",
+                "version": "17.0.1",
+                "dist": {
+                    "url": "https://github.com/puikinsh/gentelella/archive/1.4.0.zip",
+                    "type": "zip"
+                }
+            }
+        }
+    ],
+    "require-dev": {},
+    "minimum-stability": "dev",
+    "config": {
+        "process-timeout": 600,
+        "vendor-dir": "public/vendor",
+        "component-dir": "public/vendor/components",
+        "secure-http": false,
+        "allow-plugins": {
+            "composer/installers": true,
+            "oomphinc/composer-installers-extender": true
+        }
+    }
+}

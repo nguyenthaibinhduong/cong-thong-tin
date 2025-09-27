@@ -1,0 +1,49 @@
+<?php
+$regions = $this->Entity()->getBranches();
+if ($regions):
+    ?>
+
+    <div class="widget">
+        <h4 class="widget-title text-uppercase">
+            <i class="fa fa-map-marker-alt"></i> <span><?php echo $this->translate('Sam Plaza stores'); ?>:</span></a>
+        </h4>
+        <div class="list-region-sidebar">
+
+            <div class="widget">
+
+
+                <ul class="mb-0">
+                    <?php foreach ($regions as $region): ?>
+                        <?php if ($region['branches']): ?>
+                            <?php foreach ($region['branches'] as $branch): ?>
+                                <li>
+                                    <div>
+                                        <?php if ($branch['phone']): ?>
+                                            <a href="tel:<?php echo $branch['phone'] ?>" class="contactphone"><i class="fa fa-phone fa-flip-horizontal"></i> <?php echo $branch['phone'] ?></a>
+                                        <?php endif ?>
+                                        <?php if ($branch['gmapLink']): ?>
+                                            <a href="<?php echo $branch['gmapLink'] ?>" title="<?php echo $branch['name'] ?>" target="_blank" rel="noreferrer">
+                                            <?php endif ?>
+                                            <?php echo $branch['name'] ?>
+                                            <?php if ($branch['gmapLink']): ?>
+                                            </a>
+                                        <?php endif ?>
+                                    </div>
+
+                                </li>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </ul>
+
+            </div>
+
+        </div>
+    </div>
+    <?php
+
+
+
+
+
+ endif ?>

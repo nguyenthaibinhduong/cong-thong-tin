@@ -1,0 +1,53 @@
+<?php
+$user = $this->identity();
+$aClass = 'text-[#687693] rounded-[5px] p-[10px_20px] group font-base-font text-[16px] font-normal block transition-all relative group-hover:bg-[#F78914] group-hover:text-white';
+?>
+<div class="wraper">
+    <div class="lg:pr-[20px] md:pr-0 md:mb-[80px] sm:mb-[70px] md:max-w-[400px]">
+
+
+        <div class="bg-[#f5f5f5] p-[40px] lg:p-[30px_20px] rounded-[5px]">
+            <h3 class="text-[23px] relative text-[#0a272c] text-left font-heading-font capitalize pb-[20px] font-bold
+                "><?php echo $this->translate('My account'); ?></h3>
+            <ul>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass. (($active=='dashboard')?' bg-[#F78914] text-white':' text-[#687693] bg-white')?>" href="<?php echo ($active=='dashboard')?'javascript:;':$this->url('home/dashboard')?>"><?php echo $this->translate('Dashboard'); ?></a>
+                </li>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass. (($active=='me')?' bg-[#F78914] text-white':' text-[#687693] bg-white')?>" href="<?php echo ($active=='me')?'javascript:;':$this->url('home/me')?>"><?php echo $this->translate('My profile'); ?></a>
+                </li>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass. (($active=='change-password')?' bg-[#F78914] text-white':' text-[#687693] bg-white')?>" href="<?php echo ($active=='change-password')?'javascript:;':$this->url('home/change-password')?>"><?php echo $this->translate('Change password'); ?></a>
+                </li>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass.' bg-white text-red-500'?>" href="<?php echo $this->url('home/logout')?>"><?php echo $this->translate('Logout'); ?></a>
+                </li>
+            </ul>
+            <h3 class="text-[23px] relative text-[#0a272c] text-left font-heading-font capitalize py-5 font-bold
+                "><?php echo $this->translate('Products and Services'); ?></h3>
+            <ul>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass. (($active=='my-orders')?' bg-[#F78914] text-white':' text-[#687693] bg-white')?>" href="<?php echo $this->url('home/my-orders')?>"><?php echo $this->translate('My Orders'); ?></a>
+                </li>
+            </ul>
+            <h3 class="text-[23px] relative text-[#0a272c] text-left font-heading-font capitalize py-5 font-bold
+                "><?php echo $this->translate('Finance'); ?></h3>
+            <ul>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass. (($active=='transactions')?' bg-[#F78914] text-white':' text-[#687693] bg-white')?>" href="<?php echo $this->url('home/transactions')?>"><?php echo $this->translate('Transactions'); ?></a>
+                </li>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass. (($active=='bankaccounts')?' bg-[#F78914] text-white':' text-[#687693] bg-white')?>" href="<?php echo $this->url('home/bankaccounts')?>"><?php echo $this->translate('Bank Accounts'); ?></a>
+                </li>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass. (($active=='deposit')?' bg-[#F78914] text-white':' text-[#687693] bg-white')?>" href="<?php echo $this->url('home/transactions/deposit')?>"><?php echo $this->translate('Deposit'); ?></a>
+                </li>
+                <li class=" mt-[15px] group transition-all ">
+                    <a class="<?php echo $aClass. (($active=='withdraw')?' bg-[#F78914] text-white':' text-[#687693] bg-white')?>" href="<?php echo $this->url('home/transactions/withdraw')?>"><?php echo $this->translate('Withdraw'); ?></a>
+                </li>
+            </ul>
+        </div>
+
+
+    </div>
+</div>

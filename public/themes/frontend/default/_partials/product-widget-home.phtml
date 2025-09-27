@@ -1,0 +1,19 @@
+<?php
+$widgets = $product->getWidgets();
+if ($widgets && $widgets->count()):
+
+    foreach ($widgets as $_widget):
+        if ($_widget->getPosition() == $position):
+            $widget = $_widget->getWidget();
+            ?>
+            <div class="product-widget-home">
+                <div class="card-home">                    
+                    <div class="card-body"><?php echo $widget->getContent() ?></div>
+                </div>
+               
+            </div>
+            <?php
+        endif;
+    endforeach;
+    ?>
+<?php endif; ?>

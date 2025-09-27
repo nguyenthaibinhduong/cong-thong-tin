@@ -1,0 +1,58 @@
+<?php
+$blocktitle = $block->name;
+$blocksubtitle = $block->subname;
+$blockContent = $block->getContent();
+$htmlPath = $this->basePath('html');
+?>
+<section
+    class="relative flex justify-center flex-col z-20 py-[120px] md:pt-[70px] md:py-[90px] sm:py-[80px] sm:pt-[60px] block-content block-content-default <?php echo (isset($attr['css-class'])) ? $attr['css-class'] : '' ?>">
+    <div class="wraper">
+        <div class="grid grid-cols-12 gap-x-4 items-center">
+            <div class="col-span-6 md:col-span-12">
+                <div class="pl-12 md:pl-0 md:mt-14">
+                    <div class="relative z-10 w-full p-5 col:p-2 ">
+                        <?php if ($blockconfig['image'] ?? ''): ?>
+                            <div  class="default-mask">
+                                <img src="/<?php echo $blockconfig['image'] ?>" alt="" class="w-full">
+                            </div>
+                        <?php endif; ?>
+                        <div class="w-[201px] h-[235px] col:w-[160px] col:h-[150px] bg-[rgba(247,137,20,0.65)] rounded-[8px] flex justify-center items-center text-center absolute
+                             left-[-25px] bottom-[-25px]  backdrop-blur-[15px] md:bottom-0 md:left-0">
+
+                            <div class="block">
+                                <img src="<?php echo $htmlPath ?>/assets/images/about/badge.svg" alt="" class="max-w-[80px] mx-auto">
+                                 <?php if ($blocksubtitle): ?>
+                                <span class="block max-w-[133px] mx-auto font-medium pt-4 text-center capitalize text-white text-base sm:text-sm"><?php echo $blocksubtitle;?></span>
+                                <?php endif;?>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-6 md:col-span-12">
+                <div class="orico-about-text-wrap">
+                    <div class="orico-about-text">
+                        <?php if ($blocktitle): ?>
+                            <span
+                                class="text-xl font-heading-font inline-block mb-1 font-normal underline text-[#F78914]">“<?php echo $blocktitle ?>”</span>
+                            <?php endif ?>
+                            <?php if ($blocksubtitle): ?>
+                            <h2 class="text-6xl font-normal font-heading-font mb-5 lg:text-4xl sm:text-3xl"><?php echo $blocksubtitle ?></h2>
+                        <?php endif; ?>
+                        <?php if ($blockContent): ?>
+                            <div class="mb-5"><?php echo $blockContent ?></div>
+                        <?php endif; ?>
+                        <?php if($blockconfig['buttonTitle'] ?? ''):?>
+                            <a class="theme-btn bg-[#F78914] hover:bg-[#f78914ee]" href="<?php echo $blockconfig['url'] ?? 'javascript:;'?>"><?php echo $blockconfig['buttonTitle']?></a>
+                            <?php endif;?>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="absolute left-[40px] top-1/2 -translate-y-1/2 -z-10 xl:hidden "><img
+            src="<?php echo $htmlPath ?>/assets/images/about/2.png" alt=""></div>
+    <div class="absolute right-[40px] top-1/2 -translate-y-1/2 -z-10 xl:hidden"><img
+            src="<?php echo $htmlPath ?>/assets/images/about/3.png" alt=""></div>
+</section>

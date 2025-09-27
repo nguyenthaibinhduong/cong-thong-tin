@@ -1,0 +1,530 @@
+<?php
+$routename = 'home/blogs';
+$locale = (isset($_COOKIE['flang'])) ? $_COOKIE['flang'] : 'vi';
+$method = 'getName' . $locale;
+if (isset($category) && $category):
+    $routeParams = ['cate' => $category->getAlias()];
+    $__category = null;
+    if ($locale != 'vi'):
+        $__category = $this->Entity('getTranslateEntity', $category, $locale);
+    endif;
+    $title = ($__category) ? $__category->getName() : $category->getName();
+else:
+    $routeParams = [];
+    $title = $this->translate('News');
+endif;
+$this->partial('blocks/seo', ['title' => $title, 'desc' => '', 'ogurl' => $this->url(null, [], ['force_canonical' => true]), 'keywords' => '', 'img' => '']);
+$assetsPath = $this->basePath('assets');
+$schemas = [];
+$serverUrl = $this->serverUrl();
+?>
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <div class="container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/"><i class="icon-home"></i> <?php echo $this->translate('Home'); ?></a></li>
+            <li class="breadcrumb-item active" aria-current="page"><?php echo $this->translate('Blog'); ?></li>
+        </ol>
+    </div><!-- End .container -->
+</nav>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="blog-section row">
+                <?php
+                if ($currentTotalPost = count($posts)):
+
+                    $postName = '';
+                    $imagesrc = '';
+                    if ($image = $posts[0]->getImage()):
+                        $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $image;
+                    endif;
+                    if (method_exists($posts[0], $method)):
+                        $postName = ($posts[0]->$method()) ?: $posts[0]->getName();
+                    else:
+                        $postName = $posts[0]->getName();
+                    endif;
+                    $postexcerpt = '';
+                    $_xmethod = 'getExcerpt' . $locale;
+                    if (method_exists($posts[0], $_xmethod)):
+
+                        $postexcerpt = ($posts[0]->$_xmethod()) ?: $posts[0]->getExcerpt();
+                    else:
+                        $postexcerpt = $posts[0]->getExcerpt();
+                    endif;
+                    $created = $posts[0]->getCreated();
+                    $createdFormated = $created->format('Y-m-d');
+
+                    if ($_category = $posts[0]->getCategory()):
+                        $cateAlias = $_category->getAlias();
+                        $_routeParams = [
+                            'cate' => $cateAlias,
+                            'alias' => $posts[0]->getAlias(),
+                        ];
+                    else:
+                        $_routeParams = ['alias' => $posts[0]->getAlias()];
+                    endif;
+                    $link = $this->url('home/blogs/blog', $_routeParams);
+                    $schemas[] = [
+                        '@context' => "http://schema.org",
+                        'name' => $postName,
+                        'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                        "@type" => "Article",
+                        "author" => [
+                            "@type" => "Person",
+                            "name" => "Biên tập viên Minasoft"
+                        ],
+                        "publisher" => [
+                            "@type" => "Organization",
+                            "name" => "Minasoft",
+                            "logo" => [
+                                "@type" => "ImageObject",
+                                "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                            ]
+                        ],
+                        "datePublished" => $createdFormated,
+                        "dateModified" => $createdFormated
+                    ];
+                    ?>
+                    <div class="col-md-6 col-lg-6 mb-2" itemscope itemtype="https://schema.org/Article">
+                        <?php if ($imagesrc): ?>
+                            <div class='w-100 border rounded-sm overflow-hidden p-1 post-image'>
+                                <img src="<?php echo $imagesrc ?>" alt='' class='w-100 h-auto rounded-sm block' />
+                                <div class="post-date">
+                                    <span class="day"><?php echo $created->format('d') ?></span>
+                                    <span class="month"><?php echo $created->format('M') ?></span>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <h3 class="my-3">
+                            <a
+                                href="<?php echo $link ?>"
+                                title="<?php echo $postName ?>"
+                                class='text-md line-clamp-2'
+                                rel='bookmark'
+                                >
+                                    <?php echo $postName; ?>
+
+                            </a>
+                        </h3>
+                        <?php if ($postexcerpt): ?>
+                            <div class='text-sm font-italic line-clamp-3'><?php echo $postexcerpt ?></div>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($currentTotalPost > 1): ?>
+                        <div class="col-md-6 col-lg-6 mb-2 d-flex flex-column gap-y-4" >
+                            <?php
+                            for ($k = 1; $k < 6; $k++):
+                                if (!array_key_exists($k, $posts)):
+                                    break;
+                                endif;
+                                $postName = '';
+                                $imagesrc = '';
+                                if ($image = $posts[$k]->getImage()):
+                                    $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $image;
+                                endif;
+                                if (method_exists($posts[$k], $method)):
+                                    $postName = ($posts[$k]->$method()) ?: $posts[$k]->getName();
+                                else:
+                                    $postName = $posts[$k]->getName();
+                                endif;
+
+                                $created = $posts[$k]->getCreated();
+
+                                if ($_category = $posts[$k]->getCategory()):
+                                    $cateAlias = $_category->getAlias();
+                                    $_routeParams = [
+                                        'cate' => $cateAlias,
+                                        'alias' => $posts[$k]->getAlias(),
+                                    ];
+                                else:
+                                    $_routeParams = ['alias' => $posts[$k]->getAlias()];
+                                endif;
+                                $link = $this->url('home/blogs/blog', $_routeParams);
+                                $schemas[] = [
+                                    '@context' => "http://schema.org",
+                                    'name' => $postName,
+                                    'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                                    "@type" => "Article",
+                                    "author" => [
+                                        "@type" => "Person",
+                                        "name" => "Biên tập viên Minasoft"
+                                    ],
+                                    "publisher" => [
+                                        "@type" => "Organization",
+                                        "name" => "Minasoft",
+                                        "logo" => [
+                                            "@type" => "ImageObject",
+                                            "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                                        ]
+                                    ],
+                                    "datePublished" => $created->format('Y-m-d'),
+                                    "dateModified" => $created->format('Y-m-d')
+                                ];
+                                ?>
+                                <div class='d-flex gap-x-4'>
+                                    <?php if ($imagesrc): ?>
+                                        <div class='w-24 '>
+                                            <div class='w-full border rounded-sm overflow-hidden p-0_5'>
+                                                <img src="<?php echo $imagesrc ?>" alt='post-image' class='w-full h-auto rounded-sm block' />
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+                                    <div class='d-flex flex-grow-1 flex-column gap-y-2'>
+
+                                        <h6 class="post-title mb-0">
+                                            <a
+                                                href="<?php echo $link ?>"
+                                                title="<?php echo $postName ?>"
+                                                class='text-md font-semibold line-clamp-3'
+                                                rel='bookmark'
+                                                >
+                                                    <?php echo $postName ?>
+                                            </a>
+                                        </h6>
+                                        <div class='text-xs'>- <?php echo $created->format('Y-m-d') ?></div>
+                                    </div>
+                                </div>
+
+                            <?php endfor; ?>
+                        </div>
+                        <?php
+                    endif;
+                    ?>
+                <?php else: ?>
+                    <div class="text-center">
+                        <img src="<?php echo $assetsPath ?>/images/no-result.svg" alt="" class="img-fluid" />
+                        <p><?php echo $this->translate('No result found') ?></p>
+                    </div>
+                <?php endif ?>
+                <?php
+                if ($currentTotalPost > 6):
+                    ?>
+                    <div class="banner my-3 border">
+                        <a href="/gio-vang-gia-soc" rel="noreferrer"  title="Giờ vàng giá sốc" target="_blank">
+                            <picture class="w-100">
+                                <source media="(min-width:768px)" srcset="/assets/images/gio-vang-gia-sock.jpeg">
+                                <source media="(max-width:767px)" srcset="/assets/images/gio-vang-gia-sock.jpeg">
+                                <img src="/assets/images/gio-vang-gia-sock.jpeg" alt="Giờ vàng giá sốc" class="img-fluid w-100 rounded-3" />
+                            </picture> 
+                        </a>
+                    </div>
+                    <?php
+                    for ($k = 6; $k < 12; $k++):
+                        if (!array_key_exists($k, $posts)):
+                            break;
+                        endif;
+                        $postName = '';
+                        $imagesrc = '';
+                        if ($image = $posts[$k]->getImage()):
+                            $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $image;
+                        endif;
+                        if (method_exists($posts[$k], $method)):
+                            $postName = ($posts[$k]->$method()) ?: $posts[$k]->getName();
+                        else:
+                            $postName = $posts[$k]->getName();
+                        endif;
+
+                        $created = $posts[$k]->getCreated();
+
+                        if ($_category = $posts[$k]->getCategory()):
+                            $cateAlias = $_category->getAlias();
+                            $_routeParams = [
+                                'cate' => $cateAlias,
+                                'alias' => $posts[$k]->getAlias(),
+                            ];
+                        else:
+                            $_routeParams = ['alias' => $posts[$k]->getAlias()];
+                        endif;
+                        $link = $this->url('home/blogs/blog', $_routeParams);
+                        $schemas[] = [
+                            '@context' => "http://schema.org",
+                            'name' => $postName,
+                            'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                            "@type" => "Article",
+                            "author" => [
+                                "@type" => "Person",
+                                "name" => "Biên tập viên Minasoft"
+                            ],
+                            "publisher" => [
+                                "@type" => "Organization",
+                                "name" => "Minasoft",
+                                "logo" => [
+                                    "@type" => "ImageObject",
+                                    "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                                ]
+                            ],
+                            "datePublished" => $created->format('Y-m-d'),
+                            "dateModified" => $created->format('Y-m-d')
+                        ];
+                        ?>
+                        <div class="col-md-4 col-lg-4 mb-2" itemscope itemtype="https://schema.org/Article">
+                            <?php if ($imagesrc): ?>
+                                <div class='w-100 border rounded-sm overflow-hidden post-media'>
+                                    <img src="<?php echo $imagesrc ?>" alt='' class='w-100 h-100 rounded block object-cover' />
+                                    <div class="post-date">
+                                        <span class="day"><?php echo $created->format('d') ?></span>
+                                        <span class="month"><?php echo $created->format('M') ?></span>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <h3 class="my-3">
+                                <a
+                                    href="<?php echo $link ?>"
+                                    title="<?php echo $postName ?>"
+                                    class='text-md line-clamp-2'
+                                    rel='bookmark'
+                                    >
+                                        <?php echo $postName; ?>
+
+                                </a>
+                            </h3>
+                            <?php if ($postexcerpt): ?>
+                                <div class='text-sm font-italic line-clamp-3'><?php echo $postexcerpt ?></div>
+                            <?php endif; ?>
+                        </div>
+                        <?php
+                    endfor;
+                endif;
+                if ($currentTotalPost > 12):
+                    ?>
+                    <div class="banner my-3 border">
+                        <a href="/thu-3-gia-re" rel="noreferrer"  title="Thứ 3 giá rẻ" target="_blank">
+                            <picture class="w-100">
+                                <source media="(min-width:768px)" srcset="/assets/images/thu-3-gia-re.jpg">
+                                <source media="(max-width:767px)" srcset="/assets/images/thu-3-gia-re.jpg">
+                                <img src="/assets/images/thu-3-gia-re.jpg" alt="Thứ 3 giá rẻ" class="img-fluid w-100 rounded-3" />
+                            </picture> 
+                        </a>
+                    </div>
+                    <?php
+                    for ($k = 12; $k < 16; $k++):
+                        if (!array_key_exists($k, $posts)):
+                            break;
+                        endif;
+                        $postName = '';
+                        $imagesrc = '';
+                        if ($image = $posts[$k]->getImage()):
+                            $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $image;
+                        endif;
+                        if (method_exists($posts[$k], $method)):
+                            $postName = ($posts[$k]->$method()) ?: $posts[$k]->getName();
+                        else:
+                            $postName = $posts[$k]->getName();
+                        endif;
+
+                        $created = $posts[$k]->getCreated();
+
+                        if ($_category = $posts[$k]->getCategory()):
+                            $cateAlias = $_category->getAlias();
+                            $_routeParams = [
+                                'cate' => $cateAlias,
+                                'alias' => $posts[$k]->getAlias(),
+                            ];
+                        else:
+                            $_routeParams = ['alias' => $posts[$k]->getAlias()];
+                        endif;
+                        $link = $this->url('home/blogs/blog', $_routeParams);
+                        $schemas[] = [
+                            '@context' => "http://schema.org",
+                            'name' => $postName,
+                            'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                            "@type" => "Article",
+                            "author" => [
+                                "@type" => "Person",
+                                "name" => "Biên tập viên Minasoft"
+                            ],
+                            "publisher" => [
+                                "@type" => "Organization",
+                                "name" => "Minasoft",
+                                "logo" => [
+                                    "@type" => "ImageObject",
+                                    "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                                ]
+                            ],
+                            "datePublished" => $created->format('Y-m-d'),
+                            "dateModified" => $created->format('Y-m-d')
+                        ];
+                        ?>
+                        <div class="col-md-6 col-lg-6 mb-2" itemscope itemtype="https://schema.org/Article">
+                            <?php if ($imagesrc): ?>
+                                <div class='w-100 border rounded-sm overflow-hidden post-media'>
+                                    <img src="<?php echo $imagesrc ?>" alt='' class='w-100 h-100 rounded block object-cover' />
+                                    <div class="post-date">
+                                        <span class="day"><?php echo $created->format('d') ?></span>
+                                        <span class="month"><?php echo $created->format('M') ?></span>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
+                            <h3 class="my-3">
+                                <a
+                                    href="<?php echo $link ?>"
+                                    title="<?php echo $postName ?>"
+                                    class='text-md line-clamp-2'
+                                    rel='bookmark'
+                                    >
+                                        <?php echo $postName; ?>
+
+                                </a>
+                            </h3>
+                            <?php if ($postexcerpt): ?>
+                                <div class='text-sm font-italic line-clamp-3'><?php echo $postexcerpt ?></div>
+                            <?php endif; ?>
+                        </div>
+                        <?php
+                    endfor;
+                endif;
+                if ($currentTotalPost > 16):
+                    ?>
+                    <div class="banner my-3 border">
+                        <a href="/khuyen-mai-cuoi-tuan" rel="noreferrer"  title="Khuyến mại cuối tuần" target="_blank">
+                            <picture class="w-100">
+                                <source media="(min-width:768px)" srcset="/assets/images/cuoi-tuan-san-sale.jpeg">
+                                <source media="(max-width:767px)" srcset="/assets/images/cuoi-tuan-san-sale.jpeg">
+                                <img src="/assets/images/cuoi-tuan-san-sale.jpeg" alt="Khuyến mại cuối tuần" class="img-fluid w-100 rounded-3" />
+                            </picture> 
+                        </a>
+                    </div>
+                    <?php
+                    for ($k = 16; $k < 20; $k++):
+                        if (!array_key_exists($k, $posts)):
+                            break;
+                        endif;
+                        $postName = '';
+                        $imagesrc = '';
+                        if ($image = $posts[$k]->getImage()):
+                            $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $image;
+                        endif;
+                        if (method_exists($posts[$k], $method)):
+                            $postName = ($posts[$k]->$method()) ?: $posts[$k]->getName();
+                        else:
+                            $postName = $posts[$k]->getName();
+                        endif;
+
+                        $created = $posts[$k]->getCreated();
+
+                        if ($_category = $posts[$k]->getCategory()):
+                            $cateAlias = $_category->getAlias();
+                            $_routeParams = [
+                                'cate' => $cateAlias,
+                                'alias' => $posts[$k]->getAlias(),
+                            ];
+                        else:
+                            $_routeParams = ['alias' => $posts[$k]->getAlias()];
+                        endif;
+                        $link = $this->url('home/blogs/blog', $_routeParams);
+                        $schemas[] = [
+                            '@context' => "http://schema.org",
+                            'name' => $postName,
+                            'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                            "@type" => "Article",
+                            "author" => [
+                                "@type" => "Person",
+                                "name" => "Biên tập viên Minasoft"
+                            ],
+                            "publisher" => [
+                                "@type" => "Organization",
+                                "name" => "Minasoft",
+                                "logo" => [
+                                    "@type" => "ImageObject",
+                                    "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                                ]
+                            ],
+                            "datePublished" => $created->format('Y-m-d'),
+                            "dateModified" => $created->format('Y-m-d')
+                        ];
+                        ?>
+                        <div class="col-md-12 col-lg-12 mb-2" itemscope itemtype="https://schema.org/Article">
+                            <div class="row">
+                                <?php if ($imagesrc): ?>
+                                <div class="col-md-4">
+                                    
+                                        <div class='w-100 border rounded-sm overflow-hidden post-media'>
+                                            <img src="<?php echo $imagesrc ?>" alt='' class='w-100 h-100 rounded block object-cover' />
+                                            <div class="post-date">
+                                                <span class="day"><?php echo $created->format('d') ?></span>
+                                                <span class="month"><?php echo $created->format('M') ?></span>
+                                            </div>
+                                        </div>
+                                   
+                                </div>
+                                 <?php endif; ?>
+                                <div class="<?php echo $imagesrc?'col-md-8':'col-md-12'?>">
+                                    <h3 class="my-3">
+                                        <a
+                                            href="<?php echo $link ?>"
+                                            title="<?php echo $postName ?>"
+                                            class='text-md line-clamp-2'
+                                            rel='bookmark'
+                                            >
+                                                <?php echo $postName; ?>
+
+                                        </a>
+                                    </h3>
+                                    <?php if ($postexcerpt): ?>
+                                        <div class='text-sm font-italic line-clamp-3'><?php echo $postexcerpt ?></div>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                        </div>
+                        <?php
+                    endfor;
+                endif;
+                ?>
+                <?php if ($total > $limit): ?>
+                    <div class="blog-toolbar">
+                        <?php echo $pagination = $this->partial('blocks/pagination', array('route' => $routename, 'routeParams' => $routeParams, 'page' => $page, 'total' => $total, 'totalPage' => ceil($total / $limit), 'limit' => $limit, 'query' => $currentQuery)); ?>
+                    </div>
+                <?php endif ?>
+            </div>
+        </div><!-- End .col-lg-9 -->
+
+        <div class="sidebar-toggle custom-sidebar-toggle">
+            <i class="fas fa-sliders-h"></i>
+        </div>
+        <div class="sidebar-overlay"></div>
+        <aside class="sidebar mobile-sidebar col-lg-3">
+            <div class="sidebar-wrapper" >
+                <?php if ($categories): ?>
+                    <div class="widget widget-categories">
+                        <h4 class="widget-title"><?php echo $this->translate('Blog Categories'); ?></h4>
+
+                        <ul class="list">
+                            <?php foreach ($categories as $cate): ?>
+                                <li>
+                                    <a href="<?php echo $this->url('home/blogs', ['cate' => $cate['alias']]) ?>" title='<?php echo $cate['name'] ?>' class='d-flex flex-row justify-content-between align-items-center'>
+                                        <span><?php echo $cate['name'] ?></span>
+                                        <span class="badge rounded-pill bg-dark text-white"><?php echo $cate['counter'] ?></span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div><!-- End .widget -->
+                <?php endif; ?>
+                <?php if ($mostViews): ?>
+                    <div class="widget widget-post">
+                        <h4 class="widget-title"><?php echo $this->translate('Most viewed') ?></h4>
+
+                        <ul class="simple-post-list">
+                            <?php
+                            foreach ($mostViews as $item):
+                                echo $this->partial('posts/posts/partial/item-sidebar', ['item' => $item, 'settings' => $settings, 'locale' => $locale]);
+                                ?>
+                            <?php endforeach; ?>
+
+                        </ul>
+                    </div><!-- End .widget -->
+                <?php endif ?>
+
+            </div><!-- End .sidebar-wrapper -->
+        </aside><!-- End .col-lg-3 -->
+    </div><!-- End .row -->
+</div><!-- End .container -->
+<?php if (!empty($schemas)): ?>
+    <script type="application/ld+json">
+    <?php echo json_encode($schemas) ?>
+    </script>
+    <?php
+
+
+ endif?>

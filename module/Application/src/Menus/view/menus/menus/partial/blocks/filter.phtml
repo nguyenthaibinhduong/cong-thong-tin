@@ -1,0 +1,42 @@
+<div class="in" id="searchBox">
+
+    <div class=""> <!-- well -->
+        <div class="row">
+            <div class="form-group col-xs-12 autowidth" data-toggle="tooltip" data-placement="top" title="<?php echo $this->translate('Enter your keywords') ?>">
+                <label><?php echo $this->translate('Keyword') ?></label>
+                <input class="form-control search" autocomplete="off" type="search" value="<?php echo (isset($currentQuery['search'])) ?$currentQuery['search']: ''; ?>" name="search"  placeholder="<?php echo $this->translate("Enter your keywords"); ?>" /> 
+            </div>
+            <div class="form-group col-xs-12 autowidth" data-toggle="tooltip" data-placement="top" title="">
+                <label><?php echo $this->translate('Ordering') ?></label>
+                <select class="form-control selectpicker" name="ordering">
+                    <option value="a.id DESC" <?php echo (isset($currentQuery['ordering']) && ($currentQuery['ordering'] == "a.id DESC")) ? 'selected' : '' ?>><?php echo $this->translate('Newest') ?></option>
+                    <option value="a.id ASC" <?php echo (isset($currentQuery['ordering']) && ($currentQuery['ordering'] == "a.id ASC")) ? 'selected' : '' ?>><?php echo $this->translate('Oldest') ?></option>
+                </select>
+            </div>
+            <div class="form-group col-xs-12 autowidth" data-toggle="tooltip" data-placement="top" title="">
+                <label><?php echo $this->translate('Limit') ?></label>
+                <select class="form-control selectpicker" name="limit">
+                    <option value="20" <?php echo (isset($currentQuery['limit']) && ($currentQuery['limit'] == 20)) ? 'selected' : '' ?>>20</option>
+                    <option value="30" <?php echo (isset($currentQuery['limit']) && ($currentQuery['limit'] == 30)) ? 'selected' : '' ?>>30</option>
+                    <option value="50" <?php echo (isset($currentQuery['limit']) && ($currentQuery['limit'] == 50)) ? 'selected' : '' ?>>50</option>
+                    <option value="100" <?php echo (isset($currentQuery['limit']) && ($currentQuery['limit'] == 100)) ? 'selected' : '' ?>>100</option>                                                    
+                    <option value="200" <?php echo (isset($currentQuery['limit']) && ($currentQuery['limit'] == 200)) ? 'selected' : '' ?>>200</option>                                                    
+                </select>
+            </div>
+            <?php if(isset($partial) && $partial):
+                echo $this->partial($partial,['currentQuery'=>$currentQuery]);
+                endif?>
+            
+            <div class="form-group col-md-2 col-lg-2 col-sm-2 autowidth">
+                <label class="btn-block">&nbsp;&nbsp;&nbsp;</label>
+                <button type="submit" class="btn btn-success btn-search"  ><i class="fa fa-search"></i> <?php echo $this->translate('Search'); ?></button> 
+            </div>
+            <?php if (isset($export) && $export): ?>
+                <div class="form-group col-md-2 col-lg-2 col-sm-2  autowidth">
+                    <label class="btn-block">&nbsp;&nbsp;&nbsp;</label>
+                    <button type="submit" name="export" class="btn btn-danger"  ><i class="fa fa-file-excel-o"></i> <?php echo $this->translate('Export'); ?></button> 
+                </div>
+            <?php endif ?>
+        </div>
+    </div>
+</div>

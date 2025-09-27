@@ -1,0 +1,20 @@
+<div class="overflow-hidden flex mb-2" itemscope itemtype="https://schema.org/Article">
+    <?php if ($postImage): ?>
+        <div class="w-20">
+            <img class="rounded-md w-full h-16 object-cover" src="<?php echo $postImage ?>" alt="<?php echo $postName ?>" />
+        </div>
+    <?php endif; ?>
+    <div class="pl-[20px] w-[calc(100%-90px)]">
+        <h4 class="mb-2">
+            <a href="<?php $postLink ?>" class="leading-tight font-medium text-[#0a272c] transition-all hover:text-[#F78914] line-clamp-2">
+                <?php echo $postName ?>
+            </a>
+            <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
+            <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
+        </h4>
+        <span class="text-[#F78914] text-sm hidden" itemprop="datePublished"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?></span>
+         <?php if ($postExcerpt): ?>
+                <div class="text-sm line-clamp-2"><?php echo $postExcerpt ?></div>
+            <?php endif; ?>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+
+<script type="text/javascript" src="<?php echo $this->basePath('/assets/js/lightgallery-all.min.js') ?>"></script>
+<script type="text/javascript" src="<?php echo $this->basePath('/assets/js/lg-fullscreen.min.js') ?>"></script>
+<script type="text/javascript" src="<?php echo $this->basePath('/assets/js/lg-thumbnail.min.js') ?>"></script>
+
+
+<div class="col-xs-12 <?php echo $class ?>" > 
+    <div class="row">
+        <div class="form-group col-xs-12">
+            <h3><?php echo $this->formLabel($element); ?></h3>
+
+            <?php
+            
+            if ($item && method_exists($item, 'getGallery')):
+
+                if (($gallery = $item->getGallery()) && ($medias = $gallery->getMedias()) && ($medias->count())):
+                    ?>
+                    <ul class="lightgallery list-unstyled"><?php
+                        foreach ($medias as $media):
+                            $attactfile = $media->getMedia();
+                        $src = '/uploads/' . $attactfile->getFolder() . '/' . $attactfile->getName() ;
+                            ?>
+                        <li data-src="<?php echo $src ?>">
+                            <div class="thumbnail">
+                                <div class="thumbnail-inner">
+                                    <img src="<?php echo $src ?>" width="50px"/> 
+                                    <a href="javascript:;" class="close-button" onclick="App.deleteGallery(event,this,<?php echo $attactfile->getId() ?>)">
+                                        <i class="fa fa-times"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </li>
+                            <?php
+                        endforeach;
+                        ?>
+                    </ul>
+                        <?php
+                    endif;
+                endif;
+                ?>
+                <p>&nbsp;</p>
+                <input type="file" multiple="" value=""  name="attachfile[]"/>
+
+        </div>
+
+    </div>
+</div>
+<style>
+    .lightgallery li{display: inline-block}
+    .thumbnail{
+        margin-right:3px
+    }
+    .thumbnail-inner{
+        height: 60px;position: relative;
+    }
+    .thumbnail-inner a.close-button{
+        position: absolute;top:-4px;right:-4px;
+        background:red;height: 20px;width: 20px;
+        color:#fff;border-bottom-left-radius: 5px;text-align: center
+    }
+</style>

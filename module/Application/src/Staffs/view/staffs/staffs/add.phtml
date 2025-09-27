@@ -1,0 +1,22 @@
+
+<?php
+$this->headTitle($this->translate($title));
+$currentRouter = $this->Utils()->getCurrentRouter();
+
+$action = $this->url($currentRouter, [], ['query' => $currentQuery]);
+$attribute = array(
+    'action' => $action,
+    'class' => 'form-validation',
+    'autocomplete' => 'off'
+);
+$form->setAttributes($attribute);
+$form->prepare();
+?>
+<div class="card">
+    <div class="card-inner">
+        <h5 class="card-title"><?php echo $title ?></h5>
+        <?php
+        echo $this->partial('form2col', ['form' => $form, 'config' => $config, 'currentRouter' => $currentRouter, 'currentQuery' => $currentQuery, 'item' => null, 'staffs' => $staffs]);
+        ?>
+    </div>
+</div>

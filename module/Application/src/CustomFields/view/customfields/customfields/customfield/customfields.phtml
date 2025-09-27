@@ -1,0 +1,252 @@
+<?php
+$customFieldDatas = $this->Entity()->getCustomFieldTreeData($item);
+?>
+<div class="col-12">
+    <div class="card">
+        <div class="card-header d-flex flex-row mb-3 border-bottom justify-content-between pb-2">
+            <span>
+                <?php echo $this->translate('Field items information'); ?>
+            </span>
+            <a href="javascript:;" onclick="addCustomField()" class="btn btn-success btn-xs btn-add"><i class="fa fa-plus-circle mr-0"></i></a>
+        </div>
+        <textarea name="customfields" class="d-none datajson"><?php echo ($customFieldDatas) ? json_encode($customFieldDatas) : '' ?></textarea>
+
+        <div class="card-body orderdetailcontainer">
+
+        </div>
+    </div>
+</div>
+
+<style>
+    .row_orderdetail  fieldset{
+        position: relative
+    }
+    .row_orderdetail legend{
+        position: absolute;
+        top:-32px;
+        left:0;
+        padding: 6px 0px;
+        background: #fff;
+        font-size: 15px;
+        text-transform: uppercase;
+        border: none;
+        width: auto;
+        font-weight: 700
+    }
+</style>
+<script>
+    var customfields = <?php echo $customFieldDatas ? json_encode($customFieldDatas) : '[]' ?>;
+    function generateHtmlItem(customfield, index, cssclass) {
+        var html = '';
+        html += '<div class="border px-3 py-2 mb-4 row_orderdetail ' + (cssclass || '') + '" data-id="' + customfield.id + '" data-index="' + index + '">';
+        html += '<fieldset>';
+        html += '<legend class="d-flex flex-row justify-content-between"><span class="title">' + (customfield.name || '<?php echo $this->translate('Untitled') ?>') + '</span><button type="button" onclick="deleteCustomfield(this)" class="btn btn-danger btn-xs ml-2"><i class="fa fa-trash mr-0"></i></button></span></legend>';
+        html += '<div class="row">';
+        html += '<div class="form-group col-sm-4">';
+        html += '<label><?php echo $this->translate('Title'); ?></label>';
+        html += '<input class="form-control"  onblur="changeTitle(this)" value="' + customfield.name + '" required="true" placeholder="<?php echo $this->translate('This is the title of field item. It will be shown on edit pages.'); ?>" />';
+        html += '<div class="text-muted mt-2"><i class="fa fa-info-circle"></i> <?php echo $this->translate('This is the title of field item. It will be shown on edit pages.'); ?></div>';
+        html += '</div>';
+        html += '<div class="form-group col-sm-4">';
+        html += '<label><?php echo $this->translate('Field name'); ?></label>';
+        html += '<input class="form-control alias" required="true" onchange="changeField(this,\'alias\')" value="' + customfield.alias + '" placeholder="<?php echo $this->translate('The alias of field item. Accepted numbers, characters, dash and underscore.'); ?>" />';
+        html += '<div class="text-muted mt-2"><i class="fa fa-info-circle"></i> <?php echo $this->translate('The alias of field item. Accepted numbers, characters, dash and underscore.'); ?></div>';
+        html += '</div>';
+        html += '<div class="form-group  col-sm-4">';
+        html += '<label><?php echo $this->translate('Field type'); ?></label>';
+        html += '<select  class="form-control selectpicker" onchange="changeField(this,\'type\')"  required="true" data-size="8" data-live-search="1">';
+        html += '<optgroup label="<?php echo $this->translate('Basic'); ?>">';
+        html += '<option value="text" ' + ((customfield.type === 'text') ? 'selected' : '') + '>Text</option>';
+        html += '<option value="textarea" ' + ((customfield.type === 'textarea') ? 'selected' : '') + '>Textarea</option>';
+        html += '<option value="number" ' + ((customfield.type === 'number') ? 'selected' : '') + '>Number</option>';
+        html += '<option value="email" ' + ((customfield.type === 'email') ? 'selected' : '') + '>Email</option>';
+        html += '<option value="password" ' + ((customfield.type === 'password') ? 'selected' : '') + '>Password</option>';
+        html += '</optgroup>';
+        html += '<optgroup label="<?php echo $this->translate('Content'); ?>">';
+        html += '<option value="wysiwyg" ' + ((customfield.type === 'wysiwyg') ? 'selected' : '') + '>WYSIWYG editor</option>';
+        html += '<option value="image" ' + ((customfield.type === 'image') ? 'selected' : '') + '>Image</option>';
+        html += '<option value="file" ' + ((customfield.type === 'file') ? 'selected' : '') + '>File</option>';
+        html += '</optgroup>';
+        html += '<optgroup label="<?php echo $this->translate('Choices'); ?>">';
+        html += '<option value="select" ' + ((customfield.type === 'select') ? 'selected' : '') + '>Select</option>';
+        html += '<option value="checkbox" ' + ((customfield.type === 'checkbox') ? 'selected' : '') + '>Checkbox</option>';
+        html += '<option value="radio" ' + ((customfield.type === 'radio') ? 'selected' : '') + '>Radio</option>';
+        html += '</optgroup>';
+        html += '<optgroup label="<?php echo $this->translate('Other'); ?>">';
+        html += '<option value="repeater" ' + ((customfield.type === 'repeater') ? 'selected' : '') + '><?php echo $this->translate('Repeater'); ?></option>';
+        html += '</optgroup>';
+        html += '</select>';
+        html += '<div class="text-muted mt-2"><i class="fa fa-info-circle"></i> <?php echo $this->translate('The alias of field item. Accepted numbers, characters and underscore.'); ?></div>';
+        html += '</div>';
+        html += '</div>';
+        html += '<div class="form-group '+(((customfield.type=='select') || (customfield.type=='checkbox') || (customfield.type=='radio'))?'':'d-none')+' show-by-type show-by-type-select show-by-type-checkbox show-by-type-radio">';
+        html += '<label><?php echo $this->translate('Choice list'); ?></label>';
+        html += '<textarea class="form-control" onblur="changeField(this,\'options\')" rows="3" placeholder="<?php echo $this->translate('red: Red &#10;blue: Blue'); ?>" >' + customfield.options + '</textarea>';
+        html += '<div class="text-muted mt-2"><i class="fa fa-info-circle"></i> <?php echo $this->translate('Enter each choice on a new line.<br>For more control, you may specify both a value and label like this:<br>red: Red<br>blue: Blue'); ?></div>';
+        html += '</div>';
+        html += '<div class="row '+(customfield.type!='repeater'?'':'d-none')+'">';
+        html += '<div class="form-group col-sm-6">';
+        html += '<label><?php echo $this->translate('Attributes'); ?></label>';
+        html += '<textarea class="form-control" onblur="changeField(this,\'attributes\')" rows="3" placeholder="<?php echo $this->translate('required:1&#10;readonly:1'); ?>" >' + customfield.attributes + '</textarea>';
+        html += '<div class="text-muted mt-2"><i class="fa fa-info-circle"></i> <?php echo $this->translate('Enter each attribute on a new line.<br>For more control, you may specify both a value and label like this:<br>required: 1<br>readonly: 1'); ?></div>';
+        html += '</div>';
+        html += '<div class="form-group col-sm-6">';
+        html += '<label><?php echo $this->translate('Field instructions'); ?></label>';
+        html += '<textarea class="form-control" onblur="changeField(this,\'instruction\')" rows="3" placeholder="<?php echo $this->translate('The instructions guide for user easier know what they need to input'); ?>" >' + customfield.instruction + '</textarea>';
+        html += '<div class="text-muted mt-2"><i class="fa fa-info-circle"></i> <?php echo $this->translate('The instructions guide for user easier know what they need to input'); ?></div>';
+        html += '</div>';
+        html += '</div>';
+        html += '<div class="form-group '+(customfield.type!='repeater'?'d-none':'')+' show-by-type show-by-type-repeater">';
+        html += '<div class="card">';
+        html += '<div class="card-header d-flex flex-row justify-content-between pb-2 bg-info-light">';
+        html += '<span><?php echo $this->translate('Repeater'); ?></span>';
+        html += '<span><button class="btn btn-primary btn-xs mr-2" type="button" data-toggle="collapse" data-target=".row_orderdetail' + customfield.id + '" aria-expanded="false"><i class="fa fa-angle-down mr-0"></i></button>';
+        html += '<button type="button" onclick="addCustomFieldToRepeater(this)" class="btn btn-success btn-xs btn-add"><i class="fa fa-plus-circle mr-0"></i></button></span>';
+        html += '</div>';
+        html += '<div class="repeater-content card-body border">';
+        if (customfield?.children?.length){
+            var childhtml = '';
+            for (var i = 0; i < customfield.children.length; i++) {
+                childhtml += generateHtmlItem(customfield.children[i], `${index}-${i}`, 'collapse show row_orderdetail' + customfield.id);
+            }
+            console.log('childhtml',customfield?.childhtml);
+            html += childhtml;
+        }
+        html += '</div>';
+        html += '</div></div></fieldset></div>';
+
+        return html;
+    }
+    function generateHtml() {
+        var html = '';
+//        console.log('customfields',customfields);
+        if (customfields.length) {
+            for (var i = 0; i < customfields.length; i++) {
+                html += generateHtmlItem(customfields[i], `${i}`);
+            }
+        }
+        var $card = jQuery('.orderdetailcontainer');
+        $card.html(html);
+        $card.find('.selectpicker').selectpicker('refresh');
+        jQuery('.datajson').val(JSON.stringify(customfields));
+    }
+
+    function addCustomField() {// root
+        customfields.push({
+            id: 'new' + new Date().getTime(),
+            name: '',
+            alias: '',
+            type: 'text',
+            instruction: '',
+            options: '',
+            attributes: '',
+            children: []
+        });
+        generateHtml();
+    }
+    function findAndPush(_customfields, id, data) {
+        for (let i = 0; i < _customfields.length; i++) {
+            if (_customfields[i].id == id) {
+                _customfields[i].children.push(data.data);
+                break;
+            } else if (_customfields[i].children.length) {
+                _customfields[i].children = findAndPush(_customfields[i].children, id, data);
+            }
+        }
+        return _customfields;
+    }
+    function findAndUpdate(_customfields, id, data) {
+        for (let i = 0; i < _customfields.length; i++) {
+            if (_customfields[i].id == id) {
+                _customfields[i] = {..._customfields[i], ...data.data};
+                break;
+            } else if (_customfields[i].children.length) {
+                _customfields[i].children = findAndUpdate(_customfields[i].children, id, data);
+            }
+        }
+        return _customfields;
+    }
+    function findAndDelete(_customfields, id) {
+        for (let i = 0; i < _customfields.length; i++) {
+            if (_customfields[i].id == id) {
+                _customfields.splice(i, 1);
+                break;
+            } else if (_customfields[i].children.length) {
+                _customfields[i].children = findAndDelete(_customfields[i].children, id);
+            }
+        }
+        return _customfields;
+    }
+    function updateCustomFields(id, data) {
+        if (data.type == 'push') {
+            if (!customfields.length) {
+                customfields.push(data.data);
+            } else {
+                customfields = findAndPush(customfields, id, data);
+            }
+        } else if (data.type == 'update') {
+            if (customfields.length) {
+                customfields = findAndUpdate(customfields, id, data);
+            }
+        } else if (data.type == 'delete') {
+            if (customfields.length) {
+                findAndDelete(customfields,id);
+            }
+        }
+
+    }
+    function deleteCustomfield(element) {
+        if(confirm('<?php echo $this->translate('Are you sure?'); ?>')){
+            var $this = jQuery(element);
+            var row = $this.parents('.row_orderdetail');
+            var id = row.data('id');
+            updateCustomFields(id, {type: 'delete'});
+            generateHtml();
+        }
+        
+    }
+    function addCustomFieldToRepeater(element) {
+        var $this = jQuery(element);
+        var row = $this.parents('.row_orderdetail');
+        var id = row.data('id');
+        var newitem = {
+            id: 'new' + new Date().getTime(),
+            name: '',
+            alias: '',
+            type: 'text',
+            instruction: '',
+            options: '',
+            attributes: '',
+            children: []
+        };
+        updateCustomFields(id, {type: 'push', data: newitem});
+        generateHtml();
+    }
+    function changeTitle(element) {
+        var $this = jQuery(element);
+        var row = $this.parents('.row_orderdetail');
+        var aliasInput = row.find('.alias');
+        var $val = $this.val();
+        var alias = '';
+        if ($val.length) {
+            row.find('legend .title').text($val);
+            alias = App.createAlias($val);
+        }
+        var id = row.data('id');
+        updateCustomFields(id, {type: 'update', data: {name: $val, alias}});
+        generateHtml();
+    }
+    function changeField(element,type) {
+        var $this = jQuery(element);
+        var value = $this.val();
+        var row = $this.parents('.row_orderdetail');
+         var id = row.data('id');
+         var data={};
+         data[type] = value
+         updateCustomFields(id, {type: 'update', data});
+        generateHtml();
+    }
+    jQuery(document).ready(function () {
+        generateHtml();
+    });
+</script>

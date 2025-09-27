@@ -1,0 +1,21 @@
+<?php
+
+$title = (isset($title) && $title) ? $this->translate($title) : $this->translate('SEO title');
+$desc = (isset($desc) && $desc) ? $this->translate($desc) : $this->translate('SEO description');
+$keywords = (isset($keywords) && $keywords) ? $this->translate($keywords) : $this->translate('SEO keywords');
+$url = $this->serverUrl();
+
+$this->headTitle($title);
+$this->headMeta()->appendName('description', $desc);
+$this->headMeta()->appendName('keywords', $keywords);
+
+$this->headMeta()->appendProperty('og:type', 'website');
+$this->headMeta()->appendProperty('og:url', $url);
+$this->headMeta()->appendProperty('og:image', $url . $this->basePath('assets/facebook/sharing-facebook.jpg'));
+$this->headMeta()->appendProperty('og:title', $title);
+$this->headMeta()->appendProperty('og:description', $desc);
+//
+$this->headMeta()->appendProperty('twitter:description', $desc);
+$this->headMeta()->appendProperty('twitter:card', 'summary');
+$this->headMeta()->appendProperty('twitter:title', $title);
+$this->headMeta()->appendProperty('twitter:image', $url . $this->basePath('assets/facebook/sharing-twitter.jpg'));

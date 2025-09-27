@@ -1,0 +1,138 @@
+<?php
+$title = $this->translate('Login');
+$this->headTitle($title);
+$logo = '/themes/webapp/default/assets/images/default.png';
+
+if (isset($settings['media']['mediapath']) && isset($settings['media']['logo'])):
+    $logo = '/' . $settings['media']['mediapath'] . DS . $settings['media']['logo'];
+endif;
+$footerlogo = $logo;
+if (isset($settings['media']['mediapath']) && isset($settings['media']['logo_invert']) && $settings['media']['logo_invert']):
+
+    $footerlogo = '/' . $settings['media']['mediapath'] . DS . $settings['media']['logo_invert'];
+endif;
+$attribute = array(
+    'action' => '',
+    'class' => 'form-validation form-user'
+);
+$form->setAttributes($attribute);
+$form->prepare();
+?>
+<div class="nk-block nk-block-middle nk-auth-body  wide-xs">
+    <div class="brand-logo pb-4 text-center">
+        <a href="<?php echo $this->url('home') ?>" class="logo-link">
+            <img class="logo-light logo-img logo-img-lg" src="<?php echo $footerlogo ?>"  alt="logo">
+            <img class="logo-dark logo-img logo-img-lg" src="<?php echo $logo ?>" alt="logo-dark">
+        </a>
+    </div>
+    <div class="card">
+        <div class="card-inner card-inner-lg">
+
+            <?php echo $this->form()->openTag($form); ?>
+            <?php if (isset($_COOKIE[md5('Enable2fa')]) && $_COOKIE[md5('Enable2fa')]): ?>
+                <div class="form-group">
+                    <div class="form-label-group">
+                        <label class="form-label" for="field-code"><?php echo $this->translate('Google Authenticator code') ?></label>
+                    </div>
+                    <input type="text" class="form-control form-control-lg" id="field-code" placeholder="Vui lòng nhập mã">
+                    <input name="verifycode" value="<?php echo $_COOKIE[md5('Enable2fa')] ?>" type="hidden" />
+                </div>
+                <div class="form-group">
+                    <button class="btn btn-submit btn-warning btn-block">
+                        <i class="fa fa-lock"></i>
+                        <?php echo $this->translate('Sign in'); ?>
+                    </button>
+                </div>
+            <?php else: ?>
+                <div class="col-xs-12">
+                    <?php if (!$adminUser): ?>
+                        <div class="nk-block-head">
+                            <div class="nk-block-head-content">
+                                <h4 class="nk-block-title">  <?php echo $this->translate('Create first account'); ?></h4>
+                                <div class="nk-block-des">
+                                    <p>Tạo tài quản quản trị đầu tiên</p>
+                                </div>
+                            </div>
+                        </div>
+                    <?php else: ?>
+                        <div class="nk-block-head">
+                            <div class="nk-block-head-content">
+                                <h4 class="nk-block-title"> <?php echo $this->translate('Sign in'); ?></h4>
+                                <div class="nk-block-des">
+                                    <p>Vui lòng đăng nhập để dùng chức năng quản trị</p>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endif ?>
+                    <div class="form-group">
+                        <?php echo $this->formInput($form->get('username')); ?>
+                        <span class="form-icon form-icon-right">
+                            <i class="fa fa-user"></i>
+                        </span>
+                    </div>
+                    <?php if (!$adminUser): ?>
+                        <div class="form-group">
+
+                            <?php echo $this->formInput($form->get('name')); ?>
+                            <span class="form-icon form-icon-right">
+                                <i class="fa fa-id-card"></i>
+                            </span>
+                        </div>
+                        <div class="form-group">
+                            <?php echo $this->formInput($form->get('email')); ?>
+                            <span class="form-icon form-icon-right">
+                                <i class="fa fa-at"></i>
+                            </span>
+                        </div>
+                    <?php endif ?>
+                    <div class="form-group">
+                        <?php echo $this->formInput($form->get('password')); ?>
+                        <a href="javascript:;" class="form-icon form-icon-right passcode-switch" data-target="password">
+                            <em class="passcode-icon icon-show icon ni ni-eye"></em>
+                            <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
+                        </a>
+                    </div>
+                    <?php if (!$adminUser): ?>
+                        <div class="form-group">
+                            <?php echo $this->formInput($form->get('repassword')); ?>
+                            <a href="javascript:;" class="form-icon form-icon-right passcode-switch" data-target="repassword">
+                                <em class="passcode-icon icon-show icon ni ni-eye"></em>
+                                <em class="passcode-icon icon-hide icon ni ni-eye-off"></em>
+                            </a>
+                        </div>
+                    <?php else: ?>
+                        <div class="form-group">
+                            <div class="input-group">
+                                <label for="remember"><?php echo $this->translate('Remember me'); ?>  <input value="1" id="remember" type="checkbox" name="remember"></label>
+                            </div>
+                        </div>
+                    <?php endif ?>
+                    <div class="form-group">
+                        <?php if (!$adminUser): ?>
+                            <p class="text-muted text-danger">
+                                <?php echo $this->translate('Do not have any one super admin user. Create one to start this app') ?>
+                            </p>
+                            <button name="init" class="btn btn-lg btn-primary btn-block">
+                                <i class="fa fa-save"></i> <?php echo $this->translate('Create') ?>
+                            </button>
+                        <?php else: ?>
+                            <button class="btn btn-lg btn-primary btn-block">
+                                <i class="fa fa-lock"></i>&nbsp;
+                                <?php echo $this->translate('Sign in'); ?>
+                            </button>
+                        <?php endif ?>
+                    </div>
+                     <?php if ($adminUser): ?>
+                    <div class="form-label-group">
+                        <label class="form-label" for="password"></label>
+                        <a class="link link-primary link-sm" href="<?php echo $this->url('home/staffs/email-forgot-password'); ?>"><?php echo $this->translate('Forgot your password?'); ?></a>
+                    </div>
+                    <?php endif;?>
+                </div>
+
+            <?php endif ?>
+            <input type="hidden" value="<?php echo $back_url; ?>" name="back_url" />
+            <?php echo $this->form()->closeTag(); ?>
+        </div>
+    </div>
+</div>

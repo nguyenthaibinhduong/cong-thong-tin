@@ -1,0 +1,44 @@
+<?php
+$blocktitle = $block->name;
+$blocksubtitle = $block->subname;
+$blockContent = $block->getContent();
+if ($posts):
+    ?>
+    <section class="py-[120px] md:py-[90px sm:py-[80px] bg-[#F7F6F1]">
+        <div class="wraper">
+            <div class="grid justify-center">
+                <div class="col-span-8">
+                    <div class="text-center mb-16 md:mb-12 col:mb-10">
+                        <?php if ($blocksubtitle): ?>
+                            <span class="capitalize text-xl text-[#6e6e6e] font-heading-font font-normal underline  mb-2 inline-block">
+                                “<span class="text-[#F78914]"><?php echo $blocksubtitle ?></span>”
+                            </span>
+                        <?php endif; ?>
+                        <?php if ($blocktitle): ?>
+                            <h2 class="text-6xl font-heading-font font-medium uppercase mt-5 col:mt-2 text-[#232323] sm:text-3xl col:text">
+                                <?php echo $blocktitle ?>
+                            </h2>
+                        <?php endif; ?>
+                        <?php if ($blockContent): ?>
+                            <div class="mb-5 text-md"><?php echo $blockContent ?></div>
+                        <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-12 gap-x-4">
+                <?php
+                foreach ($posts as $post):
+                    $postName = $post->name;
+                    $postExcerpt = $post->excerpt;
+                    $postLink = $this->url('home/blogs/blog', ['alias' => $post->alias]);
+                    $postImage = '';
+                    if($img = $post->image):
+                        $postImage = '/'.$img;
+                    endif;
+                    echo $this->partial('posts/posts/partial/item', ['postName' => $postName, 'postImage' => $postImage, 'postLink' => $postLink, 'postExcerpt' => $postExcerpt, 'created' => $post->created, 'settings' => $settings]);
+                endforeach;
+                ?>
+            </div>
+        </div>
+    </section>
+<?php endif; ?>

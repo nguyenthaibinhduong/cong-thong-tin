@@ -1,0 +1,144 @@
+<?php
+$this->headTitle($title);
+$role = ($isAdmin = $user->getIsAdmin()) ? [] : $this->User('getRoles', $user);
+$currentRouter = $this->Utils()->getCurrentRouter();
+$isAllowAdd = ($isAdmin || (isset($role[$currentRouter . '/create-backup']) && $role[$currentRouter . '/create-backup']));
+$isAllowAddMedia = ($isAdmin || (isset($role[$currentRouter . '/create-backup-media']) && $role[$currentRouter . '/create-backup-media']));
+$isAllowEdit = ($isAdmin || (isset($role[$currentRouter . '/restore']) && $role[$currentRouter . '/restore']));
+$isAllowDelete = ($isAdmin || (isset($role[$currentRouter . '/delete-backup']) && $role[$currentRouter . '/delete-backup']));
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <div class="nk-block-head nk-block-head-sm">
+                    <div class="nk-block-between">
+                        <div class="nk-block-head-content">
+                            <h3 class="nk-block-title page-title"><?php echo $title ?></h3>
+                            <div class="nk-block-des text-soft">
+                                <p><?php echo $this->translate('Total') ?> <b><?php echo $total ?></b> <?php echo $this->translate('item(s)') ?>.</p>
+                            </div>
+                        </div><!-- .nk-block-head-content -->
+                        <div class="nk-block-head-content">
+                            <div class="toggle-wrap nk-block-tools-toggle">
+                                <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-menu-alt-r"></em></a>
+                                <div class="toggle-expand-content" data-content="pageMenu">
+                                    <ul class="nk-block-tools g-3">
+                                        <!--<li><a href="javascript:;" class="btn btn-white btn-outline-light"><em class="icon ni ni-download-cloud"></em><span>Export</span></a></li>-->
+                                         <?php if($isAllowAdd || $isAllowAddMedia):?>
+                                        <li class="nk-block-tools-opt">
+                                            <div class="drodown">
+                                                <a href="javascript:;" class="dropdown-toggle btn btn-icon btn-primary" data-toggle="dropdown"><em class="icon ni ni-plus"></em></a>
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <ul class="link-list-opt no-bdr">
+                                                            <?php if($isAllowAdd):?>
+                                                        <li>
+                                                            <a  href="<?php echo $this->url($currentRouter . '/create-backup') ?>"><i class="fa fa-plus"></i> <?php echo $this->translate('Create backup now') ?></a>
+                                                        </li>
+                                                        <?php endif;?>
+                                                            <?php if($isAllowAddMedia):?>
+                                                        <li>
+                                                            <a  href="<?php echo $this->url($currentRouter . '/create-backup-media') ?>"><i class="fa fa-plus"></i> <?php echo $this->translate('Create backup media') ?></a>
+                                                        </li>
+                                                        <?php endif;?>
+
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <?php endif;?>
+                                    </ul>
+                                </div>
+                            </div><!-- .toggle-wrap -->
+                        </div><!-- .nk-block-head-content -->
+                    </div><!-- .nk-block-between -->
+                </div><!-- .nk-block-head -->
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+
+
+                            <div class="card-inner p-0">
+                                <div class="nk-tb-list nk-tb-ulist is-compact">
+                                    <div class="nk-tb-item nk-tb-head">
+                                        <div class="nk-tb-col"><?php echo $this->translate('No.'); ?></div>
+                                        <div class="nk-tb-col"><?php echo $this->translate('Folder/File Name'); ?></div>
+                                        <div class="nk-tb-col"><?php echo $this->translate('File size'); ?></div>
+                                        <div class="nk-tb-col"><?php echo $this->translate('Created'); ?></div>
+                                        <div class="nk-tb-col"><?php echo $this->translate('Action'); ?></div>
+                                    </div>
+
+                                    <?php
+                                    if ($items):
+                                        foreach ($items as $key => $item):
+                                            $file = $path . '/' . $item;
+                                            $created = new \DateTime();
+                                            $created->setTimestamp(fileatime($file));
+                                            $fileSize = filesize($file);
+                                            $isdbfile = false;
+                                            if ($isFile = is_file($file)):
+                                                $isdbfile =(strpos( $file,'.sql')!==false);
+                                                $link = $this->url('home/systems/backup/download', ['file' => base64_encode($file)]);
+                                            else:
+                                                $_folder = '';
+                                                if ($folder):
+                                                    $_folder = $folder . '/' . $item;
+                                                else:
+                                                    $_folder = $item;
+                                                endif;
+                                                $link = $this->url('home/systems/backup', [], ['query' => ['folder' => $_folder]]);
+                                            endif;
+                                            ?>
+                                            <div class="nk-tb-item">
+                                                <div class="nk-tb-col tb-col-md">
+                                                    <?php echo ($page - 1) * $limit + ($key + 1) ?>
+                                                </div>
+                                                <div class="nk-tb-col tb-col-md">
+                                                    <a href="<?php echo $link ?>" title="">
+                                                        <?php echo $isFile ? '<i class="fa fa-file"></i>' : '<i class="fa fa-folder"></i>' ?> <?php echo $item; ?>
+                                                    </a>
+                                                </div>
+                                                <div class="nk-tb-col tb-col-md">
+                                                    <?php echo number_format($fileSize) ?> Bytes
+                                                </div>
+                                                <div class="nk-tb-col tb-col-md">
+                                                    <?php echo $created->format('d-m-Y H:i') ?>
+                                                </div>
+                                                <div class="nk-tb-col nk-tb-col-tools">
+                                                    <ul class="nk-tb-actions gx-2">
+                                                        <li>
+                                                            <div class="drodown">
+                                                                <a href="#" class="btn btn-sm btn-icon btn-trigger dropdown-toggle" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+                                                                <div class="dropdown-menu dropdown-menu-right">
+                                                                    <ul class="link-list-opt no-bdr">
+                                                                        <?php if ($isdbfile): ?>
+                                                                            <li><a  href="<?php echo $this->url('home/systems/backup/restore', ['file' => base64_encode($file)]) ?>"><i class="fa fa-undo"></i>&nbsp;&nbsp;<?php echo $this->translate('Restore') ?></a></li>
+                                                                        <?php endif; ?>
+                                                                        <li><a onclick="return confirm('<?php echo $this->translate('Bạn chắc chắn muốn xoá') ?>')" href="<?php echo $this->url('home/systems/backup/delete-backup', ['file' => base64_encode($file)]) ?>" title="<?php echo $this->translate('Delete') ?>"><i class="fa fa-trash"></i>&nbsp;&nbsp;Xoá</a></li>
+                                                                    </ul>
+                                                                </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <?php
+                                        endforeach;
+                                        if ($total > $limit):
+                                            ?>
+                                            <div class="nk-tb-item">
+                                                <?php echo $pagination = $this->partial('pagination', array('route' => $currentRouter, 'page' => $page, 'total' => $total, 'totalPage' => ceil($total / $limit), 'limit' => $limit, 'query' => $currentQuery)); ?>
+                                            </div>
+                                            <?php
+                                        endif;
+                                    endif;
+                                    ?>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div><!-- .card-inner-group -->
+                </div><!-- .card -->
+            </div><!-- .nk-block -->
+        </div>
+    </div>
+</form>

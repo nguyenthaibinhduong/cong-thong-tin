@@ -1,0 +1,55 @@
+
+<ul class="pagination justify-content-center justify-content-md-start mt-3">
+    <?php
+    $firstPage = $lastPage = 0;
+    $totalPage = ceil($total / $limit);
+    if ($totalPage > 15):
+        $firstPage = $page + 4;
+        if ($firstPage + 5 > $totalPage):
+            $firstPage = 5;
+        endif;
+        $lastPage = $totalPage - 5;
+    endif;
+    if (!isset($query)):
+        $query = [];
+    endif;
+    if (!isset($routeParams)):
+        $routeParams = [];
+    endif;
+    ?>
+    <?php if ($page > 1): ?>
+        <?php $query['page'] = 1 ?>
+        <li  class="page-item"><a href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>" class="page-link" ><i class="fa fa-angle-double-left"></i></a></li>
+        <?php $query['page'] = $page - 1 ?>
+        <li class="page-item"><a href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>" class="page-link" ><i class="fa fa-angle-left"></i></a></li>
+    <?php endif; ?>
+    <?php if ($firstPage): ?>
+        <?php for ($i = ($firstPage - 4); $i <= $firstPage; $i++): ?>
+            <?php $query['page'] = $i ?>
+            <li class="page-item <?php echo ($i == $page) ? 'active' : '' ?>" >
+                <a href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>" class="page-link" ><?php echo $i ?>
+                </a>
+            </li>
+        <?php endfor; ?>
+        <li class="page-item <?php echo ($i == $page) ? 'active' : '' ?>" ><span class="page-link"><em class="icon ni ni-more-h"></em></span></li>
+        <?php for ($i = $lastPage; $i <= $totalPage; $i++): ?>
+            <?php $query['page'] = $i ?>
+            <li class="page-item <?php echo ($i == $page) ? 'active' : '' ?>" >
+                <a href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>" class="page-link"><?php echo $i ?></a>
+            </li>
+        <?php endfor; ?>
+    <?php else: ?>
+        <?php for ($i = 1; $i <= $totalPage; $i++): ?>
+            <?php $query['page'] = $i ?>
+            <li class="page-item <?php echo ($i == $page) ? 'active' : '' ?>" >
+                <a href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>" class="page-link"><?php echo $i ?></a>
+            </li>
+        <?php endfor; ?>
+    <?php endif; ?>
+    <?php if ($page < $totalPage): ?>
+        <?php $query['page'] = $page + 1 ?>
+        <li class="page-item"><a href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>" class="page-link"><i class="fa fa-angle-right"></i></a></li>
+        <?php $query['page'] = $totalPage ?>
+        <li class="page-item"><a href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>" class="page-link"><i class="fa fa-angle-double-right"></i></a></li>
+            <?php endif; ?>
+</ul>

@@ -1,0 +1,99 @@
+<?php
+$currentRouter = $this->Utils()->getCurrentRouter();
+$home = $this->url('home');
+if (!isset($resources)):
+    $resources = [];
+endif;
+$user = $this->identity();
+$settings = $this->Config()->getSettings('all');
+$logo = '/themes/webapp/default/assets/images/default.png';
+if (isset($settings['media']['mediapath']) && isset($settings['media']['logo'])):
+    $logo = '/' . $settings['media']['mediapath'] . DS . $settings['media']['logo'];
+endif;
+$footerlogo = $logo;
+$smalllogo = $logo;
+if (isset($settings['media']['mediapath']) && isset($settings['media']['logo_invert']) && $settings['media']['logo_invert']):
+
+    $footerlogo = '/' . $settings['media']['mediapath'] . DS . $settings['media']['logo_invert'];
+endif;
+if (isset($settings['media']['mediapath']) && isset($settings['media']['smalllogo']) && $settings['media']['smalllogo']):
+
+    $smalllogo = '/' . $settings['media']['mediapath'] . DS . $settings['media']['smalllogo'];
+endif;
+
+$avatarDefault = '/themes/webapp/default/assets/images/default-avatar.png';
+$current_user = $this->identity();
+$uid = $current_user->getId();
+
+if ($avatar = $current_user->getAvatar()):
+    $avatarUrl = '/' . $settings['media']['mediapath'] . '/' . $avatar;
+else:
+    $avatarUrl = $avatarDefault;
+endif;
+$countings = [];
+
+// dd($menus);
+?>
+<div class="nk-sidebar nk-sidebar-fixed is-light " data-content="sidebarMenu">
+    <div class="nk-sidebar-element nk-sidebar-head">
+        <div class="nk-sidebar-brand">
+            <a href="<?php echo $this->url('home') ?>" class="logo-link nk-sidebar-logo">
+                <img class="logo-light logo-img" src="<?php echo $footerlogo ?>"  alt="logo">
+                <img class="logo-dark logo-img" src="<?php echo $logo ?>" alt="logo-dark">
+                <img class="logo-small logo-img logo-img-small" src="<?php echo $smalllogo ?>" alt="logo-small">
+            </a>
+        </div>
+        <div class="nk-menu-trigger mr-n2">
+            <a href="javascript:;" class="nk-nav-toggle nk-quick-nav-icon d-xl-none" data-target="sidebarMenu"><em class="icon ni ni-arrow-left"></em></a>
+            <a href="javascript:;" class="nk-nav-compact nk-quick-nav-icon d-none d-xl-inline-flex" data-target="sidebarMenu"><em class="icon ni ni-menu"></em></a>
+        </div>
+    </div><!-- .nk-sidebar-element -->
+    <div class="nk-sidebar-element">
+        <div class="nk-sidebar-content">
+            <div class="nk-sidebar-menu" data-simplebar>
+                <?php if (isset($menus['left']) && $menus['left']): ?>
+                    <ul class="nk-menu">
+                        <?php foreach ($menus['left'] as $menu): ?>
+                            <?php if (isset($menu['children']) && $menu['children']): ?>
+                                <!--                                <li class="nk-menu-heading">
+                                                                    <h6 class="overline-title text-primary-alt"><?php // echo $this->translate($menu['label'])  ?></h6>
+                                                                </li> .nk-menu-item -->
+
+                                <li class="nk-menu-item has-sub">
+                                    <a href="javascript:;" class="nk-menu-link nk-menu-toggle">
+                                        <?php echo ($menu['icon']) ? '<span class="nk-menu-icon"><i class="' . $menu['icon'] . ' fa-fw"></i></span>' : '' ?>
+                                        <span class="nk-menu-text"><?php echo $this->translate($menu['label']) ?></span>
+                                    </a>
+
+                                    <ul class="nk-menu-sub">
+                                        <li class="nk-menu-item">
+                                            <a href="<?php echo $this->url($menu['router']) ?>" data-level="<?php echo $menu['level'] ?>" class="nk-menu-link">
+                                                <?php // echo ($menu['icon']) ? '<span class="nk-menu-icon"><i class="' . $menu['icon'] . ' fa-fw"></i></span>' : '' ?>
+                                                <span class="nk-menu-text"><?php echo $this->translate($menu['label']) ?></span>
+                                            </a>
+                                        </li>
+                                        <?php foreach ($menu['children'] as $child): ?>
+                                            <li class="nk-menu-item">
+                                                <a data-level="<?php echo $child['level'] ?>" class="nk-menu-link" href="<?php echo $this->url($child['router']) ?>">
+                                                    <?php // echo ($child['icon']) ? '<span class="nk-menu-icon"><i class="' . $child['icon'] . ' fa-fw"></i></span>' : '' ?>
+                                                    <span class="nk-menu-text"><?php echo $this->translate($child['label']) ?> </span>
+                                                </a>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul><!-- .nk-menu-sub -->
+                                </li>
+                            <?php else: ?>
+                                <li class="nk-menu-item">
+                                    <a href="<?php echo $this->url($menu['router']) ?>" data-level="<?php echo $menu['level'] ?>" class="nk-menu-link">
+                                        <?php echo ($menu['icon']) ? '<span class="nk-menu-icon"><i class="' . $menu['icon'] . ' fa-fw"></i></span>' : '' ?>
+                                        <span class="nk-menu-text"><?php echo $this->translate($menu['label']) ?></span>
+                                    </a>
+                                </li>
+                            <?php endif; ?>
+                        <?php endforeach; ?>
+                    </ul><!-- .nk-menu -->
+                <?php endif; ?>
+            </div><!-- .nk-sidebar-menu -->
+        </div><!-- .nk-sidebar-content -->
+    </div><!-- .nk-sidebar-element -->
+</div>

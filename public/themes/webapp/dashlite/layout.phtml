@@ -1,0 +1,45 @@
+<?php
+echo $this->doctype();
+$user = $this->identity();
+?>
+<html lang="en">
+
+    <?php echo $this->partial('header'); ?>
+    <body class="nk-body bg-lighter npc-default has-sidebar ">
+        <div class="nk-app-root">
+            <!-- main @s -->
+            <div class="nk-main ">
+                <?php if ($user): ?>
+                    <!-- sidebar @s -->
+                    <?php echo $this->partial('navigation-left'); ?>
+                    <!-- sidebar @e -->
+                    <!-- wrap @s -->
+                <?php endif; ?>
+                <div class="nk-wrap ">
+                    <?php if ($user): ?>
+                        <!-- main header @s -->
+                        <?php echo $this->partial('navigation-top'); ?>
+                        <!-- main header @e -->
+                    <?php endif; ?>
+                    <!-- content @s -->
+                    <div class="nk-content ">
+
+                        <?php echo $this->content; ?>
+                    </div>
+                    <!-- content @e -->
+                    <!-- footer @s -->
+                    <?php echo $this->partial('footer'); ?>
+                    <!-- footer @e -->
+                </div>
+                <!-- wrap @e -->
+            </div>
+            <!-- main @e -->
+        </div>
+        <!-- app-root @e -->
+        <!-- JavaScript -->
+
+        <?php echo html_entity_decode($this->inlineScript()); ?>
+
+    </body>
+
+</html>

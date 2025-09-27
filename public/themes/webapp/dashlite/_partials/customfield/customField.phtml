@@ -1,0 +1,153 @@
+<?php
+$_cfid = $customFieldData['id'];
+$options = $this->Utils()->embedOptionStr($customFieldData['options']);
+$attributes = $this->Utils()->embedOptionStr($customFieldData['attributes']);
+$_attrStr = '';
+if (!isset($attributes['placeholder'])) :
+    $attributes['placeholder'] = $customFieldData['name'];
+endif;
+if (!isset($attributes['class'])) :
+    $attributes['class'] = '';
+endif;
+$morname = (isset($multiple) && (bool) $multiple) ? '[]' : '';
+$oldValue = null;
+if (isset($customFieldPages) && $customFieldPages && isset($customFieldPages[$_cfid])) :
+    if (!isset($customFieldPages[$_cfid]['isRoot'])) :
+        if (!isset($customFieldPages[$_cfid]['counter'])) :
+            $oldValue = $customFieldPages[$_cfid][$key]['value'];
+        endif;
+
+    else :
+        $oldValue = $customFieldPages[$_cfid]['value'];
+    endif;
+endif;
+
+?>
+<div class="form-group ">
+    <?php if ($customFieldData['type'] != 'repeater') : ?>
+        <label><?php echo $customFieldData['name'] ?></label>
+    <?php endif ?>
+    <?php
+    if (in_array($customFieldData['type'], ['text', 'number', 'email', 'password'])) :
+        $attributes['class'] .= ' form-control';
+        foreach ($attributes as $k => $attribute) :
+            $attribute = trim($attribute);
+            $_attrStr .= "{$k}=\"{$attribute}\" ";
+        endforeach;
+    ?>
+        <input name="customfield[<?php echo $_cfid ?>][value]<?php echo $morname ?>" type="<?php echo $customFieldData['type'] ?>" value="<?php echo $oldValue ?>" <?php echo $_attrStr ?> />
+    <?php
+    elseif (in_array($customFieldData['type'], ['textarea', 'wysiwyg'])) :
+
+        if ($customFieldData['type'] == 'wysiwyg') :
+            $attributes['class'] .= ' editor';
+            $attributes['id'] = "editor.{$_cfid}";
+        else :
+            $attributes['class'] .= ' form-control';
+        endif;
+        foreach ($attributes as $k => $attribute) :
+            $attribute = trim($attribute);
+            $_attrStr .= "{$k}=\"{$attribute}\" ";
+        endforeach;
+    ?>
+        <textarea rows="3" <?php echo $_attrStr ?> name="customfield[<?php echo $_cfid ?>][value]<?php echo $morname ?>"><?php echo $oldValue ?></textarea>
+    <?php
+    elseif (in_array($customFieldData['type'], ['select'])) :
+        $attributes['class'] .= ' form-control selectpicker';
+        $multiple = (isset($attributes['multiple']) && trim($attributes['multiple'] !== 'false') && trim($attributes['multiple'] !== '0')) ? '[]' : '';
+        foreach ($attributes as $k => $attribute) :
+            $attribute = trim($attribute);
+            $_attrStr .= "{$k}=\"{$attribute}\" ";
+        endforeach;
+    ?>
+        <select <?php echo $_attrStr ?> name="customfield[<?php echo $_cfid ?>][value]<?php echo $morname ?><?php echo $multiple ?>" data-size="8" data-live-search="1">
+            <?php
+            if ($options) :
+                $_oldValue = ($oldValue) ? explode(PHP_EOL, $oldValue) : [];
+                foreach ($options as $value => $label) :
+                    $selected =  (in_array($value, $_oldValue)) ? 'selected' : '';
+                    echo '<option value="' . $value . '" ' . $selected . '>' . $label . '</option>';
+                endforeach;
+            endif;
+            ?>
+        </select>
+    <?php
+    elseif (in_array($customFieldData['type'], ['radio', 'checkbox'])) :
+        if ($options) :
+            $multiple = ($customFieldData['type'] == 'checkbox') ? '[]' : '';
+            $_oldValue = ($oldValue) ? explode(PHP_EOL, $oldValue) : [];
+            foreach ($options as $value => $label) :
+                $checked = (in_array($value, $_oldValue)) ? 'checked' : '';
+                echo '<div class="px-2"><label class="form-check-label"><input name="customfield[' . $_cfid . '][value]' . $morname . $multiple . '" type="' . $customFieldData['type'] . '" class="form-check-input" value="' . $value . '" ' . $checked . '>' . $label . '</label></div>';
+            endforeach;
+        endif;
+    ?>
+    <?php
+    elseif (in_array($customFieldData['type'], ['image', 'file'])) :
+    ?>
+        <div>
+            <div class="viewfile">
+                <?php if ($oldValue) : ?>
+                    <?php if ($customFieldData['type'] == 'image') : ?>
+                        <div class="thumbnail"><img class="img-responsive img-fluid" width="150" alt="" src="<?php echo $oldValue ?>"></div>
+                    <?php else : ?>
+                        <div class="downloadfile"><a href="<?php echo $oldValue ?>" target="_blank"><?php echo $oldValue ?></a></div>
+                    <?php endif ?>
+                <?php endif ?>
+                <input value='<?php echo $oldValue ?>' name="customfield[<?php echo $_cfid ?>][value]<?php echo $morname ?>" class="mediafilename" type="hidden" />
+            </div>
+            <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $customFieldData['type'] ?>" class="btn btn-info"><?php echo $this->translate('Choose file'); ?></a>
+        </div>
+        <?php
+    elseif (in_array($customFieldData['type'], ['repeater'])) :
+        $customFieldDatas = $this->Entity()->getCustomFieldTreeDataChild($_cfid);
+        if ($customFieldDatas) :
+        ?>
+            <div class="card card-repeater">
+                <div class="card-header d-flex flex-row justify-content-between pb-2 bg-info-light">
+                    <span><?php echo $customFieldData['name'] ?></span>
+                    <span>
+                        <button class="btn btn-primary btn-xs mr-2" type="button" data-toggle="collapse" data-target="#card-body-<?php echo $_cfid ?>" aria-expanded="false"><i class="fa fa-angle-down mr-0"></i></button>
+                        <button type="button" onclick="cloneSub(this)" class="btn btn-success btn-xs btn-add"><i class="fa fa-plus-circle mr-0"></i></button>
+                    </span>
+                </div>
+                <div class="card-body border collapse show" id="card-body-<?php echo $_cfid ?>">
+                    <?php
+        
+
+                    if ($customFieldPages && isset($customFieldPages[$_cfid])) :
+                        $_counter = 0;
+                        if (isset($customFieldPages[$_cfid]['children'])) :
+                            $childrens = reset($customFieldPages[$_cfid]['children']);
+                            $_counter = count($childrens) ?? $customFieldPages[$_cfid]['counter'];
+                        endif;
+                        for ($i = 0; $i < $_counter; $i++) :
+
+                            echo '<div class="field-container">';
+                            echo '<button style="float:right;z-index:999" type="button" onclick="removeField(this)" class="btn btn-danger btn-xs ml-2"><i class="fa fa-trash mr-0"></i></button>';
+                            foreach ($customFieldDatas as  $_customFieldData) :
+                                echo $this->partial('customfield/customField', ['customFieldData' => $_customFieldData, 'multiple' => true, 'customFieldPages' => $customFieldPages[$_cfid]['children'], 'key' => $i]);
+                            endforeach;
+                            echo '</div>';
+                        endfor;
+                    else :
+                        echo '<div class="field-container">';
+                        echo '<button style="float:right;z-index:99" type="button" onclick="removeField(this)" class="btn btn-danger btn-xs ml-2"><i class="fa fa-trash mr-0"></i></button>';
+
+                        foreach ($customFieldDatas as $_customFieldData) :
+                            echo $this->partial('customfield/customField', ['customFieldData' => $_customFieldData, 'multiple' => true]);
+                        endforeach;
+                        echo '</div>';
+                    endif;
+                    ?>
+                </div>
+            </div>
+        <?php
+        endif;
+        ?>
+
+    <?php endif ?>
+    <?php if ($customFieldData['instruction']) : ?>
+        <div class="text-muted mt-2"><i class="fa fa-info-circle"></i> <?php echo $customFieldData['instruction'] ?></div>
+    <?php endif ?>
+</div>

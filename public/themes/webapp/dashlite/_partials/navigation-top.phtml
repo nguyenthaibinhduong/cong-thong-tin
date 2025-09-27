@@ -1,0 +1,196 @@
+
+<?php
+$current_user = $this->identity();
+if ($current_user):
+    $currentRouter = $this->Utils()->getCurrentRouter();
+    $url = urlencode($this->serverUrl(true));
+
+    $home = $this->url('home');
+    if (!isset($resources)):
+        $resources = [];
+    endif;
+    $settings = $this->Config()->getSettings('all');
+    $avatarDefault = '/themes/webapp/default/assets/images/default-avatar.png';
+    $uid = $current_user->getId();
+    $avatarUrl = $avatarDefault;
+
+    if ($avatar = $current_user->getAvatar()):
+        if (isset($settings['media']['mediapath'])):
+            $avatarUrl = '/' . $settings['media']['mediapath'] . '/' . $avatar;
+        endif;
+    endif;
+    $logo = '/themes/webapp/default/assets/images/default.png';
+    if (isset($settings['media']['mediapath']) && isset($settings['media']['logo'])):
+        $logo = '/' . $settings['media']['mediapath'] . DS . $settings['media']['logo'];
+    endif;
+    $footerlogo = $logo;
+    if (isset($settings['media']['mediapath']) && isset($settings['media']['logo_invert']) && $settings['media']['logo_invert']):
+
+        $footerlogo = '/' . $settings['media']['mediapath'] . DS . $settings['media']['logo_invert'];
+    endif;
+    $notifications = $this->User()->getNotifications($uid);
+    ?>
+    <div class="nk-header nk-header-fixed is-light">
+        <div class="container-fluid">
+            <div class="nk-header-wrap">
+                <div class="nk-menu-trigger d-xl-none ml-n1">
+                    <a href="javascript:;" class="nk-nav-toggle nk-quick-nav-icon" data-target="sidebarMenu"><em class="icon ni ni-menu"></em></a>
+                </div>
+                <div class="nk-header-brand d-xl-none">
+                    <a href="<?php echo $this->url('home') ?>" class="logo-link">
+                        <img class="logo-light logo-img" src="<?php echo $logo ?>" alt="logo">
+                        <img class="logo-dark logo-img" src="<?php echo $footerlogo ?>" alt="logo-dark">
+                    </a>
+                </div><!-- .nk-header-brand -->
+                <!--                <div class="nk-header-search ml-3 ml-xl-0">
+                                    <em class="icon ni ni-search"></em>
+                                    <input type="text" class="form-control border-transparent form-focus-none" placeholder="Search anything">
+                                </div>-->
+                <!-- .nk-header-news -->
+                <div class="nk-header-tools">
+                    <ul class="nk-quick-nav">
+                        <li class="dropdown notification-dropdown">
+                            <a href="#" class="dropdown-toggle nk-quick-nav-icon" data-toggle="dropdown">
+                                <?php if ($notifications['total']): ?>
+                                    <div class="icon-status icon-status-info">
+                                        <em class="icon ni ni-bell"></em>
+                                    </div>
+                                <?php else: ?>
+                                    <em class="icon ni ni-bell"></em>
+                                <?php endif ?>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-xl dropdown-menu-right">
+                                <div class="dropdown-head">
+                                    <span class="sub-title nk-dropdown-title">Thông báo</span>
+                                    <a href="<?php echo $this->url('home/notifications') ?>"><?php echo $this->translate('View all') ?></a>
+                                </div>
+                                <div class="dropdown-body">
+                                    <div class="nk-notification">
+                                        <?php
+                                        if ($notifications['items']):
+                                            ?>
+                                            <?php
+                                            foreach ($notifications['items'] as $item):
+                                                $user = $item->getSentfrom();
+                                                $created = $item->getCreated();
+                                                if (!$created)
+                                                    continue;
+                                                $avatarFrom = null;
+                                                if ($user && method_exists($user, 'getAvatar')):
+                                                    $avatarFrom = $user->getAvatar();
+                                                endif;
+                                                ?>
+                                                <div data-href="<?php echo $item->getReflink() ?>" onclick="return App.readNoti(event, this)" data-id="<?php echo $item->getId() ?>" class="nk-notification-item dropdown-inner">
+
+                                                    <div class="nk-notification-icon">
+                                                        <em class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
+                                                    </div>
+                                                    <div class="nk-notification-content">
+                                                        <div class="nk-notification-text"><?php echo $item->getContent() ?> </div>
+                                                        <div class="nk-notification-time"><?php echo $created->format('d F - H:i') ?></div>
+                                                    </div>
+                                                </div>
+                                            <?php endforeach; ?>
+                                            <div class="nk-notification-item dropdown-inner">
+                                                <a href="<?php echo $this->url('home/notifications') ?>"><?php echo $this->translate('View all') ?></a>
+                                            </div>
+                                        <?php else: ?>
+                                            <div class="nk-notification-item dropdown-inner">
+                                                <a href="<?php echo $this->url('home/notifications') ?>"><?php echo $this->translate('View all') ?></a>
+                                            </div>
+                                        <?php endif ?>
+
+
+                                    </div><!-- .nk-notification -->
+                                </div><!-- .nk-dropdown-body -->
+                            </div>
+                        </li>
+                        <?php if (isset($menus['top']) && $menus['top']): ?>
+                            <?php foreach ($menus['top'] as $menu):
+                                ?>
+                                <li class="dropdown menu-dropdown">
+                                    <?php if (isset($menu['children']) && $menu['children']): ?>
+                                        <div class="dropdown-toggle mr-n1" data-toggle="dropdown">
+                                            <?php echo ($menu['icon']) ? '<i class="icon ' . $menu['icon'] . ' fa-fw"></i>' : ''; ?>
+                                            <?php echo $this->translate($menu['label']) ?>
+                                        </div>
+
+                                        <div class="dropdown-menu dropdown-menu-md dropdown-menu-right">
+                                            <div class="dropdown-inner user-card-wrap bg-lighter d-none d-md-block">
+                                                <?php echo ($menu['icon']) ? '<i class="icon ' . $menu['icon'] . ' fa-fw"></i>' : ''; ?> <span> <?php echo $this->translate($menu['label']) ?></span>
+                                            </div>
+                                            <div class="dropdown-inner">
+                                                <ul class="link-list">
+                                                    <li role="presentation" class="" >
+                                                        <a href="<?php echo $this->url($menu['router']) ?>"><?php echo ($menu['icon']) ? '<i class="icon ' . $menu['icon'] . ' fa-fw"></i>' : ''; ?> <span> <?php echo $this->translate($menu['label']) ?></span></a>
+                                                    </li>
+                                                    <?php foreach ($menu['children'] as $child): ?>
+                                                        <li role="presentation" class="" >
+                                                            <a href="<?php echo $this->url($child['router']) ?>"><?php echo ($child['icon']) ? '<i class="icon ' . $child['icon'] . ' fa-fw"></i>' : ''; ?> <span> <?php echo $this->translate($child['label']) ?></span></a>
+                                                        </li>
+                                                    <?php endforeach; ?>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    <?php else: ?>
+                                        <a href="<?php echo $this->url($menu['router']) ?>"><?php echo ($menu['icon']) ? '<i class="icon ' . $menu['icon'] . ' fa-fw"></i>' : ''; ?> <span><?php echo $this->translate($menu['label']) ?></span></a>
+                                    <?php endif ?>
+                                </li>
+                            <?php endforeach; ?>
+                        <?php endif ?>
+
+                        <li class="dropdown user-dropdown">
+                            <a href="#" class="dropdown-toggle mr-n1" data-toggle="dropdown">
+                                <div class="user-toggle">
+                                    <div class="user-avatar sm">
+                                        <?php echo ($avatarUrl) ? '<img src="' . $avatarUrl . '" alt="">' : '<em class="icon ni ni-user-alt"></em>'; ?>
+                                    </div>
+                                    <div class="user-info d-none d-xl-block">
+                                        <div class="user-status user-status-unverified"><?php echo $name = $current_user->getName() ?></div>
+                                        <?php if ($email = $current_user->getEmail()): ?>
+                                            <div class="user-name dropdown-indicator"><?php echo $email ?></div>
+                                        <?php endif ?>
+                                    </div>
+                                </div>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-md dropdown-menu-right">
+                                <div class="dropdown-inner user-card-wrap bg-lighter d-none d-md-block">
+                                    <div class="user-card">
+                                        <div class="user-avatar">
+                                            <img src="<?php echo $avatarUrl ?>" alt="<?php echo $name ?>">
+                                        </div>
+                                        <div class="user-info">
+                                            <span class="lead-text"><?php echo $name ?></span>
+                                            <?php if ($email): ?>
+                                                <span class="sub-text"><?php echo $email ?></span>
+                                            <?php endif ?>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="dropdown-inner">
+                                    <ul class="link-list">
+                                        <li><a href="<?php echo $this->url('home/staffs/edit-profile', ['id' => $current_user->getId()]) ?>"><em class="icon ni ni-user-alt"></em><span> <?php echo $this->translate('Update profile') ?></span></a></li>
+                                        <li><a href="<?php echo $this->url('home/staffs/change-password') ?>"><em class="icon ni ni-shield"></em><span>  <?php echo $this->translate('Change password') ?></span></a></li>
+                                        <!--<li><a class="dark-switch" href="#"><em class="icon ni ni-moon"></em><span>Dark Mode</span></a></li>-->
+                                    </ul>
+                                </div>
+                                <div class="dropdown-inner">
+                                    <ul class="link-list">
+                                        <li><a href="<?php echo $this->url('home/logout') ?>"><em class="icon ni ni-signout"></em><span><?php echo $this->translate('Logout') ?></span></a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div><!-- .nk-header-wrap -->
+        </div><!-- .container-fliud -->
+    </div>
+
+    <?php
+
+
+
+
+
+endif;

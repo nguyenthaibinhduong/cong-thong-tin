@@ -1,0 +1,48 @@
+<?php
+$key = $settings['general']['metakey'];
+$desc = $settings['general']['sitedesc'];
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+$content = $page->getContent();
+$excerpt = $page->getExcerpt();
+$title = $page->getName();
+
+if ($metaKey = $page->getMetakey()):
+    $key = $metaKey;
+endif;
+
+if ($metaDesc = $page->getMetadesc()):
+    $desc = $metaDesc;
+endif;
+if ($locale != 'vi'):
+    $desc = $settings['general']['sitedesc' . $locale];
+    $_page = $this->Entity('getTranslateEntity', $page, $locale);
+    if ($_page):
+        $content = $_page->getContent();
+        $title = $_page->getName();
+        $excerpt = $_page->getExcerpt();
+        if ($metaKey = $_page->getMetakey()):
+            $key = $metaKey;
+        endif;
+        if ($metaDesc = $_page->getMetadesc()):
+            $desc = $metaDesc;
+        endif;
+    endif;
+endif;
+$showType = $page->getShowType();
+if ($showType == 1):
+    $content = $page->getShortcodeContent();
+endif;
+$shareimg = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $settings['media']['sharingsocialimage'];
+$pageImage = '';
+if ($image = $page->getImage()):
+    $pageImage = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $image;
+    $shareimg = $pageImage;
+endif;
+$this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
+$assetPath = $this->basePath('assets');
+$htmlPath = $this->basePath('html');
+echo '<div class="post-body">'.$this->Content()->do_shortcode($content).'</div>';
+if($csscustom = $page->getCsscustom()):
+    echo '<style>'.$csscustom.'</style>';
+endif;
+?> 

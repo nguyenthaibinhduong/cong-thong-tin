@@ -1,0 +1,52 @@
+<?php
+$currentRouter = $this->Utils()->getCurrentRouter();
+$allows = $this->User()->getRolesInlist($user, $currentRouter);
+$languages = [];
+//$_languages = $config['translator']['languages'];
+//if ($_languages):
+//    foreach ($config['translator']['languages'] as $k => $lang):
+//        $languages[$k] = $lang['title'];
+//    endforeach;
+//endif;
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <?php echo $this->partial('blocks/head-list', ['title' => $title, 'total' => $total, 'currentRouter' => $currentRouter, 'allows' => $allows]) ?>
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+                            <?php echo $this->partial('blocks/filter', ['currentQuery' => $currentQuery, 'allows' => $allows, 'currentRouter' => $currentRouter, 'limit' => $limit, 'ordering' => $ordering]) ?>
+
+                            <?php
+                            echo $this->partial('list-items', [
+                                'currentRouter' => $currentRouter,
+                                'page' => $page,
+                                'total' => $total,
+                                'limit' => $limit,
+                                'items' => $items,
+                                'fields' => [
+                                    'image' => ['title'=>$this->translate('Avatar'),'showtype'=>'image'],
+                                    'name' => $this->translate('Họ và tên'),
+                                    'position' => $this->translate('Chức vụ'),
+                                    
+                                    'ordering' => $this->translate('Thứ tự'),
+                                    'status' => ['title' => $this->translate('Status'), 'text' => [1 => '<i class="fa fa-check text-success"></i>', 0 => '<i class="fa fa-clock-o text-info"></i>']],
+                                ],
+                                'currentQuery' => $currentQuery,
+                                'rules' => [
+                                    'isAllowEdit' => $allows['edit'],
+                                    'isAllowEditOwn' => $allows['editown'],
+                                    'isAllowDelete' => $allows['delete']
+                                ]
+                            ])
+                            ?>
+                        </div>
+                    </div><!-- .card-inner-group -->
+                </div><!-- .card -->
+            </div><!-- .nk-block -->
+        </div>
+    </div>
+</form>
+

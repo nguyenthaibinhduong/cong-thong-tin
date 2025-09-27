@@ -1,0 +1,6 @@
+<div class="nk-tb-col tb-col-md">
+    <?php $isReply = ($item->getReply()->count()) ?>
+    <a class="btn text-center <?php echo ($isReply) ? 'btn-success' : 'btn-default' ?>" href="<?php echo $this->url('home/contact/view', ['id' => $item->getId()]) ?>" title="">
+        <?php echo ($isReply) ? '<i class="fa fa-check"></i>' : '<i class="fa fa-clock-o"></i>' ?>
+    </a>
+</div>

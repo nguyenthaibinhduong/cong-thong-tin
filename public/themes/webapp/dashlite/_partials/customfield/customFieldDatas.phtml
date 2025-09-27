@@ -1,0 +1,96 @@
+<?php
+$customFieldGroups = $this->Entity()->getCustomFieldGroups($item);
+$_customFieldPages = $this->Entity()->getCustomFieldPages($item);
+$customFieldPages =[];
+foreach ($_customFieldPages as $_customFieldPage):
+    if($_customFieldPage['parent']):
+        if(!isset($customFieldPages[$_customFieldPage['parent']])):
+            $customFieldPages[$_customFieldPage['parent']] = [
+                'counter'=>0,
+                'children'=>[]
+            ];
+        endif;
+        if(!isset($customFieldPages[$_customFieldPage['parent']]['children'][$_customFieldPage['customField']])):
+            $customFieldPages[$_customFieldPage['parent']]['counter']++;
+            $customFieldPages[$_customFieldPage['parent']]['children'][$_customFieldPage['customField']] = [];
+        endif;
+        
+        $customFieldPages[$_customFieldPage['parent']]['children'][$_customFieldPage['customField']][] = [
+            'type'=>$_customFieldPage['type'],
+            'value'=>$_customFieldPage['value'],
+            'isRoot'=>false
+        ];
+    else:
+        $customFieldPages[$_customFieldPage['customField']] = [
+            'type'=>$_customFieldPage['type'],
+            'value'=>$_customFieldPage['value'],
+            'isRoot'=>true
+        ];
+    endif;
+endforeach;
+if ($customFieldGroups):
+    ?>
+    <div class="col-12 my-2">
+        <?php
+        foreach ($customFieldGroups as $customFieldGroup):
+            $gid = $customFieldGroup->getId();
+            $customFieldDatas = $this->Entity()->getCustomFieldTreeData($customFieldGroup);
+            ?>
+            <div class="card">
+                <div class="card-header d-flex flex-row justify-content-between pb-2">
+                    <span><?php echo $customFieldGroup->getName() ?></span>
+                    <span>
+                        <button class="btn btn-primary btn-xs mr-2" type="button" data-toggle="collapse" data-target="#card-body-group-<?php echo $gid?>" aria-expanded="false"><i class="fa fa-angle-down mr-0"></i></button>
+                      
+                    </span>
+                </div>
+
+                <div class="card-body collapse show" id="card-body-group-<?php echo $gid?>">
+
+                    <?php
+                    if ($customFieldDatas):
+                        foreach ($customFieldDatas as $customFieldData):
+                            echo $this->partial('customfield/customField', ['customFieldData' => $customFieldData,'customFieldPages'=>$customFieldPages]);
+                        endforeach;
+                        ?>
+                    <?php endif ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+<?php endif
+?>
+
+<style>
+    .field-container ~ .field-container{
+        border-top:1px solid #eaeaea;
+        padding-top: 1rem;
+    }
+    .viewfile .thumbnail{
+        width:150px
+    }
+</style>
+<script>
+    function cloneSub(element) {
+        var $this = jQuery(element);
+        var $body = $this.parents('.card-repeater').find('> .card-body');
+       var height = $body.find('> .field-container:first-child').height()+50;
+        var $clone = $body.find('> .field-container:first-child').clone();
+        $clone.find('.thumbnail').remove();
+        if ($clone.find('[data-class]').length) {
+            $clone.find('[data-class]').each(function () {
+                var $moreClass = jQuery(this).data('class');
+                jQuery(this).addClass($moreClass);
+            });
+        }
+
+        $clone.find('input,textarea,select').each(function () {
+            jQuery(this).val('');
+            jQuery(this).attr('name', jQuery(this).data('name'));
+            jQuery(this).attr('required', jQuery(this).data('required') == '1' ? 'true' : 'false');
+        });
+        $body.append($clone);
+        $body.find('.selectpicker').selectpicker('refresh');
+        jQuery('body,html').animate({scrollTop: $body.offset().top + $body.height() - height }, 1000);
+    }
+</script>

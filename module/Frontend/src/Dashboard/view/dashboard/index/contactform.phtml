@@ -1,0 +1,13 @@
+<div style="padding:0 15px">
+<?php
+$action = $this->url('home/contactform');
+$attribute = array(
+    'action' => $action,
+    'class' => 'form-validation',
+    'autocomplete' => 'off'
+);
+$form->setAttributes($attribute);
+$form->prepare();
+echo $this->partial('form', ['form' => $form, 'config' => $settings, 'currentRouter' => 'home/contact', 'currentQuery' => [], 'item' => null]);
+?>
+</div>

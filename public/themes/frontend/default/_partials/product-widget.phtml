@@ -1,0 +1,39 @@
+<?php
+$paymentsWidget = $this->Entity()->getWidgetByType( 1);
+if ($position == 'right' && $paymentsWidget) :
+?>
+    <div class="product-widget">
+        <div class="card">
+            <div class="card-header"><?php echo $paymentsWidget->getName() ?></div>
+            <div class="card-body"><?php echo $paymentsWidget->getContent() ?></div>
+        </div>
+    </div>
+    <?php
+endif;
+$widgets = $product->getWidgets();
+if ($widgets && $widgets->count()) :
+
+    foreach ($widgets as $_widget) :
+        if ($_widget->getPosition() == $position) :
+            $widget = $_widget->getWidget();
+            if ($position === "under_product_info") :
+    ?>
+
+                <?php echo $widget->getContent() ?>
+
+
+            <?php else : ?>
+                <div class="product-widget">
+                    <div class="card">
+                        <div class="card-header"><?php echo $widget->getName() ?></div>
+                        <div class="card-body"><?php echo $widget->getContent() ?></div>
+                    </div>
+
+                </div>
+            <?php endif; ?>
+
+    <?php
+        endif;
+    endforeach;
+    ?>
+<?php endif; ?>

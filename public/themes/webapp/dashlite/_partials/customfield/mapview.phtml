@@ -1,0 +1,79 @@
+<?php if ($item): ?>
+    <script
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBNXkL27sWW1DunN_mOLDq0VNr7VjlOsw4&callback=initMap&libraries=&v=weekly"
+        defer
+    ></script>
+
+    <?php
+    $latin = $item->getLatClockIn();
+    $lngin = $item->getLngClockIn();
+
+    $latout = $item->getLatClockOut();
+    $lngout = $item->getLngClockOut();
+    if (($latin && $lngin) || ($latout && $lngout)):
+        ?>
+        <div class="col-xs-12 <?php echo $class ?>" >
+
+            <div class="row">
+                <div id="map" style="height:300px;width: 100%"></div>
+            </div>
+            <?php if ($desc): ?>
+                <div class="text-muted"><?php echo $desc ?></div>
+            <?php endif ?>
+        </div>
+        <script>
+
+            var map;
+
+            function initMap() {
+        <?php if ($latin && $lngin): ?>
+                    var mapOptions = {
+                        zoom: 16,
+                        center: {lat: <?php echo $latin ?>, lng: <?php echo $lngin ?>}
+                    };
+        <?php else: ?>
+                    var mapOptions = {
+                        zoom: 16,
+                        center: {lat: <?php echo $latout ?>, lng: <?php echo $lngout ?>}
+                    };
+        <?php endif ?>
+                map = new google.maps.Map(document.getElementById("map"), mapOptions);
+        <?php if ($latin && $lngin): ?>
+                    var markerin = new google.maps.Marker({
+                        position: {lat: <?php echo $latin ?>, lng:<?php echo $lngin ?>},
+                        map: map
+                    });
+                    // You can use a LatLng literal in place of a google.maps.LatLng object when
+                    // creating the Marker object. Once the Marker object is instantiated, its
+                    // position will be available as a google.maps.LatLng object. In this case,
+                    // we retrieve the marker's position using the
+                    // google.maps.LatLng.getPosition() method.
+                    const infowindow = new google.maps.InfoWindow({
+                        content: "<p>Vị trí báo vào ca:" + markerin.getPosition() + "</p>"
+                    });
+                    google.maps.event.addListener(markerin, "click", () => {
+                        infowindow.open(map, markerin);
+                    });
+        <?php endif ?>
+        <?php if ($latout && $lngout): ?>
+                    var markerout = new google.maps.Marker({
+                        position: {lat: <?php echo $latout ?>, lng:<?php echo $lngout ?>},
+                        map: map
+                    });
+                    // You can use a LatLng literal in place of a google.maps.LatLng object when
+                    // creating the Marker object. Once the Marker object is instantiated, its
+                    // position will be available as a google.maps.LatLng object. In this case,
+                    // we retrieve the marker's position using the
+                    // google.maps.LatLng.getPosition() method.
+                    const infowindow = new google.maps.InfoWindow({
+                        content: "<p>Vị trí báo ra ca:" + markerout.getPosition() + "</p>"
+                    });
+                    google.maps.event.addListener(markerout, "click", () => {
+                        infowindow.open(map, markerout);
+                    });
+        <?php endif ?>
+            }
+        </script>
+    <?php endif; ?>
+    <?php
+ endif;

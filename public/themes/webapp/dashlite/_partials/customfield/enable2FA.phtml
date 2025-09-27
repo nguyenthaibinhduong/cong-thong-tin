@@ -1,0 +1,46 @@
+<?php if ($item): ?>
+    <div class="col-xs-12 <?php echo $class ?>" > 
+        <?php
+        $g = new \Sonata\GoogleAuthenticator\GoogleAuthenticator();
+        $secret = ($item && $item->getCode()) ? $item->getCode() : $g->generateSecret();
+        ?>
+        <div class="row">
+            <div class="form-group orderdetailcontainer col-xs-12 col-sm-12">
+                <?php echo $this->formLabel($element); ?>
+                <?php echo $this->formElement($element); ?>
+                <?php echo $this->formElementErrors($element);
+                 ?>
+                <div class="google_auth_container hidden">
+                    <input type="hidden" name="code" value="<?php echo $secret ?>" />
+                    <img src="<?php 
+                    $name = $item->getUsername();
+                    $issued =( $item->getEmail())?:$name;
+                    echo \Sonata\GoogleAuthenticator\GoogleQrUrl::generate($name, $secret, $issued); ?>" />
+                    <br/>
+                    <?php // echo ($secret) ?>
+                    <?php // echo $g->getCode($secret) ?>
+                    <?php if (!$item->getEnable2fa()): ?>
+                    <label><?php echo $this->translate('Enter the code in Google Authenticator') ?></label>
+                    
+                        <input type="text" class="form-control" name="testcode" value="" />
+                    <?php endif ?>
+                </div>
+            </div>
+        </div>
+        <?php if ($desc): ?>
+            <div class="text-muted"><?php echo $desc ?></div>
+        <?php endif ?>
+    </div>
+    <script type="text/javascript">
+        function changeenable2fa($val) {
+            if ($val == 1) {
+                jQuery('.google_auth_container').removeClass('hidden');
+
+            } else {
+                jQuery('.google_auth_container').addClass('hidden');
+            }
+        }
+    </script>
+    <style type="text/css">
+    </style>
+<?php endif; ?>

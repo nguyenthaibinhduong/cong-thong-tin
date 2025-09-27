@@ -1,0 +1,11 @@
+
+<div class="nk-tb-col <?php echo $className?>">
+    <?php
+    foreach ($values as $key => $value):
+//        echo (isset($value['title'])) ? $value['title'] . ':' : '';
+        echo $this->partial('customfield/field', ['item' => $item,'inline'=>true, 'valueText' => $value, 'key' => $key, 'className' => $className, 'settings' => $settings]);
+//        echo '<br/>';
+        
+    endforeach;
+    ?>
+</div>

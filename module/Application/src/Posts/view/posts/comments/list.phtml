@@ -1,0 +1,48 @@
+<?php
+$currentRouter = $this->Utils()->getCurrentRouter();
+$allows = $this->User()->getRolesInlist($user,$currentRouter);
+$_languages = [];
+//foreach ($languages as $key => $language):
+//    $_languages[$key] = '<img src="' . $language['flag'] . '" width="20" />';
+//endforeach;
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <?php echo $this->partial('blocks/head-list', ['title' => $title, 'total' => $total, 'currentRouter' => $currentRouter, 'allows' => $allows]) ?>
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+                            <?php echo $this->partial('blocks/filter', ['currentQuery' => $currentQuery, 'allows' => $allows,'currentRouter' => $currentRouter,'limit'=>$limit,'ordering'=>$ordering]) ?>
+
+
+                            <?php
+                            echo $this->partial('list-items', [
+                                'currentRouter' => $currentRouter,
+                                'page' => $page,
+                                'total' => $total,
+                                'limit' => $limit,
+                                'status' => $status,
+                                'items' => $items,
+                                'fields' => [
+                                    'type' =>['title'=> $this->translate('Type'),'text'=>['product'=>'<span class="badge badge-success">Sản phẩm</span>','post'=>'<span class="badge badge-primary">Bài viết</span>','reply'=>'<span class="badge badge-secondary">Trả lời</span>']],
+                                    'created' => $this->translate('Time'),
+                                    'info' => ['title' => $this->translate('Info'), 'partial' => 'customcolumn/info'],
+                                    'status' => ['title' => $this->translate('Status'), 'text' => [-1 => '<i class="fa text-danger fa-times"></i>',0 => '<i class="fa fa-hourglass-half text-info"></i>', 1 => '<i class="fa fa-check text-success"></i>']],
+                                    'content' => ['title' => $this->translate('Content')],
+                                ],
+                                'currentQuery' => $currentQuery,
+                                'rules' => [
+                                    'isAllowEdit' => $allows['edit'],
+                                    'isAllowDelete' => $allows['delete']
+                                ]
+                            ])
+                            ?>
+                        </div>
+                    </div><!-- .card-inner-group -->
+                </div><!-- .card -->
+            </div><!-- .nk-block -->
+        </div>
+    </div>
+</form>

@@ -1,0 +1,193 @@
+<?php
+$showDatas = $blockconfig['show-datas'] ?? [];
+$htmlPath = $this->basePath('html');
+$blocktitle = ($block ?? null) ? $block?->name : $this->translate('Thiện nguyện');
+$blocksubtitle = ($block ?? null) ? $block?->subname : 'Chung tay lan tỏa yêu thương đến cộng đồng';
+$blockContent = ($block ?? null) ? $block?->content : '';
+if (in_array('list', $showDatas) && $items):
+    ?>
+    <section class="pb-20 bg-[#F7F6F1] relative z-10 md:pb-12 pt-28 md:pt-24 sm:pt-20 overflow-hidden">
+        <div class="wraper tab-wrapper">
+
+            <div>
+                <h4 class="text-4xl font-normal text-center font-heading-font mb-5 lg:text-2xl sm:text-3xl">Danh sách các nhà hảo tâm đồng hành cùng chương trình thiện nguyện</h4>
+                <div class="mb-5 max-w-2xl text-center sm:max-w-full mx-auto">Chúng tôi trân trọng gửi lời cảm ơn sâu sắc đến những tấm lòng vàng đã đồng hành, đóng góp và lan tỏa yêu thương trong hành trình thiện nguyện vừa qua. Mỗi sự hỗ trợ đều là nguồn động lực quý báu giúp chương trình thành công tốt đẹp.</div>
+                <div class="text-center overflow-x-auto overflow-y-hidden pb-4">
+
+                    <table class="w-full text-sm text-left rtl:text-right text-gray-500 dark:text-gray-400 border">
+                        <thead class="text-xs text-gray-700 uppercase bg-gray-50 dark:bg-gray-700 dark:text-gray-400">
+                            <tr>
+                                <th class="order-id px-6 py-3" scope="col" ><?php echo $this->translate('No.'); ?></th>
+                                <th class="order-date px-6 py-3" scope="col" ><?php echo $this->translate('Name'); ?></th>
+                                <th class="order-date px-6 py-3" scope="col" ><?php echo $this->translate('Phone'); ?></th>
+                                <th class="order-status px-6 py-3" scope="col" ><?php echo $this->translate('Created'); ?></th>
+                                <th class="order-price px-6 py-3" scope="col" ><?php echo $this->translate('Amount'); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+
+                            <?php
+                            foreach ($items as $k => $item):
+//                                $code = $member->getCode();
+//                                $link = '#'; //$this->url('home/review-order', ['id' => $code]);
+                                ?>
+                                <tr class="odd:bg-white odd:dark:bg-gray-900 even:bg-gray-50 even:dark:bg-gray-800 border-b dark:border-gray-700 border-gray-200">
+                                    <td class="px-6 py-4">
+                                        <?php echo ($page - 1) * $limit + $k + 1 ?>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <?php echo $this->Utils()->maskString($item->name, 2); ?>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        <?php echo $this->Utils()->maskString($item->phone, 2, 3); ?>
+                                    </td>
+                                    <td class="px-6 py-4"><?php echo ($created = $item->getCreated()) ? $created->format('d-m-Y H:i') : '-' ?></td>
+
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <?php
+                                        $point = (float) $item->point;
+                                        $status = (int) $item->status;
+                                        $amount = (float) $item->amount;
+                                        $_total = $point;
+                                        if ((!$point && $status >= 1) || ($point && $status >= 2)):
+                                            $_total += $amount;
+                                        endif;
+                                        echo $this->Utils()->numberFormat($_total);
+                                        ?>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+
+                        </tbody>
+                    </table>
+
+                </div>
+
+                <?php if ($total > $limit) :
+                    ?>
+                    <?php echo $pagination = $this->partial('blocks/pagination', array('route' => $currentRoute, 'routeParams' => $currentRouteParams, 'page' => $page, 'total' => $total, 'totalPage' => ceil($total / $limit), 'limit' => $limit, 'query' => [])); ?>
+
+                <?php endif ?>
+            </div>
+        </div>
+        <div class="absolute left-0 bottom-0 -z-10">
+            <img src="<?php echo $htmlPath ?>/assets/images/product/shape-1.png" alt="">
+        </div>
+        <div class="absolute right-0 top-0 -z-10">
+            <img src="<?php echo $htmlPath ?>/assets/images/product/shape-2.png" alt="">
+        </div>
+    </section>
+    <?php
+endif;
+if (in_array('form', $showDatas)):
+    $user = $this->identity();
+    ?>
+    <section class="relative pt-[120px] pb-0 sm:pt-20  z-1">
+        <div class="wraper">
+            <div class="grid grid-cols-12">
+                <div class="col-span-1"></div>
+                <div class="col-span-10 md:col-span-12">
+                    <div class="mx-auto text-center">
+                        <?php if ($blocksubtitle): ?>
+                            <span class="text-xl font-heading-font inline-block mb-1 font-normal underline text-[#F78914]">“<?php echo $blocksubtitle ?>”</span>
+                        <?php endif ?>
+                        <?php if ($blocktitle): ?>
+                            <h2 class="text-6xl font-normal font-heading-font mb-5 lg:text-4xl sm:text-3xl"><?php echo $blocktitle ?></h2>
+                        <?php endif; ?>
+                    </div>
+                    <?php if ($blockContent): ?>
+                        <div class="mb-5 max-w-2xl text-center sm:max-w-full mx-auto"><?php echo $blockContent ?></div>
+                    <?php endif; ?>
+                        <?php if(!$user):?>
+                    <div id="accordionPhilanthropize">
+                        <div class="mb-[30px] shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] ">
+                            <h2 class="mb-0" id="headingTwo">
+                                <button class="group relative flex w-full items-center rounded-none border-t-transparent border-t-[4px]  px-5 py-4 text-left text-[18px]
+                                        text-[rgb(15,15,15)] font-base-font font-medium transition [overflow-anchor:none] hover:z-[2] focus:z-[3] focus:outline-none 
+                                        dark:text-[#0F0F0F]  bg-[#fff0eb]
+                                        dark:[&:not([data-te-collapse-collapsed])]:border-t-transparent
+                                        [&:not([data-te-collapse-collapsed])]:border-t-[#F78914]
+                                        [&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                        dark:[&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                        dark:[&:not([data-te-collapse-collapsed])]:text-[#0F0F0F] sm:text-base" type="button" data-te-collapse-init
+                                        data-te-target="#collapseTwo"
+                                        aria-expanded="true" aria-controls="collapseTwo">
+                                            <?php echo $this->translate('You have an account?'); ?> <?php echo $this->translate('Login here'); ?>
+                                    <span
+                                        class="-mr-1 ml-auto h-5 w-5 shrink-0 rotate-[-180deg] fill-[#336dec] transition-transform duration-200 ease-in-out group-[[data-te-collapse-collapsed]]:mr-0 group-[[data-te-collapse-collapsed]]:rotate-0 group-[[data-te-collapse-collapsed]]:fill-[#212529] motion-reduce:transition-none dark:fill-blue-300 dark:group-[[data-te-collapse-collapsed]]:fill-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                             class="h-6 w-6">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                              d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                        </svg>
+                                    </span>
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="!visible" data-te-collapse-item
+                                 aria-labelledby="headingTwo" data-te-parent="#accordionPhilanthropize">
+                                <div class="p-5">
+                                    <form action="<?php echo $this->url('home/login'); ?>" method="post" id="login-form">
+                                        <div class='w-1/2 sm:w-full mx-auto'>
+                                            <div class="w-full">
+                                                <label for="username" class="text-[#687693] inline-block font-base-font text-[15px]"><?php echo $this->translate('Phone or email'); ?></label>
+                                                <input type="text" id="username" name="username" class="w-full mt-[5px]
+                                                       mb-[15px] pl-[10px]
+                                                       h-[40px] bg-white rounded-[40px] border-[1px]
+                                                       border-[ebebeb] outline-none"
+                                                       placeholder="<?php echo $this->translate('Please enter your phone number or email') ?>"
+                                                       required
+                                                       >
+                                            </div>
+                                            <div class="w-full">
+                                                <label for="password" class="text-[#687693] inline-block font-base-font text-[15px]"><?php echo $this->translate('Password'); ?></label>
+                                                <input type="password" id="password" name="password" class="w-full mt-[5px]
+                                                       mb-[15px] pl-[10px]
+                                                       h-[40px] bg-white rounded-[40px] border-[1px]
+                                                       border-[ebebeb] outline-none"
+                                                       placeholder="••••••••"
+                                                       required
+                                                       >
+                                            </div>
+                                            <div class="w-full flex justify-between items-center">
+                                                <div class="d-flex flex-row w-100 align-items-center">
+                                                    <span><?php echo $this->translate('Do not have an account?'); ?></span>
+                                                    <a href="<?php echo $this->url('home/register') ?>" class="forget-password text-blue-700 ml-2"><?php echo $this->translate('Register now') ?></a>
+                                                </div>
+                                                <div class="forget-btn">
+                                                    <a href="<?php echo $this->url('home/forgot-password') ?>" class="font-base-font text-[16px] text-blue-700"><?php echo $this->translate('Forgot password'); ?>?</a>
+                                                </div>
+                                            </div>
+
+                                            <div class="text-center my-5"><button type="submit" class="theme-btn"><?php echo $this->translate('Login'); ?></button></div>
+                                        </div>
+
+
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php endif;?>
+                    <div class="p-[50px] bg-white mb-[-125px] relative z-10
+                         shadow-[0px_1px_15px_0px_rgba(62,65,159,0.1)] sm:p-7 sm:pt-[50px]">
+                             <?php
+                             $action = $this->url('home/philanthropize');
+                             $attribute = array(
+                                 'action' => $action,
+                                 'class' => 'contact-validation-active overflow-hidden contact-form',
+                                 'autocomplete' => 'off'
+                             );
+                             $form->setAttributes($attribute);
+                             $form->prepare();
+                             echo $this->partial('form', ['form' => $form, 'config' => $settings, 'currentRouter' => $currentRoute, 'currentQuery' => [], 'item' => null]);
+                             ?>
+                    </div>
+                </div>
+                <div class="col-span-1"></div>
+            </div>
+        </div>
+    </section>
+    <?php
+endif;
+?>

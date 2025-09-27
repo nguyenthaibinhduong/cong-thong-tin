@@ -1,0 +1,476 @@
+<?php
+$link = $this->url(null, [], ['force_canonical' => true]);
+$this->partial('blocks/seo', ['title' => $title, 'desc' => '', 'ogurl' => $link, 'keywords' => '', 'img' => '']);
+$session = new Laminas\Session\Container('cart');
+$cart = (array) $session->offsetGet('cart', []);
+$assetsPath = $this->basePath('assets');
+$sessionCustomer = new \Laminas\Session\Container('customer');
+$customer = (array) $sessionCustomer->offsetGet('customer', []);
+$discountAmount = ($cart['discountInfo']['discount'] ?? false) ? (float) $cart['discountInfo']['discount'] : null;
+$cities = $this->Entity()->getCitiesOptions();
+?>
+<section
+    class="relative bg-[url(../images/page-title.jpg)] bg-no-repeat bg-center bg-cover min-h-[450px] flex justify-center flex-col z-10
+    sm:min-h-[250px]  before:absolute before:left-0 before:top-0 before:w-full before:h-full before:bg-[#040128] before:-z-10 before:opacity-[0.65]">
+    <div class="wraper">
+        <div class="grid grid-cols-12">
+            <div class="col-span-12">
+                <div class="text-center">
+                    <h2
+                        class="text-[60px] text-white leading-[60px]m mt-[-10px] mb-5 font-heading-font font-medium sm:text-[30px] sm:leading-[35px] sm:mb-[10px]">
+                            <?php echo $title ?>
+                    </h2>
+                    <ol class="wpo-breadcumb-wrap">
+                        <li
+                            class="inline-block px-1 pr-[15px] text-white relative text-xl sm:text-lg 
+                            after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-[8px] after:h-[8px] after:bg-white after:rounded-[50%]">
+                            <a href="/"
+                               class="text-white text-lg transition-all hover:text-[#F78914]"><?php echo $this->translate('Home'); ?></a>
+                        </li>
+                        <li class="inline-block px-1 pr-[15px] text-white relative text-xl sm:text-lg"><?php echo $title ?></li>
+                    </ol>
+                </div>
+            </div>
+        </div> <!-- end row -->
+    </div> <!-- end container -->
+</section>
+<?php if ($buyer): ?>
+    <div class="section-wrap">
+        <div class="wraper">
+            <form action="<?php echo $this->url('home/checkout') ?>" method="post" id="checkout-form" method="post">
+                <div class="bg-white">
+                    <div class="grid grid-cols-12 gap-4">
+                        <div class="col-span-8 md:col-span-12">
+                            <div id="accordionCheckout">
+                                <div class="mb-[30px] shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] ">
+                                    <h2 class="mb-0" id="headingTwo">
+                                        <button class="group relative flex w-full items-center rounded-none border-t-transparent border-t-[4px]  px-5 py-4 text-left text-[18px]
+                                                text-[rgb(15,15,15)] font-base-font font-medium transition [overflow-anchor:none] hover:z-[2] focus:z-[3] focus:outline-none 
+                                                dark:text-[#0F0F0F]  bg-[#fff0eb]
+                                                dark:[&:not([data-te-collapse-collapsed])]:border-t-transparent
+                                                [&:not([data-te-collapse-collapsed])]:border-t-[#F78914]
+                                                [&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                                dark:[&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                                dark:[&:not([data-te-collapse-collapsed])]:text-[#0F0F0F] sm:text-base" type="button" data-te-collapse-init
+                                                <?php echo ($discountAmount === null) ? 'data-te-collapse-collapsed' : '' ?> data-te-target="#collapseTwo"
+                                                aria-expanded="<?php echo ($discountAmount === null) ? 'false' : 'true' ?>" aria-controls="collapseTwo">
+                                                    <?php echo $this->translate('Have a coupon? Click here to enter your code.'); ?>
+                                            <span
+                                                class="-mr-1 ml-auto h-5 w-5 shrink-0 rotate-[-180deg] fill-[#336dec] transition-transform duration-200 ease-in-out group-[[data-te-collapse-collapsed]]:mr-0 group-[[data-te-collapse-collapsed]]:rotate-0 group-[[data-te-collapse-collapsed]]:fill-[#212529] motion-reduce:transition-none dark:fill-blue-300 dark:group-[[data-te-collapse-collapsed]]:fill-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                     class="h-6 w-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                          d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseTwo" class="!visible <?php echo ($discountAmount === null) ? 'hidden' : '' ?>" data-te-collapse-item
+                                         aria-labelledby="headingTwo" data-te-parent="#accordionCheckout">
+                                        <div class="p-5">
+                                            <div class="voucher-info block">
+                                                <?php if ($discountAmount === null): ?>
+                                                    <span class="mb-[20px] text-[#687693] font-base-font"><?php echo $this->translate('Enter the code here and press apply'); ?></span>
+                                                    <div class="relative pt-5">
+                                                        <input type="text"  class="w-full h-[50px] border-[1px] border-[#ebebeb] mb-[25px] pl-[20px] rounded-[40px] outline-none" placeholder="<?php echo $this->translate('Enter the code here and press apply'); ?>" id="coupon">
+                                                            <button type="button" onclick="App.applyVoucher(this)" class="absolute right-0 top-[45px] -translate-y-1/2 h-[50px] bg-[#333] text-white
+                                                                    w-[108px] border-none outline-none rounded-tr-[40px]
+                                                                    rounded-br-[40px] cursor-pointer transition-all duration-300
+                                                                    hover:bg-[#F78914]"
+                                                                    formaction='<?php echo $this->url('home/cart/check-and-apply-voucher') ?>'
+                                                                    ><?php echo $this->translate('Apply'); ?>
+
+                                                            </button>
+                                                    </div>
+                                                <?php else: ?>
+                                                    <div class="relative pt-5">
+                                                        <?php echo $this->translate('Coupon Code'); ?>: <?php echo $cart['discountInfo']['voucherCode'] ?? '' ?> <b class="text-red-500"> <span class='discount-amount'><?php echo $this->Utils()->numberFormat(-$discountAmount) ?></span><sup>đ</sup></b>
+                                                        <a href='<?php echo $this->url('home/cart/check-and-apply-voucher') ?>' title='<?php echo $this->translate('Delete'); ?>'><i class='fi ti-trash'></i></a>
+                                                    </div>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-[30px] shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] ">
+                                    <h2 class="mb-0" id="headingOne">
+                                        <button class="group relative flex w-full items-center rounded-none
+                                                border-t-transparent border-t-[4px] px-5 py-4 text-left text-[18px]
+                                                text-[rgb(15,15,15)] font-base-font font-medium transition
+                                                [overflow-anchor:none] hover:z-[2] focus:z-[3] focus:outline-none
+                                                dark:text-[#0F0F0F] bg-[#fff0eb]
+                                                dark:[&:not([data-te-collapse-collapsed])]:border-t-transparent
+                                                [&:not([data-te-collapse-collapsed])]:border-t-[#F78914]
+                                                [&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                                dark:[&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                                dark:[&:not([data-te-collapse-collapsed])]:text-[#0F0F0F] sm:text-base"
+                                                type="button" data-te-collapse-init data-te-target="#collapseOne"
+                                                aria-expanded="true" aria-controls="collapseOne">
+                                                    <?php echo $this->translate('Billing details'); ?>
+                                            <span
+                                                class="ml-auto h-5 w-5 shrink-0 rotate-[-180deg] fill-[#336dec] transition-transform duration-200 ease-in-out group-[[data-te-collapse-collapsed]]:rotate-0 group-[[data-te-collapse-collapsed]]:fill-[#212529] motion-reduce:transition-none dark:fill-blue-300 dark:group-[[data-te-collapse-collapsed]]:fill-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                     class="h-6 w-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                          d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseOne" class="!visible" data-te-collapse-item
+                                         data-te-collapse-show aria-labelledby="headingOne"
+                                         data-te-parent="#accordionCheckout">
+                                        <div class="p-7 sm:p-2">
+                                            <div class="biling-item">
+                                                <div id="open2">
+                                                    <div class="contact-form form-style">
+                                                        <div class="grid grid-cols-12 gap-x-4">
+                                                            <div
+                                                                class="col-span-6 lg:col-span-6 md:col-span-12  col:col-span-12">
+                                                                <label for="shippingName" class="<?php echo $labelClass = 'text-[#687693] inline-block font-base-font text-[15px]' ?>"><?php echo $this->translate('Fullname'); ?></label>
+                                                                <input type="text" id="shippingName"
+                                                                       name="shippingName" class="<?php echo $inputClass = 'w-full mt-[5px] mb-[15px] pl-[10px] h-[40px] bg-white rounded-[40px] border-[1px] border-[ebebeb] outline-none' ?>"
+                                                                       placeholder='<?php echo $this->translate('Fullname'); ?>'
+                                                                       required
+                                                                       value='<?php echo $buyer->name ?>'
+                                                                       />
+                                                            </div>
+                                                            <div
+                                                                class="col-span-6 lg:col-span-6 md:col-span-12  col:col-span-12">
+                                                                <label for="shippingPhone" class="<?php echo $labelClass ?>"><?php echo $this->translate('Phone'); ?></label>
+                                                                <input type="text" id="shippingPhone" required
+                                                                       name="shippingPhone" class="<?php echo $inputClass ?>"
+                                                                       placeholder='<?php echo $this->translate('Please enter the your phone number'); ?>'
+                                                                       value='<?php echo $buyer->phone ?>'
+                                                                       />
+                                                            </div>
+                                                            <div class="col-span-6 lg:col-span-6 md:col-span-12  col:col-span-12">
+                                                                <label for="shippingCity" class="<?php echo $labelClass ?>"><?php echo $this->translate('City'); ?></label>
+                                                                <select name="shippingCity" id="shippingCity" required class="<?php echo $inputClass ?>">
+                                                                    <?php foreach ($cities as $city): ?>
+                                                                        <option value='<?php echo $city['value'] ?>'><?php echo $city['label'] ?></option>
+                                                                    <?php endforeach; ?>
+                                                                </select>
+                                                            </div>
+                                                            <div
+                                                                class="col-span-6 lg:col-span-6 md:col-span-12  col:col-span-12">
+                                                                <label for="shippingEmail" class="<?php echo $labelClass ?>"><?php echo $this->translate('Email'); ?></label>
+                                                                <input type="text" class='<?php echo $inputClass ?>' placeholder="<?php echo $this->translate('Please enter the your email'); ?>" required id="shippingEmail" name="shippingEmail" value="<?php echo $buyer->email; ?>" />
+                                                            </div>
+                                                            <div
+                                                                class="col-span-12 lg:col-span-12 md:col-span-12  col:col-span-12">
+                                                                <label for="shippingAddress" class="<?php echo $labelClass ?>"><?php echo $this->translate('Address'); ?></label>
+                                                                <input type="text" placeholder="<?php echo $this->translate('Address'); ?>" value='<?php echo $buyer->address ?>' required id="shippingAddress" name="shippingAddress" class="<?php echo $inputClass ?>">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="biling-item-2 mt-[10px] px-3">
+                                                        <input id="toggle3" type="checkbox" name='billingInfo[isDiff]' value="1" class="<?php echo $labelClass ?>">
+                                                            <label class="fontsize mb-[20px] <?php echo $labelClass ?>"  for="toggle3"><?php echo $this->translate('Ship to a different address'); ?>?</label>
+                                                            <div class="billing-adress hidden" id="open3">
+                                                                <div class="contact-form form-style">
+                                                                    <div class="grid grid-cols-12 gap-x-4">
+                                                                        <div
+                                                                            class="col-span-6 lg:col-span-6 md:col-span-12  col:col-span-12">
+                                                                            <label for="billingInfo_shippingName" class="<?php echo $labelClass ?>"><?php echo $this->translate('Fullname'); ?></label>
+                                                                            <input type="text" id="billingInfo_shippingName"
+                                                                                   name="billingInfo[shippingName]" class="<?php echo $inputClass ?>"
+                                                                                   placeholder='<?php echo $this->translate('Fullname'); ?>'
+                                                                                   value='<?php echo $buyer->name ?>'
+
+                                                                                   />
+                                                                        </div>
+                                                                        <div
+                                                                            class="col-span-6 lg:col-span-6 md:col-span-12  col:col-span-12">
+                                                                            <label for="billingInfo_shippingPhone" class="<?php echo $labelClass ?>"><?php echo $this->translate('Phone'); ?></label>
+                                                                            <input type="text" id="billingInfo_shippingPhone"
+                                                                                   name="billingInfo[shippingPhone]" class="<?php echo $inputClass ?>"
+                                                                                   placeholder='<?php echo $this->translate('Please enter the your phone number'); ?>'
+                                                                                   value='<?php echo $buyer->phone ?>'
+
+                                                                                   />
+                                                                        </div>
+                                                                        <div class="col-span-6 lg:col-span-6 md:col-span-12  col:col-span-12">
+                                                                            <label for="billingInfo_shippingCity" class="<?php echo $labelClass ?>"><?php echo $this->translate('City'); ?></label>
+                                                                            <select name="billingInfo[shippingCity]" id="billingInfo_shippingCity" class="<?php echo $inputClass ?>" >
+                                                                                <?php foreach ($cities as $city): ?>
+                                                                                    <option value='<?php echo $city['value'] ?>'><?php echo $city['label'] ?></option>
+                                                                                <?php endforeach; ?>
+                                                                            </select>
+                                                                        </div>
+                                                                        <div
+                                                                            class="col-span-6 lg:col-span-6 md:col-span-12  col:col-span-12">
+                                                                            <label for="billingInfo_shippingEmail" class="<?php echo $labelClass ?>"><?php echo $this->translate('Email'); ?></label>
+                                                                            <input type="text" class='<?php echo $inputClass ?>' placeholder="<?php echo $this->translate('Please enter the your email'); ?>" id="billingInfo_shippingEmail" name="billingInfo[shippingEmail]" value="<?php echo $buyer->email; ?>"  />
+                                                                        </div>
+                                                                        <div
+                                                                            class="col-span-12 lg:col-span-12 md:col-span-12  col:col-span-12">
+                                                                            <label for="billingInfo_shippingAddress" class="<?php echo $labelClass ?>"><?php echo $this->translate('Address'); ?></label>
+                                                                            <input type="text" placeholder="<?php echo $this->translate('Address'); ?>" value='<?php echo $buyer->address ?>' id="billingInfo_shippingAddress" name="billingInfo[shippingAddress]" class="<?php echo $inputClass ?>" />
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="note-area">
+                                                                <p><?php echo $this->translate('Add Comments About Your Order'); ?></p>
+                                                                <textarea name="note" placeholder="<?php echo $this->translate('Add Comments About Your Order'); ?>" class="w-full
+                                                                          mt-[5px] mb-[15px] pl-[10px]
+                                                                          h-[150px] bg-white rounded-[20px] border-[1px]
+                                                                          border-[ebebeb] outline-none"></textarea>
+                                                            </div>
+                                                            <!--                                                            <div class="submit-btn-area">
+                                                                                                                            <ul>
+                                                                                                                                <li><button class="theme-btn bg-[#F78914]"
+                                                                                                                                            type="submit">Save &
+                                                                                                                                        continue</button></li>
+                                                                                                                            </ul>
+                                                                                                                        </div>-->
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mb-[30px] shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] ">
+                                    <h2 class="" id="headingThree">
+                                        <button class="group relative flex w-full items-center rounded-none
+                                                border-t-transparent border-t-[4px] px-5 py-4 text-left text-[18px]
+                                                text-[rgb(15,15,15)] font-base-font font-medium transition
+                                                [overflow-anchor:none] hover:z-[2] focus:z-[3] focus:outline-none
+                                                dark:text-[#0F0F0F] bg-[#fff0eb]
+                                                dark:[&:not([data-te-collapse-collapsed])]:border-t-transparent
+                                                [&:not([data-te-collapse-collapsed])]:border-t-[#F78914]
+                                                [&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                                dark:[&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                                dark:[&:not([data-te-collapse-collapsed])]:text-[#0F0F0F] sm:text-base"
+                                                type="button" data-te-collapse-init 
+                                                data-te-target="#collapseThree" aria-expanded="true"
+                                                aria-controls="collapseThree">
+                                                    <?php echo $this->translate('Payment Method'); ?>
+                                            <span
+                                                class="-mr-1 ml-auto h-5 w-5 shrink-0 rotate-[-180deg] fill-[#336dec] transition-transform duration-200 ease-in-out group-[[data-te-collapse-collapsed]]:mr-0 group-[[data-te-collapse-collapsed]]:rotate-0 group-[[data-te-collapse-collapsed]]:fill-[#212529] motion-reduce:transition-none dark:fill-blue-300 dark:group-[[data-te-collapse-collapsed]]:fill-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                     class="h-6 w-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                          d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </h2>
+                                    <?php if ($paymentMethods ?? false): ?>
+                                        <div id="collapseThree" class="!visible" data-te-collapse-item
+                                             aria-labelledby="headingThree" data-te-parent="#accordionCheckout">
+                                            <div>
+                                                <div class="caupon-wrap s3">
+                                                    <div class="payment-area p-7 sm:p-2">
+                                                        <div class="grid grid-cols-12 gap-x-4">
+                                                            <div class="col-span-12">
+                                                                <div class="payment-option" id="open4">
+                                                                    <div class="payment-select py-10">
+                                                                        <ul class="block">
+                                                                            <?php
+                                                                            $chooseMethod = false;
+                                                                            foreach ($paymentMethods as $paymentMethod):
+                                                                                ?>
+                                                                                <li  class="mb-4 text-[15px] font-medium text-[#5B5B5B]">
+                                                                                    <input id="cod_method_<?php echo $paymentId = $paymentMethod->id ?>" type="radio" name="paymentMethod" value="<?php echo $paymentId ?>" <?php
+                                                                                    if (!$chooseMethod):
+                                                                                        echo 'checked="checked"';
+                                                                                        $chooseMethod = true;
+                                                                                    endif;
+                                                                                    ?>  />
+                                                                                    <label for="cod_method_<?php echo $paymentId ?>" class="inline-block font-semibold"><?php echo $paymentMethod->name; ?></label>
+                                                                                    <?php
+//                                                                                    if ($paymentType = $paymentMethod->type):
+//                                                                                        $_detail = $paymentMethod->details;
+//                                                                                        $detail = ($_detail) ? json_decode($_detail, true) : [];
+//                                                                                        if($detail[$paymentType]['qr']??''):
+//                                                                                            echo '<img src="/'.$detail[$paymentType]['qr'].'" class="w-80 border hidden" />';
+//                                                                                        elseif($detail[$paymentType]['bankCode']??''):
+//                                                                                            $qrData = $this->Utils()->getImageQrCodeBank($detail[$paymentType]['bankCode'], $detail[$paymentType]['accountNumber']??'', $detail[$paymentType]['accountName']??'', 100000, 'test');
+//                                                                                        echo '<img src="'.$qrData.'" class="w-80 border hidden" />';
+//                                                                                        endif;
+//                                                                                    endif;
+                                                                                    ?>
+                                                                                </li>
+                                                                            <?php endforeach; ?>
+                                                                        </ul>
+                                                                    </div>
+                                                                    <div id="open5" class="payment-name active">
+
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <?php endif; ?>
+                                </div>
+                                <div class="mb-[30px] shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] ">
+                                    <h2 class="" id="headingFour">
+                                        <button class="group relative flex w-full items-center rounded-none
+                                                border-t-transparent border-t-[4px] px-5 py-4 text-left text-[18px]
+                                                text-[rgb(15,15,15)] font-base-font font-medium transition
+                                                [overflow-anchor:none] hover:z-[2] focus:z-[3] focus:outline-none
+                                                dark:text-[#0F0F0F] bg-[#fff0eb]
+                                                dark:[&:not([data-te-collapse-collapsed])]:border-t-transparent
+                                                [&:not([data-te-collapse-collapsed])]:border-t-[#F78914]
+                                                [&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                                dark:[&:not([data-te-collapse-collapsed])]:border-t-[4px]
+                                                dark:[&:not([data-te-collapse-collapsed])]:text-[#0F0F0F] sm:text-base"
+                                                type="button" data-te-collapse-init 
+                                                data-te-target="#collapseFour" aria-expanded="true"
+                                                aria-controls="collapseFour">
+                                                    <?php echo $this->translate('Shipping Method'); ?>
+                                            <span
+                                                class="-mr-1 ml-auto h-5 w-5 shrink-0 rotate-[-180deg] fill-[#336dec] transition-transform duration-200 ease-in-out group-[[data-te-collapse-collapsed]]:mr-0 group-[[data-te-collapse-collapsed]]:rotate-0 group-[[data-te-collapse-collapsed]]:fill-[#212529] motion-reduce:transition-none dark:fill-blue-300 dark:group-[[data-te-collapse-collapsed]]:fill-white">
+                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                     class="h-6 w-6">
+                                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                                          d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+                                                </svg>
+                                            </span>
+                                        </button>
+                                    </h2>
+                                    <div id="collapseFour" class="!visible" data-te-collapse-item
+                                         aria-labelledby="headingFour" data-te-parent="#accordionCheckout">
+                                        <div>
+                                            <div class="caupon-wrap s3">
+                                                <div class="payment-area p-7 sm:p-2">
+                                                    <div class="grid grid-cols-12 gap-x-4">
+                                                        <div class="col-span-12">
+                                                            <?php if ($shippingMethods): ?>
+                                                                <ul class="block">
+                                                                    <?php
+                                                                    foreach ($shippingMethods as $k => $shippingMethod):
+                                                                        $shippingId = $shippingMethod->getId();
+                                                                        $shippingName = $shippingMethod->getName();
+                                                                        ?>
+                                                                        <li  class="mb-4 text-[15px] font-medium text-[#5B5B5B]">
+                                                                            <div class="custom-control custom-radio d-flex">
+                                                                                <input type="radio" class="custom-control-input shippingmethod" onchange="App.checkShippingFee()" data-url="<?php echo $this->url('home/check-shipping-fee') ?>" data-trigger="change" required <?php echo (!$k) ? 'checked' : '' ?> name="shippingMethod" value="<?php echo $shippingId ?>" >
+                                                                                    <label class="custom-control-label"><?php echo $shippingName ?></label>
+                                                                            </div><!-- End .custom-checkbox -->
+                                                                        </li><!-- End .form-group -->
+                                                                    <?php endforeach; ?>
+                                                                </ul>
+                                                            <?php endif ?>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-span-4 md:col-span-12 table-mini-cart">
+                            <div class="shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)]">
+                                <ul>
+                                    <li class="border-b-[#ebebeb] border-b-[1px] flex justify-between font-base-font p-[20px_30px] text-[20px]
+                                        leading-[21px] text-[#0F0F0F] font-semibold"><?php echo $this->translate('Your Order'); ?><span>( <?php echo $this->Utils()->numberFormat($cart['cartTotal'] ?? 0) ?> )</span>
+                                    </li>
+                                    <?php foreach ($cart['products'] as $pid => $_cproduct): ?>
+                                        <li class="flex justify-between font-base-font p-[20px_30px]
+                                            leading-[21px] text-[#414141] font-light">
+                                            <div class="flex items-center gap-x-1">
+                                                <?php if ($_cproduct['img']): ?>
+                                                    <div class='mr-2'>
+                                                        <img src="<?php echo $_cproduct['img'] ?>" class='w-12 h-8 object-cover rounded-lg' alt="<?php echo $_cproduct['productname'] ?>" />
+                                                    </div>
+                                                <?php endif; ?>
+                                                <div class="text-sm">
+                                                    <div ><?php echo $_cproduct['productname'] ?> X <b class='text-red-500'> <?php echo $this->Utils()->numberFormat($_cproduct['qty']); ?></b></div>
+                                                    <?php echo ($_cproduct['attributeName'] ?? '') ? '<div>(' . $_cproduct['attributeName'] . ')</div>' : '' ?>
+                                                    <div class='text-xs text-red-500'><?php echo $this->Utils()->numberFormat($_cproduct['productprice']); ?><sup>đ</sup></div>
+                                                </div>
+                                            </div>
+
+                                            <b><?php echo $this->Utils()->numberFormat($_cproduct['qty'] * $_cproduct['productprice']) ?> <sup>đ</sup></b>
+                                        </li>
+                                    <?php endforeach; ?>
+
+                                    <li class="flex justify-between font-base-font p-[20px_30px]  text-[18px]
+                                        leading-[21px] text-[#414141] font-normal border-t-[#ebebeb]
+                                        border-t-[1px]">
+                                        <?php echo $this->translate('Subtotal'); ?><span class="subcart-total" data-price='<?php echo $cart['cartPriceTotal'] ?>'><?php echo $this->Utils()->numberFormat($cart['cartPriceTotal'] ?? 0) ?> <sup>đ</sup></span></li>
+                                    <!--                                    <li class="flex justify-between font-base-font p-[20px_30px]  text-[18px]
+                                                                            leading-[21px] text-[#414141] font-light">( + ) VAT<span>100</span></li>-->
+                                    <!--                                    <li class="flex justify-between font-base-font p-[20px_30px]  text-[18px]
+                                                                            leading-[21px] text-[#414141] font-light">( + ) Eco Tax <span>100</span>
+                                                                        </li>-->
+                                    <?php if ($discountAmount !== null): ?>
+                                        <li class="flex justify-between font-base-font p-[20px_30px]  text-[18px]
+                                            leading-[21px] text-[#414141] font-light">( - ) <?php echo $this->translate('Discount'); ?><span class="discount-total" data-discount="<?php echo $discountAmount ?>"><?php echo $this->Utils()->numberFormat($discountAmount) ?><sup>đ</sup></span></li>
+                                        <?php endif ?>
+                                    <li class="flex justify-between font-base-font p-[20px_30px]  text-[18px]
+                                        leading-[21px] text-[#414141] font-light"><?php echo $this->translate('Shipping Fee'); ?><span><span  class='shippingfee' data-price="<?php echo 0 ?>"><?php echo 0 ?></span><sup>đ</sup></span></li>
+
+                                    <li class="flex justify-between font-base-font p-[20px_30px]  text-[18px]
+                                        leading-[21px] text-[#e33200] font-semibold border-t-[#ebebeb]
+                                        border-t-[1px]"><?php echo $this->translate('Total'); ?> <span><span class="cart-total"><?php echo $this->Utils()->numberFormat(($cart['cartPriceTotal'] - (float) $discountAmount)) ?></span> <sup>đ</sup></span></li>
+                                    <li class="font-base-font p-[20px_30px]  text-[18px]
+                                        leading-[21px] text-[#e33200] font-semibold border-t-[#ebebeb]
+                                        border-t-[1px]">
+                                        <button class="theme-btn bg-[#F78914] w-full" type="submit"><?php echo $this->translate('Place order'); ?></button>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+<?php else: ?>
+    <div class="section-wrap">
+        <div class="wraper">
+            <form action="<?php echo $this->url('home/login'); ?>" method="post" id="login-form">
+                <h2 class="text-center text-2xl mb-8"><?php echo $this->translate('Please login to proceed with order'); ?></h2>
+                <div class='w-1/2 sm:w-full mx-auto'>
+                    <div class="w-full">
+                        <label for="username" class="text-[#687693] inline-block font-base-font text-[15px]"><?php echo $this->translate('Phone or email'); ?></label>
+                        <input type="text" id="username" name="username" class="w-full mt-[5px]
+                               mb-[15px] pl-[10px]
+                               h-[40px] bg-white rounded-[40px] border-[1px]
+                               border-[ebebeb] outline-none"
+                               placeholder="<?php echo $this->translate('Please enter your phone number or email') ?>"
+                               required
+                               >
+                    </div>
+                    <div class="w-full">
+                        <label for="password" class="text-[#687693] inline-block font-base-font text-[15px]"><?php echo $this->translate('Password'); ?></label>
+                        <input type="password" id="password" name="password" class="w-full mt-[5px]
+                               mb-[15px] pl-[10px]
+                               h-[40px] bg-white rounded-[40px] border-[1px]
+                               border-[ebebeb] outline-none"
+                               placeholder="••••••••"
+                               required
+                               >
+                    </div>
+                    <div class="w-full flex justify-between items-center">
+                        <div class="d-flex flex-row w-100 align-items-center">
+                            <span><?php echo $this->translate('Do not have an account?'); ?></span>
+                            <a href="<?php echo $this->url('home/register') ?>" class="forget-password text-blue-700 ml-2"><?php echo $this->translate('Register now') ?></a>
+                        </div>
+                        <div class="forget-btn">
+                            <a href="<?php echo $this->url('home/forgot-password') ?>" class="font-base-font text-[16px] text-blue-700"><?php echo $this->translate('Forgot password'); ?>?</a>
+                        </div>
+                    </div>
+
+                    <div class="text-center my-5"><button type="submit" class="theme-btn"><?php echo $this->translate('Login'); ?></button></div>
+                </div>
+
+
+            </form>
+        </div>
+    </div>
+<?php endif; ?>

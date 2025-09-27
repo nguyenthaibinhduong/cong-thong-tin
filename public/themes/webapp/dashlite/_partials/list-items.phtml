@@ -1,0 +1,189 @@
+<?php
+$isAllowEditOwn = (bool) ($rules['isAllowEditOwn'] ?? false);
+$isAllowClone = (bool) ($rules['isAllowClone'] ?? false);
+$_isAllowSelectmulti = (bool) ($rules['isAllowSelectmulti'] ?? false);
+$isAllowDelete = (bool) ($rules['isAllowDelete'] ?? false);
+$isAllowEdit = (bool) ($rules['isAllowEdit'] ?? false);
+$isAllowApprove = (bool) ($rules['isAllowApprove'] ?? false);
+$isAllowcheckout = (bool) ($rules['isAllowcheckout'] ?? false);
+$isAllowReadNoti = (bool) ($rules['isAllowReadNoti'] ?? false);
+$customSelectItem = ($customSelectItem ?? '');
+$current_user = $this->identity();
+
+$isAllowSelectmulti = ($isAllowDelete || $_isAllowSelectmulti);
+if ($total > $limit):
+    ?>
+
+    <?php $pagination = $this->partial('pagination', array('route' => $currentRouter, 'page' => $page, 'total' => $total, 'totalPage' => ceil($total / $limit), 'limit' => $limit, 'query' => $currentQuery)); ?>
+
+<?php endif; ?>
+<div class="card-inner p-0 <?php echo ($class ?? '') ?>" id="<?php echo ($id ?? '') ?>">
+    <div class="nk-tb-list nk-tb-ulist is-compact">
+        <div class="nk-tb-item nk-tb-head">
+            <?php if ($isAllowSelectmulti): $totalColumns = count($fields) + 2; ?>
+                <div class="nk-tb-col nk-tb-col-check">
+                    <label class="custom-control custom-control-sm custom-checkbox notext">
+                        <input type="checkbox" class="custom-control-input" id="checkAll" />
+                        <label class="custom-control-label" for="checkAll"></label>
+                    </label>
+                </div>
+                <?php
+            elseif ($customSelectItem):
+                ?>
+                <div class="nk-tb-col nk-tb-col-check">
+                    <div class="custom-control custom-control-sm custom-checkbox notext">
+                        <input type="checkbox" class="custom-control-input" id="uid">
+                        <label class="custom-control-label" for="uid"></label>
+                    </div>
+                </div>
+                <?php
+            else: $totalColumns = count($fields) + 1;
+            endif
+            ?>
+
+            <div class="nk-tb-col"><?php echo $this->translate('No.'); ?></div>
+            <?php foreach ($fields as $field): ?>
+                <?php
+                $className = ($field['className'] ?? '');
+                if (is_array($field) && is_array($field['title'])):
+                    $totalColumns += count($field['title']) - 1;
+                    ?>
+                    <?php foreach ($field['title'] as $title): ?>
+                        <div class="nk-tb-col">
+                            <div class="<?php echo $className?>">
+                                <span class="sub-text"><?php echo $title ?></span>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                    <?php
+                else:
+                    $totalColumns += max((int) ($field['colspan'] ?? 0) - 1, 0);
+                    ?>
+                    <div class="nk-tb-col">
+                         <div class="<?php echo $className?>">
+                                <span class="sub-text 22"><?php echo (is_array($field)) ? $field['title'] : $field; ?></span>
+                            </div>
+                        </div>
+                <?php endif ?>
+            <?php endforeach; ?>
+            <?php if ($isAllowDelete || $isAllowEdit || $isAllowEditOwn || $isAllowSelectmulti || $isAllowApprove): ?>
+                    <div class="nk-tb-col text-right"><span class="sub-text"><?php echo $this->translate('Action'); ?></span></div>
+            <?php endif ?>
+
+        </div>
+        <?php
+        if ($items):
+            $settings = ($settings ?? $this->Config()->getSettings('all'));
+            $i = (($page - 1) * $limit);
+            foreach ($items as $item):
+                $id = $item->getId();
+                $isAdmin = false;
+                if (method_exists($item, 'getIsAdmin')):
+                    $isAdmin = $item->getIsAdmin();
+                endif;
+                ?>
+                <div class="nk-tb-item">
+                    <?php if ($isAllowSelectmulti): ?>
+                        <div class="nk-tb-col nk-tb-col-check">
+                            <label class="custom-control custom-control-sm custom-checkbox notext" for="chk-<?php echo $id ?>">
+
+                                <input type="checkbox" <?php echo ($isAdmin) ? 'disabled="disabled"' : '' ?> id="chk-<?php echo $id ?>" class="ck custom-control-input" name="cid[]" value="<?php echo $id; ?>" />
+                                <label class="custom-control-label" for="chk-<?php echo $id ?>"></label>
+                            </label>
+                        </div>
+                        <?php
+                    elseif ($customSelectItem):
+                        echo $this->partial('customcolumn/' . $customSelectItem, array('item' => $item));
+                        ?>
+                    <?php endif ?>
+                    <div class="nk-tb-col">
+                        <span> <?php echo ++$i; ?></span>
+                    </div>
+                    <?php
+                    foreach ($fields as $key => $value):
+                        $className = (is_array($value) && isset($value['className'])) ? $value['className'] : '';
+                        if (isset($value['partial']) && $value['partial']):
+                            echo $this->partial($value['partial'], array('item' => $item, 'className' => $className, 'currentRouter' => $currentRouter, 'value' => $value, 'key' => $key,'settings' => $settings));
+                        elseif ($key == 'listfields'):
+                            echo $this->partial('customfield/listfields', array('item' => $item, 'className' => $className, 'values' => $value['fields'], 'settings' => $settings));
+                        else:
+                            if (isset($value['viewtype']) && $nestData && $value['viewtype'] == 'route'):
+                                ?>
+                                <a href="<?php echo $nestData ?>" class="btn btn-info btn-xs"><i class="fa fa-info-circle"></i></a>
+                                <?php
+                                continue;
+                            endif;
+                            echo $this->partial('customfield/field', ['item' => $item, 'value' => $value, 'key' => $key, 'className' => $className, 'settings' => $settings]);
+                        endif;
+                        ?>
+                    <?php endforeach; ?>
+                    <?php if ($isAllowDelete || $isAllowEdit || $isAllowEditOwn || $isAllowApprove || (isset($isAllowcheckout) && $isAllowcheckout) || (isset($isAllowReadNoti) && $isAllowReadNoti) || $isAllowClone): ?>
+                        <div class="nk-tb-col nk-tb-col-tools">
+                            <?php
+                            if (isset($actionView) && $actionView):
+                                if (is_string($actionView)):
+                                    echo $this->partial($actionView, array(
+                                        'item' => $item,
+                                        'rules' => (isset($rules)) ? $rules : [],
+                                        'current_user' => $current_user,
+                                        'currentRouter' => $currentRouter,
+                                        'item' => $item,
+                                        'id' => $id,
+                                        'currentQuery' => $currentQuery
+                                    ));
+                                elseif (is_array($actionView)):
+                                    echo $this->partial($actionView['partial'], array(
+                                        'item' => $item,
+                                        'rules' => (isset($rules)) ? $rules : [],
+                                        'current_user' => $current_user,
+                                        'currentRouter' => $currentRouter,
+                                        'item' => $item,
+                                        'id' => $id,
+                                        'currentQuery' => $currentQuery,
+                                        'params' => isset($actionView['params']) ? $actionView['params'] : []
+                                    ));
+                                endif;
+
+                            else:
+                                echo $this->partial('customcolumn/actions', array(
+                                    'item' => $item,
+                                    'rules' => (isset($rules)) ? $rules : [],
+                                    'current_user' => $current_user,
+                                    'currentRouter' => $currentRouter,
+                                    'item' => $item,
+                                    'id' => $id,
+                                    'currentQuery' => $currentQuery
+                                ));
+                            endif;
+                            ?>
+
+                        </div>
+                    <?php endif; ?>
+
+                </div><!-- .nk-tb-item -->
+            <?php endforeach; ?>
+
+
+            <?php
+        endif;
+        ?>
+    </div><!-- .nk-tb-list -->
+    <?php if ((isset($customButtons) && $customButtons) || ($total > $limit)): ?>
+        <div class="p-3">
+
+            <?php if (isset($customButtons) && $customButtons): ?>
+                <?php foreach ($customButtons as $customButton):
+                    ?>
+                    <button class="<?php echo (isset($customButton['class'])) ? $customButton['class'] : '' ?>" <?php echo (isset($customButton['confirm'])) ? 'onclick="return confirm(\'' . $this->translate('Bạn chắc chắn muốn tiếp tục') . '\')"' : '' ?>  type="<?php echo (isset($customButton['type'])) ? $customButton['type'] : 'submit' ?>" formaction="<?php echo (isset($customButton['action'])) ? $customButton['action'] : '/' ?>"><?php echo (isset($customButton['icon'])) ? $customButton['icon'] : '' ?> <?php echo (isset($customButton['title'])) ? $customButton['title'] : '/' ?></button>
+                <?php endforeach; ?>
+            <?php endif ?>
+
+
+            <?php if ($total > $limit): ?>
+
+                <?php echo $pagination = $this->partial('pagination', array('route' => $currentRouter, 'page' => $page, 'total' => $total, 'totalPage' => ceil($total / $limit), 'limit' => $limit, 'query' => $currentQuery)); ?>
+
+            <?php endif; ?>
+        </div>
+    <?php endif ?>
+</div><!-- .card-inner -->

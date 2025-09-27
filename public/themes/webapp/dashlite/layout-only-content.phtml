@@ -1,0 +1,35 @@
+<?php
+echo $this->doctype();
+$user = $this->identity();
+if (!isset($currentRouter)):
+    $currentRouter = 'home';
+endif;
+$currentRouter = str_replace('/', '_', $currentRouter);
+?>
+<html lang="en">
+
+    <?php echo $this->partial('header',['noresponsive'=>true]); ?>
+    <body class="nk-body bg-lighter npc-default has-sidebar ">
+        <div class="nk-app-root">
+            <!-- main @s -->
+            <div class="nk-main ">
+                <div class="nk-wrap ">
+                    <!-- content @s -->
+                    <div class="nk-content ">
+
+                        <?php echo $this->content; ?>
+                    </div>
+                    <!-- content @e -->
+                </div>
+                <!-- wrap @e -->
+            </div>
+            <!-- main @e -->
+        </div>
+        <!-- app-root @e -->
+        <!-- JavaScript -->
+
+        <?php echo $this->inlineScript(); ?>
+
+    </body>
+
+</html>

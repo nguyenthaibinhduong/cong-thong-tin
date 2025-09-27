@@ -1,0 +1,11 @@
+<?php
+
+$htmlPath = $this->basePath('html');
+$this->inlineScript()
+        ->appendFile($htmlPath . '/assets/js/jquery.min.js')
+        ->appendFile($htmlPath . '/assets/js/modernizr.custom.js')
+        ->appendFile($htmlPath . '/assets/js/jquery-plugin-collection.js')
+        ->appendFile($htmlPath . '/assets/js/tw-elements.umd.min.js')
+        ->appendFile($htmlPath . '/assets/js/moving-animation.js')
+        ->appendFile($htmlPath . '/assets/js/script.js')
+        ->appendFile($this->basePath('/assets/js/custom.js'));

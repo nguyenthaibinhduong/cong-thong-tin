@@ -1,0 +1,30 @@
+<?php if ($categories): ?>
+    <aside class="sidebar mb-3">
+        <div class="card">
+            <div class="card-header bg-white">
+                <?php echo $this->translate('Post Categories') ?>
+            </div>
+
+            <ul class="list-group list-group-flush">
+                <?php
+                foreach ($categories as $_category):
+                    $cateName = $_category->getName();
+                    $alias = $_category->getAlias();
+                    if ($locale != 'vi'):
+                        $__category = $this->Entity('getTranslateEntity', $_category, $locale);
+                        if ($__category):
+                            $cateName = $__category->getName();
+                        endif;
+                    endif;
+                    ?>
+                    <li class="list-group-item">
+                        <a href='<?php echo $this->url('home/blogs', ['cate' => $alias]) ?>' title='<?php echo $cateName ?>'>
+                            <?php echo $cateName ?> 
+                        </a>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
+        </div>
+    </aside>
+    <?php
+ endif ?>

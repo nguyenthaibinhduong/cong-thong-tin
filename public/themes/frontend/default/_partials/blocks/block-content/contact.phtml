@@ -1,0 +1,112 @@
+<?php
+$blocktitle = ($block??null)?$block?->name : $this->translate('Contact');
+$blocksubtitle = ($block??null)?$block?->subname : 'Chúng Tôi Luôn Sẵn Sàng Nghe';
+//$blockContent = $block->getContent();
+$htmlPath = $this->basePath('html');
+?>
+<section class="relative pt-[120px] pb-0 sm:pt-20  z-1">
+    <div class="wraper">
+        <div class="grid grid-cols-12">
+            <div class="col-span-1"></div>
+            <div class="col-span-10 md:col-span-12">
+                <div class="pb-[100px] sm:pb-[60px]">
+                    <div class="grid grid-cols-12 gap-3">
+                        <?php if ($address = ($settings['general']['contactaddress'] ?? '')): ?>
+                            <div class="col-span-6 md:col-span-6 sm:col-span-12 md:mb-7">
+                                <div
+                                    class="text-center p-[40px] bg-white shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] h-full">
+                                    <div class="w-[85px] h-[85px] bg-[#f5f5f5] leading-[85px] text-center mx-auto
+                                         rounded-[50%]  flex justify-center items-center">
+                                        <div class="icon w-[50px] h-[50px] leading-[50px]">
+                                            <i class="fi flaticon-placeholder text-[35px]"></i>
+                                        </div>
+                                    </div>
+                                    <h2 class="text-[30px] text-[#232f4b] font-medium my-[20px]"><?php echo $this->translate('Contact Address'); ?></h2>
+                                    <p class="text-[#4f555a] text-[16px] leading-[22px]"><?php echo $address ?></p>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php if ($address2 = ($settings['general']['contactOfficeAddress'] ?? '')): ?>
+                            <div class="col-span-6 md:col-span-6 sm:col-span-12 md:mb-7">
+                                <div
+                                    class="text-center p-[40px] bg-white shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] h-full">
+                                    <div class="w-[85px] h-[85px] bg-[#f5f5f5] leading-[85px] text-center mx-auto
+                                         rounded-[50%]  flex justify-center items-center">
+                                        <div class="icon w-[50px] h-[50px] leading-[50px]">
+                                            <i class="fi flaticon-placeholder text-[35px]"></i>
+                                        </div>
+                                    </div>
+                                    <h2 class="text-[30px] text-[#232f4b] font-medium my-[20px]"><?php echo $this->translate('Office Address'); ?></h2>
+                                    <p class="text-[#4f555a] text-[16px] leading-[22px]"><?php echo $address2 ?></p>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php if ($email = ($settings['general']['contactemail'] ?? '')): ?>
+                            <div class="col-span-6 md:col-span-6 sm:col-span-12 md:mb-7">
+                                <div class="text-center p-[40px] bg-white shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] h-full">
+                                    <div class="w-[85px] h-[85px] bg-[#f5f5f5]
+                                         leading-[85px] text-center mx-auto rounded-[50%] flex justify-center
+                                         items-center">
+                                        <div class="icon w-[50px] h-[50px] leading-[50px]">
+                                            <i class="fi flaticon-email text-[35px]"></i>
+                                        </div>
+                                    </div>
+                                    <h2 class="text-[30px] text-[#232f4b] font-medium my-[20px]"><?php echo $this->translate('Email'); ?></h2>
+                                    <p class="text-[#4f555a] text-[16px] leading-[22px]"><?php echo $email ?></p>
+                                </div>
+                            </div>
+                        <?php endif ?>
+                        <?php if ($phone = ($settings['general']['hotline'] ?? '')): ?>
+                            <div class="col-span-6 md:col-span-6 sm:col-span-12 md:mb-7">
+                                <div
+                                    class="text-center p-[40px] bg-white shadow-[0px_5px_15px_0px_rgba(62,65,159,0.1)] h-full">
+                                    <div class="w-[85px] h-[85px] bg-[#f5f5f5] leading-[85px] text-center mx-auto
+                                         rounded-[50%] flex justify-center items-center">
+                                        <div class="icon w-[50px] h-[50px] leading-[50px]">
+                                            <i class="fi flaticon-phone-call text-[35px]"></i>
+                                        </div>
+                                    </div>
+                                    <h2 class="text-[30px] text-[#232f4b] font-medium my-[20px]"><?php echo $this->translate('Hotline'); ?></h2>
+                                    <p class="text-[#4f555a] text-[16px] leading-[22px]"><?php echo $phone ?></p>
+                                </div>
+                            </div>
+                        <?php endif ?>
+                    </div>
+                </div>
+                <div class="max-w-[440px] mx-auto text-center mb-[50px]">
+                    <?php if ($blocktitle): ?>
+                        <h2 class="text-[35px] col:text-[25px] text-[#0a272c] font-heading-font font-bold
+                            mb-[20px]"><?php echo $blocktitle ?></h2>
+                        <?php endif; ?>
+                        <?php if ($blocksubtitle): ?>
+                        <p class="text-[#687693] text-[16px] leading-[22px]"><?php echo $blocksubtitle ?></p>
+                    <?php endif ?>
+                </div>
+                <div class="p-[50px] bg-white mb-[-125px] relative z-10
+                     shadow-[0px_1px_15px_0px_rgba(62,65,159,0.1)] sm:p-7 sm:pt-[50px]">
+                         <?php
+                         $form = new \Frontend\Dashboard\Form\Contact();
+                         $action = $this->url('home/contact');
+                         $attribute = array(
+                             'action' => $action,
+                             'class' => 'contact-validation-active overflow-hidden contact-form',
+                             'autocomplete' => 'off'
+                         );
+                         $form->setAttributes($attribute);
+                         $form->prepare();
+                         echo $this->partial('form', ['form' => $form, 'config' => $settings, 'currentRouter' => 'home/contact', 'currentQuery' => [], 'item' => null]);
+                         ?>
+                </div>
+            </div>
+            <div class="col-span-1"></div>
+        </div>
+    </div>
+</section>
+
+<!--  start contact-map -->
+<section class="wpo-contact-map-section">
+    <h2 class="hidden">Contact map</h2>
+    <div class="h-[550px]">
+        <iframe class="w-full h-full border-0 outline-0 grayscale" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4240.615710204237!2d106.7857637815323!3d10.801738031282705!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31752694378c57fb%3A0x8e3e45b5d7c2d0a!2zbmjDoCDhu58sIDMwIMSQxrDhu51uZyBT4buRIDcsIELDrG5oIFRyxrBuZyDEkMO0bmcsIFRo4bunIMSQ4bupYywgSOG7kyBDaMOtIE1pbmgsIFZp4buHdCBOYW0!5e1!3m2!1svi!2s!4v1750239544119!5m2!1svi!2s" width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+</section>

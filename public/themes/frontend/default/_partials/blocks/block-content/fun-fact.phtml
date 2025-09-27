@@ -1,0 +1,37 @@
+<?php
+$blocktitle = $block->name;
+$blocksubtitle = $block->subname;
+$blockContent = $block->getContent();
+$htmlPath = $this->basePath('html');
+$facts = $blockconfig['fact'] ?? [];
+$hasImage = (bool) ($blockconfig['image'] ?? '');
+?>
+<section class="
+         md:bg-local">
+             <?php if (!$hasImage): ?>
+        <div class="f-shape-1"><img src="<?php echo $htmlPath ?>/assets/images/funfact/s1.png" alt=""></div>
+    <?php endif ?>
+    <div class="text-center relative z-10 <?php echo $hasImage ? 'py-20 md:pb-12 before:absolute before:left-0 before:top-0
+         before:bg-[#0008] before:-z-10 before:w-full before:h-full bg-cover bg-center bg-no-repeat bg-fixed' : 'orico-fun-fact-section' ?>" <?php echo ($hasImage) ? 'style="background-image:url(\'/' . $blockconfig['image'] . '\')"' : '' ?>>
+             <?php if ($facts): ?>
+            <div class="wraper">
+                <div class="grid grid-cols-12 gap-x-4">
+                    <?php foreach ($facts as $fact): ?>
+                        <div class="col-span-3 md:col-span-6 md:mb-8">
+                            <div>
+                                <h3
+                                    class="text-7xl text-white font-heading-font lg:text-6xl sm:text-3xl flex items-center justify-center">
+                                    <span class="odometer" data-count="<?php echo (int) $fact['number'] ?>">00</span>+</h3>
+                                <p class="text-base text-white md:text-sm"><?php echo $fact['label'] ?></p>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+
+                </div>
+            </div>
+        <?php endif; ?>
+    </div> <!-- end container -->
+    <?php if (!$hasImage): ?>
+        <div class="f-shape-2"><img src="<?php echo $htmlPath ?>/assets/images/funfact/s2.png" alt=""></div>
+    <?php endif; ?>
+</section>

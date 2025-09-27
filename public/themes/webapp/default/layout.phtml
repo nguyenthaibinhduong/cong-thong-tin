@@ -1,0 +1,53 @@
+<?php
+
+echo $this->doctype();
+$user = $this->identity();
+if (!isset($currentRouter)):
+    $currentRouter = 'home';
+endif;
+$currentRouter = str_replace('/', '_', $currentRouter);
+?>
+<html lang="en">   
+
+    <?php echo $this->partial('header'); ?>
+    <body class="nav-<?php echo ($currentRouter == 'home') ? 'md' : 'sm'; ?> <?php echo $currentRouter; ?>">
+        <?php if ($user && (isset($_COOKIE[md5(AUTHENTICATION_ENV)]) && $_COOKIE[md5(AUTHENTICATION_ENV)])): ?>
+            <div class="container body">
+                <div class="main_container">
+                    <?php echo $this->partial('navigation-left'); ?>              
+                    <?php echo $this->partial('navigation-top'); ?>              
+
+
+                    <!-- /top navigation -->
+
+                    <!-- page content -->
+                    <div class="right_col" role="main">
+                        <div id="page-wrapper">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div class="panel panel-default ">
+                                        <div class="panel-heading"><?php echo $this->partial('breadcrumb')  ?></div>
+                                        <div class="panel-body">
+                                            <?php echo $this->content; ?>  
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- /page content -->
+
+                    <!-- footer content -->
+
+
+                    <!-- /footer content -->
+                </div>
+            </div>
+        <?php else: ?>
+            <?php echo $this->content; ?>  
+        <?php endif ?>
+        <?php echo $this->partial('footer'); ?> 
+        <?php echo $this->inlineScript(); ?>
+
+    </body>
+</html>

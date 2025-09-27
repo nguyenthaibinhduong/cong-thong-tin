@@ -1,0 +1,48 @@
+<?php echo '<?xml version="1.0" encoding="UTF-8"?>'; ?>
+<?php if (($page == 0) && $maxpage >= 1): ?>
+    <sitemapindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                  xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/siteindex.xsd"
+                  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+                      <?php for ($p = 1; $p <= $maxpage; $p++): ?>
+            <sitemap>
+                <loc><?php echo $this->url('home/sitemap', ['type'=>'posts'], ['force_canonical' => true,'query'=>['page' => $p]]); ?></loc>
+                <lastmod><?php echo $lastmod; ?></lastmod>
+            </sitemap>
+        <?php endfor; ?>
+    </sitemapindex>
+<?php else: ?>
+    <urlset
+        xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        >
+            <?php
+            $serverUrl = $this->serverurl();
+            foreach ($items as $item):
+                ?>  
+            <url>
+                <loc><?php 
+                if($item['catalias']):
+                    echo $link = $this->url('home/blogs/blog', array('alias' => $item['alias'],'cate'=>$item['catalias']), ['force_canonical' => true]);
+                  else: 
+                      echo $link = $this->url('home/blogs/blog', array('alias' => $item['alias']), ['force_canonical' => true]);
+                endif;
+                 ?>
+                </loc>
+                <?php if (isset($item['image']) && $item['image']): 
+                    ?>
+                    <image:image>
+                        <image:loc><?php echo $serverUrl.'/'. $item['image'] ?></image:loc>
+                    </image:image>
+                <?php endif; ?>
+                <xhtml:link rel="alternate" hreflang="vi-vn" href="<?php echo $link ?>" />
+                <changefreq>weekly</changefreq>
+                <lastmod><?php echo $item['created']; ?></lastmod>
+                <priority>1</priority>
+            </url>
+        <?php endforeach; ?>
+    </urlset>
+<?php endif;

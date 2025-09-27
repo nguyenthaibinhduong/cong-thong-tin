@@ -1,0 +1,88 @@
+<?php
+$paramRouter = [];
+$currentRouter = (isset($currentRouter)) ? $currentRouter : '';
+if (!isset($resources)):
+    $resources = [];
+endif;
+if (is_array($currentRouter)):
+    $paramRouter = $currentRouter;
+    $currentRouter = $paramRouter['route'];
+    unset($paramRouter['route']);
+endif;
+$user = $this->identity();
+$isAllowAdd = false;
+$addRouter = $currentRouter . '/add';
+
+
+if ($user):
+    $role = ($isAdmin = $user->getIsAdmin()) ? [] : $this->User('getRoles', $user);
+    $isAllowAdd = (($isAdmin && in_array($addRouter, $resources)) || (isset($role[$addRouter]) && $role[$addRouter]));
+endif;
+$currentRouters = explode('/', $currentRouter);
+if (isset($currentRouters[2]) && (in_array($currentRouters[2], ['change-password', 'edit-profile']))):
+    $currentRouters[1] = $currentRouters[1] . '/' . $currentRouters[2];
+    unset($currentRouters[2]);
+endif;
+
+$count = count($currentRouters);
+$translateRoute = (isset($menus['all'])) ? $menus['all'] : [];
+
+if (!isset($menu)):
+    $menu = '';
+endif;
+
+$haspopup = [
+//  'home/categories'  
+];
+$donthaveadd = [
+];
+
+if ($isAllowAdd):
+    ?>
+    <ul class="nav navbar-right panel_toolbox">
+        <li><a title="<?php echo $this->translate('Toggle Search') ?>" href="#searchBox"
+               class="dropdown-toggle collapse-link" aria-controls="searchBox" data-toggle="collapse" role="button"
+               aria-expanded="true"><i class="fa fa-chevron-up"></i></a>
+        </li>
+        <?php if (!in_array($currentRouter, $donthaveadd)): ?>
+            <li class="dropdown">
+                <?php if (in_array($currentRouter, $haspopup)): ?>
+                    <a href="javascript:;" onclick="App.modalForm()" title="<?php echo $this->translate('Add new') ?>"><i
+                            class="fa fa-plus text-success"></i></a>
+                    <?php else: ?>
+                    <a href="<?php echo $this->url($addRouter) ?>" title="<?php echo $this->translate('Add new') ?>"><i
+                            class="fa fa-plus text-success"></i></a>
+                    <?php endif; ?>
+            </li>
+        <?php endif ?>
+    </ul>
+
+<?php endif ?>
+<div class="row">
+    <ul class="breadcrumb">
+        <?php
+        // iterate through the pages
+        $route = [];
+        for ($i = 0; $i < $count; $i++):
+            $route[] = $currentRouters[$i];
+            $url = implode('/', $route);
+            ?>
+            <li>
+                <?php
+                // if this isn't the last page, add a link and the separator
+                if ($i < $count - 1):
+                    ?>
+                    <a href="<?php echo $this->url($url, $paramRouter); ?>">
+                        <?php echo (isset($translateRoute[$url])) ? $this->translate($translateRoute[$url]) : ucfirst($currentRouters[$i]); ?>
+                    </a>
+                    <?php
+                // otherwise, just output the name
+                else:
+                    echo (isset($translateRoute[$url])) ? $this->translate($translateRoute[$url]) : ucfirst($currentRouters[$i]);
+                endif;
+                ?>
+            </li>
+        <?php endfor; ?>
+    </ul>
+    <?php echo $menu ?>
+</div>

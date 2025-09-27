@@ -1,0 +1,144 @@
+<?php
+echo $this->form()->openTag($form);
+if (!isset($item)):
+    $item = null;
+endif;
+if (!isset($currentQuery)):
+    $currentQuery = [];
+endif;
+if(isset($customActiveMenu) && $customActiveMenu):
+?>
+<div class="hidden custom-active-menu"><?php echo $customActiveMenu?></div>
+<?php endif?>
+<div class="row" >             
+    <?php
+    foreach ($form as $element):
+        
+        if (($type = strtolower($element->getAttribute('type'))) == 'hidden'):
+            echo $this->formElement($element);       // <-- Magic!
+            echo $this->formElementErrors($element);
+        else:
+            $class = ($element->getAttribute('data-class')) ?: 'col-sm-3';
+            $desc = ($element->getAttribute('data-desc')) ?: '';
+            $name = $element->getName();
+            $partial = ($element->getAttribute('data-partial')) ?: '';
+            
+            if ($partial):
+                echo $this->partial($partial, ['class' => $class, 'desc' => $desc, 'element' => $element, 'item' => $item]);
+            else:
+                ?>
+                <div class="col-xs-12 <?php echo $class ?>" > 
+                    <div class="form-group <?php echo $type ?>">
+                        <?php echo $this->formLabel($element); ?>
+                        <?php if ($type != 'file'): ?>
+                            <?php echo $this->formElement($element); ?>
+                        <?php endif ?>
+                        <?php echo $this->formElementErrors($element); ?>
+                    </div>
+                    <?php
+                    if ($type == 'file'):
+                        $m = $element->getAttribute('multiple', NULL);
+                        $accept = $element->getAttribute('accept');
+                        if (!isset($mediaSettings)):
+                            $mediaSettings = $this->Config()->getSettings( 'media');
+                        endif;
+                        $accepts = $mediaSettings['media']['allow'];
+                        $type_file = 'image';
+                        $filename = '';
+                        $function = 'getGallery';
+                        if ($item && method_exists($item, $function)):
+                            if (($gallery = $item->getGallery()) && ($medias = $gallery->getMedias()) && ($medias->count())):
+                                ?>
+                                <ul class="lightgallery list-unstyled"><?php
+                                    $files = [];
+                                    foreach ($medias as $media):
+                                        $attactfile = $media->getMedia();
+                                        $src = '/filemanager/userfiles/' . $settings['media']['mediapath'] . '/' . $attactfile;
+                                        $isImage = exif_imagetype(PATH_ROOT . $src);
+                                            $aid = $attactfile->getId();
+                                        if ($isImage):
+                                            ?>
+                                            <li data-src="<?php echo $src ?>">
+                                                <div class="thumbnail mb-2 img-thumbnail">
+                                                    <div class="thumbnail-inner">
+                                                        <img src="<?php echo $src ?>" width="100px" class=" img-fluid"/> 
+                                                        <a href="javascript:;" class="close-button" onclick="App.deleteGallery(event, this,<?php echo $aid  ?>,<?php echo $gallery->getId() ?>)">
+                                                            <i class="fa fa-times"></i>
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                            <?php
+                                        else:
+                                            $files[$aid] = [
+                                                'file' => $src,
+                                                'name' => $attactfile->getName()
+                                            ];
+                                        endif;
+                                    endforeach;
+                                    ?>
+                                </ul>
+                                
+                                <?php if ($files): ?>
+                                    <ul class="list-unstyled">
+                                        <?php foreach ($files as $aid => $_file): ?>
+                                            <li class="thumbnail">
+                                                <a href="<?php echo $_file['file'] ?>" class="filename" title=""><?php
+                                                    echo $_file['name'];
+                                                    ?></a>&nbsp;&nbsp;
+                                                <a href="javascript:;" class="close-button" onclick="App.deleteGallery(event, this,<?php echo $aid ?>)">
+                                                    <i class="fa fa-times"></i>
+                                                </a>
+                                            </li>
+                                        <?php endforeach; ?>
+                                    </ul>
+                                    <?php
+                                endif;
+                            endif;
+                         endif; ?>
+                         <div class="form-group col-12">
+                            <label>Tài liệu đính kèm: </label>
+                            <div class="custom-file">
+                                <input type="file" name="attachFile[]" multiple=""  class="custom-file-input" id="customFile">
+                                <!-- <label class="custom-file-label"  for="customFile">Chọn file</label> -->
+                            </div>
+                        </div>
+                    <?php endif; ?>
+                    
+                    <?php if ($desc): ?>
+                            <div class="text-muted"><?php echo $this->translate($desc) ?></div>
+                    <?php endif ?>
+                </div>
+            <?php endif; ?>
+        <?php
+        endif;
+    endforeach;
+    ?>
+</div>
+<?php if (!isset($nocontrol) || !$nocontrol): ?>
+    <div class="row" >    
+        <div class="box-text col-xs-12">
+            <div class="control">
+                <button type="submit" class="btn btn-primary btn-submit">
+                    <i class="fa fa-save"></i> 
+                    <?php if (!$item): ?>
+                        <?php echo $this->translate('Add') ?>
+                    <?php else: ?>
+                        <?php echo $this->translate('Update') ?>
+                    <?php endif ?>
+                </button>
+                <button type="submit" name="return" class="btn btn-success btn-submit">
+                    <i class="fa fa-cloud-download"></i> 
+                    <?php if (!$item): ?>
+                        <?php echo $this->translate('Add and continue') ?>
+                    <?php else: ?>
+                        <?php echo $this->translate('Update and continue') ?>
+                    <?php endif ?>
+                </button>
+                <?php $listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter); ?>
+                <a class="btn btn-default" href="<?php echo $this->url($listRoute, [], ['query' => $currentQuery]) ?>"><i class="fa fa-history"></i> <?php echo $this->translate('Back to list') ?></a>
+            </div>
+        </div>
+    </div>
+<?php endif ?>
+<?php echo $this->form()->closeTag(); ?>

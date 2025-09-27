@@ -1,0 +1,30 @@
+<div class="filter-container">
+    <div class="filter-title">
+        <?php echo $this->formLabel($form->get('city')); ?>
+    </div>
+    <div class="filter-body">
+        <ul class="list-radio sidebar-scrollbar">
+            <?php echo $this->formRow($form->get('city'), null, null, 'partial\formcheckbox.phtml'); ?>
+        </ul>
+    </div>      
+</div>
+<div class="filter-container">
+    <div class="filter-title">
+        <?php echo $this->formLabel($form->get('category')); ?>
+    </div>
+    <div class="filter-body">
+        <ul class="list-radio sidebar-scrollbar">
+            <?php echo $this->formRow($form->get('category'), null, null, 'partial\formcheckbox.phtml'); ?>
+        </ul>
+    </div>     
+    <div class="filter-footer">
+        <button class="btn btn-info btn-wide" type="submit">
+            <i class="fa fa-filter"></i>
+            <?php echo $this->translate('Filter'); ?>
+        </button>
+        <button class="btn btn-default" type="reset" onclick="location.reload()">
+            <i class="fa fa-refresh"></i>
+            <?php echo $this->translate('Reset'); ?>
+        </button>
+    </div>
+</div>

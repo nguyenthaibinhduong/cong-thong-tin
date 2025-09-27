@@ -1,0 +1,50 @@
+<?php
+$blocktitle = $block->name;
+$blocksubtitle = $block->subname;
+$blockContent = $block->getContent();
+$htmlPath = $this->basePath('html');
+if ($testimonials):
+    ?>
+    <div
+        class="py-[120px] md:py-[90px] sm:py-[80px] bg-[url(../images/testimonial/bg.jpg)] bg-no-repeat bg-center bg-cover relative z-10">
+        <div class="absolute left-[6%] top-[18%] md:hidden">
+            <img src="<?php echo $htmlPath ?>/assets/images/testimonial/vector.png" alt="" class="xl:max-[60%]">
+        </div>
+        <div class="wraper">
+            <div class="grid justify-center">
+                <div class="col-span-8">
+                    <div class="text-center mb-16 md:mb-12 col:mb-10">
+                        <?php if ($blocktitle): ?>
+                            <span
+                                class="capitalize text-xl text-[#6e6e6e] font-heading-font font-normal uppercase underline  mb-2 inline-block">“<span
+                                    class="text-[#F78914]"><?php echo $blocktitle ?></span>”</span>
+                            <?php endif ?>
+                            <?php if ($blocksubtitle): ?>
+                            <h2
+                                class="text-6xl font-heading-font font-medium uppercase mt-5 col:mt-2 text-[#232323] sm:text-2xl col:text"><?php echo $blocksubtitle ?></h2>
+                            <?php endif; ?>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-slider owl-carousel">
+                <?php foreach ($testimonials as $testimonial): ?>
+                    <div class="flex bg-[#F78914] rounded-[20px] items-center md:block">
+                        <div class="basis-[28%]">
+                            <img src="/<?php echo $testimonial->image ?>" alt=""
+                                 class="rounded-tl-[20px] rounded-bl-[20px] md:rounded-bl-[0] md:rounded-tr-[20px] md:h-[400px] md:object-cover">
+                        </div>
+                        <div
+                            class="p-[60px] basis-[72%] relative z-10 xl:p-5 md:py-7 sm:p-[20px_10px] sm:text-center before:absolute 
+                            before:left-1/2 before:top-1/2 before:content-['\f10a'] before:font-['Flaticon'] before:-z-10
+                            before:text-[260px] before:text-white before:rotate-[180deg] before:transform-[-50%_-50%] 
+                            before:translate-x-[-50%] before:translate-y-[-50%] before:opacity-[.1] sm:before:top-[40%] sm:before:text-[200px]">
+                            <div class="font-normal text-xl mb-6 relative text-white lg:mb-4 sm:text-base"><?php echo $testimonial->content ?></div>
+                            <h2 class="font-normal font-heading-font text-4xl text-white lg:text-3xl"><?php echo $testimonial->name ?></h2>
+                            <span class="font-normal text-base text-white"><?php echo $testimonial->position ?></span>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

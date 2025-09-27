@@ -1,0 +1,145 @@
+<?php
+$currentRouter = $this->Utils()->getCurrentRouter(true);
+$_route = explode('/', $currentRouter['route']);
+$itemId = ($item) ? $item->getId() : 0;
+$shortcodes =  $this->Entity()->getAllShortCodes();
+$shortcodeContentJson = ($item) ? $item->getShortcodeContentJson() : '';
+$shortcodeContent = ($item) ? $item->getShortcodeContent() : '';
+$shortcodeContentJsonArr = ($shortcodeContentJson) ? json_decode($shortcodeContentJson,true) : [];
+$counter = count($shortcodeContentJsonArr);
+?>
+<div class="col-xs-12 <?php echo $class ?>" > 
+    <div class='card'>
+        <div class='card-header'>Shortcode</div>
+        <div class='card-body'>
+            <div class="row">
+                <div class="form-group col-xs-12 col-sm-12">
+                    <div class='row'>
+                        <div class='col-12 col-sm-9'>
+                            <label>Chọn shortcode</label>
+                            <select class="selectpicker form-control" data-size='8' id="shortcodelist" data-live-search='1'>
+                                <?php if (isset($shortcodes['blocks']) && $shortcodes['blocks']): ?>
+                                    <optgroup label="Khối nội dung" >
+                                        <?php foreach ($shortcodes['blocks'] as $block): ?>
+                                            <option value='<?php echo $block['id'] ?>' data-tag='block' data-subtext='[block id="<?php echo $block['id'] ?>"]'><?php echo $block['name'] ?></option>
+                                        <?php endforeach; ?>
+                                    </optgroup>
+                                <?php endif ?>
+                                <?php if (isset($shortcodes['positions']) && $shortcodes['positions']): ?>
+                                    <optgroup label="Vị trí banner" >
+                                        <?php foreach ($shortcodes['positions'] as $block): ?>
+                                            <option value='<?php echo $block['id'] ?>' data-tag='position'  data-subtext='[position id="<?php echo $block['id'] ?>"]'><?php echo $block['name'] ?></option>
+                                        <?php endforeach; ?>
+                                    </optgroup>
+                                <?php endif ?>
+                            </select>
+                        </div>
+                        <div class='col-12 col-sm-3'>
+                            <label class='d-block'>&nbsp;</label>
+                            <a href='javascript:;' onclick="addShortcode()" class='btn btn-primary'><i class='fa fa-plus'></i> <?php echo $this->translate('Add'); ?></a>
+                        </div>
+                    </div>
+                    <div class='shortcodecontent bg-light mt-3 px-3 py-2'>
+                        <ul class="px-3 shortcodeshow">
+                            <?php foreach ($shortcodeContentJsonArr as $k => $block): ?>
+                                <li class="row bg-white py-1 <?php echo $k ? 'border-top' : '' ?> data-index="<?php echo $k ?>">
+                                    <div class="col"><?php echo $block['name'] ?></div>
+                                    <div class="col-auto pr-0">
+                                        <?php if (($k + 1) < $counter): ?>
+                                            <a class="border-left px-2" href="javascript:;" onclick="moveDown(this)"><i class="fa fa-arrow-down"></i></a>
+                                        <?php endif ?>
+                                        <?php if ($k): ?>
+                                            <a class="border-left px-2" href="javascript:;" onclick="moveUp(this)"><i class="fa fa-arrow-up"></i></a>
+                                        <?php endif ?>
+                                        <a class="text-danger border-left px-2" href="javascript:;" onclick="deleteShortcode(this)"><i class="fa fa-trash"></i></a>
+
+                                    </div></li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                    <?php echo $this->formElementErrors($element); ?>
+                </div>
+
+            </div>
+            <?php if ($desc): ?>
+                <div class="text-muted"><?php echo $desc ?></div>
+            <?php endif ?>
+        </div>
+    </div>
+    <textarea name='shortcodeContent' class='d-none'><?php echo $shortcodeContent?></textarea>
+    <textarea name='shortcodeContentJson' class='d-none'><?php echo $shortcodeContentJson ?></textarea>
+</div>
+<script type="text/javascript">
+    var shortcodesAddedJson = '<?php echo $shortcodeContentJson ?>';
+    var shortcodesAdded = [];
+    if (shortcodesAddedJson) {
+        shortcodesAdded = JSON.parse(shortcodesAddedJson);
+    }
+    function addShortcode() {
+        var shortcodeoption = jQuery('#shortcodelist option:selected');
+        var id = shortcodeoption.val();
+        var name = shortcodeoption.text();
+        var tag = shortcodeoption.data('tag');
+        shortcodesAdded.push({
+            id, name, tag
+        });
+        generatehtml();
+    }
+    function generatehtml() {
+        var html = '';
+        var shortcodeshow = jQuery('.shortcodeshow');
+        var counter = shortcodesAdded.length;
+        var shortcodeContent = '';
+        for (var i = 0; i < counter; i++) {
+            shortcodeContent += '[' + shortcodesAdded[i].tag + ' id="' + shortcodesAdded[i].id + '"]';
+            html += '<li class="row bg-white py-1 ' + (i ? 'border-top' : '') + '" data-index="' + i + '">';
+            html += '<div class="col">' + shortcodesAdded[i].name + '</div>';
+            html += '<div class="col-auto pr-0">';
+            if ((i + 1) < counter) {
+                html += '<a class="border-left px-2" href="javascript:;" onclick="moveDown(this)"><i class="fa fa-arrow-down"></i></a>';
+            }
+            if (i) {
+                html += '<a class="border-left px-2" href="javascript:;" onclick="moveUp(this)"><i class="fa fa-arrow-up"></i></a>';
+            }
+            html += '<a class="text-danger border-left px-2" href="javascript:;" onclick="deleteShortcode(this)"><i class="fa fa-trash"></i></a>';
+
+            html += '</div></li>';
+        }
+        shortcodeshow.html(html);
+        jQuery("[name='shortcodeContent']").val(shortcodeContent);
+        jQuery("[name='shortcodeContentJson']").val(JSON.stringify(shortcodesAdded));
+    }
+    function moveDown(element) {
+        var $this = jQuery(element).parents('li');
+
+        var index = parseInt($this.data('index'));
+        var index1 = index + 1;
+        if (shortcodesAdded[index] && shortcodesAdded[index1]) {
+            var tmp = shortcodesAdded[index];
+            shortcodesAdded[index] = shortcodesAdded[index1];
+            shortcodesAdded[index1] = tmp;
+        }
+        generatehtml();
+    }
+    function moveUp(element) {
+        var $this = jQuery(element).parents('li');
+        var index = parseInt($this.data('index'));
+        var index1 = index - 1;
+        if (shortcodesAdded[index] && shortcodesAdded[index1]) {
+            var tmp = shortcodesAdded[index];
+            shortcodesAdded[index] = shortcodesAdded[index1];
+            shortcodesAdded[index1] = tmp;
+        }
+        generatehtml();
+    }
+    function deleteShortcode(element) {
+        if (confirm('Bạn chắc chắn muốn xoá mục này?')) {
+            var $this = jQuery(element).parents('li');
+            var index = parseInt($this.data('index'));
+            if (shortcodesAdded[index]) {
+                shortcodesAdded = shortcodesAdded.toSpliced(index, 1);
+            }
+            generatehtml();
+        }
+    }
+</script>

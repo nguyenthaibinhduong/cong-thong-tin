@@ -1,0 +1,93 @@
+
+<?php
+echo $this->form()->openTag($form);
+foreach ($form as $element):
+    if (($type = $element->getAttribute('type')) == 'hidden'):
+        echo $this->formElement($element);        // <-- Magic!
+        echo $this->formElementErrors($element);
+    endif;
+endforeach;
+?>
+<div class="col-xs-12 col-12" >
+    <div class="form-group">
+        <?php echo $this->formLabel($form->get('name')); ?>
+        <?php echo $this->formElement($form->get('name')); ?>
+    </div>
+    <div class="form-group">
+        <?php echo $this->formLabel($form->get('isDefault')); ?>
+        <?php echo $this->formElement($form->get('isDefault')); ?>
+    </div>
+    <div class="form-group">
+        <label><?php echo $this->translate('Rules') ?></label>
+        <p class="text-muted small"><?php echo $this->translate('Check to allow') ?></p>
+        <?php $rules = ($item) ? (array) json_decode($item->getRules()) : array(); ?>
+        <?php if (!empty($routes)): ?>
+            <input type="checkbox" autocomplete="off" id="checkAll" /> <?php echo $this->translate('Check all') ?>
+            <div class="row">
+                <ul class="list-rules list-unstyled col-12 col-sm-4">
+                    <?php
+                    $i = 0;
+                    foreach ($routes as $groupName => $group_route):
+                        $isShowedGroup = false;
+                        foreach ($group_route as $k => $r):
+                            ?>
+                            <?php if ($r['public']): ?>
+                                <li class="col-xs-12 col-12 level_<?php echo $r['level'] ?> hidden"> <input type="hidden" name="rules[<?php echo $k ?>]" value="1"></li>
+                            <?php elseif ($r['adminonly']): ?>
+                                <li class="col-xs-12 col-12 level_<?php echo $r['level'] ?> hidden"><input type="hidden" name="rules[<?php echo $k ?>]" value="0"></li>
+                            <?php else: ?>
+                                <?php
+                                if ($i && (!$isShowedGroup)):
+                                    echo '</ul><ul class="list-rules list-unstyled  col-12 col-sm-4">';
+                                    if ($i >= 3):
+                                        echo ' <li class="col-12 pt-2 pb-2"><div class="border-top"></div></li>';
+                                    endif;
+
+                                endif;
+                                ?>
+                                <li class="col-xs-12 col-12 level_<?php echo $r['level'] ?> ">
+                                    <?php
+                                    if (!$isShowedGroup):
+                                        $i++;
+                                        $isShowedGroup = true;
+                                        echo '<p><b class="groupname">' . $this->translate($groupName) . '</b></p>';
+                                    endif;
+                                    ?><input class="ck" autocomplete="off" <?php echo (isset($rules[$k]) && $rules[$k]) ? 'checked="checked"' : '' ?> type="checkbox" name="rules[<?php echo $k ?>]" value="1"> <span class="route_label"><?php echo ($r['label']) ? $this->translate($r['label']) : $r['controller'] . '\\' . $r['action'] ?></span></li>
+                                <?php endif; ?>
+                            <?php endforeach; ?>
+                        <?php endforeach; ?>
+                </ul>
+            </div>
+            <?php
+        endif;
+        ?>
+    </div>
+    <div class="form-group">
+        <?php echo $this->formLabel($form->get('description')); ?>
+        <?php echo $this->formElement($form->get('description')); ?>
+    </div>
+
+</div>
+
+<div class="box-text  col-xs-12 col-12">
+    <div class="control">
+        <button type="submit" class="btn btn-azure btn-submit">
+            <i class="fa fa-save"></i>
+            <?php if (!$item): ?>
+                <?php echo $this->translate('Add') ?>
+            <?php else: ?>
+                <?php echo $this->translate('Update') ?>
+            <?php endif ?>
+        </button>
+        <button type="submit" name="return" class="btn btn-success btn-submit">
+            <i class="fa fa-cloud-download"></i>
+            <?php if (!$item): ?>
+                <?php echo $this->translate('Add and continue') ?>
+            <?php else: ?>
+                <?php echo $this->translate('Update and continue') ?>
+            <?php endif ?>
+        </button>
+        <a class="btn btn-default" href="<?php echo $this->url('home/roles') ?>"><i class="fa fa-history"></i> <?php echo $this->translate('Back to list') ?></a>
+    </div>
+</div>
+<?php echo $this->form()->closeTag(); ?>

@@ -1,0 +1,99 @@
+<?php
+$products = $this->Entity()->getProductOptions(['morefields' => ['gallery', 'saleprice']]);
+$noimage = '/assets/images/no-image.jpg';
+$name = '';
+dd($element->getAttributes());
+?>
+<div class="col-xs-12 mt-2 <?php echo $class ?>">
+    <div class='card'>
+        <div class='card-header'>Sắp xếp</div>
+        <div class='card-body'>
+            <!-- <div class="row">
+                <div class="form-group orderdetailcontainer col-xs-12 col-sm-12">
+                    <?php
+                    $realField = ($element->getAttribute('data-realfield')) ?: $name;
+                    $value = '';
+                    $function = 'get' . ucfirst($realField);
+                    ?>
+                    <div class=" bg-light mt-3 px-3 py-2">
+                        <div class="row mb-3 border-bottom pb-1">
+                            <div class="col-12 col-sm-5">
+                                Sản phẩm
+                            </div>
+                            <div class="col-12 col-sm-4 border-left text-center">
+                                Giá <sup>(đ)</sup>
+                            </div>
+                            <div class="col-12 col-sm-3 border-left text-center">
+                                Sắp xếp
+                            </div>
+                        </div>
+                        <div class="product-added ">
+                            <div class="row mb-3 border-bottom pb-1">
+                                <div class="col-12 col-sm-5 d-flex"><input type="hidden" value="4" name="details[product][]"><input type="hidden" value="" name="details[attribute][]">
+                                    <div class="img-thumbnail mr-2"><img src="/filemanager/userfiles/2021/05/samsung-galaxy-tab-a7-lite-chinh-hang-cau-hinh-gia-ban-1.jpg" style="img-fluid" width="60"></div>
+                                    <div>
+                                        <div><b>Galaxy Tab A7 Lite</b></div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-4 border-left text-center text-primary">3.690.000</div>
+                                <div class="col-12 col-sm-3 border-left text-center"><input value="1" name="details[qty][]" class="form-control text-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <?php echo $this->formElementErrors($element); ?>
+                </div>
+
+            </div> -->
+            <table>
+                <tbody id="sortable_books">
+                    <tr>
+                        <td>Sam sung 1</td>
+                        <td>aaaaaaaaa</td>
+                    </tr>
+                    <tr>
+                        <td>Sam sung 2</td>
+                        <td>aaaaaaaa</td>
+                    </tr>
+                    <tr>
+                        <td>Sam sung 3</td>
+                        <td>aaaaaaaa</td>
+                    </tr>
+                </tbody>
+            </table>
+
+
+            <?php if ($desc) : ?> <div class="text-muted"><?php echo $desc ?>
+                </div>
+            <?php endif ?>
+        </div>
+    </div>
+</div>
+
+<script>
+    jQuery(document).ready(function() {
+        var el = document.getElementById('sortable_books');
+        var sortable = new Sortable(el);
+    });
+</script>
+
+<style type="text/css">
+    .row_orderdetail {
+        margin-bottom: 10px
+    }
+
+    .special_order~.row_orderdetail .btn-add {
+        display: none
+    }
+
+    .special_order+.row_orderdetail .btn-add {
+        display: inline-block
+    }
+
+    .row_orderdetail .btn-remove {
+        display: none
+    }
+
+    .special_order~.row_orderdetail .btn-remove {
+        display: inline-block
+    }
+</style>

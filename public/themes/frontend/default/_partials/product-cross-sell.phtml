@@ -1,0 +1,60 @@
+<?php
+$crossSells = $product->getCrossSell();
+if ($crossSells && $crossSells->count()):
+    ?>
+    <div class="widget widget-featured">
+        <h3 class="widget-title"><?php echo $this->translate('Cross Sell Product'); ?></h3>
+
+        <div class="widget-body">
+            <div class="owl-carousel widget-featured-products">
+                <div class="featured-col">
+                    <?php
+                    foreach ($crossSells as $crossSell):
+                        $_product = $crossSell->getProductCross();
+
+                        $_gallery = $_product->getGallery();
+                        $_link = $this->url('home/products/product', ['alias' => $_product->getAlias()]);
+                        $_brand = $_product->getBrand();
+                        $_price = (float) $_product->getPrice();
+                        $_saleprice = (float) $_product->getSaleprice();
+                        $_hasSaleprice = ($_saleprice && $_price && ($_saleprice != $_price));
+                        ?>
+                        <div class="product-default left-details product-widget">
+                            <figure>
+                                <a href="<?php echo $_link ?>" title="<?php echo $productName = $_product->getName() ?>">
+                                    <?php
+                                    if ($_gallery):
+                                        $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $_gallery;
+                                        $resized = $this->Media('resize', ['width' => 75, 'source' => $imagesrc]);
+                                        ?>
+                                        <img src="<?php echo $resized ?>" width="75" height="75" alt="<?php echo $productName ?>" />
+                                    <?php endif; ?>
+                                </a>
+                            </figure>
+
+                            <div class="product-details">
+                                <h3 class="product-title">
+                                    <a  href="<?php echo $_link ?>" title="<?php echo $productName ?>"><?php echo $productName ?></a>
+                                </h3>
+
+                                <!--                    <div class="ratings-container">
+                                                        <div class="product-ratings">
+                                                            <span class="ratings" style="width:80%"></span>
+                                                            <span class="tooltiptext tooltip-top"></span>
+                                                        </div>
+                                                    </div>-->
+
+                                <?php echo $this->partial('product-price', ['product' => $_product]) ?>
+                                <!-- End .price-box -->
+                            </div><!-- End .product-details -->
+                        </div>
+                        <?php
+                    endforeach;
+                    ?>
+
+                    
+                </div><!-- End .featured-col -->
+            </div><!-- End .widget-featured-slider -->
+        </div><!-- End .widget-body -->
+    </div><!-- End .widget -->
+<?php endif; ?>

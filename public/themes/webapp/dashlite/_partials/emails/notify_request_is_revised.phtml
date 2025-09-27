@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="vi">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    </head>
+    <body>
+        <?php
+        // PHP code 
+        $settings = $this->Config()->getSettings();
+        ?>        
+        <table cellpadding="0" cellspacing="0" border="0" height="100%"
+               width="100%" bgcolor="#fff" id="bodyTable"
+               style="border-collapse: collapse; table-layout: fixed; margin: 0 auto; margin-top: 0px">
+            <tbody>
+                <tr>
+                    <td>
+                        <table border="0" width="640" cellpadding="0" cellspacing="0"
+                               align="center" bgcolor="#fff"
+                               style="margin: auto; font-family: Arial, sans-serif; font-style: normal; font-weight: 400; font-size: 16px; color: #414042"
+                               class="email-container">
+                            <tbody>
+                                <tr>
+                                    <td align="center"
+                                        style="border: solid 20px #fff; padding-top: 25px; padding-bottom: 25px; padding-left: 20px; padding-right: 20px; background-color: #eeeeec">
+                                        <table cellpadding="0" cellspacing="0"
+                                               style="border-collapse: collapse; max-width: 100%"
+                                               align="center" width="100%" border="0">
+                                            <tbody>
+                                                <tr>
+                                                    <td>
+                                                        <?php echo sprintf($this->translate('Dear %s'), $info['name']) ?>,
+
+                                                        <p><?php echo sprintf($this->translate('You have received %s is revised by %s.'), $info['type'], $info['applicant']) ?></p>
+                                                        <?php                                                         
+                                                        if(!isset($paramRoute)):
+                                                           $paramRoute =[];
+                                                        endif;
+                                                        $paramRoute['id']=$info['id'];
+                                                        ?>
+                                                        <p><a href="<?php echo $this->serverUrl(). $this->url('home/auth',[],['query'=>['code'=>$info['code'],'back_url'=>$info['back_url'],'pr'=>$paramRoute]])?>"><?php echo $this->translate('Click to this link to view more details.') ?></a></p>
+                                                        <p></p>
+                                                        <p>Thanks & Best regards, </p>
+                                                        <p><?php echo sprintf($this->translate('%s admin'), $settings['general']['sitename']) ?></p>  
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

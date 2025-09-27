@@ -1,0 +1,1217 @@
+<?php
+$this->headTitle($title = $this->translate('Thống kê bán hàng'));
+$minYear = 2023;
+$year = (int) date('Y');
+$_dataByDate = [[1 => 0, 0, 0, 0, 0, 0, 0], [1 => 0, 0, 0, 0, 0, 0, 0], [1 => 0, 0, 0, 0, 0, 0, 0]];
+$_dataSaleByDate = [[1 => 0, 0, 0, 0, 0, 0, 0], [1 => 0, 0, 0, 0, 0, 0, 0], [1 => 0, 0, 0, 0, 0, 0, 0]];
+
+$_dataByMonth = [[1 => 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1 => 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1 => 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]];
+$_dataSaleByMonth = [[1 => 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1 => 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0], [1 => 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]];
+$_dataByYear = [];
+$_dataSaleByYear = [];
+$_dataByPage = [];
+$_dataByPageLabel = ['title' => [], 'uri' => []];
+$_dataByCity = [];
+$_dataByCityLabel = ['city' => [], 'country' => []];
+$_dataByBrowser = [];
+$_dataByBrowserLabel = [];
+$_dataByDay = [];
+$_dataByYearLabel = [];
+$_dataByDayLabel = [];
+$_dataSaleByDay = [];
+$_smonth = (int) ($currentQuery['month'] ?? '');
+$_syear = (int) ($currentQuery['year'] ?? '');
+?>
+<div class="container-fluid">
+    <div class="nk-content-inner">
+        <div class="nk-content-body">
+            <div class="nk-content-body">
+                <div class="nk-block-head nk-block-head-sm">
+                    <div class="nk-block-between">
+                        <div class="nk-block-head-content">
+                            <h3 class="nk-block-title page-title"><?php echo $title ?></h3>
+                        </div><!-- .nk-block-head-content -->
+
+                    </div><!-- .nk-block-between -->
+                </div><!-- .nk-block-head -->
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+                            <div class="card-inner position-relative card-tools-toggle">
+                                <div class="card-title-group">
+                                    <div class="card-tools">
+                                        <div class="form-inline flex-nowrap gx-3">
+                                            <div class="form-wrap ">
+                                                <form >
+                                                    <div class="d-flex gx-3">
+                                                        <div class="px-3">
+                                                            <select name="year" onchange="this.form.submit()" class="form-select form-select-sm" data-search="off"  data-placeholder="Tất cả">
+                                                                <option value="all">Tất cả</option>
+                                                                <?php for ($i = $year; $i >= $minYear; $i--): ?>
+                                                                    <option  <?php echo ((int)($currentQuery['year'] ?? '') == $i) ? 'selected' : '' ?> value="<?php echo $i ?>"><?php echo $i ?></option>
+                                                                <?php endfor ?>
+                                                            </select>
+                                                        </div>
+                                                        <?php if ($_syear): ?>
+                                                            <div class="px-3">
+                                                                <select name="month" onchange="this.form.submit()" class="form-select form-select-sm" data-search="off"  data-placeholder="Tất cả">
+                                                                    <option value="all">Tất cả</option>
+                                                                    <?php for ($i = 1; $i <= 12; $i++): ?>
+                                                                        <option <?php echo (($_smonth) == $i) ? 'selected' : '' ?> value="<?php echo $i ?>">Tháng <?php echo $i ?></option>
+                                                                    <?php endfor ?>
+                                                                </select>
+                                                            </div>
+                                                        <?php endif ?>
+                                                       
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div><!-- .form-inline -->
+                                    </div><!-- .card-tools -->
+                                    <div class="card-tools mr-n1">
+                                        <div>
+                                            Doanh thu: <?php echo $this->Utils()->numberFormat( $totalOrders['totalSale']) ?><sup>đ</sup>/<?php echo $this->Utils()->numberFormat($totalOrders['total']) ?> đơn hàng<br/>
+                                        </div>
+                                    </div>
+                                </div><!-- .card-title-group -->
+
+                            </div><!-- .card-inner -->
+
+                        </div>
+                    </div><!-- .card-inner-group -->
+                </div>
+                <div class="nk-block">
+
+                    <div class="row g-gs">
+                        <?php
+                        if ($dataByMonth):
+
+                            foreach ($dataByMonth as $_data):
+                                $k = (int) $_data['bymonth'];
+                                $_dataByMonth[0][$k] = (int) $_data['success'];
+                                $_dataByMonth[1][$k] = (int) $_data['pending'];
+                                $_dataByMonth[2][$k] = (int) $_data['spam'];
+                                $_dataSaleByMonth[0][$k] = (float) ($_data['successSale'] / 1000000);
+                                $_dataSaleByMonth[1][$k] = (float) ($_data['pendingSale'] / 1000000);
+                                $_dataSaleByMonth[2][$k] = (float) ($_data['spamSale'] / 1000000);
+                            endforeach;
+                            ksort($_dataByMonth[0]);
+                            ksort($_dataByMonth[1]);
+                            ksort($_dataByMonth[2]);
+                            ksort($_dataSaleByMonth[0]);
+                            ksort($_dataSaleByMonth[1]);
+                            ksort($_dataSaleByMonth[2]);
+                            ?>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="order-chart-by-month" id="order-chart-by-month"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="sale-by-month-price" id="sale-by-month-price"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; 
+                        if ($dataByYear):
+
+                            foreach ($dataByYear as $_data):
+                                $k = (int) $_data['byyear'];
+                                $_dataByYearLabel[] = $k; 
+                                $_dataByYear[0][$k] = (int) $_data['success'];
+                                $_dataByYear[1][$k] = (int) $_data['pending'];
+                                $_dataByYear[2][$k] = (int) $_data['spam'];
+                                $_dataSaleByYear[0][$k] = (float) ($_data['successSale'] / 1000000);
+                                $_dataSaleByYear[1][$k] = (float) ($_data['pendingSale'] / 1000000);
+                                $_dataSaleByYear[2][$k] = (float) ($_data['spamSale'] / 1000000);
+                            endforeach;
+                            ksort($_dataByYear[0]);
+                            ksort($_dataByYear[1]);
+                            ksort($_dataByYear[2]);
+                            ksort($_dataSaleByYear[0]);
+                            ksort($_dataSaleByYear[1]);
+                            ksort($_dataSaleByYear[2]);
+                            ?>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="order-chart-by-year" id="order-chart-by-year"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="sale-by-year-price" id="sale-by-year-price"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php
+                        if ($dataByDays):
+                            foreach ($dataByDays as $k=>$_data):
+                                $_dataByDayLabel[$k] = $_data['byday'];
+                                $_dataByDay[0][$k] = (int) $_data['success'];
+                                $_dataByDay[1][$k] = (int) $_data['pending'];
+                                $_dataByDay[2][$k] = (int) $_data['spam'];
+                                $_dataSaleByDay[0][$k] = (float) ($_data['successSale'] / 1000000);
+                                $_dataSaleByDay[1][$k] = (float) ($_data['pendingSale'] / 1000000);
+                                $_dataSaleByDay[2][$k] = (float) ($_data['spamSale'] / 1000000);
+                            endforeach;
+                            ksort($_dataByDay[0]);
+                            ksort($_dataByDay[1]);
+                            ksort($_dataByDay[2]);
+                            ksort($_dataSaleByDay[0]);
+                            ksort($_dataSaleByDay[1]);
+                            ksort($_dataSaleByDay[2]);
+                            ?>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="order-chart-by-day" id="order-chart-by-day"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="sale-by-day-price" id="sale-by-day-price"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>
+                        <?php
+                        if ($dataByDate):
+                            foreach ($dataByDate as $_data):
+                                $k = (int) $_data['weekday'];
+                                $_dataByDate[0][$k] = (int) $_data['success'];
+                                $_dataByDate[1][$k] = (int) $_data['pending'];
+                                $_dataByDate[2][$k] = (int) $_data['spam'];
+                                $_dataSaleByDate[0][$k] = (float) ($_data['successSale'] / 1000000);
+                                $_dataSaleByDate[1][$k] = (float) ($_data['pendingSale'] / 1000000);
+                                $_dataSaleByDate[2][$k] = (float) ($_data['spamSale'] / 1000000);
+                            endforeach;
+                            ksort($_dataByDate[0]);
+                            ksort($_dataByDate[1]);
+                            ksort($_dataByDate[2]);
+                            ksort($_dataSaleByDate[0]);
+                            ksort($_dataSaleByDate[1]);
+                            ksort($_dataSaleByDate[2]);
+                            ?>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="sale-by-date" id="sale-by-date"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-xxl-6 col-sm-6">
+
+                                <div class="bg-white p-3">
+                                    <canvas class="sale-by-date-price" id="sale-by-date-price"></canvas>
+                                </div>
+                            </div>
+                        <?php endif; ?>                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    jQuery(document).ready(function () {
+//        const colors = ['#4FFD76','#D01452','#40F884','#F1D8FF','#7F0A9D','#A6707C','#2B7AF9','#1596EF','#D0ADFE','#D60219','#58F93C','#00DBE2','#66EA03','#3DFE9F','#28B779','#1F1555','#C5B549','#BBA59F','#57A174','#CB2C55','#26218A','#942C57','#425B1C','#459EDD','#52D7F6','#B35AC0','#7D8CDA','#81E23B','#EAC02E','#97CAD1','#fe9c8c'];
+        var _get_data, selectCanvas, chart_data = [], chart;
+        var $byMonth = jQuery('.order-chart-by-month');
+        var $byYear = jQuery('.order-chart-by-year');
+        var $byDate = jQuery('.sale-by-date');
+        var $byDatePrice = jQuery('.sale-by-date-price');
+        if ($byDate.length) {
+
+
+            _get_data = {
+                labels: ['Chủ Nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'],
+                dataUnit: 'Đơn',
+                lineTension: .1,
+                datasets: [{
+                        label: "Đơn thành công",
+                        color: "#b695ff",
+                        background: "#b695ff",
+                        data: [<?php echo ($_dataByDate[0]??[])?implode(',', $_dataByDate[0]):null?>]
+                    },
+                    {
+                        label: "Đơn chưa xử lý",
+                        color: "#4FFD76",
+                        background: "#4FFD76",
+                        data: [<?php echo ($_dataByDate[1]??[])?implode(',', $_dataByDate[1]):null?>]
+                    },
+                    {
+                        label: "Đơn spam",
+                        color: "#D01452",
+                        background: "#D01452",
+                        data: [<?php echo ($_dataByDate[2]??[])?implode(',', $_dataByDate[2]):null?>]
+                    }]
+            };
+            selectCanvas = document.getElementById('sale-by-date').getContext("2d");
+            chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].color,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        },
+
+                    },
+                    title: {
+                        display: true,
+                        text: 'Tổng số đơn'
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true
+//                                    stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+            _get_data = {
+                labels: ['Chủ Nhật', 'Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7'],
+                dataUnit: 'Đồng',
+                lineTension: .1,
+                datasets: [{
+                        label: "Đơn thành công",
+                        color: "#b695ff",
+                        background: "#b695ff",
+                        data: [<?php echo ($_dataSaleByDate[0]??[])?implode(',', $_dataSaleByDate[0]):null?>]
+                    },
+                    {
+                        label: "Đơn chưa xử lý",
+                        color: "#4FFD76",
+                        background: "#4FFD76",
+                        data: [<?php echo ($_dataSaleByDate[1]??[])?implode(',', $_dataSaleByDate[1]):null?>]
+                    },
+                    {
+                        label: "Đơn spam",
+                        color: "#D01452",
+                        background: "#D01452",
+                        data: [<?php echo ($_dataSaleByDate[2]??[])?implode(',', $_dataSaleByDate[2]):null?>]
+                    }]
+            };
+            selectCanvas = document.getElementById('sale-by-date-price').getContext("2d");
+            chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].color,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Doanh thu'
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']] + ' triệu đồng';
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    callback: function (value) {
+                                        return value.toLocaleString() + ' tr';
+                                    }
+//                                    stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        if ($byMonth.length) {
+            _get_data = {
+                labels: ['Tháng 01', 'Tháng 02', 'Tháng 03', 'Tháng 04', 'Tháng 05', 'Tháng 06', 'Tháng 07', 'Tháng 08', 'Tháng 09', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+                dataUnit: 'Đơn',
+                lineTension: .1,
+                datasets: [{
+                        label: "Đơn thành công",
+                        color: "#b695ff",
+                        background: "#b695ff",
+                        data: [<?php echo ($_dataByMonth[0]??[])?implode(',', $_dataByMonth[0]):null?>]
+                    },
+                    {
+                        label: "Đơn chưa xử lý",
+                        color: "#4FFD76",
+                        background: "#4FFD76",
+                        data: [<?php echo ($_dataByMonth[1]??[])?implode(',', $_dataByMonth[1]):null?>]
+                    },
+                    {
+                        label: "Đơn spam",
+                        color: "#D01452",
+                        background: "#D01452",
+                        data: [<?php echo ($_dataByMonth[2]??[])?implode(',', $_dataByMonth[2]):null?>]
+                    }]
+            };
+            selectCanvas = document.getElementById('order-chart-by-month').getContext("2d");
+            chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].color,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        },
+
+                    },
+                    title: {
+                        display: true,
+                        text: 'Tổng số đơn'
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    stepSize: 1
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+            _get_data = {
+                labels: ['Tháng 01', 'Tháng 02', 'Tháng 03', 'Tháng 04', 'Tháng 05', 'Tháng 06', 'Tháng 07', 'Tháng 08', 'Tháng 09', 'Tháng 10', 'Tháng 11', 'Tháng 12'],
+                dataUnit: 'Đơn',
+                lineTension: .1,
+                datasets: [{
+                        label: "Đơn thành công",
+                        color: "#b695ff",
+                        background: "#b695ff",
+                        data: [<?php echo ($_dataSaleByMonth[0]??[])?implode(',', $_dataSaleByMonth[0]):null?>]
+                    },
+                    {
+                        label: "Đơn chưa xử lý",
+                        color: "#4FFD76",
+                        background: "#4FFD76",
+                        data: [<?php echo ($_dataSaleByMonth[1]??[])?implode(',', $_dataSaleByMonth[1]):null?>]
+                    },
+                    {
+                        label: "Đơn spam",
+                        color: "#D01452",
+                        background: "#D01452",
+                        data: [<?php echo ($_dataSaleByMonth[2]??[])?implode(',', $_dataSaleByMonth[2]):null?>]
+                    }]
+            };
+            selectCanvas = document.getElementById('sale-by-month-price').getContext("2d");
+            chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].color,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Doanh thu <?php echo ($currentQuery['year'] ?? '')?>'
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']] + ' triệu đồng';
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    callback: function (value) {
+                                        return value.toLocaleString() + ' tr';
+                                    }
+//                                    stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        if ($byYear.length) {
+            _get_data = {
+                labels: ["<?php echo implode('","', $_dataByYearLabel) ?>"],
+                dataUnit: 'Đơn',
+                lineTension: 1,
+                datasets: [{
+                        label: "Đơn thành công",
+                        color: "#b695ff",
+                        background: "#b695ff",
+                        data: [<?php echo ($_dataByYear[0]??[])?implode(',', $_dataByYear[0]):null?>]
+                    },
+                    {
+                        label: "Đơn chưa xử lý",
+                        color: "#4FFD76",
+                        background: "#4FFD76",
+                        data: [<?php echo ($_dataByYear[1]??[])?implode(',', $_dataByYear[1]):null?>]
+                    },
+                    {
+                        label: "Đơn spam",
+                        color: "#D01452",
+                        background: "#D01452",
+                        data: [<?php echo ($_dataByYear[2]??[])?implode(',', $_dataByYear[2]):null?>]
+                    }]
+            };
+            selectCanvas = document.getElementById('order-chart-by-year').getContext("2d");
+            chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].color,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        },
+
+                    },
+                    title: {
+                        display: true,
+                        text: 'Tổng số đơn'
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    stepSize: 1
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+            _get_data = {
+                labels: ["<?php echo implode('","', $_dataByYearLabel) ?>"],
+                dataUnit: 'Đơn',
+                lineTension: .1,
+                datasets: [{
+                        label: "Đơn thành công",
+                        color: "#b695ff",
+                        background: "#b695ff",
+                        data: [<?php echo ($_dataSaleByYear[0]??[])?implode(',', $_dataSaleByYear[0]):null?>]
+                    },
+                    {
+                        label: "Đơn chưa xử lý",
+                        color: "#4FFD76",
+                        background: "#4FFD76",
+                        data: [<?php echo ($_dataSaleByYear[1]??[])?implode(',', $_dataSaleByYear[1]):null?>]
+                    },
+                    {
+                        label: "Đơn spam",
+                        color: "#D01452",
+                        background: "#D01452",
+                        data: [<?php echo ($_dataSaleByYear[2]??[])?implode(',', $_dataSaleByYear[2]):null?>]
+                    }]
+            };
+            selectCanvas = document.getElementById('sale-by-year-price').getContext("2d");
+            chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].color,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Doanh thu'
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']] + ' triệu đồng';
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    callback: function (value) {
+                                        return value.toLocaleString() + ' tr';
+                                    }
+//                                    stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+        var $byDay = jQuery('.order-chart-by-day');
+        if ($byDay.length) {
+            
+
+             _get_data = {
+                labels: ["<?php echo implode('","', $_dataByDayLabel) ?>"],
+                dataUnit: 'Đơn',
+                lineTension: 1,
+                 datasets: [{
+                        label: "Đơn thành công",
+                        color: "#b695ff",
+                        background: "#b695ff",
+                        data: [<?php echo ($_dataByDay[0]??[])?implode(',', $_dataByDay[0]):null ?>]
+                    },
+                    {
+                        label: "Đơn chưa xử lý",
+                        color: "#4FFD76",
+                        background: "#4FFD76",
+                        data: [<?php echo ($_dataByDay[1]??[])?implode(',', $_dataByDay[1]):null?>]
+                    },
+                    {
+                        label: "Đơn spam",
+                        color: "#D01452",
+                        background: "#D01452",
+                        data: [<?php echo ($_dataByDay[2]??[])?implode(',', $_dataByDay[2]):null?>]
+                    }]
+            };
+             selectCanvas = document.getElementById('order-chart-by-day').getContext("2d");
+             chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].color,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        },
+
+                    },
+                    title: {
+                        display: true,
+                        text: 'Tổng số đơn'
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']];
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    stepSize: 1
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+             _get_data = {
+                labels: ["<?php echo implode('","', $_dataByDayLabel) ?>"],
+                dataUnit: 'Doanh thu',
+                lineTension: 1,
+                 datasets: [{
+                        label: "Đơn thành công",
+                        color: "#b695ff",
+                        background: "#b695ff",
+                        data: [<?php echo ($_dataSaleByDay[0]??[])?implode(',', $_dataSaleByDay[0]):null?>]
+                    },
+                    {
+                        label: "Đơn chưa xử lý",
+                        color: "#4FFD76",
+                        background: "#4FFD76",
+                        data: [<?php echo ($_dataSaleByDay[1]??[])?implode(',', $_dataSaleByDay[1]):null?>]
+                    },
+                    {
+                        label: "Đơn spam",
+                        color: "#D01452",
+                        background: "#D01452",
+                        data: [<?php echo ($_dataSaleByDay[2]??[])?implode(',', $_dataSaleByDay[2]):null?>]
+                    }]
+            };
+            selectCanvas = document.getElementById('sale-by-day-price').getContext("2d");
+            chart_data = [];
+
+            for (var i = 0; i < _get_data.datasets.length; i++) {
+                chart_data.push({
+                    label: _get_data.datasets[i].label,
+                    tension: _get_data.lineTension,
+                    backgroundColor: _get_data.datasets[i].background,
+                    borderWidth: 2,
+                    borderColor: _get_data.datasets[i].color,
+                    data: _get_data.datasets[i].data,
+                    barPercentage: .7,
+                    categoryPercentage: .7
+                });
+            }
+
+            chart = new Chart(selectCanvas, {
+                type: 'bar',
+                data: {
+                    labels: _get_data.labels,
+                    datasets: chart_data
+                },
+                options: {
+                    legend: {
+                        display: true,
+                        rtl: false,
+                        labels: {
+                            boxWidth: 12,
+                            padding: 20,
+                            fontColor: '#6783b8'
+                        }
+                    },
+                    title: {
+                        display: true,
+                        text: 'Doanh thu'
+                    },
+                    maintainAspectRatio: false,
+                    tooltips: {
+                        enabled: true,
+                        rtl: false,
+                        callbacks: {
+                            title: function title(tooltipItem, data) {
+                                return data['labels'][tooltipItem[0]['index']];
+                            },
+                            label: function label(tooltipItem, data) {
+                                return data.datasets[tooltipItem.datasetIndex]['data'][tooltipItem['index']] + ' triệu đồng';
+                            }
+                        },
+                        backgroundColor: '#1c2b46',
+                        titleFontSize: 9,
+                        titleFontColor: '#fff',
+                        titleMarginBottom: 6,
+                        bodyFontColor: '#fff',
+                        bodyFontSize: 9,
+                        bodySpacing: 4,
+                        yPadding: 6,
+                        xPadding: 6,
+                        footerMarginTop: 0,
+                        displayColors: false
+                    },
+                    scales: {
+                        yAxes: [{
+                                display: true,
+                                position: "left",
+                                ticks: {
+                                    beginAtZero: false,
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    padding: 10,
+                                    display: true,
+                                    callback: function (value) {
+                                        return value.toLocaleString() + ' tr';
+                                    }
+//                                    stepSize: 100
+                                },
+                                gridLines: {
+                                    color: NioApp.hexRGB("#526484", .2),
+                                    tickMarkLength: 0,
+                                    zeroLineColor: NioApp.hexRGB("#526484", .2)
+                                }
+                            }],
+                        xAxes: [{
+                                display: true,
+                                ticks: {
+                                    fontSize: 12,
+                                    fontColor: '#9eaecf',
+                                    source: 'auto',
+                                    padding: 10,
+                                    reverse: false
+                                },
+                                gridLines: {
+                                    color: "transparent",
+                                    tickMarkLength: 0,
+                                    zeroLineColor: 'transparent',
+                                    offsetGridLines: true
+                                }
+                            }]
+                    }
+                }
+            });
+        }
+    });
+
+</script>

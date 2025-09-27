@@ -1,0 +1,62 @@
+<?php
+$crossSells = $product->getCrossSell();
+if ($crossSells && $crossSells->count()):
+    ?>
+    <section class="most-viewed-products appear-animate" data-animation-name="fadeInUpShorter" data-animation-delay="200">
+        <div class="container">
+            <h2 class="section-title ls-n-10 pb-3 m-b-4"><?php echo $this->translate('Cross Sell Product'); ?></h2>
+
+            <div class="row">
+                <div class="products-slider 6col owl-carousel owl-theme owl-nav-outisde show-nav-hover nav-image-center custom-nav" data-owl-options="{
+                     'margin': 0,
+                     'nav': true
+                     }">
+                         <?php
+                         foreach ($crossSells as $crossSell):
+                             $_product = $crossSell->getProductCross();
+
+                             $_gallery = $_product->getGallery();
+                             $_link = $this->url('home/products/product', ['alias' => $_product->getAlias()]);
+                             $_brand = $_product->getBrand();
+                             $_price = (float) $_product->getPrice();
+                             $_saleprice = (float) $_product->getSaleprice();
+                             $_hasSaleprice = ($_saleprice && $_price && ($_saleprice != $_price));
+                             ?>
+                        <div class="product-default inner-quickview inner-icon">
+                            <figure>
+                                <a href="<?php echo $_link ?>" title="<?php echo $productName = $_product->getName() ?>">
+                                    <?php
+                                    if ($_gallery):
+                                        $imagesrc = '/' . $settings['media']['mediapath'] . '/' . $_gallery;
+                                        $resized = $this->Media('resize', ['width' => 320, 'source' => $imagesrc]);
+                                        ?>
+                                        <img src="<?php echo $resized ?>" width="320" height="320" alt="<?php echo $productName ?>" />
+                                    <?php endif; ?>
+                                </a>
+                            </figure>
+
+                            <div class="product-details">
+                                <h3 class="product-title">
+                                    <a  href="<?php echo $_link ?>" title="<?php echo $productName ?>"><?php echo $productName ?></a>
+                                </h3>
+
+                                <!--                    <div class="ratings-container">
+                                                        <div class="product-ratings">
+                                                            <span class="ratings" style="width:80%"></span>
+                                                            <span class="tooltiptext tooltip-top"></span>
+                                                        </div>
+                                                    </div>-->
+
+                                <?php echo $this->partial('product-price', ['product' => $_product]) ?>
+                                <!-- End .price-box -->
+                            </div><!-- End .product-details -->
+                        </div>
+                        <?php
+                    endforeach;
+                    ?>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<?php endif; ?>

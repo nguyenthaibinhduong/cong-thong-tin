@@ -1,0 +1,55 @@
+<ul class="nk-tb-actions gx-2">
+    <li>
+        <div class="drodown">
+            <a href="#" class="btn btn-sm btn-icon btn-trigger dropdown-toggle" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+            <div class="dropdown-menu dropdown-menu-right">
+                <ul class="link-list-opt no-bdr">
+                    <?php if ($isAllowEdit): ?>
+                        <li><a href="<?php echo $this->url($currentRouter . '/edit', ['id' => $id]) ?>" title="<?php echo $this->translate('Edit') ?>" ><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a></li>
+                        <?php
+                        $itemLanguage = $item->getLanguage();
+                        if (isset($params['languages']) && $params['languages']):
+                            foreach ($params['languages'] as $key => $language):
+                                if ($itemLanguage == $key):
+                                    continue;
+                                endif;
+                                ?>
+                                <li><a href="<?php echo $this->url($currentRouter . '/translate', ['id' => $id], ['query' => ['language' => $key]]) ?>" title="<?php echo $this->translate('Translate') ?>" >
+                                        <i class="icon ni ni-swap-alt"></i> <?php echo $language ?></a>
+                                </li>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                        <?php
+                    elseif ($isAllowEditOwn):
+                        $createdBy = $item->getCreatedBy();
+                        if (!$createdBy || ($createdBy->getId() == $current_user->getId())):
+                            ?>
+                            <li><a href="<?php echo $this->url($currentRouter . '/edit-own', ['id' => $id]) ?>" title="<?php echo $this->translate('Edit') ?>" ><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a></li>
+                        <?php endif ?>
+                    <?php endif ?>
+
+                    <?php if ($isAllowClone): ?>
+                        <li><a href="<?php echo $this->url($currentRouter . '/clone', ['id' => $id]) ?>" title="<?php echo $this->translate('Sao chép') ?>" ><i class="icon ni ni-copy"></i> <?php echo $this->translate('Sao chép') ?></a></li>
+
+                    <?php endif ?>
+
+                    <?php if (isset($isAllowReadNoti) && $isAllowReadNoti): ?>
+                        <li><a href="<?php echo ($readtime) ? 'javascript:;' : $this->url($currentRouter . '/read', [], ['query' => ['id' => $id]]) ?>"  title="<?php echo $this->translate('Đánh đấu đã đọc') ?>"><i class="icon ni ni-check"></i> <?php echo $this->translate('Đánh dấu đã đọc') ?></a></li>
+                    <?php endif ?>
+                    <?php if ($isAllowDelete): ?>
+                        <?php
+                        if (is_array($isAllowDelete)):
+
+                            if (isset($isAllowDelete['partial'])):
+                                echo $this->partial($isAllowDelete['partial'], array('item' => $item, 'currentRouter' => $currentRouter));
+                            endif;
+                            ?>
+                        <?php else: ?>
+                            <li><a class="text-danger" href="<?php echo $this->url($currentRouter . '/delete', ['id' => $id]) ?>" onclick="return confirm('<?php echo $this->translate('Are you sure delete') ?>')" title="<?php echo $this->translate('Delete') ?>" ><i class="icon ni ni-trash"></i> <?php echo $this->translate('Delete') ?></a></li>
+                            <?php endif ?>
+
+                    <?php endif ?>
+                </ul>
+            </div>
+    </li>
+</ul>

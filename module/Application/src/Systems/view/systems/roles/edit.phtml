@@ -1,0 +1,29 @@
+<?php
+$this->headTitle($this->translate($title));
+$currentRouter = $this->Utils()->getCurrentRouter();
+?>
+<div class="card">
+    <div class="card-inner">
+        <h5 class="card-title"><?php echo $title ?></h5>
+
+        <div id="page-wrapper">
+            <div class="row">
+                <div class="col-xs-12">
+                    <?php
+                    $this->headTitle($title);
+                    $action = $this->url($currentRouter, ['id' => $item->getId()], ['query' => $currentQuery]);
+                    $attribute = array(
+                        'action' => $action,
+                        'class' => 'form-validation row',
+                        'autocomplete' => 'off'
+                    );
+                    $form->setAttributes($attribute);
+                    $form->prepare();
+                    echo $this->partial('form-role', ['form' => $form, 'currentRouter' => $currentRouter, 'item' => $item, 'routes' => $routes]);
+                    ?>
+                </div>
+            </div>
+            <!-- /.row -->
+        </div>
+    </div>
+</div>

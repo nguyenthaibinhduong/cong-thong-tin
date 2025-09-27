@@ -1,0 +1,39 @@
+/**
+ * Business packages and
+ * Extra servies:
+    1. Text [Gấp] màu Đỏ + In đậm, nằm phía trước tiêu đề công việc.
+    (Chưa bao gồm Icon HOT, chưa bao gồm Text Đỏ + In đậm)
+    2. Icon HOT
+    Icon HOT (chưa bao gồm text đỏ in đậm, chưa bao gồm Text [Gấp])
+    3. Text Đỏ và In đậm
+    Text "Đỏ" và "In đậm"
+*/
+.extra-services-red-text,.main-content .block-list-content ul.lst-jobs .extra-services-red-text .job-title{
+    color:red!important;
+}
+.extra-services-red-text-bold,.main-content .block-list-content ul.lst-jobs .extra-services-red-text-bold .job-title{
+    color:red!important;
+    font-weight: 700!important
+}
+.main-content .block-list-content ul.lst-jobs .extra-services-hot-icon .job-title{
+    padding-right: 25px;
+    background: url('../images/hot.png') no-repeat 100% 0
+}
+.extra-services-text-urgent .job-title::before { 
+
+    color: red;
+    display: inline-block;
+    font-weight: 700;
+    padding-right: 5px;
+}
+.language-vi .extra-services-text-urgent .job-title::before {
+    content: "[Gấp]";
+}
+.language-en .extra-services-text-urgent .job-title::before { 
+    content: "[Urgent]";;
+}
+.feature{border-radius: 25px;font-family: Montserrat,Roboto,arial;font-size: 14px;text-align: left;color: #ffffff;line-height: 20px;padding:5px 10px;margin: 0;vertical-align: top}
+.feature_orange{background-color: #ffaf48;}
+.feature_green_light{ background-color: #66eeca;}
+.feature_pink{ background-color: #ff427c;}
+.feature_purple{ background-color:#9c54d7;}

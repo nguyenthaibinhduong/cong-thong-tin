@@ -1,0 +1,198 @@
+<?php
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+if ($locale == 'ko') :
+    $descsite = ($settings['general']['sitedesc' . $locale]) ?: $settings['general']['sitedesc'];
+    $contactaddress = ($settings['general']['contactaddress' . $locale]) ?: $settings['general']['contactaddress'];
+else :
+    $descsite = $settings['general']['sitedesc'];
+    $contactaddress = $settings['general']['contactaddress'];
+endif;
+$menu1 = $this->Entity()->getMenus('footermenu1', $locale);
+//$menu2 = $this->Entity('getMenus', 'footermenu2',$locale);
+$current_url = $this->serverUrl(true);
+$_path = parse_url($current_url)['path'];
+$user = $this->identity();
+$isLogin = $user && isset($_COOKIE[md5(AUTHENTICATION_ENV)]) && $_COOKIE[md5(AUTHENTICATION_ENV)];
+$flash = $this->flashMessenger();
+$htmlPath = $this->basePath('html');
+$regions = $this->Entity()->getBranches();
+$totalRegion = count($regions);
+if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMessages() || $flash->hasInfoMessages()):
+    ?>
+    <div 
+        class="fixed top-0 left-0 z-[111]  w-full h-full overflow-x-hidden overflow-y-auto bg-[rgba(0,0,0,0.4)] modal">
+        <div class="max-w-[500px] my-[200px] mx-auto md:max-w-[500px]">
+            <div
+                class="relative flex flex-col w-full pointer-events-auto bg-white rounded-[10px] overflow-hidden duration-150 ease-in-out">
+                <button class="absolute top-0 right-0 w-10 h-10  bg-[#ececec] text-center z-10" onclick="App.hideModal(this)">
+                    <i class="ti-close text-[24px] leading-10 text-[#b3b3b3]"></i>
+                </button>
+                <div class="p-3">
+                    <div class="grid grid-cols-12 items-center">
+                        <div class="col-span-12 md:col-span-12">
+                            <div class="md:p-[30px_0] ml-4 pt-5">
+                                <!--<h5 class="font-bold text-[34px] mb-5 col:text-xl col:mb-0 text-center"><?php // echo $this->translate('Notification')       ?></h5>-->
+                                <h6 class="font-bold text-[28px] mb-[20px] col:text-xl text-center"><?php echo $this->translate('Notification') ?></h6>
+
+                                <div class="text-[#676767] text-[16px] text-center">
+                                    <?php
+                                    echo $flash->setAutoEscape(false)->render('error', array('alert alert-danger text-red-800', 'list-unstyled'));
+                                    echo $flash->setAutoEscape(false)->render('info', array('alert alert-info text-cyan-800', 'list-unstyled'));
+                                    echo $flash->setAutoEscape(false)->render('warning', array('alert alert-warning text-yellow-800', 'list-unstyled'));
+                                    echo $flash->setAutoEscape(false)->render('success', array('alert alert-success text-green-800', 'list-unstyled'));
+                                    ?>
+                                    <button class="mt-4 focus:outline-none text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800" onclick="App.hideModal(this)">
+                                        <?php echo $this->translate('Close'); ?>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>
+<!-- start footer -->
+<section class="bg-[#1e2845] relative z-[1]">
+    <div class="py-[80px] md:pb-[60px] relative overflow-hidden">
+        <div class="wraper">
+            <div class="grid grid-cols-12 gap-4">
+                <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
+                    <?php if ($settings['media']['logo_invert'] ?? $settings['media']['logo'] ?? '') : ?>
+                        <div class="max-w-[180px] mb-[30px]">
+                            <a href="/" title="<?php echo $settings['general']['sitename'] ?>">
+                                <img src="/<?php echo $settings['media']['mediapath'] . '/' . ($settings['media']['logo_invert'] ?? $settings['media']['logo']) ?>" width="220px" class="img-fluid logo-footer mb-3" alt="" />
+                            </a>
+                        </div>
+                    <?php endif; ?>
+                    <?php if (isset($settings['general']) && $settings['general']['sitedesc']) : ?>
+                        <p class="mb-[10px] text-white text-[16px] leading-[30px]"><?php echo $settings['general']['sitedesc'] ?></p>
+                    <?php endif; ?>
+
+                    <ul class="pt-[10px]">
+                        <?php if ($settings['general']['facebook']) : ?>
+                            <li class="inline-block text-[22px] text-white">
+                                <a href="<?php echo $settings['general']['facebook'] ?>" class="text-white w-[36px] h-[36px] leading-[40px] bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
+                                   text-[18px] transition-all-all
+                                   hover:bg-[#F78914]" target="_blank">
+                                    <i class="ti-facebook"></i>
+                                </a>
+                            </li>
+                        <?php endif ?>
+                        <?php if ($settings['general']['youtube']) : ?>
+                            <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
+                                <a class="text-white w-[36px] h-[36px] leading-[40px]
+                                   bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
+                                   text-[18px] transition-all-all
+                                   hover:bg-[#F78914]" href="<?php echo $settings['general']['youtube'] ?>" target="_blank">
+                                    <i class="ti-youtube"></i>
+                                </a>
+                            <?php endif; ?>
+                            <!--                        <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
+                                                        <a class="text-white w-[36px] h-[36px] leading-[40px]
+                                                           bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
+                                                           text-[18px] transition-all-all
+                                                           hover:bg-[#F78914]" href="#">
+                                                            <i class="ti-twitter-alt"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
+                                                        <a class="text-white w-[36px] h-[36px] leading-[40px]
+                                                           bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
+                                                           text-[18px] transition-all-all
+                                                           hover:bg-[#F78914]" href="#">
+                                                            <i class="ti-instagram"></i>
+                                                        </a>
+                                                    </li>
+                                                    <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
+                                                        <a class="text-white w-[36px] h-[36px] leading-[40px]
+                                                           bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
+                                                           text-[18px] transition-all-all
+                                                           hover:bg-[#F78914]" href="#">
+                                                            <i class="ti-google"></i>
+                                                        </a>
+                                                    </li>-->
+                    </ul>
+                </div>
+                <?php if ($menu1): ?>
+                    <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
+                        <div class="pl-[50px] lg:pl-0 md:pl-0">
+                            <div class="mb-[30px]">
+                                <h3 class="text-[25px] text-white uppercase relative font-heading-font font-normal
+                                    "><?php echo $menu1['name'] ?></h3>
+                            </div>
+                            <ul>
+                                <?php echo $__menuhtml = $this->partial('blocks/menuitems', ['menus' => $menu1['menuitems'] ?? [], 'currentUrl' => $_path, 'liClass' => 'relative z-[1] py-[6px]', 'aClass' => 'text-[16px] transition-all-all text-white 
+                                   duration-300 hover:text-[#F78914]', 'isLogin' => $isLogin, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
+
+                            </ul>
+                        </div>
+                    </div>
+                <?php endif ?>
+                <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
+                    <div class="px-[20px] lg:px-0 ">
+                        <div class="mb-[30px]">
+                            <h3 class="text-[25px] text-white uppercase relative font-heading-font font-normal
+                                "><?php echo $this->translate('Contact'); ?></h3>
+                        </div>
+                        <ul>
+                            <?php if ($settings['general']['contactaddress'] ?? ''): ?>
+                                <li class="mb-[10px] text-white text-[15px] ">
+                                    <i class="ti-location-pin text-[#F78914]"></i> <span><?php echo $settings['general']['contactaddress'] ?></span>
+                                </li>
+                            <?php endif; ?>
+                            <?php if ($settings['general']['contactOfficeAddress'] ?? ''): ?>
+                                <li class="mb-[10px] text-white text-[15px] ">
+                                    <i class="ti-location-pin text-[#F78914]"></i> <span><?php echo $settings['general']['contactOfficeAddress'] ?></span>
+                                </li>
+                            <?php endif; ?>
+                            <?php if ($settings['general']['contactemail'] ?? ''): ?>
+                                <li class="mb-[10px] text-white text-[15px]">
+                                    <a href="mailto:<?php echo $settings['general']['contactemail'] ?>" title=""><i class="ti-email text-[#F78914]"></i> <span><?php echo $settings['general']['contactemail'] ?></span></a>
+                                </li>
+                            <?php endif; ?>
+                            <?php if ($settings['general']['contactphone'] ?? ''): ?>
+                                <li class="mb-[10px] text-white text-[15px] ">
+                                    <a href="tel:<?php echo $this->Utils()->numberOnly($settings['general']['contactphone']) ?>" title=""><i class="ti-mobile text-[#F78914]"></i> <span><?php echo $settings['general']['contactphone'] ?></span></a>
+                                </li>
+                            <?php endif ?>
+                        </ul>
+                    </div>
+                </div>
+                <!--                <div class="col-span-3 lg:col-span-3 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
+                                    <div class="mb-[30px]">
+                                        <h3 class="text-[25px] text-white capitalize relative font-heading-font font-normal
+                                            ">Newsletter</h3>
+                                    </div>
+                                    <p class="mb-[10px] text-white text-[16px] leading-[30px]">Many desktop
+                                        publi’s shing
+                                        packages web page editors now is use sites.</p>
+                                    <form class="mt-[25px] relative">
+                                        <input type="email" class="bg-[#141d37] h-[55px] text-white p-[6px_15px] 
+                                               border-[1px] border-[#28343e] w-full focus:outline-0 rounded-[5px] "
+                                               placeholder="Email Address *" required="">
+                                        <div class="absolute right-[5px] top-[-17px] translate-y-1/2">
+                                            <button type="submit" class="bg-[#F78914] border-0 outline-0
+                                                    text-white w-[40px] h-[45px] leading-[45px] transition-all-all rounded-[5px] ">
+                                                <i class="ti-angle-right"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>-->
+            </div>
+        </div>
+    </div>
+    <div class="text-center relative bg-[#141d37] py-[20px]">
+        <div class="wraper">
+            <div class="grid grid-cols-12 gap-4">
+                <div class="col-span-12">
+                    <p class="text-[15px] text-white text-center font-heading-font"><?php echo str_replace('[YEAR]', date('Y'), $settings['general']['copyright']); ?> </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<?php echo html_entity_decode($this->inlineScript()); ?>

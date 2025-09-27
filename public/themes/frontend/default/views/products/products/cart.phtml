@@ -1,0 +1,161 @@
+<?php
+$link = $this->url(null, [], ['force_canonical' => true]);
+$this->partial('blocks/seo', ['title' => $title, 'desc' => '', 'ogurl' => $link, 'keywords' => '', 'img' => '']);
+$session = new Laminas\Session\Container('cart');
+$cart = (array) $session->offsetGet('cart', []);
+$assetsPath = $this->basePath('assets');
+$sessionCustomer = new \Laminas\Session\Container('customer');
+$customer = (array) $sessionCustomer->offsetGet('customer', []);
+$discountAmount = ($cart && isset($cart['discountInfo']) && $cart['discountInfo']) ? (float) $cart['discountInfo']['discount'] : null;
+$htmlPath = $this->basePath('html');
+?>
+<!-- start wpo-page-title -->
+<section
+    class="relative bg-no-repeat bg-center bg-cover min-h-[450px] flex justify-center flex-col z-10
+    sm:min-h-[250px]  before:absolute before:left-0 before:top-0 before:w-full before:h-full before:bg-[#040128] before:-z-10 before:opacity-[0.65]"
+    style="background-image: url('<?php echo $htmlPath ?>/assets/images/page-title.jpg')"
+    >
+    <div class="wraper">
+        <div class="grid grid-cols-12">
+            <div class="col-span-12">
+                <div class="text-center">
+                    <h2
+                        class="text-[60px] text-white leading-[60px]m mt-[-10px] mb-5 font-heading-font font-medium sm:text-[30px] sm:leading-[35px] sm:mb-[10px]"><?php echo $title ?></h2>
+                    <ol class="wpo-breadcumb-wrap">
+                        <li
+                            class="inline-block px-1 pr-[15px] text-white relative text-xl sm:text-lg 
+                            after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-[8px] after:h-[8px] after:bg-white after:rounded-[50%]">
+                            <a href="<?php echo $this->url('home'); ?>"
+                               class="text-white text-lg transition-all hover:text-[#F78914]"><?php echo $this->translate('Home'); ?></a>
+                        </li>
+                        <li class="inline-block px-1 pr-[15px] text-white relative text-xl sm:text-lg"><?php echo $title ?></li>
+                    </ol>
+                </div>
+            </div>
+        </div> <!-- end row -->
+    </div> <!-- end container -->
+</section>
+<!-- end page-title -->
+
+<!--start cart page -->
+<div class="section-wrap table-cart">
+    <div class="wraper">
+        <div class="shadow-[0px_5px_15px_0px_rgba(68,68,68,0.1)]">
+            <?php if ($cart['products'] ?? []): ?>
+                <form action="" method="post" class="md:overflow-scroll md:overflow-y-hidden">
+                    <table class="w-full">
+                        <thead class="text-[#505050] text-[15px]">
+                            <tr>
+                                <th class="border-b-[1px] border-[#f0f0f094] py-[40px] w-1/2 "><?php echo $this->translate('Product Name'); ?></th>
+                                <th class="border-b-[1px] border-[#f0f0f094] py-[40px] "><?php echo $this->translate('Quantity'); ?></th>
+                                <th class="border-b-[1px] border-[#f0f0f094] py-[40px] "><?php echo $this->translate('Price'); ?></th>
+                                <th class="border-b-[1px] border-[#f0f0f094] py-[40px] "><?php echo $this->translate('Subtotal'); ?></th>
+                                <th class="border-b-[1px] border-[#f0f0f094] py-[40px] "><?php echo $this->translate('Action'); ?></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($cart['products'] as $pid => $_cproduct): ?>
+                                <tr class="bg-[#fff]">
+                                    <td class="p-[40px_25px] sm:p-4 font-normal text-[#414141] border-b-[1px] border-b-[#f0f0f094]">
+                                        <div class="flex sm:flex-col">
+                                             <?php if ($_cproduct['img']): ?>
+                                            <img src="<?php echo $_cproduct['img'] ?>" class='w-16 h-10 object-cover rounded-lg' alt="<?php echo $_cproduct['productname'] ?>" />
+                                        <?php endif; ?>
+                                        <ul class="text-left pl-[30px] sm:pl-0 min-w-32">
+                                            <li class="first-cart"><?php echo $_cproduct['productname'] ?></li>
+                                            <?php echo ($_cproduct['attributeName'] ?? '') ? '<li>' . $_cproduct['attributeName'] . '</li>' : '' ?>
+                                        </ul>
+                                        </div>
+                                    </td>
+                                    <td  class="p-[40px_25px] font-normal text-[#414141] border-b-[1px] border-b-[#f0f0f094] text-center stock">
+                                        <ul class="input-style">
+                                            <li class="quantity cart-plus-minus">
+                                                <input type="text" class="qty-input" name="cart[<?php echo $pid ?>]" data-trigger="change" onchange="App.changeQty(this)" value="<?php echo $_cproduct['qty'] ?>" />
+                                            </li>
+                                        </ul>
+                                    </td>
+                                    <td class="p-[40px_25px] font-normal text-[#414141] border-b-[1px] border-b-[#f0f0f094] text-center ptice whitespace-nowrap"><?php echo $this->Utils()->numberFormat($_cproduct['productprice']); ?> <sup><u>đ</u></sup></td>
+                                    <td class="p-[40px_25px] font-normal text-[#414141] border-b-[1px] border-b-[#f0f0f094] text-center stock whitespace-nowrap">
+                                        <span class="subtotal-price" data-price="<?php echo $_cproduct['productprice'] ?>"><?php echo $this->Utils()->numberFormat($_cproduct['qty'] * $_cproduct['productprice']) ?></span> <sup><u>đ</u></sup></td>
+                                    <td class="p-[40px_25px] font-normal text-[#414141] border-b-[1px] border-b-[#f0f0f094] text-center action">
+                                        <ul>
+                                            <li class="w-btn inline-block">
+                                                <a  href="<?php echo $this->url('home/cart/remove-item-from-cart', [], ['query' => ['id' => $pid]]) ?>" class="tooltip_btn" title="<?php echo $this->translate('Remove Product'); ?>"
+                                                    data-te-toggle="tooltip">
+                                                    <i class="fi ti-trash"></i>
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+
+                        </tbody>
+                    </table>
+                    <div class="p-[40px]">
+                        <ul class="flex justify-end sm:block sm:mx-auto text-center">
+                            <li>
+                                <a class="theme-btn sm:mb-[20px]" href="<?php echo $this->url('home/products'); ?>"><?php echo $this->translate('Continue shopping'); ?></a>
+                            </li>
+                            <li>
+                                <button type="submit" class="theme-btn ml-[20px] sm:ml-0 bg-[#333] transition-all duration-300"><?php echo $this->translate('Update Cart'); ?></button>
+                            </li>
+                        </ul>
+                    </div>
+                </form>
+
+                <form action="<?php echo $this->url('home/checkout') ?>" method="post">
+                    <div class="cart-summary">
+                        <ul class="border-t-[1px] border-[#f0f0f094] pt-[20px] table-totals">
+                            <li  class="flex justify-between px-[30px] font-light text-[18px] leading-[21px] text-[#414141] pb-[20px]">
+                                <?php echo $this->translate('Total product'); ?><span><?php echo $this->Utils()->numberFormat($cart['cartTotal']) ?></span></li>
+                            <li class="flex justify-between px-[30px] font-light text-[18px] leading-[21px] text-[#414141] pb-[20px] border-t-[1px] border-[#f0f0f094] pt-5">
+                                    <?php echo $this->translate('Subtotal'); ?>
+                                <span>
+                                    <span  class="subcart-total">
+                                        <?php echo $this->Utils()->numberFormat($cart['cartPriceTotal']) ?>
+                                    </span>
+                                    <sup>đ</sup>
+                                </span>
+                            </li>
+                            <?php if ($discountAmount !== null): ?>
+                                <li
+                                    class="flex justify-between px-[30px] font-light text-[18px] leading-[21px] text-[#414141] pb-[20px]">
+                                    <?php echo $this->translate('Discount'); ?><span><b class="text-black discount-total" data-discount="<?php echo $discountAmount ?>"> <?php echo $this->Utils()->numberFormat(-$discountAmount) ?></b><sup>đ</sup></span>
+                                </li>
+                            <?php endif ?>
+                            <!--                            <li
+                                                            class="flex justify-between px-[30px] font-light text-[18px] leading-[21px] text-[#414141] pb-[20px]">
+                                                            Eco Tax<span></span></li>
+                                                        <li
+                                                            class="flex justify-between px-[30px] font-light text-[18px] leading-[21px] text-[#414141] pb-[20px]">
+                                                            Delivery Charge<span>$100</span></li>-->
+                            <li class="flex justify-between p-[30px] font-semibold text-[18px] leading-[21px] text-[#F78914]
+                                pb-[30px] border-y-[#f0f0f094] border-y-[1px]">
+                                <?php echo $this->translate('Total'); ?><span><span class="cart-total"><?php echo $this->Utils()->numberFormat($cart['cartPriceTotal'] - (float) $discountAmount) ?></span> <sup>đ</sup></span></li>
+                        </ul>
+                        <div class="p-[40px]">
+                            <ul class="flex justify-end sm:justify-center">
+                                <li>
+                                    <a href="<?php echo $this->url('home/checkout') ?>" class="theme-btn" >
+
+                                        <?php echo $this->translate('Place order'); ?>
+                                        <i class="fa fa-arrow-right"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div><!-- End .cart-summary -->
+                </form>
+
+
+            <?php else: ?>
+                <div class="py-5 text-center">
+                    <img src="/assets/images/empty-cart.png" alt="<?php echo $this->translate('Cart empty'); ?>" class="img-fluid mx-auto" width="320" />
+                    <span><?php echo $this->translate('Cart empty'); ?></span>
+                    <p class='my-2'><a href="<?php echo $this->url('home/products'); ?>" class="theme-btn py-[10px] px-[25px] bg-[#72a01e] md:hidden before:hidden"><?php echo $this->translate('Continue shopping'); ?> <i class="fa fa-arrow-right"></i></a></p>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>

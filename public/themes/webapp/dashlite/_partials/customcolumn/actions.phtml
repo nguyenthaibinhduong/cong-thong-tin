@@ -1,0 +1,83 @@
+<?php
+$isAllowEditOwn = (isset($rules) && isset($rules['isAllowEditOwn'])) ? $rules['isAllowEditOwn'] : false;
+$isAllowClone = (isset($rules) && isset($rules['isAllowClone'])) ? $rules['isAllowClone'] : false;
+$_isAllowSelectmulti = (isset($rules) && isset($rules['isAllowSelectmulti'])) ? $rules['isAllowSelectmulti'] : false;
+$isAllowDelete = (isset($rules) && isset($rules['isAllowDelete'])) ? $rules['isAllowDelete'] : false;
+$isAllowEdit = (isset($rules) && isset($rules['isAllowEdit'])) ? $rules['isAllowEdit'] : false;
+$isAllowViewDetail = (isset($rules) && isset($rules['isAllowViewDetail'])) ? $rules['isAllowViewDetail'] : false;
+$isAllowcheckout = (isset($rules) && isset($rules['isAllowcheckout'])) ? $rules['isAllowcheckout'] : false;
+$isAllowReadNoti = (isset($rules) && isset($rules['isAllowReadNoti'])) ? $rules['isAllowReadNoti'] : false;
+$isAllowApprove = (isset($rules) && isset($rules['isAllowApprove'])) ? $rules['isAllowApprove'] : false;
+$request = "";
+$request = (!isset($currentQuery['ids']) || trim($currentQuery['ids']) == '') ? $request : '?ids=' . (int)$currentQuery['ids'];
+$request = (!isset($currentQuery['idBS']) || trim($currentQuery['idBS']) == '') ? $request : '?idBS=' . (int)$currentQuery['idBS'];
+?>
+<ul class="nk-tb-actions gx-2">
+    <li>
+        <div class="drodown">
+            <a href="#" class="btn btn-sm btn-icon btn-trigger dropdown-toggle" data-toggle="dropdown"><em class="icon ni ni-more-h"></em></a>
+            <div class="dropdown-menu dropdown-menu-right">
+                <ul class="link-list-opt no-bdr">
+
+
+
+                <?php if ($isAllowViewDetail) : ?>
+                        <li><a class="text-info" href="<?php echo $this->url($currentRouter . '/detail', ['id' => $id]) . $request ?>" title="<?php echo $this->translate('Xem') ?>"><i class="icon ni ni-eye"></i> <?php echo $this->translate('Xem') ?></a></li>
+
+                    <?php endif ?>
+
+                    <?php if ($isAllowEdit) : ?>
+                        <li ><a class="text-primary" href="<?php echo $this->url($currentRouter . '/edit', ['id' => $id]) . $request ?>" title="<?php echo $this->translate('Edit') ?>"><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a></li>
+                        <?php
+                    elseif ($isAllowEditOwn) :
+                        $createdBy = $item->getCreatedBy();
+                        if (!$createdBy || ($createdBy->getId() == $current_user->getId())) :
+                        ?>
+                            <li><a href="<?php echo $this->url($currentRouter . '/edit-own', ['id' => $id]) . $request ?>" title="<?php echo $this->translate('Edit') ?>"><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a></li>
+                        <?php endif ?>
+                    <?php endif ?>
+
+                    <?php if ($isAllowClone) : ?>
+                        <li><a href="<?php echo $this->url($currentRouter . '/clone', ['id' => $id]) . $request ?>" title="<?php echo $this->translate('Sao chép') ?>"><i class="icon ni ni-copy"></i> <?php echo $this->translate('Sao chép') ?></a></li>
+
+                    <?php endif ?>
+
+                    <?php if (isset($isAllowReadNoti) && $isAllowReadNoti) : ?>
+                        <li><a href="<?php echo ($readtime) ? 'javascript:;' : $this->url($currentRouter . '/read', [], ['query' => ['id' => $id]]) ?>" title="<?php echo $this->translate('Đánh đấu đã đọc') ?>"><i class="icon ni ni-check"></i> <?php echo $this->translate('Đánh dấu đã đọc') ?></a></li>
+                    <?php endif ?>
+                    <?php if ($isAllowDelete) : ?>
+                        <?php
+                        if (is_array($isAllowDelete)) :
+
+                            if (isset($isAllowDelete['partial'])) :
+                                echo $this->partial($isAllowDelete['partial'], array('item' => $item, 'currentRouter' => $currentRouter));
+                            endif;
+                        ?>
+                        <?php else : ?>
+                            <li><a class="text-danger" href="<?php echo $this->url($currentRouter . '/delete', ['id' => $id]) . $request ?>" onclick="return confirm('<?php echo $this->translate('Are you sure delete') ?>')" title="<?php echo $this->translate('Delete') ?>"><i class="icon ni ni-trash"></i> <?php echo $this->translate('Delete') ?></a></li>
+                        <?php endif ?>
+
+                    <?php endif ?>
+
+                    <?php if ($isAllowApprove) : ?>
+                        <?php
+                        if (is_array($isAllowApprove)) :
+
+                            if (isset($isAllowApprove['partial'])) :
+                                echo $this->partial($isAllowApprove['partial'], array('item' => $item, 'currentRouter' => $currentRouter));
+                            endif;
+                        ?>
+                        <?php else : ?>
+                            <li>
+                                <a class="text-primary" href="<?php echo $this->url($currentRouter . '/approve', ['id' => $id]) . $request; ?>" onclick="return confirm('<?php echo $this->translate('Are you sure you want to change') ?>  \n\n<?php echo $this->translate('When the moderation status changes, it cannot be reverted to the previous state') ?>.')" title="<?php echo htmlspecialchars($this->translate('Accept')); ?>">
+                                    <i class="icon ni ni-check"></i> <?php echo htmlspecialchars($this->translate('Moderate')); ?>
+                                </a>
+                            </li>
+
+                        <?php endif ?>
+
+                    <?php endif ?>
+                </ul>
+            </div>
+    </li>
+</ul>

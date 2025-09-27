@@ -1,0 +1,19 @@
+<div class="rating-form col-12">
+    <label for="rating"><?php echo $this->translate('Your rating'); ?> <span class="required">*</span></label>
+    <span class="rating-stars">
+        <a class="star-1" href="#">1</a>
+        <a class="star-2" href="#">2</a>
+        <a class="star-3" href="#">3</a>
+        <a class="star-4" href="#">4</a>
+        <a class="star-5" href="#">5</a>
+    </span>
+
+    <select name="rating" id="rating" required="" style="display: none;">
+        <option value=""><?php echo $this->translate('Rate'); ?>…</option>
+        <option value="5"><?php echo $this->translate('Perfect'); ?></option>
+        <option value="4"><?php echo $this->translate('Good'); ?></option>
+        <option value="3"><?php echo $this->translate('Average'); ?></option>
+        <option value="2"><?php echo $this->translate('Not that bad'); ?></option>
+        <option value="1"><?php echo $this->translate('Very poor'); ?></option>
+    </select>
+</div>

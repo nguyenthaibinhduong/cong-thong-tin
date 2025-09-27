@@ -1,0 +1,78 @@
+<?php
+$role = ($isAdmin = $user->getIsAdmin()) ? [] : $this->User('getRoles', $user);
+$currentRouter = $this->Utils()->getCurrentRouter();
+$isAllowAdd = false;
+$isAllowEdit = ($isAdmin || (isset($role[$currentRouter . '/edit']) && $role[$currentRouter . '/edit']));
+$isAllowDelete = false;
+$this->headTitle($title);
+$isAllowClone = false;
+
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <div class="nk-block-head nk-block-head-sm">
+                    <div class="nk-block-between">
+                        <div class="nk-block-head-content">
+                            <h3 class="nk-block-title page-title"><?php echo $title ?></h3>
+                        </div><!-- .nk-block-head-content -->
+
+                    </div><!-- .nk-block-between -->
+                </div><!-- .nk-block-head -->
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+                            <div class="card-inner p-0 <?php echo (isset($class)) ? $class : '' ?>" id="<?php echo (isset($id)) ? $id : '' ?>">
+                                <div class="nk-tb-list nk-tb-ulist is-compact">
+                                    <div class="nk-tb-item nk-tb-head">
+
+                                        <div class="nk-tb-col"><?php echo $this->translate('No.'); ?></div>
+                                        <div class="nk-tb-col"><span class="sub-text"><?php echo $this->translate('Module') ?></span></div>
+                                        <?php if ($isAllowEdit): ?>
+                                            <div class="nk-tb-col"><span class="sub-text"><?php echo $this->translate('Action') ?></span></div>
+                                        <?php endif ?>
+
+                                    </div>
+                                    <?php
+                                    if ($items):
+                                        $i = 0;
+                                        foreach ($items as $item):
+                                            ?>
+                                            <div class="nk-tb-item">
+                                                <div class="nk-tb-col tb-col-md">
+                                                    <span> <?php echo ++$i; ?></span>
+                                                </div>
+                                                <div class="nk-tb-col tb-col-md">
+                                                    <?php
+                                                    echo (isset($item['module']) && $item['module']) ? $item['module'] : $this->translate('Global');
+                                                    ?>
+                                                </div>
+                                                <?php if ($isAllowEdit): ?>
+                                                    <div class="nk-tb-col nk-tb-col-tools">
+                                                        <ul class="nk-tb-actions gx-2">
+                                                            <li>
+                                                                <a href="<?php echo $this->url($currentRouter . '/edit', ['id' => base64_encode($item['base_dir'])]) ?>" title="<?php echo $this->translate('Edit') ?>" ><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                <?php endif; ?>
+
+                                            </div><!-- .nk-tb-item -->
+                                        <?php endforeach; ?>
+
+
+                                        <?php
+                                    endif;
+                                    ?>
+                                </div><!-- .nk-tb-list -->
+
+                            </div><!-- .card-inner -->
+
+                        </div>
+                    </div><!-- .card-inner-group -->
+                </div><!-- .card -->
+            </div><!-- .nk-block -->
+        </div>
+    </div>
+</form>

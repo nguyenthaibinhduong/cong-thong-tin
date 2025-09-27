@@ -1,0 +1,28 @@
+<?php
+// PHP code
+$flash = $this->flashMessenger();
+?>
+<div class="alert-msg d-none hidden">
+    <?php
+    echo $flash->setAutoEscape(true)->render('error', array('danger_alert', 'list-unstyled'));
+    echo $flash->setAutoEscape(true)->render('info', array('info_alert', 'list-unstyled'));
+    echo $flash->setAutoEscape(true)->render('warning', array('warning_alert', 'list-unstyled'));
+    echo $flash->setAutoEscape(true)->render('success', array('success_alert', 'list-unstyled'));
+    ?>
+</div>
+
+<div class="nk-footer">
+    <div class="container-fluid">
+        <div class="nk-footer-wrap">
+            <div class="nk-footer-copyright"> &copy; <?php echo date('Y') ?> Admin. Developed by <a href="https://minara.vn" target="_blank">bainguyen</a>
+            </div>
+            <div class="nk-footer-links">
+                <ul class="nav nav-sm">
+                    <li class="nav-item"><a class="nav-link" href="https://minara.vn/">Terms</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://minara.vn/">Privacy</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://minara.vn/contact">Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,78 @@
+<div class="col-xs-12 <?php echo $class ?>" >
+    <div class="form-group <?php echo $type ?>">
+        <?php echo $this->formLabel($element); ?>
+        <?php if ($type != 'file'): ?>
+            <?php echo $this->formElement($element); ?>
+        <?php endif ?>
+        <?php echo $this->formElementErrors($element); ?>
+    </div>
+    <?php
+    if ($type == 'file'):
+        $m = $element->getAttribute('multiple', NULL);
+        $accept = $element->getAttribute('accept');
+
+        $accepts = $mediaSettings['media']['allow'];
+        $type_file = 'image';
+        $filename = '';
+        if ($item):
+
+            $getfunction = 'get' . ucfirst($name);
+
+            if ($accept):
+                $_accept = explode('/', $accept);
+                if ($_accept[0] == 'image'):
+                    if ($_accept[1] == '*'):
+                        $accepts = 'png,jpg,gif,jpeg,svg,webp';
+                    else:
+                        $accepts = $_accept[1];
+                    endif;
+                endif;
+                $type_file = $_accept[0];
+            endif;
+            ?>
+
+            <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>">Chọn file</a>
+            <br/>
+            <?php
+            if ($media = $item->$getfunction()):
+
+
+                $filename = $mediaSettings['media']['mediapath'] . DS . $media;
+
+                $ext = strtolower(pathinfo(PATH_ROOT . '/' . $filename, PATHINFO_EXTENSION));
+                if (in_array($ext, ['mp3', 'wav', 'ogg'])):
+                    ?>
+                    <div class="row form-group">
+                        <audio controls class="col-xs-12">
+                            <source src="/<?php echo $filename ?>" type="audio/<?php echo $ext ?>">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    <?php
+                elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'svg'])):
+                    ?>
+                    <div class="thumbnail"><img class="img-responsive" alt="" src="/<?php echo $filename ?>"></div>
+                <?php else:
+                    ?>
+                    <div><a href="/<?php echo $filename ?>" target="_blank"><?php echo $media->getName() ?></a></div>
+                <?php endif; ?>
+            <?php endif; ?>
+
+            <input value="<?php echo $name ?>" name="mediafilename[name][]"  type="hidden"/>
+            <input value="<?php echo $filename ?>" name="mediafilename[filename][]" class="mediafilename" type="hidden"/>
+
+        <?php else: ?>
+            <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>">Chọn file</a>
+            <br/>
+            <input value="<?php echo $name ?>" name="mediafilename[name][]"  type="hidden"/>
+            <input value="<?php echo $filename ?>" name="mediafilename[filename][]" class="mediafilename" type="hidden"/>
+        <?php endif; ?>
+        <label class="checktoremove <?php echo $filename ? 'btn-block' : 'hidden' ?>">
+            <input value="1" name="mediafilename[remove][]" class="mediafilename" type="checkbox"/>
+            <?php echo $this->translate('Check to remove media') ?>
+        </label>
+    <?php endif; ?>
+    <?php if ($desc): ?>
+        <div class="text-muted"><?php echo $this->translate($desc) ?></div>
+    <?php endif ?>
+</div>

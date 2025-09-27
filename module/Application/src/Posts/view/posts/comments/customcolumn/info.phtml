@@ -1,0 +1,36 @@
+<div class="nk-tb-col <?php echo $className ?? '' ?>">
+    <?php
+    $createdBy = $item->getCreatedBy();
+    $createdByName = ($createdBy) ? $createdBy->getName() : $item->getCreatedName();
+    $phone = ($createdBy) ? $createdBy->getPhone() : $item->getPhone();
+    $email = ($createdBy) ? $createdBy->getEmail() : $item->getEmail();
+    $type = $item->getType();
+    $html = "<div>Gửi bởi: $createdByName</div>";
+    $html .= ($phone) ? "<div>SĐT: $phone</div>" : '';
+    $html .= ($email) ? "<div>Email: $email</div>" : '';
+    $rating = 0;
+    if ($type == 'product'):
+        $pro = $item->getProduct();
+        $proId = $pro->getId();
+        $proName = $pro->getName();
+        $proAlias = $pro->getAlias();
+        $html .= '<div class="d-flex flex-column"><div>Sản phẩm: <a target="_blank" href="/admin/products/edit/' . $proId . '">' . $proName . '</a></div> <a  class="text-info" href="/shop/product/' . $proAlias . '" target="_blank">Xem trang ngoài</a></div>';
+        $rating = (int)$item->getRating();
+    elseif ($type == 'post'):
+        $post = $item->getPost();
+        $postId = $post->getId();
+        $postName = $post->getName();
+        $postAlias = $post->getAlias();
+        $link = '/tin-tuc/';
+        if($cate = $post->getCategory()):
+           $link.= $cate->getAlias().'/';
+        else:
+            $link.'/c/';
+        endif;
+        $link.=$postAlias;
+        $html .= '<div><div>Bài viết: <a target="_blank" href="/admin/posts/edit/' . $postId . '">' . $postName . '</a></div> <a href="' . $link . '" class="text-info" target="_blank">Xem trang ngoài</a></div>';
+        $rating = (int)$item->getRating();
+    endif;
+    echo $html. str_repeat('<i class="fa fa-star text-warning"></i>', $rating);
+    ?>
+</div>

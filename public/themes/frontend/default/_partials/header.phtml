@@ -1,0 +1,102 @@
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website# fb: profile: http://ogp.me/ns/profile# fb: article: http://ogp.me/ns/article#">
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2, user-scalable=no"> -->
+    <!-- The above 4 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <?php
+    $title = (isset($settings['general']['sitename'])) ? $settings['general']['sitename'] : 'Application';
+    echo $this->headTitle($title)->setSeparator(' | ')->setAutoEscape();
+    ?>
+    <?php
+    @session_start();
+    echo html_entity_decode($this->headMeta()
+            ->appendName('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=2')
+            ->appendHttpEquiv('X-UA-Compatible', 'IE=edge,chrome=1'));
+    ?>
+    <link rel="manifest" href="<?php echo $this->basePath('assets/manifest.json') ?>" />
+
+    <meta name="theme-color" content="#f55858" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <?php
+    /**
+     * https://framework.zend.com/manual/2.4/en/modules/zend.view.helpers.head-script.html
+     * 
+     * - appendFile($src, $type = 'text/javascript', $attrs = array())
+     * - offsetSetFile($index, $src, $type = 'text/javascript', $attrs = array())
+     * - prependFile($src, $type = 'text/javascript', $attrs = array())
+     * - setFile($src, $type = 'text/javascript', $attrs = array())
+     * - appendScript($script, $type = 'text/javascript', $attrs = array())
+     * - offsetSetScript($index, $script, $type = 'text/javascript', $attrs = array())
+     * - prependScript($script, $type = 'text/javascript', $attrs = array())
+     * - setScript($script, $type = 'text/javascript', $attrs = array())
+     */
+    // PHP code 
+    //    $config = $this->Config();
+    //    $settings = $this->Config('custom_config');
+    // compressing css for production
+    // https://www.giftofspeed.com/css-compressor/
+
+    $this->partial('css.phtml');
+
+    echo html_entity_decode($this->partial('javascripts.phtml'));
+    ?>
+    <?php if (isset($settings['media']['favicon']) && $settings['media']['favicon']): ?>
+        <!-- icon in the highest resolution we need it for -->
+        <link rel="icon" sizes="192x192" href="/<?php echo $settings['media']['mediapath'] . '/favicon/android-icon-192x192.png' ?>">
+
+        <!-- reuse same icon for Safari -->
+        <link rel="apple-touch-icon" href="/<?php echo $settings['media']['mediapath'] . '/favicon/apple-icon.png'; ?>">
+        <?php
+        echo html_entity_decode($this->headLink(
+                [
+                    'rel' => 'shortcut icon',
+                    'type' => 'image/vnd.microsoft.icon',
+                    'href' => '/' . $settings['media']['mediapath'] . '/favicon/favicon.ico'
+        ]));
+    else:
+        echo html_entity_decode($this->headLink(
+                [
+                    'rel' => 'shortcut icon',
+                    'type' => 'image/vnd.microsoft.icon',
+                    'href' => $this->basePath('assets/favicon/favicon.ico')
+                ]
+        ));
+    endif;
+    ?>
+    <!-- meta tags -->
+    <meta itemprop="url" content="<?php echo $this->serverUrl(); ?>" />
+    <meta name="HandheldFriendly" content="true" />
+    <meta name="application-name" content="<?php echo CURRENT_DOMAIN ?>" />
+    <meta name="apple-touch-fullscreen" content="yes" />
+    <?php if ($settings['general']['facebook']) : ?>
+        <meta property="article:publisher" content="<?php echo $settings['general']['facebook'] ?>" />
+<?php endif ?>
+    <meta property="og:locale" itemprop="inLanguage" content="vi_VN" />
+    <meta property="og:locale:alternate" itemprop="inLanguage" content="ko_KR" />
+    <!--<meta property="og:site_name" content="<?php // echo ucwords($config['settings']['webapp']['company-name']);        
+?>"/>-->
+    <?php if ($settings['general']['facebookapp']) : ?>
+        <meta property="fb:app_id" content="<?php echo $settings['general']['facebookapp']; ?>" />
+    <?php endif ?>
+    <!--<meta property="fb:admins" content="100003215492421">-->
+    <?php if ($settings['general']['sitename']) : ?>
+        <meta name="author" content="<?php echo $settings['general']['sitename'] ?>" />
+<?php endif; ?>
+    <meta name="Robots" content="index, follow" />
+    <meta name="format-detection" content="telephone=no" />
+    <?php if (php_sapi_name() != 'cli') : ?>
+        <link rel="canonical" href="<?php echo $this->serverUrl(true); ?>" /> <!-- fixed duplicated meta data -->
+<?php endif; ?>
+    <meta content='#f55858' name='msapplication-TileColor' />
+
+    <link rel='dns-prefetch' href='//maps.google.com' />
+    <link rel='dns-prefetch' href='//www.gstatic.com' />
+    <link rel='dns-prefetch' href='//fonts.googleapis.com' />
+    <script type="text/javascript">
+        var ssId = '<?php echo session_id();?>';
+    </script>
+    <?php if (APPLICATION_ENV == 'production') : ?>
+
+<?php endif; ?>
+</head>

@@ -1,0 +1,88 @@
+<?php
+echo $this->form()->openTag($form);
+if (!isset($item)):
+    $item = null;
+endif;
+if (!isset($currentQuery)):
+    $currentQuery = [];
+endif;
+$config = ($config ?? null) ? $config : $this->Config()->getSettings('all');
+?>
+<div class="row" >             
+    <?php
+    foreach ($form as $element):
+        if (($type = $element->getAttribute('type')) == 'hidden'):
+            echo $this->formElement($element);       // <-- Magic!
+            echo $this->formElementErrors($element);
+        else:
+            $class = ($element->getAttribute('data-class')) ?: 'col-sm-3';
+            $desc = ($element->getAttribute('data-desc')) ?: '';
+            $options = $element->getOptions();
+            $required = (bool) ($element->getAttribute('required'));
+            $partial = ($element->getAttribute('data-partial')) ?: '';
+
+            if ($partial):
+                echo $this->partial($partial, ['class' => $class, 'desc' => $desc, 'element' => $element, 'item' => $item, 'config' => $config]);
+            else:
+                ?>
+                <div class="col-12 <?php echo $class ?>" > 
+                    <?php if (in_array($type, ['checkbox', 'radio'])): ?>
+                        <div class="form-check pl-0">
+                            <?php if ($type == 'radio'): ?>
+                                <div><?php echo $this->formLabel($element); ?></div>
+                            <?php endif ?>
+                            <?php echo $this->formElement($element); ?>
+                            <?php if ($type != 'radio'): ?>
+                                <?php echo $this->formLabel($element); ?>
+                            <?php endif ?>
+
+                        </div>
+                    <?php else: 
+                        $name = $element->getName();
+                        ?>
+                        <div class="form-group <?php echo $type ?>">
+                            <?php
+                            if ($options['label'] ?? ''):
+                                echo $this->formLabel($element);
+                                echo ($required) ? ' <sup class="text-danger">*</sup>' : '';
+                            endif;
+                            ?>
+                            <?php if ($type == 'file'): ?>
+                                <div class="custom-file">
+                                    <?php echo $this->formElement($element); ?>
+                                    <label class="custom-file-label" for="file<?php echo $name?>"><?php echo $this->translate('Choose file') ?></label>
+                                </div>
+                                <?php
+                            else:
+                                echo $this->formElement($element);
+                            endif;
+                            ?>
+                            <?php echo $this->formElementErrors($element); ?>
+                        </div>
+                        <?php
+                        
+
+                        if (($type == 'file') && ($item)):
+                            $getfunction = 'get' . ucfirst($name);
+                            if ($media = $item->$getfunction()):
+                                if (!isset($mediaSettings)):
+                                    $mediaSettings = ['media'] ?? [];
+                                endif;
+                                $context = $media->getContext();
+                                ?>
+                                <div class="thumbnail"><img class="img-responsive" alt="" src="/<?php echo $mediaSettings['media']['mediapath'] . DS . $context . DS . $item->getId() . DS . $media->getName() ?>"></div>
+                            <?php endif; ?>
+
+                        <?php endif; ?>
+                    <?php endif; ?>
+                    <?php if ($desc): ?>
+                        <div class="text-gray-500 text-xs mt-1"><?php echo $this->translate($desc); ?></div>
+                    <?php endif ?>
+                </div>
+            <?php
+            endif;
+        endif;
+    endforeach;
+    ?>
+</div>
+<?php echo $this->form()->closeTag(); ?>
