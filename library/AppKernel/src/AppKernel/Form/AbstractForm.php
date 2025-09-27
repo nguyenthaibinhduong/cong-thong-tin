@@ -455,23 +455,23 @@ class AbstractForm extends Form {
         endif;
         return $result;
     }
-    public function getThreadOptions() {
-        if (!$this->em):
-            return ['' => 'Choose a author'];
-        endif;
-        $qb = $this->em->getRepository(\AppEntity\AppThreads::class)
-                ->createQueryBuilder('a')
-                ->addOrderBy('a.id', 'desc')
-                ->select('a.id,a.name');
-        $datas = $qb->getQuery()->getResult();
-        $result = ['' => 'Chọn chủ đề'];
-        if ($datas):
-            foreach ($datas as $data):
-                $result[$data['id']] = $data['name'];
-            endforeach;
-        endif;
-        return $result;
-    }
+//    public function getThreadOptions() {
+//        if (!$this->em):
+//            return ['' => 'Choose a author'];
+//        endif;
+//        $qb = $this->em->getRepository(\AppEntity\AppThreads::class)
+//                ->createQueryBuilder('a')
+//                ->addOrderBy('a.id', 'desc')
+//                ->select('a.id,a.name');
+//        $datas = $qb->getQuery()->getResult();
+//        $result = ['' => 'Chọn chủ đề'];
+//        if ($datas):
+//            foreach ($datas as $data):
+//                $result[$data['id']] = $data['name'];
+//            endforeach;
+//        endif;
+//        return $result;
+//    }
     public function getQuestionsOptions() {
         if (!$this->em):
             return ['' => 'Choose a question'];

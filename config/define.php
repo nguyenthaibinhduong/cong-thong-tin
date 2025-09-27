@@ -14,22 +14,18 @@ if (!defined("THEME_VERSION")):
         define("THEME_VERSION", 'frontend/default');
         $configFile = 'config/cli.config.php';
     else:
+
         if (strpos($_SERVER['REQUEST_URI'], '/admin') === 0):
             $configFile = 'config/application.config.php';
-            if (is_file(PATH_ROOT . '/../config/application-'.FOLDER_DOMAIN.'.config.php')):
-                $configFile = 'config/application-'.FOLDER_DOMAIN.'.config.php';
+            if (is_file(PATH_ROOT . '/../config/application-' . FOLDER_DOMAIN . '.config.php')):
+                $configFile = 'config/application-' . FOLDER_DOMAIN . '.config.php';
             endif;
-            if (file_exists(PATH_ROOT . '/themes/webapp/' . FOLDER_DOMAIN)):
-                defined("THEME_VERSION") || define("THEME_VERSION", 'webapp/' . FOLDER_DOMAIN);
-                $themewebapp = FOLDER_DOMAIN;
+            if (isset($settingThemes['settings']['themes']) && isset($settingThemes['settings']['themes']['webapp'])):
+                defined("THEME_VERSION") || define("THEME_VERSION", 'webapp/' . $settingThemes['settings']['themes']['webapp']);
+                $themewebapp = $settingThemes['settings']['themes']['webapp'];
             else:
-                if (isset($settingThemes['settings']['themes']) && isset($settingThemes['settings']['themes']['webapp'])):
-                    defined("THEME_VERSION") || define("THEME_VERSION", 'webapp/' . $settingThemes['settings']['themes']['webapp']);
-                    $themewebapp = $settingThemes['settings']['themes']['webapp'];
-                else:
-                    defined("THEME_VERSION") || define("THEME_VERSION", 'webapp/default');
-                    $themewebapp = 'default';
-                endif;
+                defined("THEME_VERSION") || define("THEME_VERSION", 'webapp/default');
+                $themewebapp = 'default';
             endif;
             defined("AUTHENTICATION_ENV") || define("AUTHENTICATION_ENV", 'AppEntity\AppAdminUsers');
             defined("TEMPLATE_FOLDER") || define("TEMPLATE_FOLDER", $themewebapp);
@@ -38,7 +34,7 @@ if (!defined("THEME_VERSION")):
             if (is_file(PATH_ROOT . '/../config/' . FOLDER_DOMAIN . '_api.config.php')):
                 $configFile = 'config/' . FOLDER_DOMAIN . '_api.config.php';
             endif;
-           
+
             if (file_exists(PATH_ROOT . '/themes/frontend/' . FOLDER_DOMAIN)):
                 defined("THEME_VERSION") || define("THEME_VERSION", 'frontend/' . FOLDER_DOMAIN);
                 $themeapi = FOLDER_DOMAIN;
@@ -55,8 +51,8 @@ if (!defined("THEME_VERSION")):
             defined("TEMPLATE_FOLDER") || define("TEMPLATE_FOLDER", $themeapi);
         else:
             $configFile = 'config/frontend.config.php';
-            if (is_file(PATH_ROOT . '/../config/frontend-'.FOLDER_DOMAIN.'.config.php')):
-                $configFile = 'config/frontend-'.FOLDER_DOMAIN.'.config.php';
+            if (is_file(PATH_ROOT . '/../config/frontend-' . FOLDER_DOMAIN . '.config.php')):
+                $configFile = 'config/frontend-' . FOLDER_DOMAIN . '.config.php';
             endif;
             if (file_exists(PATH_ROOT . '/themes/frontend/' . FOLDER_DOMAIN)):
                 defined("THEME_VERSION") || define("THEME_VERSION", 'frontend/' . FOLDER_DOMAIN);

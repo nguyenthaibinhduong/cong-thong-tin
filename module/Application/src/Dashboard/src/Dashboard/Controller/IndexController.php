@@ -31,6 +31,7 @@ class IndexController extends AbstractApplicationController {
         $this->translator = $translator;
         $this->config = $config;
         $this->container = $container;
+       
     }
 
     public function switchLanguageAction() {

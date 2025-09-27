@@ -215,7 +215,7 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
             $response->sendHeaders();
             return $response;
         endif;
-
+       
         if ($exception):
             // find the previous exceptions
             $messages = [];
@@ -247,7 +247,7 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
 
             $response = $event->getResponse();
             if ($this->baseModel instanceof \Laminas\View\Model\JsonModel):
-
+               
                 $resp = [
                     'code' => $response->getStatusCode(),
                     'msg' => $_exception->getMessage(),
@@ -256,9 +256,6 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
             else:
                 $response->setStatusCode(503);
             endif;
-
-//            
-
             $event->setResponse($response);
             $event->setResult($this->baseModel);
         else:

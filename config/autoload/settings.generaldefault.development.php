@@ -2,8 +2,8 @@
 return array(
     'settings' => array(
         'generaldefault' => array(
-            'sitename' => 'Học Lái Xe Online',
-            'server_url' => 'http://taplai.loc',
+            'sitename' => 'Cổng thông tin',
+            'server_url' => 'http://congthongtin.loc',
             'limitPerPage' => '20',
             'send_email_enable' => '2',
             'send_odoo_enable' => '0',
@@ -14,7 +14,7 @@ return array(
             'smtp_type' => 'tls',
             'default_bcc' => 'bainguyendeveloper@gmail.com',
             'default_from' => 'homeandlifeltd.com@gmail.com',
-            'contactname' => 'Nông sản',
+            'contactname' => 'Cổng thông tin',
             'contactemail' => 'homeandlife.ltd@gmail.com',
             'contactphone' => '0969.80.13.81',
             'contactaddress' => 'Số 140D đường Nam Kỳ Khởi Nghĩa, Phường Bến Nghé, Quận 1, TP.HCM',
@@ -23,7 +23,7 @@ return array(
             'facebook' => 'https://facebook.com',
             'gmapkey' => 'AIzaSyB6QD0bdHEY5R9qoQ58VuFzdwm0YDLeSzA',
             'metadesc' => 'Minara là công ty chuyên sâu tư vấn về truyền thông thương hiệu, và hoạch định chiến lược. Chúng tôi cung cấp giải pháp toàn diện giúp doanh nghiệp nâng cao năng lực cạnh tranh thông qua việc xây dựng thương hiệu mạnh trên kênh online.',
-            'metakey' => 'nông sản, nông sản sạch, nông sản Việt, mía, mía tươi, mía đường, tắc, trái tắc, cam, cam tươi, cam sành, bơ, bơ sáp, bơ tươi, dừa, dừa xiêm, dừa tươi, trái cây sạch, trái cây tươi, đặc sản Việt, nông sản miền Tây, nông sản hữu cơ, trái cây Việt Nam, nông nghiệp Việt Nam, cung cấp nông sản, nhà cung cấp trái cây, thực phẩm sạch, sản phẩm thiên nhiên, cây ăn trái, rau quả sạch',
+            'metakey' => '',
             'api_key' => 'gMpsvU5rB35DGvFS',
             'api_secret' => 'wbhZDkHjLxp9DzJPwgSwd2ch6rKM9sAS',
             'officeaddress' => '27 đường số 16, P.Dĩ An, Thị Xã Dĩ An, Bình Dương',
@@ -43,7 +43,7 @@ return array(
             'sitedescko' => '거침없이 달려가는 베트남 기업들의 열정에 가이드라인이 되어줄 기업교육 전문 에스네 베트남[ETHNE VIETNAM] 입니다.',
             'contactaddressko' => '호찌민시 투득시 타오디엔구 67-69 Hanoi Highway 2층 Arize 캠퍼스 31호실',
             'linkedin' => 'https://linkedin.com',
-            'copyright' => '© 2018 - [YEAR] Home And Life - Chuyên cung cấp nông sản việt',
+            'copyright' => '© 2018 - [YEAR] Cổng thông tin',
             'tiktok' => 'https://www.tiktok.com/en/',
             'shortaddress' => 'Thủ Đức, TP.HCM',
             'contactOfficeAddress' => '30 Đường số 7, Khu nhà ở Nam Phan, Phường Phú Hữu, Thành phố Thủ Đức, TP.HCM',

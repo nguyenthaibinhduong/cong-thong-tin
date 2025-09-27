@@ -11,10 +11,6 @@ require __DIR__.'/define.php';
 $modules = require __DIR__ . '/modules.config.php';
 //$modules[]='Frontend';
 $modules[]='Frontend\Dashboard';
-$modules[]='Frontend\Seller';
-$modules[]='Frontend\Products';
-$modules[]='Frontend\Users';
-$modules[]='Frontend\Posts';
 $fileName = pathinfo(__FILE__, PATHINFO_FILENAME).'.cache';
 if (!defined('APPLICATION_ENV')):
     $env = getenv('APPLICATION_ENV') ?: 'production';

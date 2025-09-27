@@ -4,10 +4,6 @@ $current_url = $this->serverUrl(true);
 $_path = parse_url($current_url)['path'];
 $locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'en'])) ? $_COOKIE['flang'] : 'vi';
 $menus = $this->Entity()->getMenus('mainmenu', $locale);
-$user = $this->identity();
-$isLogin = !!$user;
-$session = new \Laminas\Session\Container('cart');
-$cart = (array) $session->offsetGet('cart', []);
 $search = (isset($_REQUEST['search']) && trim($_REQUEST['search'])) ? trim($_REQUEST['search']) : '';
 ?>
 <header class="relative z-[111]">
@@ -81,33 +77,9 @@ $search = (isset($_REQUEST['search']) && trim($_REQUEST['search'])) ? trim($_REQ
             <div id="dl-menu" class="dl-menuwrapper hidden md:block">
                 <button class="dl-trigger">Open Menu</button>
                 <ul class="dl-menu">
-                    <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => $isLogin, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
-                    <li>
-                        <a href="<?php echo $this->url('home/cart'); ?>" >
-                            <?php echo $this->translate('Cart'); ?> 
-                        </a>
-                    </li>
-                    <li>
-                        <a href="<?php echo $this->url('home/checkout'); ?>" >
-                            <?php echo $this->translate('Checkout'); ?> 
-                        </a>
-                    </li>
-                    <?php if ($isLogin): ?>
-                        <li class="border-t border-gray-400">
-                            <a href="<?php echo $this->url('home/me'); ?>" >
-                                <?php echo $this->translate('My account'); ?> 
-                            </a>
-                        </li>
-                        <li>
-                            <a href="<?php echo $this->url('home/logout'); ?>" >
-                                <span class="text-red-200"><?php echo $this->translate('Logout'); ?></span>
-                            </a>
-                        </li>
-                    <?php else: ?>
-                        <a href="<?php echo $this->url('home/login'); ?>" >
-                            <?php echo $this->translate('Login'); ?> 
-                        </a>
-                    <?php endif; ?>
+                    <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
+                    
+                    
 
 
                 </ul>
@@ -127,7 +99,7 @@ $search = (isset($_REQUEST['search']) && trim($_REQUEST['search'])) ? trim($_REQ
                        before:absolute before:left-0 before:top-0 before:w-full before:h-[4px]
                        before:bg-[#ea7c08] before:content
                        before:opacity-0 before:invisible before:transition-all-all before:rounded-[3px]
-                       hover:before:opacity-100 hover:before:visible', 'currentUrl' => $_path, 'isLogin' => $isLogin, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
+                       hover:before:opacity-100 hover:before:visible', 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
 
 
             </ul>
@@ -152,86 +124,7 @@ $search = (isset($_REQUEST['search']) && trim($_REQUEST['search'])) ? trim($_REQ
                         </div>
                     </div>
                 </div>
-
-                <div class="relative mini-cart mr-[20px]">
-                    <div class="md:mr-0 text-center cursor-pointer ">
-                        <div class="cart-toggle-btn bg-[rgba(0,0,0,0.05)] text-[#6e6e6e]
-                             w-[50px] h-[50px] rounded-[50%] leading-[55px]">
-                            <i class="fi flaticon-shopping-cart text-[22px]"></i>
-                            <span class="w-[19px] h-[19px] text-[10px] leading-[19px] text-white
-                                  absolute top-[-2px] right-[-5px] rounded-[50%] font-semibold bg-[#F78914] cart-count"><?php echo $cart['cartTotal'] ?? '0' ?></span>
-                        </div>
-                    </div>
-
-                    <div class="mini-cart-content">
-                        <?php echo $this->partial('blocks/cart-popup') ?>
-                    </div>
-
-                </div>
-                <?php if ($isLogin): ?>
-                    <div class="relative group sm:hidden">
-                        <a class="text-md active:font-bold hover:text-blue-400 text-lg
-                           text-center w-full no-underline sm:w-auto py-2 sm:py-1" >
-                            <img src="<?php echo $user->avatar ?: '/assets/images/default-avatar.jpg' ?>" class="w-12 h-12 rounded-full" alt="" />
-                        </a>
-
-                        <div class="absolute z-10 hidden bg-white group-hover:block right-0">
-                            <div class="px-4 bg-white min-w-64 shadow-lg">
-                                <div class="dropdown-menu">
-                                    <ul>
-                                        <li class="pt-2">
-                                            <a href="<?php echo $this->url('home/dashboard'); ?>" class="text-[16px] inline-block  px-[15px] capitalize
-                                               text-[#0a272c] group relative overflow-hidden font-bold transition-all-all
-                                               after:absolute after:left-[15px] after:bottom-0 after:w-0 after:h-[2px]
-                                               after:content after:bg-[#ea7c08] after:transition-all-all font-base-font
-                                               hover:after:w-[50%]"><?php echo $this->translate('Dashboard'); ?> 
-                                            </a>
-                                        </li>
-                                        <li class="pt-2">
-                                            <a href="<?php echo $this->url('home/me'); ?>" class="text-[16px] inline-block  px-[15px] capitalize
-                                               text-[#0a272c] group relative overflow-hidden font-bold transition-all-all
-                                               after:absolute after:left-[15px] after:bottom-0 after:w-0 after:h-[2px]
-                                               after:content after:bg-[#ea7c08] after:transition-all-all font-base-font
-                                               hover:after:w-[50%]"><?php echo $this->translate('My account'); ?> 
-                                            </a>
-                                        </li>
-
-                                        <li class="pt-2">
-                                            <a href="<?php echo $this->url('home/change-password'); ?>" class="text-[16px] inline-block  px-[15px] capitalize
-                                               text-[#0a272c] group relative overflow-hidden font-bold transition-all-all
-                                               after:absolute after:left-[15px] after:bottom-0 after:w-0 after:h-[2px]
-                                               after:content after:bg-[#ea7c08] after:transition-all-all font-base-font
-                                               hover:after:w-[50%]"><?php echo $this->translate('Change password'); ?> 
-                                            </a>
-                                        </li>
-                                        <li class="pt-2">
-                                            <a href="<?php echo $this->url('home/my-orders'); ?>" class="text-[16px] inline-block  px-[15px] capitalize
-                                               text-[#0a272c] group relative overflow-hidden font-bold transition-all-all
-                                               after:absolute after:left-[15px] after:bottom-0 after:w-0 after:h-[2px]
-                                               after:content after:bg-[#ea7c08] after:transition-all-all font-base-font
-                                               hover:after:w-[50%]"><?php echo $this->translate('My Orders'); ?> 
-                                            </a>
-                                        </li>
-                                        <li class="pt-2">
-                                            <a href="<?php echo $this->url('home/logout'); ?>" class="text-[16px] inline-block  px-[15px] capitalize
-                                               text-red-700 group relative overflow-hidden font-bold transition-all-all
-                                               after:absolute after:left-[15px] after:bottom-0 after:w-0 after:h-[2px]
-                                               after:content after:bg-[#ea7c08] after:transition-all-all font-base-font
-                                               hover:after:w-[50%]"><?php echo $this->translate('Logout'); ?> 
-                                            </a>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                <?php else: ?>
-                    <a class="theme-btn py-[10px] px-[25px] bg-[#72a01e] md:hidden before:hidden"
-                       href="<?php echo $this->url('home/login'); ?>"><?php echo $this->translate('Login'); ?></a>
-                   <?php endif; ?>
-
             </div>
-
         </div>
     </div>
 </header>

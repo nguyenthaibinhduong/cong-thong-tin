@@ -153,7 +153,14 @@ class AbstractApplicationController extends AbstractActionController {
     }
 
     protected function deleteFolder($folder) {
-        $_folders = scandir($folder);
+        try {
+            $_folders = scandir($folder);
+        } catch (Exception $exc) {
+            echo $exc->getTraceAsString();
+            exit;
+        }
+
+        
         if ($_folders):
             $files = array_diff($_folders, ['.', '..']);
             foreach ($files as $file):

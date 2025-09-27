@@ -51,16 +51,7 @@ class AppCategories extends AbstractEntityModel {
      */
     protected $contenttype;
 
-    /**
-     * @var \AppEntity\AppThreads
-     *
-     * @ORM\ManyToOne(targetEntity="AppEntity\AppThreads")
-     * @ORM\Cache(usage="READ_WRITE", region="app_threads")
-     * @ORM\JoinColumns({
-     *   @ORM\JoinColumn(name="thread", referencedColumnName="id",nullable=true,onDelete="SET NULL")
-     * })
-     */
-    protected $thread;
+    
 
     /**
      * @var \AppEntity\AppCategories
@@ -158,7 +149,7 @@ class AppCategories extends AbstractEntityModel {
     protected $joinSystems = '';
 
     public function getEntityFields() {
-        return ['thread' => ['name', 'id']];
+        return [];
     }
 
     public function getExcludedFields() {
@@ -523,27 +514,6 @@ class AppCategories extends AbstractEntityModel {
         return $this->joinSystems;
     }
 
-    /**
-     * Set thread.
-     *
-     * @param \AppEntity\AppThreads|null $thread
-     *
-     * @return AppCategories
-     */
-    public function setThread(?\AppEntity\AppThreads $thread = null) {
-        $this->thread = $thread;
-
-        return $this;
-    }
-
-    /**
-     * Get thread.
-     *
-     * @return \AppEntity\AppThreads|null
-     */
-    public function getThread() {
-        return $this->thread;
-    }
 
     /**
      * Set parent.

@@ -1,0 +1,20 @@
+<div class="text-center page_503">
+    <div class="container">
+        <div class="col-xs-12">
+            <h1><?php echo $this->translate('Ouch!'); ?></h1>
+            <h3><?php echo $this->translate('Có lỗi xảy ra!'); ?></h3>
+            <div class="text-left">
+                <?php
+                if ($exception):
+                    echo '<pre>';
+                    echo sprintf(
+                            "%s:%d %s (%d) [%s] \n %s \n----------------------------------------------------------------------\n", $exception->getFile(), $exception->getLine(), $exception->getMessage(), $exception->getCode(), get_class($exception), $exception->getTraceAsString()
+                    );
+                    echo '</pre>';
+                    exit;
+                endif;
+                ?>
+            </div>
+        </div>
+    </div>
+</div>

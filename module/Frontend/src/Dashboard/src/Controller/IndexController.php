@@ -61,9 +61,12 @@ class IndexController extends AbstractApplicationController {
                     ->useResultCache($cacheEnable, $cacheTime, 'app-pages-detail-home')
                     ->getOneOrNullResult();
         endif;
+       
         $var = [];
+        
         if (!$page) :
-            if ($post = $this->em->getRepository(\AppEntity\AppPosts::class)
+            
+            if ($pageAlias && ($post = $this->em->getRepository(\AppEntity\AppPosts::class)
                     ->createQueryBuilder('a')
                     ->where("a.alias='$pageAlias'")
 //                ->andWhere('a.translateOf is null')
@@ -73,7 +76,7 @@ class IndexController extends AbstractApplicationController {
                     ->useResultCache($cacheEnable, $cacheTime, 'app-posts-detail-' . $pageAlias)
                     //                    ->setResultCacheId($queryCacheId) //Query Cache Id
                     ->getOneOrNullResult()
-            ) :
+            )) :
                 if ($cate = $post->getCategory()) :
                     return $this->redirect()->toRoute('home/blogs/blog', ['alias' => $pageAlias, 'cate' => $cate->getAlias()]);
                 else :
