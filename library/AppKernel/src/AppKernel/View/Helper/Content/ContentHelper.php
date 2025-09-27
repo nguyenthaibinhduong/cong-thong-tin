@@ -47,7 +47,7 @@ class ContentHelper extends AbstractHelper {
         if ($type == 'all'):
             $settings['general'] = $settings['general' . CURRENT_SYSTEM] ?? $settings['general'] ?? [];
             unset($settings['general' . CURRENT_SYSTEM]);
-            $settings['media'] = $settings['media' . CURRENT_SYSTEM] ?? $settings['general'] ?? [];
+            $settings['media'] = $settings['media' . CURRENT_SYSTEM] ?? $settings['media'] ?? [];
             unset($settings['media' . CURRENT_SYSTEM]);
             return $settings;
         else:

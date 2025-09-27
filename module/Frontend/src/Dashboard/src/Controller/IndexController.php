@@ -29,6 +29,10 @@ class IndexController extends AbstractApplicationController {
         $this->config = $config;
         $this->container = $container;
         $this->settings = $this->getSettings('all');
+        echo '<pre>';
+        print_r($this->settings);
+        echo '</pre>';
+        exit;
     }
 
     public function indexAction() {

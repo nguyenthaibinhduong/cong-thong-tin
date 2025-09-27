@@ -5,11 +5,6 @@ $locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])
 $content = $page->getContent();
 $excerpt = $page->getExcerpt();
 $title = $page->getName();
-
-echo '<pre>';
-print_r('xx');
-echo '</pre>';
-exit;
 if ($metaKey = $page->getMetakey()):
     $key = $metaKey;
 endif;
