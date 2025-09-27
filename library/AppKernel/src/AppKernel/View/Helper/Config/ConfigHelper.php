@@ -28,10 +28,11 @@ class ConfigHelper extends AbstractHelper {
      */
    public function getSettings($type = 'general')
     {
+       
         $settings = $this->config['settings'];
         if ($type == 'all'):
             $settings['general'] = $settings['general'. CURRENT_SYSTEM]??$settings['general']??[];
-            $settings['media'] = $settings['media'. CURRENT_SYSTEM]??$settings['general']??[];
+            $settings['media'] = $settings['media'. CURRENT_SYSTEM]??$settings['media']??[];
             return $settings;
         else:
             return [$type=>$settings[$type. CURRENT_SYSTEM]??$settings[$type]??[]];
