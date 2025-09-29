@@ -2,7 +2,7 @@
 return array(
     'settings' => array(
         'generaldefault' => array(
-            'sitename' => 'Cổng thông tin',
+            'sitename' => ' CỔNG THÔNG TIN ĐIỆN TỬ - Đoàn đại biểu Quốc hội và Hội đồng nhân dân thành phố Hồ Chí Minh',
             'server_url' => 'http://congthongtin.loc',
             'limitPerPage' => '20',
             'send_email_enable' => '2',
@@ -43,7 +43,7 @@ return array(
             'sitedescko' => '거침없이 달려가는 베트남 기업들의 열정에 가이드라인이 되어줄 기업교육 전문 에스네 베트남[ETHNE VIETNAM] 입니다.',
             'contactaddressko' => '호찌민시 투득시 타오디엔구 67-69 Hanoi Highway 2층 Arize 캠퍼스 31호실',
             'linkedin' => 'https://linkedin.com',
-            'copyright' => '© 2018 - [YEAR] Cổng thông tin',
+            'copyright' => '© 2018 - [YEAR]  CỔNG THÔNG TIN ĐIỆN TỬ - Đoàn đại biểu Quốc hội và Hội đồng nhân dân thành phố Hồ Chí Minh',
             'tiktok' => 'https://www.tiktok.com/en/',
             'shortaddress' => 'Thủ Đức, TP.HCM',
             'contactOfficeAddress' => '30 Đường số 7, Khu nhà ở Nam Phan, Phường Phú Hữu, Thành phố Thủ Đức, TP.HCM',

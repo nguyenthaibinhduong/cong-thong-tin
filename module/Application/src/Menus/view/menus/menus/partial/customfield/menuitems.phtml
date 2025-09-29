@@ -8,7 +8,7 @@ $this->inlineScript()
 $this->headLink()->appendStylesheet($this->basePath('/assets/css/bootstrap-iconpicker.min.css'));
 $menucontent = ($item) ? $item->getMenucontent() : '';
 $pageOptions = $this->Entity()->getPageOptions();
-$productCategories = $this->Entity()->getTreeProductCategoriesOptions();
+//$productCategories = $this->Entity()->getTreeProductCategoriesOptions();
 $postCategories = $this->Entity()->getCategoriesOptions(['contenttype'=>'post','limit'=>1000]);
 ?>
 <div class="col-xs-12 <?php echo $class ?>" >
@@ -47,7 +47,6 @@ $postCategories = $this->Entity()->getCategoriesOptions(['contenttype'=>'post','
                                         <select class="selectpicker form-control item-menu" name="type" data-trigger="change" onchange="App.changeMenutype(this)">
                                             <option value="page"><?php echo $this->translate('Page'); ?></option>
                                             <option value="post-category"><?php echo $this->translate('Post categories'); ?></option>
-                                            <option value="product-category"><?php echo $this->translate('Product categories'); ?></option>
                                             <option value=""><?php echo $this->translate('Custom URL'); ?></option>
                                         </select>
                                     </div>
@@ -67,16 +66,6 @@ $postCategories = $this->Entity()->getCategoriesOptions(['contenttype'=>'post','
                                             <?php if ($postCategories): ?>
                                                 <?php foreach ($postCategories as $postCategory): ?>
                                                     <option value="/tin-tuc/<?php echo $postCategory['alias'] ?>"><?php echo  str_repeat('⟼', (int)$postCategory['level']). $postCategory['name'] ?></option>
-                                                <?php endforeach; ?>
-                                            <?php endif ?>
-                                        </select>
-                                    </div>
-                                    <div class="form-group menutype menutype-product-category">
-                                        <label for="text"><?php echo $title = $this->translate('Product category'); ?></label>
-                                        <select class="selectpicker form-control item-menu" name="productcategory" onchange="App.changeMenuUrl('product-category', this)" data-live-search="1" data-size="8">
-                                           <?php if ($productCategories): ?>
-                                                <?php foreach ($productCategories as $productCategory): ?>
-                                                    <option value="/danh-muc-san-pham/<?php echo $productCategory['alias'] ?>" data-name="<?php echo $productCategory['name'] ?>"><?php echo $productCategory['label'] ?></option>
                                                 <?php endforeach; ?>
                                             <?php endif ?>
                                         </select>

@@ -697,7 +697,7 @@ class EntityHelper extends AbstractHelper {
 //        $cacheSettings = $this->config['settings']['general'];
         if (!$name || !($menu = $this->em->getRepository(\AppEntity\AppMenus::class)
                 ->createQueryBuilder('a')
-                ->where("a.alias='" . trim($name) . "'")
+                ->where("a.name='" . trim($name) . "'")
                 ->andWhere("a.mainSystem=:mainsystem")->setParameter('mainsystem', CURRENT_SYSTEM)
                 ->setMaxResults(1)->getQuery()
                 ->useQueryCache(true)

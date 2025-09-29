@@ -57,6 +57,7 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
             'view_manager' => [
                 'strategies' => ['ViewJsonStrategy'],
                 'template_path_stack' => [
+                    PATH_TEMPLATE.'/views',
                     $this->currentPathModule . '/view',
                 ],
             ],

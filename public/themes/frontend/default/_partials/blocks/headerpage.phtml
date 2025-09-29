@@ -5,122 +5,118 @@ $_path = parse_url($current_url)['path'];
 $locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'en'])) ? $_COOKIE['flang'] : 'vi';
 $menus = $this->Entity()->getMenus('mainmenu', $locale);
 $search = (isset($_REQUEST['search']) && trim($_REQUEST['search'])) ? trim($_REQUEST['search']) : '';
+$htmlPath = $this->basePath('/html');
 ?>
 <header class="relative z-[111]">
-    <div class="absolute left-0 top-0 z-10 sm:hidden">
-        <img src="assets/images/header-shape1.png" alt="">
+    <div class="relative z-10">
+        <div class="bg-gradient-to-r from-rose-600 via-red-500 to-rose-600 min-h-8">
+            <div class="wraper">
+                <div class='flex justify-between items-center py-2'>
+                    <ul class='flex gap-x-4'>
+                        <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
+                        <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
+                    </ul>
+                    <ul>
+                        <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class=" py-3 header-m">
+            <div class="wraper">
+                <div class="grid grid-cols-12 gap-4 items-center">
+                    <div class="col-span-2 lg:col-span-2  md:hidden">
+                        <a href="/">
+                            <img src="<?php echo $logo ?>" alt="" class="max-h-20" />
+                        </a>
+                    </div>
+                    <div class="col-span-8 md:col-span-12">
+                        <div class="flex flex-col justify-end sm:justify-start">
+                            <h3 class="text-2xl page-t-title">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
+                            <h1 class="text-3xl font-bold page-title">Đoàn đại biểu Quốc hội và Hội đồng nhân dân <br/>thành phố Hồ Chí Minh</h1>
+                        </div>
+                    </div>
+                    <div class="col-span-2 lg:col-span-2  md:hidden"></div>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="absolute right-0 top-0 z-10  sm:hidden">
-        <img src="assets/images/header-shape2.png" alt="">
-    </div>
-    <!--<h1 class="hidden">section heading hidden</h1>-->
-    <div class="py-[20px] relative z-10">
+    <div class="bg-gradient-to-r from-rose-600 via-red-500 to-rose-600 min-h-8">
         <div class="wraper">
-            <div class="grid grid-cols-12 gap-4 items-center">
-                <div class="col-span-3 lg:col-span-3  md:hidden">
-                    <a href="/">
-                        <img src="<?php echo $logo ?>" alt="" class="max-h-20" />
+            <div
+                class="flex items-center justify-between rounded-[5px] relative z-10 md:py-[10px]">
+                <div id="dl-menu" class="dl-menuwrapper hidden md:block">
+                    <button class="dl-trigger">Open Menu</button>
+                    <ul class="dl-menu">
+                        <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
+
+
+
+
+                    </ul>
+                </div>
+                <!-- /dl-menuwrapper -->
+                <div class="hidden md:block flex flex-1">
+                    <a class="flex items-center md:justify-center text-white pl-12" href="/">
+                        <img class="max-h-16" src="<?php echo $logo ?>" alt="" />
                     </a>
                 </div>
-                <div class="col-span-9 md:col-span-12">
-                    <div class="flex justify-end sm:justify-start">
-                        <?php if ($settings['general']['hotline'] ?? ''): ?>
-                            <div class="mx-3 flex lg:m-1 md:mx-0 sm:mx-3 sm:flex-col sm:text-center col:mb-4">
-                                <div
-                                    class="w-12 h-12 leading-[48px] border-[2px] border-[#F7F6F1]
-                                    text-center rounded-full mr-2 sm:float-none sm:mx-auto sm:mb-1 sm:w-8 sm:h-8 sm:leading-8 col:mb-1">
-                                    <i class="fi flaticon-phone-call  text-[#F78914] sm:text-lg"></i>
-                                </div>
+                <ul class="md:hidden main-menu">
+                    <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'liClass' => 'relative  inline-block group', 'aClass' => 'relative py-2
+                       px-4
+                       text-white block uppercase
+                       font-base-font font-bold transition-all-all hover:text-yellow-300', 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
 
-                                <div class="overflow-hidden ml-5 sm:ml-0">
-                                    <span class="font-normal text-base leading-4 text-[#868981] mb-1 lg:text-xs  sm:hidden"><?php echo $this->translate('Hotline'); ?>:</span>
-                                    <p class="text-[#232323] font-medium text-base leading-5  sm:text-sm "><a href="tel:<?php echo $this->Utils()->numberOnly($settings['general']['hotline']) ?>" title=""><?php echo $settings['general']['hotline'] ?></a></p>
-                                </div>
 
+                </ul>
+                <div class="flex items-center py-2">
+                    <div class="relative header-search-form-wrapper md:hidden">
+                        <div class="cart-search-contact text-center cursor-pointer">
+                            <div class="search-toggle-btn  border border-white text-white
+                                 w-10 h-10 rounded-[50%] leading-[55px]">
+                                <i class="fi flaticon-loupe text-xl"></i>
                             </div>
-                        <?php endif ?>
-                        <?php if ($settings['general']['contactemail'] ?? ''): ?>
-                            <div class="mx-3 flex lg:m-1 md:mx-0 sm:mx-3 sm:flex-col sm:text-center col:mb-4 ">
-                                <div
-                                    class="w-12 h-12 leading-[48px] border-[2px] border-[#F7F6F1]
-                                    text-center rounded-full mr-2 sm:float-none sm:mx-auto sm:mb-1 sm:w-8 sm:h-8 sm:leading-8 col:mb-1">
-                                    <i class=" fi flaticon-email text-[#F78914] sm:text-lg"></i>
-                                </div>
-                                <div class="overflow-hidden ml-5 sm:ml-0">
-                                    <span
-                                        class="font-normal text-base leading-4 text-[#868981] mb-1 lg:text-xs sm:hidden"><?php echo $this->translate('Email'); ?>:</span>
-                                    <p class="text-[#232323] font-medium text-base leading-5  sm:text-sm "><a href="mailto:<?php echo $settings['general']['contactemail'] ?>" title=""><?php echo $settings['general']['contactemail'] ?></a></p>
-                                </div>
+                        </div>
+                        <div class="header-search-form absolute right-0 top-[210%] w-[263px] bg-white z-20 p-[15px]
+                             transform text-center transition-all opacity-0 invisible
+                             shadow-[0px_2px_20px_0px_rgba(62,65,159,0.09);]">
+                            <div>
+                                <form class="relative" method="get" action="/search">
+                                    <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
+                                           border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
+                                           placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
+                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] bg-[#272c3f] text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                                </form>
                             </div>
-                        <?php endif; ?>
-                        <?php if ($settings['general']['shortaddress']??$settings['general']['contactaddress']): ?>
-                            <div class="mx-3 flex lg:m-1 md:mx-0 sm:mx-3 sm:flex-col sm:text-center col:mb-0 sm:hidden">
-                                <div
-                                    class="w-12 h-12 leading-[48px] border-[2px] border-[#F7F6F1]
-                                    text-center rounded-full mr-2 sm:float-none sm:mx-auto sm:mb-1 sm:w-8 sm:h-8 sm:leading-8 col:mb-1">
-                                    <i class=" fi flaticon-placeholder text-[#F78914] sm:text-lg"></i>
-                                </div>
-                                <div class="overflow-hidden ml-5 sm:ml-0">
-                                    <span class="font-normal text-base leading-4 text-[#868981] mb-1 lg:text-xs"><?php echo $this->translate('Head Office'); ?>:</span>
-                                    <p class="text-[#232323] font-medium text-base leading-5  "><?php echo $settings['general']['shortaddress']??$settings['general']['contactaddress'] ?></p>
-                                </div>
-                            </div>
-                        <?php endif; ?>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="wraper">
-        <div
-            class="flex items-center justify-between bg-[#F7F6F1] rounded-[5px] -mb-6 relative z-10 md:py-[10px]">
-            <div id="dl-menu" class="dl-menuwrapper hidden md:block">
-                <button class="dl-trigger">Open Menu</button>
-                <ul class="dl-menu">
-                    <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
-                    
-                    
-
-
-                </ul>
-            </div>
-            <!-- /dl-menuwrapper -->
-            <div class="hidden md:block flex flex-1">
-                <a class="flex items-center md:justify-center text-white pl-12" href="/">
-                    <img class="max-h-16" src="<?php echo $logo ?>" alt="" />
-                </a>
-            </div>
-            <ul class="md:hidden main-menu">
-                <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'liClass' => 'relative  inline-block group', 'aClass' => 'relative text-[16px] lg:text-[17px] py-[35px]
-                       xl:py-[30px] px-[20px] xl:px-[6px]
-                       text-[#14212b] block capitalize
-                       font-base-font font-bold transition-all-all
-                       hover:text-[#ea7c08]
-                       before:absolute before:left-0 before:top-0 before:w-full before:h-[4px]
-                       before:bg-[#ea7c08] before:content
-                       before:opacity-0 before:invisible before:transition-all-all before:rounded-[3px]
-                       hover:before:opacity-100 hover:before:visible', 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
-
-
-            </ul>
-            <div class="flex items-center pr-[15px] lg:pr-[4px] sm:pr-0">
-                <div class="relative header-search-form-wrapper md:hidden">
-                    <div class="cart-search-contact mr-[20px] sm:mr-[10px] text-center cursor-pointer">
-                        <div class="search-toggle-btn  border border-[rgba(35,35,35,0.09)] text-[#6e6e6e]
-                             w-[50px] h-[50px] rounded-[50%] leading-[55px]">
-                            <i class="fi flaticon-loupe text-[22px]"></i>
-                        </div>
+    <div class="bg-amber-100 min-h-8">
+        <div class="wraper">
+            <div class="grid grid-cols-12 gap-4 items-center">
+                <div class="col-span-2">
+                    <div class="flex gap-x-2 text-gray-900 items-center">
+                        <span>TPHCM</span>
+                        <span>25° - 29°</span> 
+                        <img decoding="async" src="https://kttv.gov.vn/Upload/WeatherSymbol/2008/8/22/270.gif" alt="icon" class="softlite-dynamic-icon" /> 
                     </div>
-                    <div class="header-search-form absolute right-0 top-[210%] w-[263px] bg-white z-20 p-[15px]
-                         transform text-center transition-all opacity-0 invisible
-                         shadow-[0px_2px_20px_0px_rgba(62,65,159,0.09);]">
-                        <div>
-                            <form class="relative" method="get" action="/search">
-                                <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
-                                       border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
-                                       placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
-                                <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] bg-[#272c3f] text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
-                            </form>
+
+                </div>
+                <div class="col-span-10">
+                    <div class="marquee">
+                        <div class="flex gap-x-2 text-gray-900 items-center text-sm">
+                            <p class="my-0 me-4">
+                                <a href="#"><i class="fa fa-star text-yellow-700"></i> Thông cáo báo chí Lễ khánh thành Khu lưu niệm Trưởng Ban Thường trực Quốc hội Bùi Bằng Đoàn</a>
+                            </p>
+                            <p class="my-0 me-4">
+                                <a href="#"><i class="fa fa-star text-yellow-700"></i>   TPHCM nâng mức trợ cấp hưu trí xã hội lên 650.000 đồng/tháng</a>
+                            </p>
+                            <p class="my-0 me-4">
+                                <a href="#"><i class="fa fa-star text-yellow-700"></i>  Hà Nội: đón nhận Quyết định công nhận hoàn thành nhiệm vụ xây dựng nông thôn mới</a>
+                            </p>
                         </div>
                     </div>
                 </div>

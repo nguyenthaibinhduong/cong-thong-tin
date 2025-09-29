@@ -1187,7 +1187,7 @@ jQuery(document).ready(function (e) {
     App.datePicker();
     App.initCss();
     App.initEvent();
-//    App.initSlide();
+    App.initSlide();
     App.ratingForm();
     App.CountDown();
     App.searchProducts();

@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "tailwindcss -i ./assets/input.css -o ./assets/css/style.css -w",
-    "run":"npx tailwindcss -i ./assets/input.css -o ./assets/css/style.css -w --minify"
+    "run": "npx tailwindcss -i ./assets/input.css -o ./assets/css/style.css -w --minify"
   },
   "keywords": [],
   "author": "",

@@ -1,0 +1,813 @@
+<?php
+$key = $settings['general']['metakey'];
+$desc = $settings['general']['sitedesc'];
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+$content = $page->getContent();
+$excerpt = $page->getExcerpt();
+$title = $page->getName();
+if ($metaKey = $page->getMetakey()):
+    $key = $metaKey;
+endif;
+
+if ($metaDesc = $page->getMetadesc()):
+    $desc = $metaDesc;
+endif;
+if ($locale != 'vi'):
+    $desc = $settings['general']['sitedesc' . $locale];
+    $_page = $this->Entity('getTranslateEntity', $page, $locale);
+    if ($_page):
+        $content = $_page->getContent();
+        $title = $_page->getName();
+        $excerpt = $_page->getExcerpt();
+        if ($metaKey = $_page->getMetakey()):
+            $key = $metaKey;
+        endif;
+        if ($metaDesc = $_page->getMetadesc()):
+            $desc = $metaDesc;
+        endif;
+    endif;
+endif;
+$showType = $page->getShowType();
+if ($showType == 1):
+    $content = $page->getShortcodeContent();
+endif;
+$shareimg = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $settings['media']['sharingsocialimage'];
+$pageImage = '';
+if ($image = $page->getImage()):
+    $pageImage = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $image;
+    $shareimg = $pageImage;
+endif;
+$this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
+$assetPath = $this->basePath('assets');
+$htmlPath = $this->basePath('html');
+?> 
+<div class="wraper my-2">
+    <div class="grid grid-cols-3 gap-6">
+        <!-- Spotlight (2/3) -->
+        <div class="col-span-2 grid grid-cols-2 gap-6">
+
+            <!-- Cột 1: Tin mới nhất -->
+            <div class="flex flex-col">
+                <div class="w-full h-64 bg-gray-300">
+                    <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_TinTuc/2025/9/95-1_26102034037.jpg" 
+                         alt="Tin mới nhất" 
+                         class="w-full h-full object-cover rounded-lg">
+                </div>
+                <h2 class="mt-3 text-xl font-bold line-clamp-3">
+                    Đồng chí Phạm Thành Kiên dự và chỉ đạo Hội nghị Ban Chấp hành Đảng bộ xã Thái Mỹ lần thứ ba (mở rộng)
+                </h2>
+                <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
+                <p class="mt-2 text-gray-600 text-sm line-clamp-4">
+                    Ngày 26/9/2025, tại Hội trường Đảng ủy xã Thái Mỹ, Ban Chấp hành Đảng bộ xã tổ chức Hội nghị lần thứ ba (mở rộng) nhằm tổng kết công tác tổ chức Đại hội đại biểu Đảng bộ xã lần thứ nhất, nhiệm kỳ 2025 - 2030 và triển khai nhiệm vụ những tháng cuối năm. Đồng chí Phạm Thành Kiên, Ủy viên Ban Thường vụ Thành ủy, Phó Chủ tịch Thường trực HĐND Thành phố Hồ Chí Minh đến dự và phát biểu chỉ đạo.
+                </p>
+            </div>
+
+            <!-- Cột 2: 5 tin theo chiều dọc -->
+            <div class="flex flex-col gap-4">
+                <!-- Một tin nhỏ -->
+                <div class="flex gap-3">
+                    <div class="w-1/3 h-20 bg-gray-300">
+                        <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_46884531311758877491566_26160256722.jpg" 
+                             alt="Tin nhỏ" 
+                             class="w-full h-full object-cover rounded-md">
+                    </div>
+                    <div class="w-2/3">
+                        <h3 class="text-sm font-semibold line-clamp-2">
+                            Chủ tịch HĐND Thành phố tiếp công dân định kỳ 
+                        </h3>
+                        <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
+                    </div>
+                </div>
+
+                <!-- Lặp lại cho đủ 5 tin -->
+                <div class="flex gap-3">
+                    <div class="w-1/3 h-20 bg-gray-300">
+                        <img src="https://cdn.nhandan.vn/images/42b5297adbf0240de57f97a42df841f070b5425fdc82a8e9a74bf9208725fc3374aec53c01d351768a19a6fa2dead8db/ndo_br_hdnd.jpg" class="w-full h-full object-cover rounded-md">
+                    </div>
+                    <div class="w-2/3">
+                        <h3 class="text-sm font-semibold line-clamp-2">
+                            Khảo sát một số mô hình giáo dục, văn hóa trên địa bàn xã Củ Chi
+                        </h3>
+                        <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-1/3 h-20 bg-gray-300">
+                        <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_22751250811758249281004_19093251743.jpg" class="w-full h-full object-cover rounded-md">
+                    </div>
+                    <div class="w-2/3">
+                        <h3 class="text-sm font-semibold line-clamp-2">
+                            Ban Kinh tế ngân sách Thành phố Hồ Chí Minh: Khảo sát ba dự án đầu tư công trình trọng điểm trước Kỳ họp thứ 4 HĐND TP. 
+                        </h3>
+                        <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-1/3 h-20 bg-gray-300">
+                        <img src="https://tdmu.edu.vn/hinh/thuvien/hinhanh/DSC_1452.JPG" class="w-full h-full object-cover rounded-md">
+                    </div>
+                    <div class="w-2/3">
+                        <h3 class="text-sm font-semibold line-clamp-2">
+                            Đoàn công tác Ban Văn hóa – Xã hội HĐND Thành phố Hồ Chí Minh khảo sát thực tế tại Trường Đại học Thủ Dầu Một 
+                        </h3>
+                        <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
+                    </div>
+                </div>
+                <div class="flex gap-3">
+                    <div class="w-1/3 h-20 bg-gray-300">
+                        <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_68130473411757061830618_05154152344.jpg" class="w-full h-full object-cover rounded-md">
+                    </div>
+                    <div class="w-2/3">
+                        <h3 class="text-sm font-semibold line-clamp-2">
+                            Đồng chí Phạm Thành Kiên, Ủy viên Ban Thường vụ Thành ủy, Phó Chủ tịch Thường trực HĐND TP.HCM tiếp Đoàn bang Oregon, Hoa Kỳ 
+                        </h3>
+                        <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar (1/3) -->
+        <aside class="col-span-1 flex flex-col gap-4">
+
+            <div class="w-full">
+                <img src="<?php echo $assetPath; ?>/images/weather.png" 
+                     alt="Banner 1" 
+                     class="w-full h-full object-cover rounded-lg">
+            </div>
+            <div class="w-full h-32">
+                <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_CMS_LienKetHinhAnh/2025/9/Banner%20t%C3%A0i%20li%E1%BB%87u%20k%E1%BB%B3%20h%E1%BB%8Dp%20th%E1%BB%A9%204_26134550744.jpg" 
+                     alt="Banner 1" 
+                     class="w-full h-full object-cover rounded-lg">
+            </div>
+
+        </aside>
+    </div>
+    <div class="w-full h-32 my-3 px-3">
+        <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/2aebc893-7390-4810-a5ba-35b9b3135ed5/LinkDangBo.png" 
+             alt="Banner 3" 
+             class="w-full h-full object-cover rounded-lg">
+    </div>
+    <div class="grid grid-cols-4 gap-6 py-2">
+        <!-- Tin tức (3/4) -->
+        <div class="col-span-3">
+            <div class="grid grid-cols-3 gap-6">
+
+                <!-- Một danh mục -->
+                <div class="flex flex-col gap-4">
+                    <!-- Tiêu đề danh mục -->
+                    <h2 class="text-lg font-bold border-b pb-2 text-red-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
+
+                    <!-- Tin đầu tiên -->
+                    <div class="border-b">
+                        <div class="w-full h-40">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/07cdde1e-76a1-4f5a-9491-460318c3148a/thumb/image.jpg" 
+                                 alt="Tin đầu tiên" 
+                                 class="w-full h-full object-cover rounded-lg">
+                        </div>
+                        <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
+                            Thông cáo báo chí Lễ khánh thành Khu lưu niệm Trưởng Ban Thường trực Quốc hội Bùi Bằng Đoàn
+                        </h3>
+                    </div>
+
+                    <!-- 3 tin nhỏ -->
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/7e389ff9-903d-4e0e-9ef8-dee7dd933985/thumb/genhz7051902049112626eed07c6e3c9a07259e4195125d7101758863943.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">
+                                Hà Nội: đón nhận Quyết định công nhận hoàn thành nhiệm vụ xây dựng nông thôn mới
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/046d4ff4-cc06-48d4-ad42-164a4c7e98fd/thumb/qhluuniem.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">
+                                Đại hội đại biểu Đảng bộ Quốc hội lần thứ I, nhiệm kỳ 2025-2030
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/c758e02a-bbb3-45ac-abbd-42e5d398aef6/thumb/bcp.cdnchinhphu.vn3348949745246822402025918_1066202517581682545121907965887.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">
+                                Khẩn trương triển khai công tác chuẩn bị bầu cử đại biểu Quốc hội và HĐND các cấp
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lặp lại danh mục -->
+                <div class="flex flex-col gap-4">
+                    <h2 class="text-lg font-bold border-b pb-2  text-red-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
+                    <div class="border-b">
+                        <div class="w-full h-40">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/b18a09ed-6aad-402e-9564-0bf60aa9e092/thumb/img_3868.jpg" class="w-full h-full object-cover rounded-lg" />
+                        </div>
+                        <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
+                            Đại biểu Quốc hội thành phố Hà Nội đơn vị bầu cử số 9 tiếp xúc cử tri 16 xã
+                        </h3>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9decb8e9-c377-4c65-bae0-496904d63c93/thumb/thanhtri1.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Đại biểu Quốc hội thành phố Hà Nội đơn vị bầu cử số 6 tiếp xúc cử tri 14 xã, phường</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5e99dcc1-0a6e-44f9-8b29-ffb70cb37973/thumb/c8d035fbf5dc7f8226cd1758715791.pjg.webp" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Đại biểu Quốc hội thành phố Hà Nội tiếp xúc cử tri 11 xã, phường</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/0b842702-33c2-4a84-967f-efd4275b8477/thumb/z7044198971759_473a023a6ab983de3a9b8b03fd377b39.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Đồng chí Nguyễn Ngọc Tuấn tiếp xúc cử tri trước kỳ họp thứ 10, Quốc hội khoá XV</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <h2 class="text-lg font-bold border-b pb-2 text-red-800 uppercase">Tin hoạt động - HĐND</h2>
+                    <div class="border-b">
+                        <div class="w-full h-40">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/32648bea-30e3-46df-9c3f-8953f76ccdcd/thumb/z7045354169845_409430e9ccdb5ab6cc8508efafdd31a4.jpg" class="w-full h-full object-cover rounded-lg" />
+                        </div>
+                        <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
+                            Phó Chủ tịch HĐND thành phố Hà Nội Phạm Thị Thanh Mai tiếp Đoàn công tác Nhân đại Bắc Kinh
+                        </h3>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/08c1e056-c80f-48c6-8d83-8eac3c6a77bc/thumb/137.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Thông báo: Điều chỉnh thời gian tổ chức kỳ họp thứ 26 (kỳ họp chuyên đề) của HĐND Thành phố khóa XVI, nhiệm kỳ 2021 - 2026</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/7d6e63d9-fb3e-4f21-9cdc-654cddd04bcc/thumb/8d90c2641b87acd9f596.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Thông tin kỳ họp chuyên đề (kỳ họp thứ 26) của HĐND thành phố Hà Nội khóa XVI, nhiệm kỳ 2021-2026</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5bf4b2cb-edc5-4bf2-9119-058320edc88d/thumb/11.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Thay đổi lịch tiếp công dân của Đại biểu HĐND Thành phố tại Tổ đại biểu số 02</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="w-full h-32 my-4">
+                <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/a7085854-1747-4532-91ec-9a9e46490f1a/image74.png" 
+                     alt="Banner 1" 
+                     class="w-full h-full object-cover rounded-lg">
+            </div>
+            <div class="grid grid-cols-3 gap-6">
+
+                <!-- Một danh mục -->
+                <div class="flex flex-col gap-4">
+                    <!-- Tiêu đề danh mục -->
+                    <h2 class="text-lg font-bold border-b pb-2 text-red-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
+
+                    <!-- Tin đầu tiên -->
+                    <div class="border-b">
+                        <div class="w-full h-40">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/07cdde1e-76a1-4f5a-9491-460318c3148a/thumb/image.jpg" 
+                                 alt="Tin đầu tiên" 
+                                 class="w-full h-full object-cover rounded-lg">
+                        </div>
+                        <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
+                            Thông cáo báo chí Lễ khánh thành Khu lưu niệm Trưởng Ban Thường trực Quốc hội Bùi Bằng Đoàn
+                        </h3>
+                    </div>
+
+                    <!-- 3 tin nhỏ -->
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/7e389ff9-903d-4e0e-9ef8-dee7dd933985/thumb/genhz7051902049112626eed07c6e3c9a07259e4195125d7101758863943.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">
+                                Hà Nội: đón nhận Quyết định công nhận hoàn thành nhiệm vụ xây dựng nông thôn mới
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/046d4ff4-cc06-48d4-ad42-164a4c7e98fd/thumb/qhluuniem.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">
+                                Đại hội đại biểu Đảng bộ Quốc hội lần thứ I, nhiệm kỳ 2025-2030
+                            </h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/c758e02a-bbb3-45ac-abbd-42e5d398aef6/thumb/bcp.cdnchinhphu.vn3348949745246822402025918_1066202517581682545121907965887.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">
+                                Khẩn trương triển khai công tác chuẩn bị bầu cử đại biểu Quốc hội và HĐND các cấp
+                            </h4>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lặp lại danh mục -->
+                <div class="flex flex-col gap-4">
+                    <h2 class="text-lg font-bold border-b pb-2  text-red-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
+                    <div class="border-b">
+                        <div class="w-full h-40">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/b18a09ed-6aad-402e-9564-0bf60aa9e092/thumb/img_3868.jpg" class="w-full h-full object-cover rounded-lg" />
+                        </div>
+                        <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
+                            Đại biểu Quốc hội thành phố Hà Nội đơn vị bầu cử số 9 tiếp xúc cử tri 16 xã
+                        </h3>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9decb8e9-c377-4c65-bae0-496904d63c93/thumb/thanhtri1.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Đại biểu Quốc hội thành phố Hà Nội đơn vị bầu cử số 6 tiếp xúc cử tri 14 xã, phường</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5e99dcc1-0a6e-44f9-8b29-ffb70cb37973/thumb/c8d035fbf5dc7f8226cd1758715791.pjg.webp" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Đại biểu Quốc hội thành phố Hà Nội tiếp xúc cử tri 11 xã, phường</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/0b842702-33c2-4a84-967f-efd4275b8477/thumb/z7044198971759_473a023a6ab983de3a9b8b03fd377b39.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Đồng chí Nguyễn Ngọc Tuấn tiếp xúc cử tri trước kỳ họp thứ 10, Quốc hội khoá XV</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <h2 class="text-lg font-bold border-b pb-2 text-red-800 uppercase">Tin hoạt động - HĐND</h2>
+                    <div class="border-b">
+                        <div class="w-full h-40">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/32648bea-30e3-46df-9c3f-8953f76ccdcd/thumb/z7045354169845_409430e9ccdb5ab6cc8508efafdd31a4.jpg" class="w-full h-full object-cover rounded-lg" />
+                        </div>
+                        <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
+                            Phó Chủ tịch HĐND thành phố Hà Nội Phạm Thị Thanh Mai tiếp Đoàn công tác Nhân đại Bắc Kinh
+                        </h3>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/08c1e056-c80f-48c6-8d83-8eac3c6a77bc/thumb/137.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Thông báo: Điều chỉnh thời gian tổ chức kỳ họp thứ 26 (kỳ họp chuyên đề) của HĐND Thành phố khóa XVI, nhiệm kỳ 2021 - 2026</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/7d6e63d9-fb3e-4f21-9cdc-654cddd04bcc/thumb/8d90c2641b87acd9f596.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Thông tin kỳ họp chuyên đề (kỳ họp thứ 26) của HĐND thành phố Hà Nội khóa XVI, nhiệm kỳ 2021-2026</h4>
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="w-1/3 h-16">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5bf4b2cb-edc5-4bf2-9119-058320edc88d/thumb/11.jpg" class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="w-2/3">
+                            <h4 class="text-sm font-normal line-clamp-3">Thay đổi lịch tiếp công dân của Đại biểu HĐND Thành phố tại Tổ đại biểu số 02</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Sidebar (1/4) -->
+        <aside class="col-span-1 flex flex-col gap-y-3">
+            <div class="w-full">
+                <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9d88f818-b08d-4c44-9c89-8b490c66da68/Thitkchactn.png" 
+                     alt="Banner 3" 
+                     class="w-full object-cover rounded-lg">
+            </div>
+            <div class="w-full h-32">
+                <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/CMS_LienKetHinhAnh/2023/8/Item-2_20072501129.png" 
+                     alt="Banner 2" 
+                     class="w-full h-full object-cover rounded-lg">
+            </div>
+
+            <div class="border p-3 rounded-lg border-amber-300 bg-gradient-to-t from-amber-50 to-yellow-50">
+                <h2 class="text-lg font-bold border-b border-red-700 pb-2 mb-4 text-red-800 uppercase flex items-center gap-x-2">
+                    <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
+                    <span>Dự thảo luật</span>
+                </h2>
+                <ul class="flex flex-col gap-3">
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-amber-300">
+                        <div class="w-2 h-2 bg-red-600 mt-2"></div>
+                        <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý dự thảo dự án Luật Đầu tư (thay thế)</span>
+                    </li>
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-amber-300">
+                        <div class="w-2 h-2 bg-red-600 mt-2"></div>
+                        <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự thảo Luật: Luật Dẫn độ; Luật Tình trạng khẩn cấp; Luật chuyển giao người đang chấp hành án phạt tù (lần 2)</span>
+                    </li>
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-amber-300">
+                        <div class="w-2 h-2 bg-red-600 mt-2"></div>
+                        <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự thảo Luật Tương trợ tư pháp về dân sự và Luật Tương trợ tư pháp về hình sự</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-2 h-2 bg-red-600 mt-2"></div>
+                        <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự án Luật sửa đổi, bổ sung một số điều của Luật Thống kê. </span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="w-full">
+                <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/CMS_LienKetHinhAnh/2023/8/Item-3_20072538599.png" 
+                     alt="Banner 3" 
+                     class="w-full object-cover rounded-lg">
+            </div>
+            <div class="w-full">
+                <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/3fd57ecb-d029-494f-b265-db47c9d1a6f9/image77.png" 
+                     alt="Banner 3" 
+                     class="w-full object-cover rounded-lg">
+            </div>
+            <div class="w-full">
+                <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/63a07c51-58e9-4f4e-be5c-1db1e4b71ef0/image80.png" 
+                     alt="Banner 3" 
+                     class="w-full object-cover rounded-lg">
+            </div>
+            <div class="w-full">
+                <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/2a2eb6ed-ab42-4e86-9b6c-65f96ac55d97/image81.png" 
+                     alt="Banner 3" 
+                     class="w-full object-cover rounded-lg">
+            </div>
+            <div class="w-full">
+                <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/ed8df64b-628b-475d-b452-85a6612db4e8/image83.png" 
+                     alt="Banner 3" 
+                     class="w-full object-cover rounded-lg">
+            </div>
+
+        </aside>
+    </div>
+    <div class="w-full h-32 my-3 px-3">
+        <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/2aebc893-7390-4810-a5ba-35b9b3135ed5/LinkDangBo.png" 
+             alt="Banner 3" 
+             class="w-full h-full object-cover rounded-lg">
+    </div>
+    <div class="p-3">
+        <div class="bg-amber-50 rounded-lg border border-amber-300">
+            <div class="flex justify-between px-3">
+                <h2 class="text-lg font-bold text-red-800 uppercase py-2">Multimedia</h2>
+                <nav class="flex text-sm text-gray-600">
+                    <ol class="flex items-center space-x-2">
+                        <li class="flex items-center gap-x-3">
+                            <div class="w-2 h-2 rounded-full bg-red-800"></div>
+                            <a href="#" class="hover:underline uppercase text-red-700">Video</a>
+                        </li>
+                        <li >
+                            <span class="mx-1">/</span>
+                        </li>
+                        <li class="flex items-center gap-x-3">
+                            <div class="w-2 h-2 rounded-full bg-red-800"></div>
+                            <a href="#" class="hover:underline uppercase">Hình Ảnh</a>
+                        </li>
+                        <li>
+                            <span class="mx-1">/</span>
+                        </li>
+                        <li class="flex items-center gap-x-3">
+                            <div class="w-2 h-2 rounded-full bg-red-800"></div>
+                            <a href="#" class="hover:underline uppercase">Infographic</a>
+                        </li>
+                    </ol>
+                </nav>
+
+            </div>
+            <div class="grid grid-cols-3 gap-6 py-3">
+                <!-- Cột 1: Bản tin lớn -->
+                <div class="col-span-1 flex flex-col">
+                    <div class="w-full h-64 bg-gray-300 rounded-lg overflow-hidden">
+                        <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/70a05c20-283c-45f4-bd07-3b98ea4dfe60/thumb/z6855820205851_f9eab73ad1cfa93fe1dead6126df62b5.jpg"
+                             alt="Bản tin lớn"
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h2 class="mt-3 text-lg font-semibold line-clamp-3">
+                        Lãnh đạo HĐND Thành phố dự Đại hội Đảng bộ các xã, phường 
+                    </h2>
+                </div>
+
+                <!-- Cột 2: 6 bản tin nhỏ (3 cột x 2 dòng) -->
+                <div class="col-span-2 grid grid-cols-3 grid-rows-2 gap-6">
+                    <!-- Một bản tin nhỏ -->
+                    <div class="flex flex-col">
+                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/45d58d50-609b-4d49-b53e-9796417bfccc/thumb/W_vienkiemsatnhandanthanhphohanoi.jpg"
+                                 alt="Tin nhỏ"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="mt-2 text-sm font-normal line-clamp-2">
+                            Kỳ họp thứ 25 HĐND Thành phố Hà Nội 
+                        </h3>
+                    </div>
+
+                    <!-- Lặp lại cho đủ 6 tin -->
+                    <div class="flex flex-col">
+                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5d202d78-18fd-4c81-bf7d-a5e4f5fd68e7/thumb/z6771031214517_848f6a12bdae77583788371a1eef2e29.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="mt-2 text-sm font-normal line-clamp-2">Hội nghị thông tin về kỳ họp thường lệ giữa năm 2025 của HĐND thành phố Hà Nội khóa XVI </h3>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/d2b6d3be-7594-47de-92f9-14cd6db8867d/thumb/tuan.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="mt-2 text-sm font-normal line-clamp-2">Lãnh đạo HĐND Thành phố tham dự kỳ họp thứ nhất của HĐND xã, phường</h3>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9a72ee6a-521d-4e63-94c1-be066cd1a9d8/thumb/z6777152405159_00bc7f7d143f73ef9b3fee5a77ce48c0.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="mt-2 text-sm font-normal line-clamp-2">Lễ công bố Nghị quyết, Quyết định của Trung ương và Thành uỷ Hà Nội về thành lập 126 xã, phường mới của Thủ đô</h3>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/daced9e9-9558-492b-9f62-65c7407ae826/thumb/KhaiMac_wDAOYMiJB0ek7bKB.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="mt-2 text-sm font-normal line-clamp-2">Kỳ họp thứ 04 HĐND TP Khóa XVI</h3>
+                    </div>
+
+                    <div class="flex flex-col">
+                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                            <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/d100dd0c-7940-485d-b3b5-59e58cd6096d/thumb/1.2.jpg" class="w-full h-full object-cover">
+                        </div>
+                        <h3 class="mt-2 text-sm font-normal line-clamp-2">Kỳ họp thứ 03 HĐND TP Khóa XVI </h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="w-full h-32 my-3 px-3">
+        <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/2aebc893-7390-4810-a5ba-35b9b3135ed5/LinkDangBo.png" 
+             alt="Banner 3" 
+             class="w-full h-full object-cover rounded-lg">
+    </div>
+    <h2 class="text-lg font-bold text-red-800 uppercase py-2 px-3">Tin tức mới nhất</h2>
+    <div class="grid grid-cols-3 gap-6 my-4">
+
+        <!-- Cột 1: 4 bản tin dọc -->
+        <div class="col-span-2 flex flex-col gap-4">
+            <!-- Một bản tin -->
+            <div class="grid grid-cols-5 gap-3 -mx-3">
+                <!-- Hình (2/5) -->
+                <div class="col-span-2 h-40 overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2025-03-18/z6418539799108_464d77f401ffd10037fdde8ba1b8f2c0_-6Mihif80yoBVXNp.jpg"
+                         alt="Tin tức"
+                         class="w-full h-full object-cover rounded-md">
+                </div>
+                <!-- Nội dung (3/5) -->
+                <div class="col-span-3 flex flex-col">
+                    <h3 class="text-base font-semibold line-clamp-2 mb-4">
+                        Thúc đẩy thực hiện quyền tham chính của phụ nữ Việt Nam 
+                    </h3>
+                    <p class="text-sm text-gray-600 line-clamp-3">
+                        Ngày 18/3/2025, Ủy ban Công tác đại biểu phối hợp Văn phòng Quốc hội và Hanns Seidel Foundation (HSF) tổ chức Hội nghị Thúc đẩy thực hiện quyền tham chính của phụ nữ Việt Nam tại thành phố Hồ Chí Minh.
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-5 gap-3 -mx-3">
+                <!-- Hình (2/5) -->
+                <div class="col-span-2 h-40 overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-08/thumb/Mai%20son%20tay_wZqg2lmzxk61bOgg_jpg.jpg"
+                         alt="Tin tức"
+                         class="w-full h-full object-cover rounded-md">
+                </div>
+                <!-- Nội dung (3/5) -->
+                <div class="col-span-3 flex flex-col">
+                    <h3 class="text-base font-semibold line-clamp-2 mb-4">
+                        Phó Trưởng đoàn ĐBQH Phạm Thị Thanh Mai chính thức thôi giữ chức vụ Bí thư Thị ủy Sơn Tây
+                    </h3>
+                    <p class="text-sm text-gray-600 line-clamp-3">
+                        Phó Bí thư Thường trực Thành ủy tin tưởng, trên cương vị mới, bà Phạm Thị Thanh Mai sẽ phát huy những kinh nghiệm đã có, hoàn thành tốt vai trò là Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XV TP Hà Nội, xứng đáng với niềm tin và sự gửi gắm của cử tri.
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-5 gap-3 -mx-3">
+                <!-- Hình (2/5) -->
+                <div class="col-span-2 h-40 overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2022-02-28/z3188919323003_833d8f215f600d8a263d26d66c5ce222_Sv2yTp4KsEiZXWxO.jpg"
+                         alt="Tin tức"
+                         class="w-full h-full object-cover rounded-md">
+                </div>
+                <!-- Nội dung (3/5) -->
+                <div class="col-span-3 flex flex-col">
+                    <h3 class="text-base font-semibold line-clamp-2 mb-4">
+                        Quy chế phối hợp giữa Đoàn ĐBQH, Thường trực HĐND, UBND, UB MTTQ Việt Nam thành phố: Sự chủ động, kịp thời sẽ góp phần vào hiệu quả của nhiệm kỳ 
+                    </h3>
+                    <p class="text-sm text-gray-600 line-clamp-3">
+                        Đoàn ĐBQH, Thường trực HĐND, UBND, Ủy ban MTTQ Việt Nam thành phố Hà Nội vừa ký kết Quy chế phối hợp công tác giai đoạn 2021-2026. Đây là sự chủ động, kịp thời và cần thiết nhằm tiếp tục nâng cao chất lượng hoạt động của Đoàn ĐBQH, Thường trực HĐND, UBND, Ủy ban MTTQ Việt Nam thành phố, đồng thời đáp ứng yêu cầu thực tiễn khi triển khai các nhiệm vụ khi thực hiện thí điểm mô hình chính quyền đô thị và xây dựng, phát triển Thủ đô văn minh, hiện đại.
+                    </p>
+                </div>
+            </div>
+            <div class="grid grid-cols-5 gap-3 -mx-3">
+                <!-- Hình (2/5) -->
+                <div class="col-span-2 h-40 overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2020-12/8aa56aa34b2fba71e33e_fNBso8EOCk2xcAmP.jpg"
+                         alt="Tin tức"
+                         class="w-full h-full object-cover rounded-md">
+                </div>
+                <!-- Nội dung (3/5) -->
+                <div class="col-span-3 flex flex-col">
+                    <h3 class="text-base font-semibold line-clamp-2 mb-4">
+                        Chánh Văn phòng Đoàn ĐBQH được điều động làm Bí thư Đảng ủy Khối Doanh nghiệp Hà Nội
+                    </h3>
+                    <p class="text-sm text-gray-600 line-clamp-3">
+                        Ban Thường vụ Thành ủy quyết định tiếp nhận, điều động đồng chí Nguyễn Trường Sơn, sinh ngày 08/7/1971, Chánh Văn phòng Đoàn Đại biểu Quốc hội thành phố Hà Nội đến nhận công tác tại Đảng ủy Khối Doanh nghiệp Hà Nội; chỉ định tham gia Ban Chấp hành, Ban Thường vụ, giữ chức vụ Bí thư Đảng ủy Khối Doanh nghiệp Hà Nội, nhiệm kỳ 2020-2025.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột 2: 2 cột nhỏ, mỗi cột 1 bản tin -->
+        <div class="col-span-1 grid grid-cols-2 gap-4">
+            <div class="flex flex-col">
+                <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
+                         alt="Tin phụ"
+                         class="w-full h-full object-cover">
+                </div>
+                <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                    Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
+                </h4>
+            </div>
+            <div class="flex flex-col">
+                <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
+                         alt="Tin phụ"
+                         class="w-full h-full object-cover">
+                </div>
+                <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                    Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
+                </h4>
+            </div>
+            <div class="flex flex-col">
+                <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
+                         alt="Tin phụ"
+                         class="w-full h-full object-cover">
+                </div>
+                <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                    Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
+                </h4>
+            </div>
+            <div class="flex flex-col">
+                <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
+                         alt="Tin phụ"
+                         class="w-full h-full object-cover">
+                </div>
+                <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                    Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
+                </h4>
+            </div>
+            <div class="flex flex-col">
+                <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
+                         alt="Tin phụ"
+                         class="w-full h-full object-cover">
+                </div>
+                <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                    Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
+                </h4>
+            </div>
+            <div class="flex flex-col">
+                <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
+                         alt="Tin phụ"
+                         class="w-full h-full object-cover">
+                </div>
+                <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                    Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
+                </h4>
+            </div>
+            <div class="flex flex-col">
+                <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
+                         alt="Tin phụ"
+                         class="w-full h-full object-cover">
+                </div>
+                <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                    Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
+                </h4>
+            </div>
+            <div class="flex flex-col">
+                <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                    <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
+                         alt="Tin phụ"
+                         class="w-full h-full object-cover">
+                </div>
+                <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                    Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
+                </h4>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="p-3">
+        <div class="bg-amber-50/60 rounded-lg border border-amber-100">
+            <div class="flex justify-between px-3 items-center ">
+                <h2 class="text-lg font-bold text-red-800 uppercase py-2 flex items-center gap-x-3">
+                    <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
+                    <span>Văn bản mới</span>
+                </h2>
+                <a href="#" class="text-amber-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>
+
+            </div>
+            <table class="min-w-full border border-gray-100 text-sm">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="px-4 py-2 border-b text-left font-semibold text-gray-800">Số ký hiệu</th>
+                        <th class="px-4 py-2 border-b text-left font-semibold text-gray-800">Ngày ban hành</th>
+                        <th class="px-4 py-2 border-b text-left font-semibold text-gray-800">Trích yếu</th>
+                        <th class="px-4 py-2 border-b text-left font-semibold text-gray-800">Tài liệu đính kèm</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-amber-800">123/QĐ-UB</a></td>
+                        <td class="px-4 py-2 border-b">28/09/2025</td>
+                        <td class="px-4 py-2 border-b text-gray-700">Quyết định về việc ban hành quy định quản lý sử dụng văn bản</td>
+                        <td class="px-4 py-2 border-b">
+                            <a href="#" class="text-blue-600 hover:underline"><i class="fa fa-download"></i> Tải về</a>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-amber-800">456/BC-UB</a></td>
+                        <td class="px-4 py-2 border-b">15/09/2025</td>
+                        <td class="px-4 py-2 border-b text-gray-700">Báo cáo tình hình kinh tế xã hội quý III năm 2025</td>
+                        <td class="px-4 py-2 border-b">
+                            <a href="#" class="text-blue-600 hover:underline"><i class="fa fa-download"></i> Tải về</a>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-amber-800">789/CT-UB</a></td>
+                        <td class="px-4 py-2 border-b">05/08/2025</td>
+                        <td class="px-4 py-2 border-b text-gray-700">Chỉ thị về công tác chuẩn bị năm học mới 2025 - 2026</td>
+                        <td class="px-4 py-2 border-b">
+                            <a href="#" class="text-blue-600 hover:underline"><i class="fa fa-download"></i> Tải về</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="swiper-container w-full h-full left-0 top-0 h-40 relative" data-slides-per-view="4">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+            </div>
+            <div class="swiper-slide">
+                <img src="https://upload.wikimedia.org/wikipedia/vi/1/12/Bi%E1%BB%83u_tr%C6%B0ng_c%E1%BB%A7a_TP_HCM.svg" class="w-full h-full object-contain" />
+            </div>
+            <div class="swiper-slide">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+            </div>
+            <div class="swiper-slide">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+            </div>
+            <div class="swiper-slide">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+            </div>
+            <div class="swiper-slide">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+            </div>
+        </div>
+    </div>
+
+</div>
