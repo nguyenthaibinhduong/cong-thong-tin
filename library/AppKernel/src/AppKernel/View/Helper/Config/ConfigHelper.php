@@ -26,16 +26,24 @@ class ConfigHelper extends AbstractHelper {
      * @desc get setting values in database
      * @param type string $type 
      */
-   public function getSettings($type = 'general')
-    {
-       
+    public function getSettings($type = 'general') {
+
         $settings = $this->config['settings'];
         if ($type == 'all'):
-            $settings['general'] = $settings['general'. CURRENT_SYSTEM]??$settings['general']??[];
-            $settings['media'] = $settings['media'. CURRENT_SYSTEM]??$settings['media']??[];
+            $settings['general'] = $settings['general' . CURRENT_SYSTEM] ?? $settings['general'] ?? [];
+            $settings['media'] = $settings['media' . CURRENT_SYSTEM] ?? $settings['media'] ?? [];
             return $settings;
         else:
-            return [$type=>$settings[$type. CURRENT_SYSTEM]??$settings[$type]??[]];
+            return [$type => $settings[$type . CURRENT_SYSTEM] ?? $settings[$type] ?? []];
         endif;
+    }
+
+    public function getConfigs($type = '') {
+        if ($type == 'all'):
+            return $this->config;
+        endif;
+
+        $config = $this->config[$type] ?? [];
+        return $config;
     }
 }

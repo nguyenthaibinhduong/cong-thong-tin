@@ -40,11 +40,12 @@ return [
                 'title' => 'Việt Nam',
                 'flag' => '/assets/images/vi.jpg'
             ],
-            'ko' => [
-                'long_code' => 'ko_KR',
-                'title' => 'Korean',
-                'flag' => '/assets/images/ko.jpg'
+            'en' => [
+                'long_code' => 'en_US',
+                'title' => 'English',
+                'flag' => '/assets/images/en.jpg'
             ]
+
         ]
     ],
     'view_helpers' => [

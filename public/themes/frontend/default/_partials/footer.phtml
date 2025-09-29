@@ -31,7 +31,7 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                     <div class="grid grid-cols-12 items-center">
                         <div class="col-span-12 md:col-span-12">
                             <div class="md:p-[30px_0] ml-4 pt-5">
-                                <!--<h5 class="font-bold text-[34px] mb-5 col:text-xl col:mb-0 text-center"><?php // echo $this->translate('Notification')       ?></h5>-->
+                                <!--<h5 class="font-bold text-[34px] mb-5 col:text-xl col:mb-0 text-center"><?php // echo $this->translate('Notification')        ?></h5>-->
                                 <h6 class="font-bold text-[28px] mb-[20px] col:text-xl text-center"><?php echo $this->translate('Notification') ?></h6>
 
                                 <div class="text-[#676767] text-[16px] text-center">
@@ -60,7 +60,7 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
                     <?php if ($settings['media']['logo_invert'] ?? $settings['media']['logo'] ?? '') : ?>
-                        <div class="max-w-[180px] mb-[30px]">
+                        <div class="max-w-40 mb-5">
                             <a href="/" title="<?php echo $settings['general']['sitename'] ?>">
                                 <img src="/<?php echo $settings['media']['mediapath'] . '/' . ($settings['media']['logo_invert'] ?? $settings['media']['logo']) ?>" width="220px" class="img-fluid logo-footer mb-3" alt="" />
                             </a>
@@ -160,26 +160,14 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                         </ul>
                     </div>
                 </div>
-                <!--                <div class="col-span-3 lg:col-span-3 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
-                                    <div class="mb-[30px]">
-                                        <h3 class="text-[25px] text-white capitalize relative font-heading-font font-normal
-                                            ">Newsletter</h3>
-                                    </div>
-                                    <p class="mb-[10px] text-white text-[16px] leading-[30px]">Many desktop
-                                        publi’s shing
-                                        packages web page editors now is use sites.</p>
-                                    <form class="mt-[25px] relative">
-                                        <input type="email" class="bg-[#141d37] h-[55px] text-white p-[6px_15px] 
-                                               border-[1px] border-[#28343e] w-full focus:outline-0 rounded-[5px] "
-                                               placeholder="Email Address *" required="">
-                                        <div class="absolute right-[5px] top-[-17px] translate-y-1/2">
-                                            <button type="submit" class="bg-[#F78914] border-0 outline-0
-                                                    text-white w-[40px] h-[45px] leading-[45px] transition-all-all rounded-[5px] ">
-                                                <i class="ti-angle-right"></i>
-                                            </button>
-                                        </div>
-                                    </form>
-                                </div>-->
+                <div class="col-span-3 lg:col-span-3 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
+                    <div class="mb-[30px]">
+                        <h3 class="text-[25px] text-white capitalize relative font-heading-font font-normal
+                            ">Fanpage</h3>
+                    </div>
+
+                    <div class="fb-page" data-href="https://www.facebook.com/HDNDTPHCM/" data-tabs="timeline" data-width="" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/HDNDTPHCM/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/HDNDTPHCM/">Hội đồng nhân dân Thành phố Hồ Chí Minh</a></blockquote></div>
+                </div>
             </div>
         </div>
     </div>

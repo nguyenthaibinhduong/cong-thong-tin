@@ -40,6 +40,7 @@ endif;
 $this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
 $assetPath = $this->basePath('assets');
 $htmlPath = $this->basePath('html');
+$mainColor = $_REQUEST['color']??'red';
 ?> 
 <div class="wraper my-2">
     <div class="grid grid-cols-3 gap-6">
@@ -156,7 +157,7 @@ $htmlPath = $this->basePath('html');
                 <!-- Một danh mục -->
                 <div class="flex flex-col gap-4">
                     <!-- Tiêu đề danh mục -->
-                    <h2 class="text-lg font-bold border-b pb-2 text-red-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor?>-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
 
                     <!-- Tin đầu tiên -->
                     <div class="border-b">
@@ -205,7 +206,7 @@ $htmlPath = $this->basePath('html');
 
                 <!-- Lặp lại danh mục -->
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-lg font-bold border-b pb-2  text-red-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
+                    <h2 class="text-lg font-bold border-b pb-2  text-<?php echo $mainColor?>-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
                     <div class="border-b">
                         <div class="w-full h-40">
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/b18a09ed-6aad-402e-9564-0bf60aa9e092/thumb/img_3868.jpg" class="w-full h-full object-cover rounded-lg" />
@@ -241,7 +242,7 @@ $htmlPath = $this->basePath('html');
                 </div>
 
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-lg font-bold border-b pb-2 text-red-800 uppercase">Tin hoạt động - HĐND</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor?>-800 uppercase">Tin hoạt động - HĐND</h2>
                     <div class="border-b">
                         <div class="w-full h-40">
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/32648bea-30e3-46df-9c3f-8953f76ccdcd/thumb/z7045354169845_409430e9ccdb5ab6cc8508efafdd31a4.jpg" class="w-full h-full object-cover rounded-lg" />
@@ -286,7 +287,7 @@ $htmlPath = $this->basePath('html');
                 <!-- Một danh mục -->
                 <div class="flex flex-col gap-4">
                     <!-- Tiêu đề danh mục -->
-                    <h2 class="text-lg font-bold border-b pb-2 text-red-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor?>-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
 
                     <!-- Tin đầu tiên -->
                     <div class="border-b">
@@ -335,7 +336,7 @@ $htmlPath = $this->basePath('html');
 
                 <!-- Lặp lại danh mục -->
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-lg font-bold border-b pb-2  text-red-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
+                    <h2 class="text-lg font-bold border-b pb-2  text-<?php echo $mainColor?>-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
                     <div class="border-b">
                         <div class="w-full h-40">
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/b18a09ed-6aad-402e-9564-0bf60aa9e092/thumb/img_3868.jpg" class="w-full h-full object-cover rounded-lg" />
@@ -371,7 +372,7 @@ $htmlPath = $this->basePath('html');
                 </div>
 
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-lg font-bold border-b pb-2 text-red-800 uppercase">Tin hoạt động - HĐND</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor?>-800 uppercase">Tin hoạt động - HĐND</h2>
                     <div class="border-b">
                         <div class="w-full h-40">
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/32648bea-30e3-46df-9c3f-8953f76ccdcd/thumb/z7045354169845_409430e9ccdb5ab6cc8508efafdd31a4.jpg" class="w-full h-full object-cover rounded-lg" />
@@ -420,26 +421,26 @@ $htmlPath = $this->basePath('html');
                      class="w-full h-full object-cover rounded-lg">
             </div>
 
-            <div class="border p-3 rounded-lg border-amber-300 bg-gradient-to-t from-amber-50 to-yellow-50">
-                <h2 class="text-lg font-bold border-b border-red-700 pb-2 mb-4 text-red-800 uppercase flex items-center gap-x-2">
+            <div class="border p-3 rounded-lg bg-gradient-to-t <?php echo $mainColor=='red'?'border-amber-300 from-amber-50 to-yellow-50':'border-sky-300 from-sky-50 to-blue-50 '?>">
+                <h2 class="text-lg font-bold border-b border-<?php echo $mainColor?>-700 pb-2 mb-4 text-<?php echo $mainColor?>-800 uppercase flex items-center gap-x-2">
                     <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
                     <span>Dự thảo luật</span>
                 </h2>
                 <ul class="flex flex-col gap-3">
-                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-amber-300">
-                        <div class="w-2 h-2 bg-red-600 mt-2"></div>
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor=='red'?'amber':'sky'?>-300">
+                        <div class="w-2 h-2 bg-<?php echo $mainColor!='red'?'sky':'red'?>-600 mt-2"></div>
                         <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý dự thảo dự án Luật Đầu tư (thay thế)</span>
                     </li>
-                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-amber-300">
-                        <div class="w-2 h-2 bg-red-600 mt-2"></div>
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor=='red'?'amber':'sky'?>-300">
+                        <div class="w-2 h-2 bg-<?php echo $mainColor!='red'?'sky':'red'?>-600 mt-2"></div>
                         <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự thảo Luật: Luật Dẫn độ; Luật Tình trạng khẩn cấp; Luật chuyển giao người đang chấp hành án phạt tù (lần 2)</span>
                     </li>
-                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-amber-300">
-                        <div class="w-2 h-2 bg-red-600 mt-2"></div>
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor=='red'?'amber':'sky'?>-300">
+                        <div class="w-2 h-2 bg-<?php echo $mainColor!='red'?'sky':'red'?>-600 mt-2"></div>
                         <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự thảo Luật Tương trợ tư pháp về dân sự và Luật Tương trợ tư pháp về hình sự</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <div class="w-2 h-2 bg-red-600 mt-2"></div>
+                        <div class="w-2 h-2 bg-<?php echo $mainColor!='red'?'sky':'red'?>-600 mt-2"></div>
                         <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự án Luật sửa đổi, bổ sung một số điều của Luật Thống kê. </span>
                     </li>
                 </ul>
@@ -479,27 +480,27 @@ $htmlPath = $this->basePath('html');
              class="w-full h-full object-cover rounded-lg">
     </div>
     <div class="p-3">
-        <div class="bg-amber-50 rounded-lg border border-amber-300">
+        <div class="bg-<?php echo $mainColor!='red'?'sky':'amber'?>-50 rounded-lg border border-<?php echo $mainColor!='red'?'sky':'amber'?>-300">
             <div class="flex justify-between px-3">
-                <h2 class="text-lg font-bold text-red-800 uppercase py-2">Multimedia</h2>
+                <h2 class="text-lg font-bold text-<?php echo $mainColor?>-800 uppercase py-2">Multimedia</h2>
                 <nav class="flex text-sm text-gray-600">
                     <ol class="flex items-center space-x-2">
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-red-800"></div>
-                            <a href="#" class="hover:underline uppercase text-red-700">Video</a>
+                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor?>-800"></div>
+                            <a href="#" class="hover:underline uppercase text-<?php echo $mainColor?>-700">Video</a>
                         </li>
                         <li >
                             <span class="mx-1">/</span>
                         </li>
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-red-800"></div>
+                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor?>-800"></div>
                             <a href="#" class="hover:underline uppercase">Hình Ảnh</a>
                         </li>
                         <li>
                             <span class="mx-1">/</span>
                         </li>
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-red-800"></div>
+                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor?>-800"></div>
                             <a href="#" class="hover:underline uppercase">Infographic</a>
                         </li>
                     </ol>
@@ -577,7 +578,7 @@ $htmlPath = $this->basePath('html');
              alt="Banner 3" 
              class="w-full h-full object-cover rounded-lg">
     </div>
-    <h2 class="text-lg font-bold text-red-800 uppercase py-2 px-3">Tin tức mới nhất</h2>
+    <h2 class="text-lg font-bold text-<?php echo $mainColor?>-800 uppercase py-2 px-3">Tin tức mới nhất</h2>
     <div class="grid grid-cols-3 gap-6 my-4">
 
         <!-- Cột 1: 4 bản tin dọc -->
@@ -740,13 +741,13 @@ $htmlPath = $this->basePath('html');
     </div>
 
     <div class="p-3">
-        <div class="bg-amber-50/60 rounded-lg border border-amber-100">
+        <div class="bg-<?php echo $mainColor!='red'?'sky':'amber'?>-50/60 rounded-lg border border-<?php echo $mainColor!='red'?'sky':'amber'?>-100">
             <div class="flex justify-between px-3 items-center ">
-                <h2 class="text-lg font-bold text-red-800 uppercase py-2 flex items-center gap-x-3">
+                <h2 class="text-lg font-bold text-<?php echo $mainColor?>-800 uppercase py-2 flex items-center gap-x-3">
                     <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
                     <span>Văn bản mới</span>
                 </h2>
-                <a href="#" class="text-amber-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>
+                <a href="#" class="text-<?php echo $mainColor=='red'?'amber':'blue'?>-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>
 
             </div>
             <table class="min-w-full border border-gray-100 text-sm">
@@ -760,7 +761,7 @@ $htmlPath = $this->basePath('html');
                 </thead>
                 <tbody>
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-amber-800">123/QĐ-UB</a></td>
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor!='red'?'blue-400':'amber-800'?>">123/QĐ-UB</a></td>
                         <td class="px-4 py-2 border-b">28/09/2025</td>
                         <td class="px-4 py-2 border-b text-gray-700">Quyết định về việc ban hành quy định quản lý sử dụng văn bản</td>
                         <td class="px-4 py-2 border-b">
@@ -768,7 +769,7 @@ $htmlPath = $this->basePath('html');
                         </td>
                     </tr>
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-amber-800">456/BC-UB</a></td>
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor!='red'?'blue-400':'amber-800'?>">456/BC-UB</a></td>
                         <td class="px-4 py-2 border-b">15/09/2025</td>
                         <td class="px-4 py-2 border-b text-gray-700">Báo cáo tình hình kinh tế xã hội quý III năm 2025</td>
                         <td class="px-4 py-2 border-b">
@@ -776,7 +777,7 @@ $htmlPath = $this->basePath('html');
                         </td>
                     </tr>
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-amber-800">789/CT-UB</a></td>
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor!='red'?'blue-400':'amber-800'?>">789/CT-UB</a></td>
                         <td class="px-4 py-2 border-b">05/08/2025</td>
                         <td class="px-4 py-2 border-b text-gray-700">Chỉ thị về công tác chuẩn bị năm học mới 2025 - 2026</td>
                         <td class="px-4 py-2 border-b">
@@ -787,6 +788,7 @@ $htmlPath = $this->basePath('html');
             </table>
         </div>
     </div>
+     <h2 class="text-lg font-bold text-<?php echo $mainColor?>-800 uppercase py-2 px-3">Liên kết website</h2>
     <div class="swiper-container w-full h-full left-0 top-0 h-40 relative" data-slides-per-view="4">
         <div class="swiper-wrapper">
             <div class="swiper-slide">

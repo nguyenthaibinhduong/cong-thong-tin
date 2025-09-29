@@ -326,7 +326,7 @@ header .header-m{
     background-image:url('../images/bg-TrongDong-dbnd.png');
     background-repeat: no-repeat;
     background-position: center center;
-    background-color:#febe5eff;
+/*    background-color:#febe5eff;*/
     background-size: cover;
 }
 header .page-t-title{
@@ -334,7 +334,6 @@ header .page-t-title{
     text-shadow: rgb(255, 255, 255) 1px 0px 1px, rgb(255, 255, 255) 0px 1px 1px, rgb(255, 255, 255) -1px 0px 1px, rgb(255, 255, 255) 0px -1px 1px, rgb(255, 255, 255) 1px 1px 1px;
     text-transform: uppercase;
     line-height: 1.2;
-    color: #c05005ff;
 }
 header .page-title{
     text-align: center;
@@ -342,7 +341,6 @@ header .page-title{
      text-transform: uppercase;
   line-height: 1.5;
   letter-spacing: -1px;
-  color: #da251cff;
 }
 .marquee {
   width: 100%;
