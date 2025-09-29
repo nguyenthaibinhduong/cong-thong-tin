@@ -66,7 +66,7 @@ endif;
 // nhung domain can dung layout khac nhau vi du abc.com va abc.com.vn thi can full domain
 $fulldomains = [
     'congthongtin.loc' => 'default',
-    'giaothong.minasoft.vn' => 'default',
+    'congthongtin.minasoft.vn' => 'default',
 ];
 $currentSystem = 'default';
 if (isset($fulldomains[$currentDomain])):
