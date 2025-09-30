@@ -7,10 +7,7 @@ $isAllowEdit = (isset($rules) && isset($rules['isAllowEdit'])) ? $rules['isAllow
 $isAllowViewDetail = (isset($rules) && isset($rules['isAllowViewDetail'])) ? $rules['isAllowViewDetail'] : false;
 $isAllowcheckout = (isset($rules) && isset($rules['isAllowcheckout'])) ? $rules['isAllowcheckout'] : false;
 $isAllowReadNoti = (isset($rules) && isset($rules['isAllowReadNoti'])) ? $rules['isAllowReadNoti'] : false;
-$isAllowApprove = (isset($rules) && isset($rules['isAllowApprove'])) ? $rules['isAllowApprove'] : false;
-$request = "";
-$request = (!isset($currentQuery['ids']) || trim($currentQuery['ids']) == '') ? $request : '?ids=' . (int)$currentQuery['ids'];
-$request = (!isset($currentQuery['idBS']) || trim($currentQuery['idBS']) == '') ? $request : '?idBS=' . (int)$currentQuery['idBS'];
+$isAllowApprove = (bool)($rules['isAllowApprove']??false);
 ?>
 <ul class="nk-tb-actions gx-2">
     <li>
@@ -22,23 +19,23 @@ $request = (!isset($currentQuery['idBS']) || trim($currentQuery['idBS']) == '') 
 
 
                 <?php if ($isAllowViewDetail) : ?>
-                        <li><a class="text-info" href="<?php echo $this->url($currentRouter . '/detail', ['id' => $id]) . $request ?>" title="<?php echo $this->translate('Xem') ?>"><i class="icon ni ni-eye"></i> <?php echo $this->translate('Xem') ?></a></li>
+                        <li><a class="text-info" href="<?php echo $this->url($currentRouter . '/detail', ['id' => $id])  ?>" title="<?php echo $this->translate('Xem') ?>"><i class="icon ni ni-eye"></i> <?php echo $this->translate('Xem') ?></a></li>
 
                     <?php endif ?>
 
                     <?php if ($isAllowEdit) : ?>
-                        <li ><a class="text-primary" href="<?php echo $this->url($currentRouter . '/edit', ['id' => $id]) . $request ?>" title="<?php echo $this->translate('Edit') ?>"><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a></li>
+                        <li ><a class="text-primary" href="<?php echo $this->url($currentRouter . '/edit', ['id' => $id]) ?>" title="<?php echo $this->translate('Edit') ?>"><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a></li>
                         <?php
                     elseif ($isAllowEditOwn) :
                         $createdBy = $item->getCreatedBy();
                         if (!$createdBy || ($createdBy->getId() == $current_user->getId())) :
                         ?>
-                            <li><a href="<?php echo $this->url($currentRouter . '/edit-own', ['id' => $id]) . $request ?>" title="<?php echo $this->translate('Edit') ?>"><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a></li>
+                            <li><a href="<?php echo $this->url($currentRouter . '/edit-own', ['id' => $id])  ?>" title="<?php echo $this->translate('Edit') ?>"><i class="icon ni ni-edit"></i> <?php echo $this->translate('Edit') ?></a></li>
                         <?php endif ?>
                     <?php endif ?>
 
                     <?php if ($isAllowClone) : ?>
-                        <li><a href="<?php echo $this->url($currentRouter . '/clone', ['id' => $id]) . $request ?>" title="<?php echo $this->translate('Sao chép') ?>"><i class="icon ni ni-copy"></i> <?php echo $this->translate('Sao chép') ?></a></li>
+                        <li><a href="<?php echo $this->url($currentRouter . '/clone', ['id' => $id])  ?>" title="<?php echo $this->translate('Sao chép') ?>"><i class="icon ni ni-copy"></i> <?php echo $this->translate('Sao chép') ?></a></li>
 
                     <?php endif ?>
 
@@ -54,7 +51,7 @@ $request = (!isset($currentQuery['idBS']) || trim($currentQuery['idBS']) == '') 
                             endif;
                         ?>
                         <?php else : ?>
-                            <li><a class="text-danger" href="<?php echo $this->url($currentRouter . '/delete', ['id' => $id]) . $request ?>" onclick="return confirm('<?php echo $this->translate('Are you sure delete') ?>')" title="<?php echo $this->translate('Delete') ?>"><i class="icon ni ni-trash"></i> <?php echo $this->translate('Delete') ?></a></li>
+                            <li><a class="text-danger" href="<?php echo $this->url($currentRouter . '/delete', ['id' => $id])  ?>" onclick="return confirm('<?php echo $this->translate('Are you sure delete') ?>')" title="<?php echo $this->translate('Delete') ?>"><i class="icon ni ni-trash"></i> <?php echo $this->translate('Delete') ?></a></li>
                         <?php endif ?>
 
                     <?php endif ?>
@@ -63,14 +60,14 @@ $request = (!isset($currentQuery['idBS']) || trim($currentQuery['idBS']) == '') 
                         <?php
                         if (is_array($isAllowApprove)) :
 
-                            if (isset($isAllowApprove['partial'])) :
-                                echo $this->partial($isAllowApprove['partial'], array('item' => $item, 'currentRouter' => $currentRouter));
-                            endif;
+//                            if (isset($isAllowApprove['partial'])) :
+//                                echo $this->partial($isAllowApprove['partial'], array('item' => $item, 'currentRouter' => $currentRouter));
+//                            endif;
                         ?>
                         <?php else : ?>
                             <li>
-                                <a class="text-primary" href="<?php echo $this->url($currentRouter . '/approve', ['id' => $id]) . $request; ?>" onclick="return confirm('<?php echo $this->translate('Are you sure you want to change') ?>  \n\n<?php echo $this->translate('When the moderation status changes, it cannot be reverted to the previous state') ?>.')" title="<?php echo htmlspecialchars($this->translate('Accept')); ?>">
-                                    <i class="icon ni ni-check"></i> <?php echo htmlspecialchars($this->translate('Moderate')); ?>
+                                <a class="text-primary" href="<?php echo $this->url($currentRouter . '/approve', ['id' => $id]) ?>" title="<?php echo htmlspecialchars($this->translate('Accept')); ?>">
+                                    <i class="icon ni ni-check"></i> <?php echo $this->translate('Reviews'); ?>
                                 </a>
                             </li>
 

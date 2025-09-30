@@ -51,7 +51,6 @@ class AppPosts extends AbstractEntityModel{
      * })
      */
     protected $category;
-
     /**
      * @var \AppEntity\AppAdminUsers
      *
@@ -62,6 +61,28 @@ class AppPosts extends AbstractEntityModel{
      * })
      */
     protected $createdBy;
+
+    /**
+     * @var \AppEntity\AppAdminUsers
+     *
+     * @ORM\ManyToOne(targetEntity="AppEntity\AppAdminUsers")
+     * @ORM\Cache(usage="READ_WRITE", region="app_admin_users")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="approved_by", referencedColumnName="id",nullable=true,onDelete="SET NULL")
+     * })
+     */
+    protected $approvedBy;
+
+    /**
+     * @var \AppEntity\AppAdminUsers
+     *
+     * @ORM\ManyToOne(targetEntity="AppEntity\AppAdminUsers")
+     * @ORM\Cache(usage="READ_WRITE", region="app_admin_users")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="modified_by", referencedColumnName="id",nullable=true,onDelete="SET NULL")
+     * })
+     */
+    protected $modifiedBy;
 
     /**
      * @var \Doctrine\Common\Collections\Collection
@@ -85,6 +106,24 @@ class AppPosts extends AbstractEntityModel{
      * @ORM\Column(name="created", type="datetime", nullable=true,  options={"comment":"thời gian gui"})
      */
     protected $created;
+    /**
+     * @var \DateTime
+     *
+     * @ORM\Column(name="approved", type="datetime", nullable=true,  options={"comment":"thời gian duyệt hoặc từ chối"})
+     */
+    protected $approved;
+    /**
+     * @var \DateTime
+     *
+     * @ORM\Column(name="published_from", type="datetime", nullable=true,  options={"comment":"thời gian bắt đầu publish"})
+     */
+    protected $publishedFrom;
+    /**
+     * @var \DateTime
+     *
+     * @ORM\Column(name="published_to", type="datetime", nullable=true,  options={"comment":"thời gian kết thúc publish"})
+     */
+    protected $publishedTo;
 
     /**
      * @var smallint
@@ -155,13 +194,14 @@ class AppPosts extends AbstractEntityModel{
      * @ORM\Column(name="metadesc", type="text",nullable=true)
      */
     protected $metadesc;
-
     /**
-     * @var integer
+     * @var string
      *
-     * @ORM\Column(name="wpid", type="integer", nullable=true,options={"default":"0"})
+     * @ORM\Column(name="logs", type="text",nullable=true)
      */
-    protected $wpid;
+    protected $logs;
+
+   
 
     /**
      * @var string
@@ -185,15 +225,7 @@ class AppPosts extends AbstractEntityModel{
     protected $joinSystems = '';
 
     
-    public function setId($id = null) {
-        $this->id = (int) $id;
-        return $this;
-    }
-
-    public function __clone() {
-        $this->setId(null);
-    }
-
+   
     /**
      * Constructor
      */
@@ -263,11 +295,11 @@ class AppPosts extends AbstractEntityModel{
     /**
      * Set image.
      *
-     * @param string $image
+     * @param string|null $image
      *
      * @return AppPosts
      */
-    public function setImage($image)
+    public function setImage($image = null)
     {
         $this->image = $image;
 
@@ -277,7 +309,7 @@ class AppPosts extends AbstractEntityModel{
     /**
      * Get image.
      *
-     * @return string
+     * @return string|null
      */
     public function getImage()
     {
@@ -306,6 +338,78 @@ class AppPosts extends AbstractEntityModel{
     public function getCreated()
     {
         return $this->created;
+    }
+
+    /**
+     * Set approved.
+     *
+     * @param \DateTime|null $approved
+     *
+     * @return AppPosts
+     */
+    public function setApproved($approved = null)
+    {
+        $this->approved = $approved;
+
+        return $this;
+    }
+
+    /**
+     * Get approved.
+     *
+     * @return \DateTime|null
+     */
+    public function getApproved()
+    {
+        return $this->approved;
+    }
+
+    /**
+     * Set publishedFrom.
+     *
+     * @param \DateTime|null $publishedFrom
+     *
+     * @return AppPosts
+     */
+    public function setPublishedFrom($publishedFrom = null)
+    {
+        $this->publishedFrom = $publishedFrom;
+
+        return $this;
+    }
+
+    /**
+     * Get publishedFrom.
+     *
+     * @return \DateTime|null
+     */
+    public function getPublishedFrom()
+    {
+        return $this->publishedFrom;
+    }
+
+    /**
+     * Set publishedTo.
+     *
+     * @param \DateTime|null $publishedTo
+     *
+     * @return AppPosts
+     */
+    public function setPublishedTo($publishedTo = null)
+    {
+        $this->publishedTo = $publishedTo;
+
+        return $this;
+    }
+
+    /**
+     * Get publishedTo.
+     *
+     * @return \DateTime|null
+     */
+    public function getPublishedTo()
+    {
+        return $this->publishedTo;
     }
 
     /**
@@ -549,27 +653,27 @@ class AppPosts extends AbstractEntityModel{
     }
 
     /**
-     * Set wpid.
+     * Set logs.
      *
-     * @param int|null $wpid
+     * @param string|null $logs
      *
      * @return AppPosts
      */
-    public function setWpid($wpid = null)
+    public function setLogs($logs = null)
     {
-        $this->wpid = $wpid;
+        $this->logs = $logs;
 
         return $this;
     }
 
     /**
-     * Get wpid.
+     * Get logs.
      *
-     * @return int|null
+     * @return string|null
      */
-    public function getWpid()
+    public function getLogs()
     {
-        return $this->wpid;
+        return $this->logs;
     }
 
     /**
@@ -594,6 +698,54 @@ class AppPosts extends AbstractEntityModel{
     public function getReadability()
     {
         return $this->readability;
+    }
+
+    /**
+     * Set mainSystem.
+     *
+     * @param string|null $mainSystem
+     *
+     * @return AppPosts
+     */
+    public function setMainSystem($mainSystem = null)
+    {
+        $this->mainSystem = $mainSystem;
+
+        return $this;
+    }
+
+    /**
+     * Get mainSystem.
+     *
+     * @return string|null
+     */
+    public function getMainSystem()
+    {
+        return $this->mainSystem;
+    }
+
+    /**
+     * Set joinSystems.
+     *
+     * @param string|null $joinSystems
+     *
+     * @return AppPosts
+     */
+    public function setJoinSystems($joinSystems = null)
+    {
+        $this->joinSystems = $joinSystems;
+
+        return $this;
+    }
+
+    /**
+     * Get joinSystems.
+     *
+     * @return string|null
+     */
+    public function getJoinSystems()
+    {
+        return $this->joinSystems;
     }
 
     /**
@@ -645,6 +797,30 @@ class AppPosts extends AbstractEntityModel{
     }
 
     /**
+     * Set approvedBy.
+     *
+     * @param \AppEntity\AppAdminUsers|null $approvedBy
+     *
+     * @return AppPosts
+     */
+    public function setApprovedBy(?\AppEntity\AppAdminUsers $approvedBy = null)
+    {
+        $this->approvedBy = $approvedBy;
+
+        return $this;
+    }
+
+    /**
+     * Get approvedBy.
+     *
+     * @return \AppEntity\AppAdminUsers|null
+     */
+    public function getApprovedBy()
+    {
+        return $this->approvedBy;
+    }
+
+    /**
      * Add tag.
      *
      * @param \AppEntity\AppTags $tag
@@ -681,50 +857,26 @@ class AppPosts extends AbstractEntityModel{
     }
 
     /**
-     * Set mainSystem.
+     * Set modifiedBy.
      *
-     * @param string|null $mainSystem
+     * @param \AppEntity\AppAdminUsers|null $modifiedBy
      *
      * @return AppPosts
      */
-    public function setMainSystem($mainSystem = null)
+    public function setModifiedBy(?\AppEntity\AppAdminUsers $modifiedBy = null)
     {
-        $this->mainSystem = $mainSystem;
+        $this->modifiedBy = $modifiedBy;
 
         return $this;
     }
 
     /**
-     * Get mainSystem.
+     * Get modifiedBy.
      *
-     * @return string|null
+     * @return \AppEntity\AppAdminUsers|null
      */
-    public function getMainSystem()
+    public function getModifiedBy()
     {
-        return $this->mainSystem;
-    }
-
-    /**
-     * Set joinSystems.
-     *
-     * @param string|null $joinSystems
-     *
-     * @return AppPosts
-     */
-    public function setJoinSystems($joinSystems = null)
-    {
-        $this->joinSystems = $joinSystems;
-
-        return $this;
-    }
-
-    /**
-     * Get joinSystems.
-     *
-     * @return string|null
-     */
-    public function getJoinSystems()
-    {
-        return $this->joinSystems;
+        return $this->modifiedBy;
     }
 }

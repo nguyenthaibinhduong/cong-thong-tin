@@ -156,7 +156,7 @@ $listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter);
             endforeach;
             echo ' </div>';
         else:
-            echo '<div class="well"><div class="row">'.$left.'</div></div>';
+            echo '<div class="well"><div class="row">' . $left . '</div></div>';
         endif;
         ?>
     </div>
@@ -172,10 +172,11 @@ $listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter);
     <?php endif ?>
 </div>
 
-<?php if (!isset($nocontrol) || !$nocontrol): ?>
-    <div class="row sticky-footer" >
-        <div class="box-text col-xs-12">
-            <div class="control">
+
+<div class="row sticky-footer" >
+    <div class="box-text col-xs-12">
+        <div class="control">
+            <?php if (!isset($nocontrol) || !$nocontrol): ?>
                 <button type="submit" class="btn btn-primary btn-submit">
                     <i class="fa fa-save"></i>
                     <?php if (!$item): ?>
@@ -192,10 +193,10 @@ $listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter);
                         <?php echo $this->translate('Update and continue') ?>
                     <?php endif ?>
                 </button>
-
-                <a class="btn btn-default" href="<?php echo $this->url($listRoute, [], ['query' => $currentQuery]) ?>"><i class="fa fa-history"></i> <?php echo $this->translate('Back to list') ?></a>
-            </div>
+            <?php endif ?>
+            <a class="btn btn-default" href="<?php echo $this->url($listRoute, [], ['query' => $currentQuery]) ?>"><i class="fa fa-history"></i> <?php echo $this->translate('Back to list') ?></a>
         </div>
     </div>
-<?php endif ?>
+</div>
+
 <?php echo $this->form()->closeTag(); ?>

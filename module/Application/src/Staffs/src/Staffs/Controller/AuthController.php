@@ -242,8 +242,10 @@ class AuthController extends AbstractApplicationController {
         $authResult = $authService->authenticate($adapter);
         if ($authResult->isValid()):
             $time = time() + (86400 * 30);
-            setcookie('IsAuthorized', 1, $time, "/");
+            
             $identity = $authResult->getIdentity();
+            $idAdmin = $identity->getId();
+            setcookie('IsAuthorized', $idAdmin, $time, "/");
             // luu session trong 1 tuan
 
             $authService->getStorage()->write($identity);

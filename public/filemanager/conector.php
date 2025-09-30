@@ -1,11 +1,53 @@
 <?php
+
 error_reporting(E_ALL & ~E_DEPRECATED);
 include("../../vendor/autoload.php");
-use GuillermoMartinez\Filemanager\Filemanager;
 
+use GuillermoMartinez\Filemanager\Filemanager;
+use Laminas\Mvc\Application;
+
+$currentDomain = $_SERVER['SERVER_NAME'];
+
+$domain = explode('.', $currentDomain);
+if ($domain[0] == 'www'):
+    $folderDomain = $domain[1];
+    unset($domain[0]);
+    $currentDomain = implode('.', $domain);
+else:
+    $folderDomain = $domain[0];
+endif;
+
+// nhung domain can dung layout khac nhau vi du abc.com va abc.com.vn thi can full domain
+$fulldomains = [
+    'congthongtin.loc' => 'default',
+    'congthongtin.minasoft.vn' => 'default',
+];
+$currentSystem = 'default';
+if (isset($fulldomains[$currentDomain])):
+    defined("FOLDER_DOMAIN") || define("FOLDER_DOMAIN", $fulldomains[$currentDomain]);
+    $currentSystem = $fulldomains[$currentDomain];
+else:
+    defined("FOLDER_DOMAIN") || define("FOLDER_DOMAIN", $folderDomain);
+endif;
+defined("CURRENT_DOMAIN") || define("CURRENT_DOMAIN", $currentDomain);
+defined("CURRENT_SYSTEM") || define("CURRENT_SYSTEM", $currentSystem);
+require __DIR__ . '/../../config/define.php';
+$appConfig = require realpath(__DIR__ . '/../../config/application-default.config.php');
+$app = Application::init($appConfig);
 // Add your own authentication method
 //if(!isset($_SESSION['username']) || $_SESSION['username']!="")
-if (!isset($_COOKIE['IsAuthorized']) || !$_COOKIE['IsAuthorized']):
+//if (!isset($_COOKIE['IsAuthorized']) || !$_COOKIE['IsAuthorized']):
+//    exit;
+//endif;
+$sm = $app->getServiceManager();
+
+// Lấy service AuthenticationService chẳng hạn
+$authService = $sm->get('doctrine.authenticationservice.orm_default');
+$storage = new \Laminas\Authentication\Storage\Session('AppEntity\AppAdminUsers');
+$authService->setStorage($storage);
+$user = $authService->getIdentity();
+if (!$user):
+    echo 'Accesss Denied';
     exit;
 endif;
 $extra = array(

@@ -2,6 +2,7 @@
 $currentRouter = $this->Utils()->getCurrentRouter();
 
 $allows = $this->User()->getRolesInlist($user,$currentRouter);
+
 $_languages = [];
 //foreach ($languages as $key => $language):
 //    $_languages[$key] = '<img src="' . $language['flag'] . '" width="20" />';
@@ -29,13 +30,17 @@ $_languages = [];
                                 'fields' => [
                                     'image' =>['title'=> $this->translate('Title'),'className'=>'d-flex gx-2','showtype'=>'image','subfieldInline'=>true,'subfields'=>['name'=>[],'category'=>[]]],
                                     'views' => $this->translate('Views'),
-//                                    'lang' => ['title' => $this->translate('Language'), 'partial' => 'customcolumn/lang'], 'translateOf' => $this->translate('Translate Of'),
-                                    'status' => ['title' => $this->translate('Status'), 'text' => [0 => '<i class="fa fa-times"></i>', 1 => '<i class="fa fa-check"></i>']],
+                                    'createdBy' => ['title' => $this->translate('Author')],
+                                    'modifiedBy' => ['title' => $this->translate('Last modified by')],
+                                    'approvedBy' => ['title' => $this->translate('Approved By')],
+                                    'status' => ['title' => $this->translate('Status'), 'text' => $settings['post-statuses']],
 //                                    'created' => ['title' => $this->translate('Posted date'), 'format' => 'd-m-Y'],
                                 ],
                                 'currentQuery' => $currentQuery,
                                 'rules' => [
                                     'isAllowEdit' => $allows['edit'],
+                                    'isAllowEditOwn' => $allows['editown'],
+                                    'isAllowApprove' => $allows['approve']??false,
                                     'isAllowDelete' => $allows['delete']
                                 ]
                             ])

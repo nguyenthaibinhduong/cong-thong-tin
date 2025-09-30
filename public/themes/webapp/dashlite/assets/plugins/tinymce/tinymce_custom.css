@@ -1,0 +1,4 @@
+body[contenteditable="false"]{
+  background-color: #f5f6fa;
+}
+body{padding:10px}

@@ -14,7 +14,7 @@ class Category extends AbstractForm {
         parent::__construct($em, $category, $config);
         $languages = [];
         $settings = $config['settings'];
-        $statuses = $settings['post-statuses']??[];
+        $statuses = $settings['postcategory-statuses']??[];
 //        if (isset($settings['languages']) && $settings['languages']['statusFrontend']):
 //            foreach ($config['translator']['languages'] as $k => $lang):
 //                $languages[$k] = $lang['title'];

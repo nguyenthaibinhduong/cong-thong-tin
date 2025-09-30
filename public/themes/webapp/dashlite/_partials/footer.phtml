@@ -1,6 +1,7 @@
 <?php
 // PHP code
 $flash = $this->flashMessenger();
+$settings = $this->Config()->getSettings('general')
 ?>
 <div class="alert-msg d-none hidden">
     <?php
@@ -14,7 +15,7 @@ $flash = $this->flashMessenger();
 <div class="nk-footer">
     <div class="container-fluid">
         <div class="nk-footer-wrap">
-            <div class="nk-footer-copyright"> &copy; <?php echo date('Y') ?> Admin. Developed by <a href="https://minara.vn" target="_blank">bainguyen</a>
+            <div class="nk-footer-copyright"> &copy; <?php echo date('Y') ?> Admin. <?php echo $settings['general']['sitename']??''?>
             </div>
             <div class="nk-footer-links">
                 <ul class="nav nav-sm">

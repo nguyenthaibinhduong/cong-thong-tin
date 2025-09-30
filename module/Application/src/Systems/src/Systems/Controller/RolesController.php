@@ -96,6 +96,7 @@ class RolesController extends AbstractApplicationController {
             $form->setData($data);
             if ($form->isValid()):
                 $data['rules'] = json_encode($data['rules']);
+               
                 if ($data['id']):
                     $item = $this->em->getRepository('AppEntity\AppRoles')->find($data['id']);
                 else:
@@ -184,12 +185,7 @@ class RolesController extends AbstractApplicationController {
                 endif;
                 if (!isset($embeded[$groupname][$parentkey . $key])):
                     $embeded[$groupname][$parentkey . $key] = $r['options']['defaults'];
-
-                    if (isset($r['label'])):
-                        $embeded[$groupname][$parentkey . $key]['label'] = $r['label'];
-                    else:
-                        $embeded[$groupname][$parentkey . $key]['label'] = '';
-                    endif;
+                    $embeded[$groupname][$parentkey . $key]['label'] = $r['options']['label']??$r['label'] ??'';
                     if (isset($r['public'])):
                         $embeded[$groupname][$parentkey . $key]['public'] = true;
                     else:

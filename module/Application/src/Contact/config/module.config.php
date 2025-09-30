@@ -108,71 +108,71 @@ return [
                             ],
                         ]
                     ],
-                    'branches' => [
-                        'type' => Segment::class,
-                        'label' => 'Branch',
-                        'group' => 'Branch',
-                        'menu' => ['left'],
-                        'icon' => 'fa fa-sitemap',
-                        'parent' => 'home/contact',
-                        'level' => 1,
-                        'position' => 2,
-                        'options' => [
-                            'route' => '/branches',
-                            'defaults' => array(
-                                'controller' => BranchController::class,
-                                'action' => 'list',
-                            ),
-                        ],
-                        'may_terminate' => true,
-                        'child_routes' => [
-                            'add' => [
-                                'type' => Segment::class,
-                                'label' => 'Add',
-                                'group' => 'Contact',
-                                'options' => [
-                                    'route' => '/add',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => BranchController::class,
-                                        'action' => 'add',
-                                    ),
-                                ],
-                            ],
-                            'edit' => [
-                                'type' => Segment::class,
-                                'label' => 'Edit',
-                                'group' => 'Contact',
-                                'options' => [
-                                    'route' => '/edit[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => BranchController::class,
-                                        'action' => 'edit',
-                                    ),
-                                ],
-                            ],
-                            'delete' => [
-                                'type' => Segment::class,
-                                'label' => 'Delete',
-                                'group' => 'Contact',
-                                'options' => [
-                                    'route' => '/delete[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => BranchController::class,
-                                        'action' => 'delete',
-                                    ),
-                                ],
-                            ],
-                        ]
-                    ],
+//                    'branches' => [
+//                        'type' => Segment::class,
+//                        'label' => 'Branch',
+//                        'group' => 'Branch',
+//                        'menu' => ['left'],
+//                        'icon' => 'fa fa-sitemap',
+//                        'parent' => 'home/contact',
+//                        'level' => 1,
+//                        'position' => 2,
+//                        'options' => [
+//                            'route' => '/branches',
+//                            'defaults' => array(
+//                                'controller' => BranchController::class,
+//                                'action' => 'list',
+//                            ),
+//                        ],
+//                        'may_terminate' => true,
+//                        'child_routes' => [
+//                            'add' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Add',
+//                                'group' => 'Contact',
+//                                'options' => [
+//                                    'route' => '/add',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => BranchController::class,
+//                                        'action' => 'add',
+//                                    ),
+//                                ],
+//                            ],
+//                            'edit' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Edit',
+//                                'group' => 'Contact',
+//                                'options' => [
+//                                    'route' => '/edit[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => BranchController::class,
+//                                        'action' => 'edit',
+//                                    ),
+//                                ],
+//                            ],
+//                            'delete' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Delete',
+//                                'group' => 'Contact',
+//                                'options' => [
+//                                    'route' => '/delete[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => BranchController::class,
+//                                        'action' => 'delete',
+//                                    ),
+//                                ],
+//                            ],
+//                        ]
+//                    ],
                 ],
             ],
         ],

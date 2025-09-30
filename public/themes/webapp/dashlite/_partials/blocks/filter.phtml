@@ -7,7 +7,9 @@ $filter = ($filter ?? []);
 ?>
 <div class="card-inner position-relative card-tools-toggle">
     <div class="card-title-group">
+        
         <div class="card-tools">
+            <?php if($allowDelete || $isAllowApprove):?>
             <div class="form-inline flex-nowrap gx-3">
                 <div class="form-wrap w-150px">
                     <select class="form-select form-select-sm" data-search="off" id="bulkaction" data-placeholder="<?php echo $this->translate('Bulk Action'); ?>">
@@ -26,7 +28,9 @@ $filter = ($filter ?? []);
                     <span class="d-md-none"><button class="btn btn-dim btn-outline-light btn-icon disabled" type="button" onclick="return App.changeActionForm()"><em class="icon ni ni-arrow-right"></em></button></span>
                 </div>
             </div><!-- .form-inline -->
+             <?php endif;?>
         </div><!-- .card-tools -->
+       
         <div class="card-tools mr-n1">
             <ul class="btn-toolbar gx-1">
                 <li>

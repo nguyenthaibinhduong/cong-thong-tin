@@ -139,130 +139,130 @@ return [
 //                            ],
 //                        ]
 //                    ],
-                     'bank-accounts' => [
-                        'type' => Segment::class,
-                        'label' => 'Bank Accounts',
-                        'group' => 'Bank Accounts',
-                        'menu' => ['left'],
-                        'parent' => 'home/customers',
-                        'icon' => 'fa fa-th-list',
-                        'level' => 1,
-                        'position' => 3,
-                        'options' => [
-                            'route' => '/bank-accounts',
-                            'defaults' => array(
-                                'controller' => BankAccountController::class,
-                                'action' => 'list',
-                            ),
-                        ],
-                        'may_terminate' => true,
-                        'child_routes' => [
-                            'add' => [
-                                'type' => Segment::class,
-                                'label' => 'Add',
-                                'group' => 'Bank Accounts',
-                                'options' => [
-                                    'route' => '/add',
-                                    'defaults' => array(
-                                        'controller' => BankAccountController::class,
-                                        'action' => 'add',
-                                    ),
-                                ],
-                            ],
-                            'edit' => [
-                                'type' => Segment::class,
-                                'label' => 'Edit',
-                                'group' => 'Bank Accounts',
-                                'options' => [
-                                    'route' => '/edit[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => BankAccountController::class,
-                                        'action' => 'edit',
-                                    ),
-                                ],
-                            ],
-                            'delete' => [
-                                'type' => Segment::class,
-                                'label' => 'Delete',
-                                'group' => 'Bank Accounts',
-                                'options' => [
-                                    'route' => '/delete[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => BankAccountController::class,
-                                        'action' => 'delete',
-                                    ),
-                                ],
-                            ],
-                        ]
-                    ],
-                     'banks' => [
-                        'type' => Segment::class,
-                        'label' => 'Banks',
-                        'group' => 'Banks',
-                        'menu' => ['left'],
-                        'parent' => 'home/customers',
-                        'icon' => 'fa fa-th-list',
-                        'level' => 1,
-                        'position' => 4,
-                        'options' => [
-                            'route' => '/banks',
-                            'defaults' => array(
-                                'controller' => BankController::class,
-                                'action' => 'list',
-                            ),
-                        ],
-                        'may_terminate' => true,
-                        'child_routes' => [
-                            'add' => [
-                                'type' => Segment::class,
-                                'label' => 'Add',
-                                'group' => 'Banks',
-                                'options' => [
-                                    'route' => '/add',
-                                    'defaults' => array(
-                                        'controller' => BankController::class,
-                                        'action' => 'add',
-                                    ),
-                                ],
-                            ],
-                            'edit' => [
-                                'type' => Segment::class,
-                                'label' => 'Edit',
-                                'group' => 'Banks',
-                                'options' => [
-                                    'route' => '/edit[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => BankController::class,
-                                        'action' => 'edit',
-                                    ),
-                                ],
-                            ],
-                            'delete' => [
-                                'type' => Segment::class,
-                                'label' => 'Delete',
-                                'group' => 'Banks',
-                                'options' => [
-                                    'route' => '/delete[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => BankController::class,
-                                        'action' => 'delete',
-                                    ),
-                                ],
-                            ],
-                        ]
-                    ],
+//                     'bank-accounts' => [
+//                        'type' => Segment::class,
+//                        'label' => 'Bank Accounts',
+//                        'group' => 'Bank Accounts',
+//                        'menu' => ['left'],
+//                        'parent' => 'home/customers',
+//                        'icon' => 'fa fa-th-list',
+//                        'level' => 1,
+//                        'position' => 3,
+//                        'options' => [
+//                            'route' => '/bank-accounts',
+//                            'defaults' => array(
+//                                'controller' => BankAccountController::class,
+//                                'action' => 'list',
+//                            ),
+//                        ],
+//                        'may_terminate' => true,
+//                        'child_routes' => [
+//                            'add' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Add',
+//                                'group' => 'Bank Accounts',
+//                                'options' => [
+//                                    'route' => '/add',
+//                                    'defaults' => array(
+//                                        'controller' => BankAccountController::class,
+//                                        'action' => 'add',
+//                                    ),
+//                                ],
+//                            ],
+//                            'edit' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Edit',
+//                                'group' => 'Bank Accounts',
+//                                'options' => [
+//                                    'route' => '/edit[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => BankAccountController::class,
+//                                        'action' => 'edit',
+//                                    ),
+//                                ],
+//                            ],
+//                            'delete' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Delete',
+//                                'group' => 'Bank Accounts',
+//                                'options' => [
+//                                    'route' => '/delete[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => BankAccountController::class,
+//                                        'action' => 'delete',
+//                                    ),
+//                                ],
+//                            ],
+//                        ]
+//                    ],
+//                     'banks' => [
+//                        'type' => Segment::class,
+//                        'label' => 'Banks',
+//                        'group' => 'Banks',
+//                        'menu' => ['left'],
+//                        'parent' => 'home/customers',
+//                        'icon' => 'fa fa-th-list',
+//                        'level' => 1,
+//                        'position' => 4,
+//                        'options' => [
+//                            'route' => '/banks',
+//                            'defaults' => array(
+//                                'controller' => BankController::class,
+//                                'action' => 'list',
+//                            ),
+//                        ],
+//                        'may_terminate' => true,
+//                        'child_routes' => [
+//                            'add' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Add',
+//                                'group' => 'Banks',
+//                                'options' => [
+//                                    'route' => '/add',
+//                                    'defaults' => array(
+//                                        'controller' => BankController::class,
+//                                        'action' => 'add',
+//                                    ),
+//                                ],
+//                            ],
+//                            'edit' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Edit',
+//                                'group' => 'Banks',
+//                                'options' => [
+//                                    'route' => '/edit[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => BankController::class,
+//                                        'action' => 'edit',
+//                                    ),
+//                                ],
+//                            ],
+//                            'delete' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Delete',
+//                                'group' => 'Banks',
+//                                'options' => [
+//                                    'route' => '/delete[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => BankController::class,
+//                                        'action' => 'delete',
+//                                    ),
+//                                ],
+//                            ],
+//                        ]
+//                    ],
                      'cities' => [
                         'type' => Segment::class,
                         'label' => 'Cities',

@@ -309,3 +309,6 @@ span.product-label{
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2
 }
+.form-group.disabled .bootstrap-tagsinput{
+ background:#f5f6fa   
+}

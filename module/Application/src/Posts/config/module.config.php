@@ -28,7 +28,9 @@ return [
                         'position' => 2,
                         'options' => [
                             'route' => '/posts',
+                            'label'=>'Danh sách tất cả tin tức',
                             'defaults' => array(
+                                
                                 'controller' => PostsController::class,
                                 'action' => 'list',
                             ),
@@ -62,6 +64,36 @@ return [
                                     'defaults' => array(
                                         'controller' => PostsController::class,
                                         'action' => 'edit',
+                                    ),
+                                ],
+                            ],
+                            'edit-own' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit post if is the author',
+                                'group' => 'Posts',
+                                'options' => [
+                                    'route' => '/edit-own[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostsController::class,
+                                        'action' => 'edit-own',
+                                    ),
+                                ],
+                            ],
+                            'approve' => [
+                                'type' => Segment::class,
+                                'label' => 'Review & approval',
+                                'group' => 'Posts',
+                                'options' => [
+                                    'route' => '/approve[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostsController::class,
+                                        'action' => 'approve',
                                     ),
                                 ],
                             ],

@@ -1395,7 +1395,7 @@ var App = {
             jQuery('[name="preview"]').click(function (e) {
                 e.preventDefault();
                 var data = form.serialize();
-                data += "&ajaxpreview=1";
+                data += "&preview=1";
                 jQuery.ajax({
                     url: form.attr("action"),
                     method: "POST",
@@ -1421,10 +1421,10 @@ var App = {
             method: "POST",
             data: {id: jQuery($this).data("id")},
             success: function (data) {
-                var href = (e.target.tagName=='A')?jQuery(e.target).attr("href"):jQuery($this).data("href");
+                var href = (e.target.tagName == 'A') ? jQuery(e.target).attr("href") : jQuery($this).data("href");
                 if (href) {
                     location.href = href;
-                }else{
+                } else {
                     return true;
                 }
 //        
@@ -1624,6 +1624,7 @@ var App = {
             path_absolute: "",
             //           language : 'en',
             selector: "textarea.editor",
+            content_css: "/themes/webapp/dashlite/assets/plugins/tinymce/tinymce_custom.css",
             theme: "modern",
             plugins: [
                 "advlist autolink lists link image charmap print preview hr anchor pagebreak",
@@ -1673,6 +1674,7 @@ var App = {
             ],
             relative_urls: false,
             remove_script_host: false,
+            
             // convert_urls : true,
             document_base_url: window.location.origin,
             file_browser_callback: function (field_name, url, type, win) {
@@ -1703,13 +1705,33 @@ var App = {
                     width: x * 0.8,
                     height: y * 0.8,
                     resizable: "yes",
-                    close_previous: "no",
+                    close_previous: "no"
                 });
-            },
+            }
         };
-        editor_config.selector = "textarea.editor";
-        (editor_config.path_absolute = window.location.origin + "/filemanager"),
+
+        editor_config.path_absolute = window.location.origin + "/filemanager";
+        var selectors = jQuery("textarea.editor");
+        if (selectors.length) {
+            selectors.each(function () {
+                var id = jQuery(this).attr('id');
+                var readonly = jQuery(this).prop('disabled') || jQuery(this).prop('readonly');
+                editor_config.selector = "textarea.editor#" + id;
+                editor_config.readonly = readonly;
+                if(readonly){
+                    editor_config.toolbar1= false;
+                    editor_config.toolbar2= false;
+                    editor_config.toolbar3= false;
+                    editor_config.toolbar= false;
+                    editor_config.menubar= false;
+                    editor_config.statusbar= false;
+                    editor_config.resize= false;
+                }
                 tinymce.init(editor_config);
+            });
+        }
+
+
     },
     createAlias: function ($str) {
         //       var $str = 'Vì sao các doanh nghiệp nên sử dụng dịch vụ Facebook Ads';
@@ -1966,7 +1988,7 @@ function setData(data) {
             var $index = allow == "*" ? 0 : jQuery.inArray($file.filetype, allow);
             if ($index >= 0) {
                 var viewfile = fileManagerObj.parent().find(".viewfile");
-                
+
                 if (viewfile.length) {
                     if (filetype == "image") {
                         if (viewfile.find(".thumbnail").length) {

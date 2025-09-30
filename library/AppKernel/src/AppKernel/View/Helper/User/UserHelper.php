@@ -86,7 +86,7 @@ class UserHelper extends AbstractHelper {
                 $allows = [
                     'add' => isset($menuConfig[$currentRouter . '/add']),
                     'edit' => isset($menuConfig[$currentRouter . '/edit']),
-                    'editown' => isset($menuConfig[$currentRouter . '/editown']),
+                    'editown' => isset($menuConfig[$currentRouter . '/edit-own']),
                     'approve' => isset($menuConfig[$currentRouter . '/approve']),
                     'view' => isset($menuConfig[$currentRouter . '/view']),
                     'delete' => isset($menuConfig[$currentRouter . '/delete']),
@@ -103,7 +103,7 @@ class UserHelper extends AbstractHelper {
                 $allows = [
                     'add' => ($role[$currentRouter . '/add'] ?? false),
                     'edit' => ($role[$currentRouter . '/edit'] ?? false),
-                    'editown' => ($role[$currentRouter . '/editown'] ?? false),
+                    'editown' => ($role[$currentRouter . '/edit-own'] ?? false),
                     'approve' => ($role[$currentRouter . '/approve'] ?? false),
                     'view' => ($role[$currentRouter . '/view'] ?? false),
                     'delete' => ($role[$currentRouter . '/delete'] ?? false),

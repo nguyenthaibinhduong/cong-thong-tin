@@ -17,9 +17,10 @@ $AppModules[] = 'Application\Blocks';
 $AppModules[] = 'Application\Banners';
 $AppModules[] = 'Application\Contact';
 $AppModules[] = 'Application\Menus';
-$AppModules[] = 'Application\CustomFields';
+//$AppModules[] = 'Application\CustomFields';
 $AppModules[] = 'Application\Staffs';
-$AppModules[] = 'Application\Customers';
+
+//$AppModules[] = 'Application\Customers';
 $fileName = pathinfo(__FILE__, PATHINFO_FILENAME).'.cache';
 //$AppModules[] = 'Application\Medias';
 $modules = array_merge($SystemModules, $AppModules);

@@ -29,18 +29,18 @@ return [
                     ],
                 ],
                 'child_routes' => [
-                    'import-post' => [
-                        'type' => Segment::class,
-                        'label' => 'Nhập bài viết từ wordpress',
-                        'options' => [
-                            'route' => '/import-post',
-                            'defaults' => [
-                                'module' => 'Dashboard',
-                                'controller' => IndexController::class,
-                                'action' => 'import-post',
-                            ],
-                        ],
-                    ],
+//                    'import-post' => [
+//                        'type' => Segment::class,
+//                        'label' => 'Nhập bài viết từ wordpress',
+//                        'options' => [
+//                            'route' => '/import-post',
+//                            'defaults' => [
+//                                'module' => 'Dashboard',
+//                                'controller' => IndexController::class,
+//                                'action' => 'import-post',
+//                            ],
+//                        ],
+//                    ],
 //                    'add-ex' => [
 //                        'type' => Segment::class,
 //                        'label' => 'Thêm post exceprt',
@@ -69,6 +69,7 @@ return [
                         'type' => Segment::class,
 //                        'priority' => 2,
                         'label' => 'Thống kê truy cập',
+                        'public' => 'user',
                         'menu' => ['left'],
                         'parent' => 'home',
                         'position' => 1,
@@ -97,18 +98,18 @@ return [
 //                            ],
 //                        ],
 //                    ],
-                    'add-ex' => [
-                        'type' => Segment::class,
-                        'label' => 'Thêm post exceprt',
-                        'options' => [
-                            'route' => '/add-ex',
-                            'defaults' => [
-                                'module' => 'Dashboard',
-                                'controller' => IndexController::class,
-                                'action' => 'add-ex',
-                            ],
-                        ],
-                    ]
+//                    'add-ex' => [
+//                        'type' => Segment::class,
+//                        'label' => 'Thêm post exceprt',
+//                        'options' => [
+//                            'route' => '/add-ex',
+//                            'defaults' => [
+//                                'module' => 'Dashboard',
+//                                'controller' => IndexController::class,
+//                                'action' => 'add-ex',
+//                            ],
+//                        ],
+//                    ]
                 ]
             ],
         ],

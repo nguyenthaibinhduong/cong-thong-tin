@@ -1,12 +1,6 @@
 <?php ?>
 <div class="col-xs-12 <?php echo $class ?>">
-    <?php if ($name == 'preview') : ?>
-        <button type="submit" name="preview" class="btn btn-warning btn-submit">
-            <i class="fa fa-eye"></i>
-            <?php echo $this->translate('Preview'); ?>
-        </button>
-    <?php else :
-        ?> <?php if (in_array($type, ['checkbox', 'radio'])): ?>
+     <?php if (in_array($type, ['checkbox', 'radio'])): ?>
             <div class="form-check pl-0">
                 <?php if ($type == 'radio'): ?>
                     <div><?php echo $this->formLabel($element); ?></div>
@@ -18,8 +12,17 @@
 
             </div>
         <?php else: ?>
-            <div class="form-group <?php echo $type ?>">
-                <?php echo $this->formLabel($element); ?>
+            <?php $disabled = (bool) ($element->getAttribute('disabled'));?>
+    <div class="form-group <?php echo $type ?> <?php echo $disabled?'disabled':''?>">
+                <?php
+                $options = $element->getOptions();
+                $required = (bool) ($element->getAttribute('required'));
+                
+                if ($options['label'] ?? ''):
+                    echo $this->formLabel($element);
+                    echo ($required) ? ' <sup class="text-danger">*</sup>' : '';
+                endif;
+                ?>
                 <?php if ($type != 'file') : ?>
                     <?php echo $this->formElement($element); ?>
                 <?php endif ?>
@@ -52,11 +55,13 @@
                             endif;
                             $type_file = $_accept[0];
                         endif;
-                        ?>
-                        <div>
-                            <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
-                        </div>
-                        <?php
+                        if (!$disabled):
+                            ?>
+                            <div>
+                                <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
+                            </div>
+                            <?php
+                        endif;
                         if (($_getfunction == $getfunction) && (method_exists($item, $getfunction))) :
                             $media = $item->$getfunction();
                         else:
@@ -106,13 +111,13 @@
                                             </audio>
                                         </div>
                                         <?php
-                                    elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'svg','webp'])) :
+                                    elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'svg', 'webp'])) :
                                         $images[] = $_filename;
                                         ?>
 
                                     <?php else :
                                         ?>
-                                            <div class="downloadfile"><a href="/<?php echo $_filename ?>" target="_blank"><?php echo basename($_filename) ?></a></div>
+                                        <div class="downloadfile"><a href="/<?php echo $_filename ?>" target="_blank"><?php echo basename($_filename) ?></a></div>
                                     <?php
                                     endif;
                                 endforeach;
@@ -177,11 +182,16 @@
                         </div>
                         <input value="<?php echo $name ?>" name="mediafilename[name][]" type="hidden" />
                         <input value='<?php echo $filename ?>' name="mediafilename[filename][]" class="mediafilename" type="hidden" />
-                    <?php endif; ?>
-                    <label class="checktoremove <?php echo $filename ? 'btn-block' : 'hidden' ?>">
-                        <input value="1" name="mediafilename[remove][<?php echo $name?>]" type="checkbox" />
+                    <?php
+                    endif;
+                    if (!$disabled):
+                        ?>
+
+                        <label class="checktoremove <?php echo $filename ? 'btn-block' : 'hidden' ?>">
+                            <input value="1" name="mediafilename[remove][<?php echo $name ?>]" type="checkbox" />
                         <?php echo $this->translate('Check to remove media') ?>
-                    </label>
+                        </label>
+                    <?php endif; ?>
                 <?php endif; ?>
                 <?php
                 if ($name == 'lang' && $item) :
@@ -209,13 +219,12 @@
                     <?php if (($translatOf = $item->getTranslateOf()) && method_exists($translatOf, 'getName')) : ?>
                         <p><?php echo $this->translate('Translate Of'); ?>: <?php echo $translatOf->getName() ?></p>
                     <?php endif ?>
-                <?php endif ?>
+            <?php endif ?>
             </div>
         <?php endif ?>
-    <?php endif ?>
 
     <?php if ($desc) : ?>
         <div class="text-muted"><?php echo $this->translate($desc) ?></div>
-    <?php endif ?>
+<?php endif ?>
 
 </div>
