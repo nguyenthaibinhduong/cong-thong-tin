@@ -40,7 +40,7 @@ endif;
 $this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
 $assetPath = $this->basePath('assets');
 $htmlPath = $this->basePath('html');
-$mainColor = $_REQUEST['color']??'red';
+$mainColor = $_REQUEST['color'] ?? 'red';
 ?> 
 <div class="wraper my-2">
     <div class="grid grid-cols-3 gap-6">
@@ -157,7 +157,7 @@ $mainColor = $_REQUEST['color']??'red';
                 <!-- Một danh mục -->
                 <div class="flex flex-col gap-4">
                     <!-- Tiêu đề danh mục -->
-                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor?>-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor ?>-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
 
                     <!-- Tin đầu tiên -->
                     <div class="border-b">
@@ -206,7 +206,7 @@ $mainColor = $_REQUEST['color']??'red';
 
                 <!-- Lặp lại danh mục -->
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-lg font-bold border-b pb-2  text-<?php echo $mainColor?>-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
+                    <h2 class="text-lg font-bold border-b pb-2  text-<?php echo $mainColor ?>-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
                     <div class="border-b">
                         <div class="w-full h-40">
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/b18a09ed-6aad-402e-9564-0bf60aa9e092/thumb/img_3868.jpg" class="w-full h-full object-cover rounded-lg" />
@@ -242,7 +242,7 @@ $mainColor = $_REQUEST['color']??'red';
                 </div>
 
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor?>-800 uppercase">Tin hoạt động - HĐND</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor ?>-800 uppercase">Tin hoạt động - HĐND</h2>
                     <div class="border-b">
                         <div class="w-full h-40">
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/32648bea-30e3-46df-9c3f-8953f76ccdcd/thumb/z7045354169845_409430e9ccdb5ab6cc8508efafdd31a4.jpg" class="w-full h-full object-cover rounded-lg" />
@@ -287,7 +287,7 @@ $mainColor = $_REQUEST['color']??'red';
                 <!-- Một danh mục -->
                 <div class="flex flex-col gap-4">
                     <!-- Tiêu đề danh mục -->
-                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor?>-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor ?>-800 uppercase">Tin tức tp Hồ Chí Minh</h2>
 
                     <!-- Tin đầu tiên -->
                     <div class="border-b">
@@ -336,7 +336,7 @@ $mainColor = $_REQUEST['color']??'red';
 
                 <!-- Lặp lại danh mục -->
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-lg font-bold border-b pb-2  text-<?php echo $mainColor?>-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
+                    <h2 class="text-lg font-bold border-b pb-2  text-<?php echo $mainColor ?>-800 uppercase">Tin hoạt động - Đoàn ĐBQH</h2>
                     <div class="border-b">
                         <div class="w-full h-40">
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/b18a09ed-6aad-402e-9564-0bf60aa9e092/thumb/img_3868.jpg" class="w-full h-full object-cover rounded-lg" />
@@ -372,7 +372,7 @@ $mainColor = $_REQUEST['color']??'red';
                 </div>
 
                 <div class="flex flex-col gap-4">
-                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor?>-800 uppercase">Tin hoạt động - HĐND</h2>
+                    <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor ?>-800 uppercase">Tin hoạt động - HĐND</h2>
                     <div class="border-b">
                         <div class="w-full h-40">
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/32648bea-30e3-46df-9c3f-8953f76ccdcd/thumb/z7045354169845_409430e9ccdb5ab6cc8508efafdd31a4.jpg" class="w-full h-full object-cover rounded-lg" />
@@ -421,26 +421,26 @@ $mainColor = $_REQUEST['color']??'red';
                      class="w-full h-full object-cover rounded-lg">
             </div>
 
-            <div class="border p-3 rounded-lg bg-gradient-to-t <?php echo $mainColor=='red'?'border-amber-300 from-amber-50 to-yellow-50':'border-sky-300 from-sky-50 to-blue-50 '?>">
-                <h2 class="text-lg font-bold border-b border-<?php echo $mainColor?>-700 pb-2 mb-4 text-<?php echo $mainColor?>-800 uppercase flex items-center gap-x-2">
+            <div class="border p-3 rounded-lg bg-gradient-to-t <?php echo $mainColor == 'red' ? 'border-amber-300 from-amber-50 to-yellow-50' : 'border-sky-300 from-sky-50 to-blue-50 ' ?>">
+                <h2 class="text-lg font-bold border-b border-<?php echo $mainColor ?>-700 pb-2 mb-4 text-<?php echo $mainColor ?>-800 uppercase flex items-center gap-x-2">
                     <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
                     <span>Dự thảo luật</span>
                 </h2>
                 <ul class="flex flex-col gap-3">
-                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor=='red'?'amber':'sky'?>-300">
-                        <div class="w-2 h-2 bg-<?php echo $mainColor!='red'?'sky':'red'?>-600 mt-2"></div>
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor == 'red' ? 'amber' : 'sky' ?>-300">
+                        <div class="w-2 h-2 bg-<?php echo $mainColor != 'red' ? 'sky' : 'red' ?>-600 mt-2"></div>
                         <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý dự thảo dự án Luật Đầu tư (thay thế)</span>
                     </li>
-                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor=='red'?'amber':'sky'?>-300">
-                        <div class="w-2 h-2 bg-<?php echo $mainColor!='red'?'sky':'red'?>-600 mt-2"></div>
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor == 'red' ? 'amber' : 'sky' ?>-300">
+                        <div class="w-2 h-2 bg-<?php echo $mainColor != 'red' ? 'sky' : 'red' ?>-600 mt-2"></div>
                         <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự thảo Luật: Luật Dẫn độ; Luật Tình trạng khẩn cấp; Luật chuyển giao người đang chấp hành án phạt tù (lần 2)</span>
                     </li>
-                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor=='red'?'amber':'sky'?>-300">
-                        <div class="w-2 h-2 bg-<?php echo $mainColor!='red'?'sky':'red'?>-600 mt-2"></div>
+                    <li class="flex items-start gap-3 border-b border-dashed pb-2 border-<?php echo $mainColor == 'red' ? 'amber' : 'sky' ?>-300">
+                        <div class="w-2 h-2 bg-<?php echo $mainColor != 'red' ? 'sky' : 'red' ?>-600 mt-2"></div>
                         <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự thảo Luật Tương trợ tư pháp về dân sự và Luật Tương trợ tư pháp về hình sự</span>
                     </li>
                     <li class="flex items-start gap-3">
-                        <div class="w-2 h-2 bg-<?php echo $mainColor!='red'?'sky':'red'?>-600 mt-2"></div>
+                        <div class="w-2 h-2 bg-<?php echo $mainColor != 'red' ? 'sky' : 'red' ?>-600 mt-2"></div>
                         <span class="text-sm font-medium flex-1">Lấy ý kiến góp ý vào dự án Luật sửa đổi, bổ sung một số điều của Luật Thống kê. </span>
                     </li>
                 </ul>
@@ -480,27 +480,27 @@ $mainColor = $_REQUEST['color']??'red';
              class="w-full h-full object-cover rounded-lg">
     </div>
     <div class="p-3">
-        <div class="bg-<?php echo $mainColor!='red'?'sky':'amber'?>-50 rounded-lg border border-<?php echo $mainColor!='red'?'sky':'amber'?>-300">
+        <div class="bg-<?php echo $mainColor != 'red' ? 'sky' : 'amber' ?>-50 rounded-lg border border-<?php echo $mainColor != 'red' ? 'sky' : 'amber' ?>-300">
             <div class="flex justify-between px-3">
-                <h2 class="text-lg font-bold text-<?php echo $mainColor?>-800 uppercase py-2">Multimedia</h2>
+                <h2 class="text-lg font-bold text-<?php echo $mainColor ?>-800 uppercase py-2">Multimedia</h2>
                 <nav class="flex text-sm text-gray-600">
                     <ol class="flex items-center space-x-2">
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor?>-800"></div>
-                            <a href="#" class="hover:underline uppercase text-<?php echo $mainColor?>-700">Video</a>
+                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor ?>-800"></div>
+                            <a href="#" class="hover:underline uppercase text-<?php echo $mainColor ?>-700">Video</a>
                         </li>
                         <li >
                             <span class="mx-1">/</span>
                         </li>
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor?>-800"></div>
+                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor ?>-800"></div>
                             <a href="#" class="hover:underline uppercase">Hình Ảnh</a>
                         </li>
                         <li>
                             <span class="mx-1">/</span>
                         </li>
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor?>-800"></div>
+                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor ?>-800"></div>
                             <a href="#" class="hover:underline uppercase">Infographic</a>
                         </li>
                     </ol>
@@ -510,7 +510,8 @@ $mainColor = $_REQUEST['color']??'red';
             <div class="grid grid-cols-3 gap-6 py-3">
                 <!-- Cột 1: Bản tin lớn -->
                 <div class="col-span-1 flex flex-col">
-                    <div class="w-full h-64 bg-gray-300 rounded-lg overflow-hidden">
+                    <div class="w-full h-64  rounded-lg overflow-hidden relative">
+                        <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
                         <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/70a05c20-283c-45f4-bd07-3b98ea4dfe60/thumb/z6855820205851_f9eab73ad1cfa93fe1dead6126df62b5.jpg"
                              alt="Bản tin lớn"
                              class="w-full h-full object-cover">
@@ -524,7 +525,8 @@ $mainColor = $_REQUEST['color']??'red';
                 <div class="col-span-2 grid grid-cols-3 grid-rows-2 gap-6">
                     <!-- Một bản tin nhỏ -->
                     <div class="flex flex-col">
-                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                        <div class="w-full h-32 rounded-md overflow-hidden relative">
+                            <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/45d58d50-609b-4d49-b53e-9796417bfccc/thumb/W_vienkiemsatnhandanthanhphohanoi.jpg"
                                  alt="Tin nhỏ"
                                  class="w-full h-full object-cover">
@@ -536,35 +538,40 @@ $mainColor = $_REQUEST['color']??'red';
 
                     <!-- Lặp lại cho đủ 6 tin -->
                     <div class="flex flex-col">
-                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                        <div class="w-full h-32 rounded-md overflow-hidden relative">
+                            <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5d202d78-18fd-4c81-bf7d-a5e4f5fd68e7/thumb/z6771031214517_848f6a12bdae77583788371a1eef2e29.jpg" class="w-full h-full object-cover">
                         </div>
                         <h3 class="mt-2 text-sm font-normal line-clamp-2">Hội nghị thông tin về kỳ họp thường lệ giữa năm 2025 của HĐND thành phố Hà Nội khóa XVI </h3>
                     </div>
 
                     <div class="flex flex-col">
-                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                        <div class="w-full h-32 rounded-md overflow-hidden relative">
+                            <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/d2b6d3be-7594-47de-92f9-14cd6db8867d/thumb/tuan.jpg" class="w-full h-full object-cover">
                         </div>
                         <h3 class="mt-2 text-sm font-normal line-clamp-2">Lãnh đạo HĐND Thành phố tham dự kỳ họp thứ nhất của HĐND xã, phường</h3>
                     </div>
 
                     <div class="flex flex-col">
-                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                        <div class="w-full h-32 rounded-md overflow-hidden relative">
+                            <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9a72ee6a-521d-4e63-94c1-be066cd1a9d8/thumb/z6777152405159_00bc7f7d143f73ef9b3fee5a77ce48c0.jpg" class="w-full h-full object-cover">
                         </div>
                         <h3 class="mt-2 text-sm font-normal line-clamp-2">Lễ công bố Nghị quyết, Quyết định của Trung ương và Thành uỷ Hà Nội về thành lập 126 xã, phường mới của Thủ đô</h3>
                     </div>
 
                     <div class="flex flex-col">
-                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                        <div class="w-full h-32 rounded-md overflow-hidden relative">
+                            <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/daced9e9-9558-492b-9f62-65c7407ae826/thumb/KhaiMac_wDAOYMiJB0ek7bKB.jpg" class="w-full h-full object-cover">
                         </div>
                         <h3 class="mt-2 text-sm font-normal line-clamp-2">Kỳ họp thứ 04 HĐND TP Khóa XVI</h3>
                     </div>
 
                     <div class="flex flex-col">
-                        <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                        <div class="w-full h-32 rounded-md overflow-hidden relative">
+                            <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
                             <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/d100dd0c-7940-485d-b3b5-59e58cd6096d/thumb/1.2.jpg" class="w-full h-full object-cover">
                         </div>
                         <h3 class="mt-2 text-sm font-normal line-clamp-2">Kỳ họp thứ 03 HĐND TP Khóa XVI </h3>
@@ -578,7 +585,7 @@ $mainColor = $_REQUEST['color']??'red';
              alt="Banner 3" 
              class="w-full h-full object-cover rounded-lg">
     </div>
-    <h2 class="text-lg font-bold text-<?php echo $mainColor?>-800 uppercase py-2 px-3">Tin tức mới nhất</h2>
+    <h2 class="text-lg font-bold text-<?php echo $mainColor ?>-800 uppercase py-2 px-3">Tin tức mới nhất</h2>
     <div class="grid grid-cols-3 gap-6 my-4">
 
         <!-- Cột 1: 4 bản tin dọc -->
@@ -741,13 +748,13 @@ $mainColor = $_REQUEST['color']??'red';
     </div>
 
     <div class="p-3">
-        <div class="bg-<?php echo $mainColor!='red'?'sky':'amber'?>-50/60 rounded-lg border border-<?php echo $mainColor!='red'?'sky':'amber'?>-100">
+        <div class="bg-<?php echo $mainColor != 'red' ? 'sky' : 'amber' ?>-50/60 rounded-lg border border-<?php echo $mainColor != 'red' ? 'sky' : 'amber' ?>-100">
             <div class="flex justify-between px-3 items-center ">
-                <h2 class="text-lg font-bold text-<?php echo $mainColor?>-800 uppercase py-2 flex items-center gap-x-3">
+                <h2 class="text-lg font-bold text-<?php echo $mainColor ?>-800 uppercase py-2 flex items-center gap-x-3">
                     <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
                     <span>Văn bản mới</span>
                 </h2>
-                <a href="#" class="text-<?php echo $mainColor=='red'?'amber':'blue'?>-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>
+                <a href="#" class="text-<?php echo $mainColor == 'red' ? 'amber' : 'blue' ?>-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>
 
             </div>
             <table class="min-w-full border border-gray-100 text-sm">
@@ -761,7 +768,7 @@ $mainColor = $_REQUEST['color']??'red';
                 </thead>
                 <tbody>
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor!='red'?'blue-400':'amber-800'?>">123/QĐ-UB</a></td>
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor != 'red' ? 'blue-400' : 'amber-800' ?>">123/QĐ-UB</a></td>
                         <td class="px-4 py-2 border-b">28/09/2025</td>
                         <td class="px-4 py-2 border-b text-gray-700">Quyết định về việc ban hành quy định quản lý sử dụng văn bản</td>
                         <td class="px-4 py-2 border-b">
@@ -769,7 +776,7 @@ $mainColor = $_REQUEST['color']??'red';
                         </td>
                     </tr>
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor!='red'?'blue-400':'amber-800'?>">456/BC-UB</a></td>
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor != 'red' ? 'blue-400' : 'amber-800' ?>">456/BC-UB</a></td>
                         <td class="px-4 py-2 border-b">15/09/2025</td>
                         <td class="px-4 py-2 border-b text-gray-700">Báo cáo tình hình kinh tế xã hội quý III năm 2025</td>
                         <td class="px-4 py-2 border-b">
@@ -777,7 +784,7 @@ $mainColor = $_REQUEST['color']??'red';
                         </td>
                     </tr>
                     <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor!='red'?'blue-400':'amber-800'?>">789/CT-UB</a></td>
+                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php echo $mainColor != 'red' ? 'blue-400' : 'amber-800' ?>">789/CT-UB</a></td>
                         <td class="px-4 py-2 border-b">05/08/2025</td>
                         <td class="px-4 py-2 border-b text-gray-700">Chỉ thị về công tác chuẩn bị năm học mới 2025 - 2026</td>
                         <td class="px-4 py-2 border-b">
@@ -788,7 +795,7 @@ $mainColor = $_REQUEST['color']??'red';
             </table>
         </div>
     </div>
-     <h2 class="text-lg font-bold text-<?php echo $mainColor?>-800 uppercase py-2 px-3">Liên kết website</h2>
+    <h2 class="text-lg font-bold text-<?php echo $mainColor ?>-800 uppercase py-2 px-3">Liên kết website</h2>
     <div class="swiper-container w-full h-full left-0 top-0 h-40 relative" data-slides-per-view="4">
         <div class="swiper-wrapper">
             <div class="swiper-slide">

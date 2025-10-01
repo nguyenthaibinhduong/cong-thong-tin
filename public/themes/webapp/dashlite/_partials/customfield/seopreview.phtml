@@ -1,7 +1,12 @@
 <div class="col-xs-12 <?php echo $class ?>" > 
     <?php if($item && ($note = $item->note)):?>
-    <div class="card card-body">
+    <div class="card my-3">
+        <div class="card-header bg-primary">
+                <?php echo $this->translate('Note'); ?>
+        </div>
+        <div class="card-body">
             <?php echo $note?>
+        </div>
     </div>
     <?php endif?>
     <div class="row">
