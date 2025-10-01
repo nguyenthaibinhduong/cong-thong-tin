@@ -111,8 +111,7 @@ return [
             0 => 'Draft',
             1 => 'Pending Review',
             2 => 'In Review',
-            3 => 'Scheduled',
-            4 => 'Published',
+            3 => 'Published',
         ],
         'post-features' => [
             0 => 'boolNo',

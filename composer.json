@@ -22,6 +22,7 @@
         "laminas/laminas-component-installer": "^3.4.0",
         "laminas/laminas-db": "^2.20.0",
         "laminas/laminas-development-mode": "^3.12.0",
+        "laminas/laminas-feed": "^2.25",
         "laminas/laminas-file": "^2.13",
         "laminas/laminas-json": "^3.6.0",
         "laminas/laminas-mail": "^2.25",

@@ -350,6 +350,14 @@ class PostsController extends AbstractApplicationController {
                     $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Item do not exist')));
                     return $this->redirect()->toRoute($this->listRoute);
                 endif;
+                if (($router['action'] == 'approve') && ($item->getStatus() == 1)):
+                    $item->setStatus(2); // đang review
+                    $adminUsers = [$item->getCreatedBy()];
+
+                    $heading = 'Bài viết của bạn đang được xem xét';
+                    $content = $user->getName() . ' đang được xem xét bài "' . $item->getName() . '" của bạn';
+                    $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
+                endif;
                 $fieldTypes = [
                     'manytoonefields' => ['category', 'createdBy'],
                     'datetimefields' => ['created'],
