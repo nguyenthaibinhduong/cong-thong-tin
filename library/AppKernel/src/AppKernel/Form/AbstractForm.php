@@ -28,17 +28,22 @@ class AbstractForm extends Form {
     }
 
     public function addElement($option = []) {
-        $captcha = new Captcha\Image();
-        $captcha->setFont(PATH_ROOT . '/assets/fonts/Philosopher-Regular.ttf');
-        $captcha->setImgDir(PATH_ROOT . '/filemanager/userfiles/captcha');
+        $captcha = null;
+        if (extension_loaded('gd')):
 
-        $captcha->setImgUrl('/filemanager/userfiles/captcha');
-        $captcha->setFontSize(25);
-        $captcha->setWordlen(6);
-        $captcha->setHeight(80);
-        $captcha->setWidth(180);
-        $captcha->setDotNoiseLevel(1);
-        $captcha->setLineNoiseLevel(1);
+
+            $captcha = new Captcha\Image();
+            $captcha->setFont(PATH_ROOT . '/assets/fonts/Philosopher-Regular.ttf');
+            $captcha->setImgDir(PATH_ROOT . '/filemanager/userfiles/captcha');
+
+            $captcha->setImgUrl('/filemanager/userfiles/captcha');
+            $captcha->setFontSize(25);
+            $captcha->setWordlen(6);
+            $captcha->setHeight(80);
+            $captcha->setWidth(180);
+            $captcha->setDotNoiseLevel(1);
+            $captcha->setLineNoiseLevel(1);
+        endif;
         $defaultOptions = [
             'hidden' => [
                 'name' => '',
@@ -273,7 +278,7 @@ class AbstractForm extends Form {
                 'attributes' => [
                     'class' => 'form-control selectpicker',
                     'data-class' => 'col-xs-12 col-12',
-                    'data-count-selected-text'=>'count',
+                    'data-count-selected-text' => 'count',
                     'data-size' => 8,
                     'data-live-search' => 1,
                 ]
@@ -318,9 +323,13 @@ class AbstractForm extends Form {
                 ]
             ],
         ];
+        
         $type = mb_strtolower(($option['type'] ?? 'text'));
         $id = ($option['attributes']['id'] ?? $type . $option['name']);
         $_option = $defaultOptions[$type] ?? $defaultOptions['text'];
+        if(!$captcha):
+            unset($_option['captcha']);
+        endif;
         if (in_array($type, ['text', 'tel', 'email', 'search', 'number', 'url', 'textarea']) && !($option['attributes']['placeholder'] ?? false) && ($option['options']['label'] ?? false)):
             $option['attributes']['placeholder'] = $option['options']['label'];
         endif;
@@ -455,6 +464,7 @@ class AbstractForm extends Form {
         endif;
         return $result;
     }
+
 //    public function getThreadOptions() {
 //        if (!$this->em):
 //            return ['' => 'Choose a author'];
@@ -489,17 +499,20 @@ class AbstractForm extends Form {
         endif;
         return $result;
     }
+
     public function getLevelOptions() {
-         $excludeId =  0;
-        return $this->getCategoriesOptions('quiz-level', $excludeId,false);
+        $excludeId = 0;
+        return $this->getCategoriesOptions('quiz-level', $excludeId, false);
     }
+
     public function getQuizCategoryOptions() {
-         $excludeId =  0;
-        return $this->getCategoriesOptions('quiz-cate', $excludeId,false);
+        $excludeId = 0;
+        return $this->getCategoriesOptions('quiz-cate', $excludeId, false);
     }
+
     public function getBoardCategoriesOptions() {
-         $excludeId =  0;
-        return $this->getCategoriesOptions('board-cate', $excludeId,false);
+        $excludeId = 0;
+        return $this->getCategoriesOptions('board-cate', $excludeId, false);
     }
 
     public function getProductsOptions() {
@@ -529,7 +542,7 @@ class AbstractForm extends Form {
         $qb = $this->em->getRepository('AppEntity\AppPages')
                 ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
                 ->andWhere("a.status=1")
-                 ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
+                ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
                 ->orderBy('a.name', 'asc')
                 ->addOrderBy('a.id', 'desc');
         $datas = $qb->getQuery()->getResult();
@@ -561,6 +574,7 @@ class AbstractForm extends Form {
         endif;
         return $result;
     }
+
     public function getShippingmethodOptions() {
         if (!$this->em):
             return ['' => 'Chọn phương thức'];
@@ -625,17 +639,18 @@ class AbstractForm extends Form {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('post', $excludeId);
     }
+
     public function getBannerPositions($optionParams = []) {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('banner', $excludeId);
     }
 
-    public function getCategoriesOptions($contenttype = 'post', $excludeId = 0,$withEmpty=true) {
-        $emptyData = ($withEmpty)?['' => 'No parent']:[];
+    public function getCategoriesOptions($contenttype = 'post', $excludeId = 0, $withEmpty = true) {
+        $emptyData = ($withEmpty) ? ['' => 'No parent'] : [];
         if (!$this->em):
             return $emptyData;
         endif;
-        $result = $this->getCategory(null, -1, $emptyData, $contenttype, $excludeId,$withEmpty);
+        $result = $this->getCategory(null, -1, $emptyData, $contenttype, $excludeId, $withEmpty);
 
         return $result;
     }
@@ -741,12 +756,14 @@ class AbstractForm extends Form {
 
         return $results;
     }
+
     public function getBankCodeOptions() {
         $results = $this->em->getRepository(\AppEntity\AppBank::class)->createQueryBuilder('a')
                         ->select('a.bankCode as value,a.name as label')
                         ->orderBy('a.name', 'ASC')->getQuery()->getArrayResult();
         return $results;
     }
+
     public function getBankOptions() {
         $results = $this->em->getRepository(\AppEntity\AppBank::class)->createQueryBuilder('a')
                         ->select('a.id as value,a.name as label')
