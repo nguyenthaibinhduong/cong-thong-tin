@@ -5,13 +5,14 @@ $lang = 'vi_VN';
 if ($locale != 'vi'):
     $lang = 'en_US';
 endif;
+$mainColor = $_REQUEST['color']??'red';
 ?>
 <html lang="<?php echo $locale ?>">
     <?php
     $settings = $this->Config()->getSettings('all');
     echo $this->partial('header', ['settings' => $settings]);
     ?>
-    <body class="loaded">
+    <body class="loaded main-<?php echo $mainColor?>">
         <div class="page-wrapper">
             <?php if (false && (APPLICATION_ENV == 'production')) : ?>
                 <!-- start preloader -->

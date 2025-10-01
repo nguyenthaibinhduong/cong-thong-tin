@@ -12,8 +12,8 @@ $mainColor = $_REQUEST['color']??'red';
 $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'from-sky-600 via-blue-500 to-sky-600';
 ?>
 
-<header class="relative z-[111]">
-    <div class="relative z-10">
+<header class="relative sm:sticky z-[111] top-0">
+    <div class="relative z-10 sm:hidden">
         <div class="bg-gradient-to-r <?php echo $gradientColor?> min-h-8">
             <div class="wraper">
                 <div class='flex justify-between items-center py-2'>
@@ -62,14 +62,16 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
             <div
                 class="flex items-center justify-between rounded-[5px] relative z-10 md:py-[10px]">
                 <div id="dl-menu" class="dl-menuwrapper hidden md:block">
-                    <button class="dl-trigger">Open Menu</button>
+                    <button class="dl-trigger <?php echo ($mainColor=='red')?'bg-amber-400':'bg-sky-400'?>">Open Menu</button>
                     <ul class="dl-menu">
                         <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
-
-
-
-
+                        <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
+                        <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
+                        <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
+                        <li><a href='/' title='' class='text-white'>Giao diện đỏ</a></li>
+                        <li><a href='/?color=blue' title='' class='text-white'>Giao diện xanh</a></li>
                     </ul>
+                    
                 </div>
                 <!-- /dl-menuwrapper -->
                 <div class="hidden md:block flex flex-1 pl-12">
@@ -88,12 +90,11 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
                 <div class="flex items-center py-2">
                     <div class="relative header-search-form-wrapper">
                         <div class="cart-search-contact text-center cursor-pointer">
-                            <div class="search-toggle-btn  border border-white text-white
-                                 w-10 h-10 rounded-[50%] leading-[55px]">
-                                <i class="fi flaticon-loupe text-xl"></i>
+                            <div class="search-toggle-btn  border border-white text-white w-10 h-10 rounded-[50%] flex items-center justify-center">
+                                <i class="fi flaticon-loupe text-xl leading-none"></i>
                             </div>
                         </div>
-                        <div class="header-search-form absolute right-0 top-[210%] w-[263px] bg-white z-20 p-[15px]
+                        <div class="header-search-form absolute right-0 top-[120%] sm:top-[155%] w-[263px] bg-white z-20 p-[15px]
                              transform text-center transition-all opacity-0 invisible
                              shadow-[0px_2px_20px_0px_rgba(62,65,159,0.09);]">
                             <div>
@@ -101,7 +102,7 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
                                     <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
                                            border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
                                            placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
-                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] bg-[#272c3f] text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor=='red')?'bg-amber-400':'bg-sky-400'?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                                 </form>
                             </div>
                         </div>

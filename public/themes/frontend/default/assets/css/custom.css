@@ -326,7 +326,7 @@ header .header-m{
     background-image:url('../images/bg-TrongDong-dbnd.png');
     background-repeat: no-repeat;
     background-position: center center;
-/*    background-color:#febe5eff;*/
+    /*    background-color:#febe5eff;*/
     background-size: cover;
 }
 header .page-t-title{
@@ -338,22 +338,39 @@ header .page-t-title{
 header .page-title{
     text-align: center;
     text-shadow: rgb(255, 255, 255) 1px 0px 1px, rgb(255, 255, 255) 0px 1px 1px, rgb(255, 255, 255) -1px 0px 1px, rgb(255, 255, 255) 0px -1px 1px, rgb(255, 255, 255) 1px 1px 1px;
-     text-transform: uppercase;
-  line-height: 1.5;
-  letter-spacing: -1px;
+    text-transform: uppercase;
+    line-height: 1.5;
+    letter-spacing: -1px;
 }
 .marquee {
-  width: 100%;
-  overflow: hidden;
-  white-space: nowrap;
-  box-sizing: border-box;
+    width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    box-sizing: border-box;
 }
 
 .marquee div {
-  animation: marquee 15s linear infinite;
+    animation: marquee 15s linear infinite;
 }
-
-
+button.dl-trigger.bg-sky-400{
+    background-color:rgb(56,189,248);
+}
+button.dl-trigger.bg-amber-400{
+    background-color:rgb(251,191,36);
+}
+.main-red .back-to-top{
+    background-color:rgba(237, 51, 0, 0.7);
+    border: 2px solid #ed3400;
+}
+.main-blue .back-to-top{
+    background-color: rgba(0, 126, 237, 0.7);
+    border: 2px solid #2a58e3;
+}
+@media (max-width: 767px) {
+    .page-wrapper{
+        overflow:visible;
+    }
+}
 @media (min-width: 576px) {
     .col-sm-1 {
         flex: 0 0 auto;

@@ -139,22 +139,22 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                         <ul>
                             <?php if ($settings['general']['contactaddress'] ?? ''): ?>
                                 <li class="mb-[10px] text-white text-[15px] ">
-                                    <i class="ti-location-pin text-[#F78914]"></i> <span><?php echo $settings['general']['contactaddress'] ?></span>
+                                    <i class="ti-location-pin text-white"></i> <span><?php echo $settings['general']['contactaddress'] ?></span>
                                 </li>
                             <?php endif; ?>
                             <?php if ($settings['general']['contactOfficeAddress'] ?? ''): ?>
                                 <li class="mb-[10px] text-white text-[15px] ">
-                                    <i class="ti-location-pin text-[#F78914]"></i> <span><?php echo $settings['general']['contactOfficeAddress'] ?></span>
+                                    <i class="ti-location-pin text-white"></i> <span><?php echo $settings['general']['contactOfficeAddress'] ?></span>
                                 </li>
                             <?php endif; ?>
                             <?php if ($settings['general']['contactemail'] ?? ''): ?>
                                 <li class="mb-[10px] text-white text-[15px]">
-                                    <a href="mailto:<?php echo $settings['general']['contactemail'] ?>" title=""><i class="ti-email text-[#F78914]"></i> <span><?php echo $settings['general']['contactemail'] ?></span></a>
+                                    <a href="mailto:<?php echo $settings['general']['contactemail'] ?>" title=""><i class="ti-email text-white"></i> <span><?php echo $settings['general']['contactemail'] ?></span></a>
                                 </li>
                             <?php endif; ?>
                             <?php if ($settings['general']['contactphone'] ?? ''): ?>
                                 <li class="mb-[10px] text-white text-[15px] ">
-                                    <a href="tel:<?php echo $this->Utils()->numberOnly($settings['general']['contactphone']) ?>" title=""><i class="ti-mobile text-[#F78914]"></i> <span><?php echo $settings['general']['contactphone'] ?></span></a>
+                                    <a href="tel:<?php echo $this->Utils()->numberOnly($settings['general']['contactphone']) ?>" title=""><i class="ti-mobile text-white"></i> <span><?php echo $settings['general']['contactphone'] ?></span></a>
                                 </li>
                             <?php endif ?>
                         </ul>
