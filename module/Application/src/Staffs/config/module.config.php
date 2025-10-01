@@ -204,6 +204,7 @@ return [
                         'menu' => ['left'],
                         'icon' => 'fa fa-bullhorn',
                         'parent' => 'home/staffs',
+                        'public'=>'user',
                         'position' => 3,
                         'level' => 1,
                         'options' => [
@@ -211,6 +212,7 @@ return [
                             'defaults' => [
                                 'controller' => NotificationsController::class,
                                 'action' => 'list',
+                                'label' => 'Notifications',
                             ],
                         ],
                         'may_terminate' => true,

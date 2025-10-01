@@ -12,6 +12,7 @@ use Doctrine\ORM\EntityManager;
 class PostsController extends AbstractApplicationController {
 
     use \AppKernel\Traits\Utils,
+        \AppKernel\Traits\UsersAwareTrait,
         \AppKernel\Traits\ViewAwareTrait;
 
     protected $em;
@@ -122,17 +123,25 @@ class PostsController extends AbstractApplicationController {
     }
 
     public function approveAction() {
-        $params = $this->params()->fromRoute();
-        $id = (int) $params['id'];
-        echo '<pre>';
-        print_r('x');
-        echo '</pre>';
-        exit;
-        $lang = $params['lang'];
-        $listRoute = $this->listRoute;
-        return parent::translate('\AppEntity\AppPosts', $id, $lang, $listRoute);
+
+
+        $id = $this->params()->fromRoute('id', '');
+        if (!$id && $this->request->isGet()):
+            $rm = $this->getEvent()->getRouteMatch();
+            $matched = $rm->getMatchedRouteName();
+            $routers = explode('/', $matched);
+            array_pop($routers);
+            $router = implode('/', $routers);
+            $this->flashMessenger()->addErrorMessage('Item do not exist');
+            return $this->redirect()->toRoute($router);
+        endif;
+        $variables = $this->form($id);
+        if ($variables instanceof \Laminas\Http\PhpEnvironment\Response):
+            return $variables;
+        endif;
+        return $this->display($variables);
     }
-    
+
     public function form($id = 0) {
         $router = $this->params()->fromRoute();
         $request = $this->getRequest();
@@ -148,8 +157,9 @@ class PostsController extends AbstractApplicationController {
             $form = new \Application\Posts\Form\PostOwn($this->em, $item, $this->config);
         elseif (in_array($router['action'], ['edit'])):
             $form = new \Application\Posts\Form\Post($this->em, $item, $this->config);
+        elseif (in_array($router['action'], ['approve'])):
+            $form = new \Application\Posts\Form\PostApprove($this->em, $item, $this->config);
         endif;
-
         if ($request->isPost()) :
 
             $data = $request->getPost()->toArray();
@@ -157,6 +167,8 @@ class PostsController extends AbstractApplicationController {
             $form->setData($data);
             if ($form->isValid()):
                 $sendtoreview = (isset($data['sendtoreview']));
+                $isApproved = (isset($data['approve']));
+                $isRejected = (isset($data['reject']));
 
                 if ($data['id'] and $router['action'] != 'clone'):
                     if ($router['action'] == 'edit-own'):
@@ -166,7 +178,9 @@ class PostsController extends AbstractApplicationController {
                     endif;
 
                     if ($item):
-                        $item->getTags()->clear();
+                        if (in_array($router['action'], ['edit-own', 'edit'])):
+                            $item->getTags()->clear();
+                        endif;
                     else:
                         echo '<pre>';
                         print_r($router['action']);
@@ -181,7 +195,26 @@ class PostsController extends AbstractApplicationController {
                     $data['status'] = 0;
                     $data['views'] = 0;
                 endif;
-                $data['modifiedBy'] = $loginUser;
+                if ($isRejected):
+                    $item->setNote($data['note']);
+                    $item->setStatus(-2);
+                    $this->em->persist($item);
+                    $this->flush(['app-posts']);
+                    $id = $item->id;
+                    $this->flashMessenger()->addSuccessMessage('The article was rejected for publication.');
+                    $adminUsers = [$item->getCreatedBy()];
+
+                    $heading = 'Bài viết của bạn vừa bị từ chối';
+                    $content = $user->getName() . ' vừa từ chối bài "' . $item->getName() . '" của bạn';
+                    $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
+                    return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
+                endif;
+                if (in_array($router['action'], ['add', 'edit-own', 'edit'])):
+                    $data['modifiedBy'] = $loginUser;
+                endif;
+                if (in_array($router['action'], ['approve'])):
+                    $data['approvedBy'] = $loginUser;
+                endif;
 
                 $preview = (isset($data['preview']));
                 if ($preview && (int) ($data['id'] ?? 0)):
@@ -203,76 +236,75 @@ class PostsController extends AbstractApplicationController {
                     return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
                 unset($data['id']);
-                if (!$data['excerpt']):
-                    $data['excerpt'] = $this->wordLimit($this->normalize(strip_tags($data['content'])));
-                else:
-                    $data['excerpt'] = $this->normalize(strip_tags($data['excerpt']));
-                endif;
-                if (!$data['metadesc']):
-                    $data['metadesc'] = $data['excerpt'];
-                else:
-                    $data['metadesc'] = $this->normalize(strip_tags($data['metadesc']));
-                endif;
-                if (!$data['metakey']):
-                    $topWords = $this->getTopkeywords($data['content']);
-                    $data['metakey'] = ($topWords) ? implode(', ', array_keys($topWords)) : '';
-                else:
-                    $data['metakey'] = $this->normalize(strip_tags($data['metakey']));
-                endif;
-                if ($data['category']):
-                    $data['category'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find($data['category']);
-                else:
-                    $data['category'] = null;
-                endif;
-
                 if ($sendtoreview):
                     $data['status'] = 1;
                 endif;
-                if (in_array($router['action'], ['add'])):
-                    if ($data['created']):
-                        $data['created'] = new \DateTime($data['created']);
+                if (in_array($router['action'], ['add', 'edit-own', 'edit'])):
+                    if (!$data['excerpt']):
+                        $data['excerpt'] = $this->wordLimit($this->normalize(strip_tags($data['content'])));
                     else:
-                        $data['created'] = new \DateTime();
+                        $data['excerpt'] = $this->normalize(strip_tags($data['excerpt']));
                     endif;
-                    if (!trim($data['alias'])):
-                        $data['alias'] = $this->createAlias($data['name']);
+                    if (!$data['metadesc']):
+                        $data['metadesc'] = $data['excerpt'];
                     else:
-                        $data['alias'] = $this->createAlias(trim($data['alias']));
+                        $data['metadesc'] = $this->normalize(strip_tags($data['metadesc']));
                     endif;
-                    $qbcheck = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a');
-                    $qbcheck->select('count(a.id) counter');
-                    $qbcheck->where('a.alias =:alias')
-                            ->setParameter('alias', $data['alias']);
-                    $check = $qbcheck->andWhere("a.id!= $id")->setMaxResults(1)->getQuery()->getOneOrNullResult();
-                    if ($check && $check['counter']):
-                        $data['alias'] = $data['alias'] . '_' . $this->random(5);
+                    if (!$data['metakey']):
+                        $topWords = $this->getTopkeywords($data['content']);
+                        $data['metakey'] = ($topWords) ? implode(', ', array_keys($topWords)) : '';
+                    else:
+                        $data['metakey'] = $this->normalize(strip_tags($data['metakey']));
                     endif;
-                else:
-                    unset($data['created']);
-                    unset($data['alias']);
-                endif;
-                $tags = (isset($data['tags']) && trim($data['tags'])) ? explode(',', $data['tags']) : [];
-                if ($tags):
-                    foreach ($tags as $key => $_tag):
-                        $_tagName = $this->makeSafe($_tag);
-                        if (!$_tagName):
-                            unset($tags[$key]);
-                            continue;
+                    if ($data['category']):
+                        $data['category'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find($data['category']);
+                    else:
+                        $data['category'] = null;
+                    endif;
+
+                    if (in_array($router['action'], ['add'])):
+                        if ($data['created']):
+                            $data['created'] = new \DateTime($data['created']);
+                        else:
+                            $data['created'] = new \DateTime();
                         endif;
-                        $tag = $this->em->getRepository(\AppEntity\AppTags::class)->findOneBy(['alias' => $_tagName]);
-                        if (!$tag):
-                            $tag = new \AppEntity\AppTags();
+                        if (!trim($data['alias'])):
+                            $data['alias'] = $this->createAlias($data['name']);
+                        else:
+                            $data['alias'] = $this->createAlias(trim($data['alias']));
                         endif;
-                        $tag->setName($_tag);
-                        $tag->setAlias($_tagName);
-                        $this->em->persist($tag);
-                        $item->addTag($tag);
-                    endforeach;
+                        $qbcheck = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a');
+                        $qbcheck->select('count(a.id) counter');
+                        $qbcheck->where('a.alias =:alias')
+                                ->setParameter('alias', $data['alias']);
+                        $check = $qbcheck->andWhere("a.id!= $id")->setMaxResults(1)->getQuery()->getOneOrNullResult();
+                        if ($check && $check['counter']):
+                            $data['alias'] = $data['alias'] . '_' . $this->random(5);
+                        endif;
+                    else:
+                        unset($data['created']);
+                        unset($data['alias']);
+                    endif;
+                    $tags = (isset($data['tags']) && trim($data['tags'])) ? explode(',', $data['tags']) : [];
+                    if ($tags):
+                        foreach ($tags as $key => $_tag):
+                            $_tagName = $this->makeSafe($_tag);
+                            if (!$_tagName):
+                                unset($tags[$key]);
+                                continue;
+                            endif;
+                            $tag = $this->em->getRepository(\AppEntity\AppTags::class)->findOneBy(['alias' => $_tagName]);
+                            if (!$tag):
+                                $tag = new \AppEntity\AppTags();
+                            endif;
+                            $tag->setName($_tag);
+                            $tag->setAlias($_tagName);
+                            $this->em->persist($tag);
+                            $item->addTag($tag);
+                        endforeach;
+                    endif;
+                    $data['content'] = (isset($data['content'])) ? $this->replaceLinkFile($data['content']) : '';
                 endif;
-//                $data['ordering'] = (int) $data['ordering'];
-//                $data['views'] = (int) $data['views'];
-                $data['content'] = (isset($data['content'])) ? $this->replaceLinkFile($data['content']) : '';
-                unset($data['id']);
 //                $data['likes'] = (int) $data['likes'];
                 foreach ($data as $key => $value):
                     $field = 'set' . ucfirst($key);
@@ -280,8 +312,6 @@ class PostsController extends AbstractApplicationController {
                         $item->$field($value);
                     endif;
                 endforeach;
-//                echo "<pre>";
-//                print_r($field);die;
                 $this->em->persist($item);
                 $this->flush(['app-posts']);
                 $id = $item->id;
@@ -292,6 +322,17 @@ class PostsController extends AbstractApplicationController {
                 endif;
                 if ($data['sendtoreview']):
                     $this->flashMessenger()->addSuccessMessage('Sent for review, please wait');
+
+                    $adminUsers = $this->em->getRepository(\AppEntity\AppAdminUsers::class)->createQueryBuilder('a', 'a.id')
+                                    ->leftJoin('a.roles', 'r')
+                                    ->where('a.state = 1')
+                                    ->andWhere("(a.isAdmin=1 or FIND_IN_SET('home/posts/approve', r.activeRules) > 0)")
+                                    ->getQuery()->getResult();
+                    if ($adminUsers) :
+                        $heading = 'Có bài viết mới cần duyệt.';
+                        $content = $user->getName() . ' vừa gửi bài "' . $item->getName() . '"';
+                        $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/approve/' . $id);
+                    endif;
                     return $this->redirect()->toRoute($this->listRoute);
                 endif;
 

@@ -200,6 +200,12 @@ class AppPosts extends AbstractEntityModel{
      * @ORM\Column(name="logs", type="text",nullable=true)
      */
     protected $logs;
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="note", type="text",nullable=true)
+     */
+    protected $note;
 
    
 
@@ -878,5 +884,29 @@ class AppPosts extends AbstractEntityModel{
     public function getModifiedBy()
     {
         return $this->modifiedBy;
+    }
+
+    /**
+     * Set note.
+     *
+     * @param string|null $note
+     *
+     * @return AppPosts
+     */
+    public function setNote($note = null)
+    {
+        $this->note = $note;
+
+        return $this;
+    }
+
+    /**
+     * Get note.
+     *
+     * @return string|null
+     */
+    public function getNote()
+    {
+        return $this->note;
     }
 }

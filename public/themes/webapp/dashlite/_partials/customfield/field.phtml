@@ -44,7 +44,7 @@ if (method_exists($item, $function)):
                 $nestData = (int) $nestData;
                 ?>
                 <span class="text-<?php
-                if ($nestData === -1):
+                if ($nestData<0):
                     echo 'danger';
                 elseif ($nestData === 0):
                     echo 'primary';

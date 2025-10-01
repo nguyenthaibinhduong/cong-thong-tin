@@ -114,6 +114,11 @@ return [
             3 => 'Scheduled',
             4 => 'Published',
         ],
+        'post-features' => [
+            0 => 'boolNo',
+            1 => 'Breaking News',
+            2 => 'Featured News',
+        ],
         'bool-statuses' => [1 => 'boolYes', 0 => 'boolNo'],
         'contact-statuses' => [0 => 'Pending', 1 => 'Completed', -1 => 'Spam'],
         'customer-levels' => [

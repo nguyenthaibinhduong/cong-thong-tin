@@ -32,6 +32,10 @@ class Post extends AbstractForm {
 
         if ($isRoot):
             $this->addElement([
+                    'name' => 'alias',
+                    'options' => ['label' => 'alias'],
+                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12','disabled'=>$isDisabledAll]
+        ])->addElement([
                         'name' => 'category',
                         'type' => 'Select',
                         'options' => ['label' => 'Category', 'value_options' => 'getPostCategoriesOptions'],
@@ -58,6 +62,11 @@ class Post extends AbstractForm {
             ]);
         endif;
         $this->addElement([
+                    'name' => 'metatitle',
+                    'type' => 'Textarea',
+                    'options' => ['label' => 'Metatitle'],
+                    'attributes' => ['class' => 'form-control countchar', 'rows' => 2,'disabled'=>$isDisabledAll]
+                ])->addElement([
                     'name' => 'excerpt',
                     'type' => 'Textarea',
                     'options' => ['label' => 'Excerption'],
@@ -83,12 +92,7 @@ class Post extends AbstractForm {
                         'data-role' => 'tagsinput',
                     ]
                 ])
-                ->addElement([
-                    'name' => 'metatitle',
-                    'type' => 'Textarea',
-                    'options' => ['label' => 'Metatitle'],
-                    'attributes' => ['class' => 'form-control countchar', 'rows' => 2,'disabled'=>$isDisabledAll]
-                ])
+                
                 ->addElement([
                     'name' => 'metakey',
                     'type' => 'Textarea',
@@ -126,6 +130,18 @@ class Post extends AbstractForm {
                 'attributes' => array(
                     'value' => 'Preview',
                     'class' => 'btn-info btn text-capitalize',
+                    'data-col' => 'right',
+                    'data-class' => '',
+                ),
+            ));
+        endif;
+        if ($status==1):
+            $this->addElement(array(
+                'name' => 'cancelreview',
+                'type' => 'Submit',
+                'attributes' => array(
+                    'value' => 'Cancel Review',
+                    'class' => 'btn-danger btn text-capitalize',
                     'data-col' => 'right',
                     'data-class' => '',
                 ),

@@ -80,14 +80,14 @@ if ($current_user):
                                                     $avatarFrom = $user->getAvatar();
                                                 endif;
                                                 ?>
-                                                <div data-href="<?php echo $item->getReflink() ?>" onclick="return App.readNoti(event, this)" data-id="<?php echo $item->getId() ?>" class="nk-notification-item dropdown-inner">
+                                                <div data-href="<?php echo $item->getReflink() ?>" onclick="return App.readNoti(event, this)" data-id="<?php echo $item->getId() ?>" class="nk-notification-item dropdown-inner c-pointer">
 
                                                     <div class="nk-notification-icon">
                                                         <em class="icon icon-circle bg-warning-dim ni ni-curve-down-right"></em>
                                                     </div>
                                                     <div class="nk-notification-content">
                                                         <div class="nk-notification-text"><?php echo $item->getContent() ?> </div>
-                                                        <div class="nk-notification-time"><?php echo $created->format('d F - H:i') ?></div>
+                                                        <div class="nk-notification-time"><?php echo $created->format('d/m/Y - H:i') ?></div>
                                                     </div>
                                                 </div>
                                             <?php endforeach; ?>

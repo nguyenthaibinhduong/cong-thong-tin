@@ -112,7 +112,7 @@ $listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter);
                             foreach ($tabs as $tab):
                                 ?>
                                 <li class="nav-item">
-                                    <a class="nav-link <?php echo!($k++) ? 'active' : '' ?>" id="<?php echo $tab['tab'] ?>-tab" data-toggle="tab" href="#<?php echo $tab['tab'] ?>" role="tab" aria-controls="home" aria-selected="true"><?php echo $tab['label'] ?></a>
+                                    <a class="nav-link <?php echo!($k++) ? 'active' : '' ?>" id="<?php echo $tab['tab'] ?>-tab" data-toggle="tab" href="#<?php echo $tab['tab'] ?>" role="tab" aria-controls="home" aria-selected="true"><?php echo $this->translate($tab['label']); ?></a>
                                 </li>
                             <?php endforeach; ?>
                         </ul>
@@ -140,7 +140,7 @@ $listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter);
                 ?>
                 <div class="accordion-item card card-bordered">
                     <a href="#collapse-<?php echo $card['card'] ?>" class="accordion-head" data-toggle="collapse"  data-target="#collapse-<?php echo $card['card'] ?>" aria-expanded="true" aria-controls="collapse-<?php echo $card['card'] ?>">
-                        <h6 class="title"><?php echo $card['label'] ?></h6>
+                        <h6 class="title"><?php echo $this->translate($card['label']) ?></h6>
                         <span class="accordion-icon"></span>
                     </a>
                     <div id="collapse-<?php echo $card['card'] ?>" class="accordion-body collapse show" data-parent="#accordion">
@@ -194,6 +194,12 @@ $listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter);
                     <?php endif ?>
                 </button>
             <?php endif ?>
+            <?php if($otherActions??false):
+                 foreach ($otherActions as $otherAction):
+                echo $otherAction;
+                 endforeach;
+               
+             endif?>
             <a class="btn btn-default" href="<?php echo $this->url($listRoute, [], ['query' => $currentQuery]) ?>"><i class="fa fa-history"></i> <?php echo $this->translate('Back to list') ?></a>
         </div>
     </div>

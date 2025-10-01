@@ -1,0 +1,12 @@
+<?php
+$readTime = $item->getReadtime();
+?>
+
+<div class="nk-tb-col">
+    <?php if ($readTime) : ?>
+        <?php echo $item->heading ?>
+    <?php else: ?>
+        <b class="text-primary"><?php echo $item->heading ?></b>
+    <?php endif ?>
+
+</div>

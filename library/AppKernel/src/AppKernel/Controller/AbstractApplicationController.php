@@ -1342,8 +1342,10 @@ class AbstractApplicationController extends AbstractActionController {
 
                 try {
                     $menuConfig = $application->getServiceManager()->get('menuConfig');
-
                     $variables['title'] = $this->translator->translate($menuConfig[$currentRoute] ?? '');
+                    if(!$variables['title']):
+                        $variables['title'] = $this->translator->translate($_rmParams['label'] ?? ucfirst($_rmParams['action']) ?? '');
+                    endif;
                 } catch (\Exception $exc) {
                     $variables['title'] = $this->translator->translate($_rmParams['label'] ?? ucfirst($_rmParams['action']) ?? '');
                 }

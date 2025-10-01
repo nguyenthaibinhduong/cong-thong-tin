@@ -21,10 +21,10 @@ class NotificationsController extends AbstractApplicationController {
     protected $translator;
     protected $config;
     protected $container;
-     protected $mainEntity;
+    protected $mainEntity;
     protected $listRoute;
 
-    public function __construct(EntityManager $em, $translator, $config,$container) {
+    public function __construct(EntityManager $em, $translator, $config, $container) {
         $this->em = $em;
         $this->translator = $translator;
         $this->config = $config;
@@ -45,8 +45,10 @@ class NotificationsController extends AbstractApplicationController {
             $page = 1;
         endif;
         $qb = $this->em->getRepository('AppEntity\AppNotifications')->createQueryBuilder('a', 'a.id');
+        if (!$user->isAdmin):
+            $qb->where('a.user = ' . $user->getId());
+        endif;
 
-//        $qb->where('a.user = ' . $user->getId());
         $ordering = isset($datas['ordering']) ? $datas['ordering'] : 'a.id DESC';
         $state = (isset($datas['state']) && trim($datas['state']) != '') ? (int) $datas['state'] : '';
 
@@ -68,7 +70,7 @@ class NotificationsController extends AbstractApplicationController {
             $qb->setMaxResults($limit);
         endif;
         $items = $qb->orderBy($order, $typeOrder)->getQuery()->setFirstResult($firstResult)->getResult();
-       
+
         $total = $qb->select('count(a.id)')->getQuery()->setFirstResult(0)->setMaxResults(null)->getSingleResult();
         if ($total):
             $total = (int) array_shift($total);
@@ -105,7 +107,7 @@ class NotificationsController extends AbstractApplicationController {
                     if (!$item):
                         $item = new \AppEntity\AppNotifications();
                     else:
-                        
+
                     endif;
                 else:
                     $item = new \AppEntity\AppNotifications();
@@ -120,7 +122,7 @@ class NotificationsController extends AbstractApplicationController {
 
                     unset($data['user']);
                 endif;
-                if (!isset($data['customer']) || !($data['customer'] = $this->em->getRepository('AppEntity\AppCustomers')->findOneBy(['code'=>$data['customer']]))):
+                if (!isset($data['customer']) || !($data['customer'] = $this->em->getRepository('AppEntity\AppCustomers')->findOneBy(['code' => $data['customer']]))):
 
                     unset($data['customer']);
                 endif;
@@ -154,11 +156,11 @@ class NotificationsController extends AbstractApplicationController {
                 $this->flashMessenger()->addWarningMessage('Thông báo không tồn tại, vui lòng tạo mới');
                 return $this->redirect()->toRoute('home/notifications/add', [], ['query' => $currentQuery]);
             endif;
-            $fieldTypes=[
-                'datetimefields'=>['created'],
-                'manytoonefields'=>['user','customer'],
+            $fieldTypes = [
+                'datetimefields' => ['created'],
+                'manytoonefields' => ['user', 'customer'],
             ];
-            $form->bindForm($item,$fieldTypes);
+            $form->bindForm($item, $fieldTypes);
         endif;
         return array(
             'currentQuery' => $currentQuery,
@@ -197,7 +199,7 @@ class NotificationsController extends AbstractApplicationController {
                         ->set('a.readtime', "'{$now->format('Y-m-d H:i:s')}'")
                         ->setParameter('ids', $ids)
                         ->getQuery()->execute();
-                
+
             endif;
             return $this->redirect()->toRoute('home/notifications');
         endif;
@@ -206,5 +208,4 @@ class NotificationsController extends AbstractApplicationController {
     public function deleteAction() {
         return $this->deleteEntity('AppEntity\AppNotifications');
     }
-
 }

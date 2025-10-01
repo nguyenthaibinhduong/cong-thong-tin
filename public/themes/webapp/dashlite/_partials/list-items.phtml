@@ -61,12 +61,12 @@ if ($total > $limit):
                     ?>
                     <div class="nk-tb-col">
                          <div class="<?php echo $className?>">
-                                <span class="sub-text 22"><?php echo (is_array($field)) ? $field['title'] : $field; ?></span>
+                                <span class="sub-text"><?php echo (is_array($field)) ? $field['title'] : $field; ?></span>
                             </div>
                         </div>
                 <?php endif ?>
             <?php endforeach; ?>
-            <?php if ($isAllowDelete || $isAllowEdit || $isAllowEditOwn || $isAllowSelectmulti || $isAllowApprove): ?>
+            <?php if ($isAllowDelete || $isAllowEdit || $isAllowEditOwn || $isAllowSelectmulti || $isAllowApprove || $isAllowReadNoti): ?>
                     <div class="nk-tb-col text-right"><span class="sub-text"><?php echo $this->translate('Action'); ?></span></div>
             <?php endif ?>
 

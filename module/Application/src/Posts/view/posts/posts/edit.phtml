@@ -18,7 +18,10 @@ endif;
 $statusText = $config['post-statuses'][$itemStatus];
 ?><div class="card">
     <div class="card-inner">
-        <h5 class="card-title"><?php echo $title ?></h5>
+        <h5 class="card-title">
+            <?php echo $title ?>
+            <span class="badge badge-primary"><?php echo $this->translate($statusText); ?></span>
+        </h5>
         <?php
         echo $this->partial('form2col', ['form' => $form, 'config' => $config, 'currentRouter' => $currentRouter, 'currentQuery' => $currentQuery, 'item' => $item,'nocontrol'=>$nocontrol]);
         ?>

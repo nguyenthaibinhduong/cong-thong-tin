@@ -23,12 +23,16 @@ class RolesController extends AbstractApplicationController {
     protected $translator;
     protected $config;
     protected $container;
+    protected $mainEntity;
+    protected $listRoute;
 
     public function __construct(EntityManager $em, $translator, $config, $container) {
         $this->em = $em;
         $this->translator = $translator;
         $this->config = $config;
         $this->container = $container;
+        $this->mainEntity = \AppEntity\AppRoles::class;
+        $this->listRoute = 'home/roles';
     }
 
     public function listAction() {
@@ -48,7 +52,7 @@ class RolesController extends AbstractApplicationController {
 
         $ordering = isset($datas['ordering']) ? $datas['ordering'] : 'a.id DESC';
         $search = (isset($datas['search']) && trim($datas['search'])) ? trim($datas['search']) : '';
-        $qb = $this->em->getRepository('AppEntity\AppRoles')->createQueryBuilder('a');
+        $qb = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a');
 
         if ($search) {
             $qb->andWhere('a.name LIKE :like or a.description LIKE :like')
@@ -73,7 +77,6 @@ class RolesController extends AbstractApplicationController {
             'limit' => $limit,
             'total' => $total,
             'page' => $page,
-            'title' => $this->translator->translate('Roles'),
             'ordering' => $ordering,
             'from' => $firstResult,
             'search' => $search,
@@ -95,15 +98,16 @@ class RolesController extends AbstractApplicationController {
             $data = $request->getPost()->toArray();
             $form->setData($data);
             if ($form->isValid()):
+                $data['activeRules'] = ($data['rules'])?implode(',', array_keys($data['rules'])):'';
                 $data['rules'] = json_encode($data['rules']);
-               
+
                 if ($data['id']):
-                    $item = $this->em->getRepository('AppEntity\AppRoles')->find($data['id']);
+                    $item = $this->em->getRepository($this->mainEntity)->find($data['id']);
                 else:
                     $item = new AppRoles();
                 endif;
                 if (isset($data['isDefault']) && $data['isDefault']):
-                    $this->em->createQueryBuilder()->update('AppEntity\AppRoles', 'j')
+                    $this->em->createQueryBuilder()->update($this->mainEntity, 'j')
                             ->set('j.isDefault', 0)
                             ->getQuery()->execute();
                 endif;
@@ -126,14 +130,14 @@ class RolesController extends AbstractApplicationController {
                 }
                 $this->flashMessenger()->addSuccessMessage(sprintf($this->translator->translate('All datas saved')));
 
-                return (isset($data['return'])) ? $this->redirect()->toRoute('home/roles/edit', array('id' => $item->getId(), [], ['query' => $currentQuery])) : $this->redirect()->toRoute('home/roles', [], ['query' => $currentQuery]);
+                return (isset($data['return'])) ? $this->redirect()->toRoute($this->listRoute.'/edit', array('id' => $item->getId(), [], ['query' => $currentQuery])) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);
             endif;
         }
         if ($id):
-            $item = $this->em->getRepository('AppEntity\AppRoles')->find($id);
+            $item = $this->em->getRepository($this->mainEntity)->find($id);
             if (!$item):
                 $this->flashMessenger()->addWarningMessage('This role is not exist, you can create new one');
-                return $this->redirect()->toRoute('home/roles/add');
+                return $this->redirect()->toRoute($this->listRoute.'/add');
             endif;
             $elems = $form->getElements();
 
@@ -165,7 +169,7 @@ class RolesController extends AbstractApplicationController {
     }
 
     public function deleteAction() {
-        return $this->deleteEntity('AppEntity\AppRoles');
+        return $this->deleteEntity($this->mainEntity);
     }
 
     private function embedRouter($router = array(), $embeded = array(), $parentkey = '', $level = 0) {
@@ -185,7 +189,7 @@ class RolesController extends AbstractApplicationController {
                 endif;
                 if (!isset($embeded[$groupname][$parentkey . $key])):
                     $embeded[$groupname][$parentkey . $key] = $r['options']['defaults'];
-                    $embeded[$groupname][$parentkey . $key]['label'] = $r['options']['label']??$r['label'] ??'';
+                    $embeded[$groupname][$parentkey . $key]['label'] = $r['options']['label'] ?? $r['label'] ?? '';
                     if (isset($r['public'])):
                         $embeded[$groupname][$parentkey . $key]['public'] = true;
                     else:

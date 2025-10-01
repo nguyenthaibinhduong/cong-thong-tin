@@ -19,8 +19,8 @@ $allows = $this->User()->getRolesInlist($user,$currentRouter);
                                 'limit' => $limit,
                                 'items' => $items,
                                 'fields' => [
-                                    'user' => ['title'=> $this->translate('Staff')],
-                                    'heading' =>  ['title'=> $this->translate('Title')],
+//                                    'user' => ['title'=> $this->translate('Staff')],
+                                    'heading' =>  ['title'=> $this->translate('Title'),'partial'=>'customcolumn/heading'],
                                     'content' =>  ['title'=> $this->translate('Content')],
                                     'created' =>  ['title'=> $this->translate('Created')],
                                 ],

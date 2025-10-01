@@ -40,7 +40,7 @@ $isAllowApprove = (bool)($rules['isAllowApprove']??false);
                     <?php endif ?>
 
                     <?php if (isset($isAllowReadNoti) && $isAllowReadNoti) : ?>
-                        <li><a href="<?php echo ($readtime) ? 'javascript:;' : $this->url($currentRouter . '/read', [], ['query' => ['id' => $id]]) ?>" title="<?php echo $this->translate('Đánh đấu đã đọc') ?>"><i class="icon ni ni-check"></i> <?php echo $this->translate('Đánh dấu đã đọc') ?></a></li>
+                        <li><a href="<?php echo $this->url($currentRouter . '/read', [], ['query' => ['id' => $id]]) ?>" title="<?php echo $this->translate('Đánh đấu đã đọc') ?>"><i class="icon ni ni-check"></i> <?php echo $this->translate('Đánh dấu đã đọc') ?></a></li>
                     <?php endif ?>
                     <?php if ($isAllowDelete) : ?>
                         <?php

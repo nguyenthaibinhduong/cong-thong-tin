@@ -270,7 +270,7 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
         $config = $this->sm->get('Config');
         $acl = new \Laminas\Permissions\Acl\Acl();
         $roles = $this->getRoles($em, $config['router']['routes'] ?? []);
-
+        
         foreach ($roles as $role => $resources):
 //            if (($key = array_search('appmobile', $resources)) !== FALSE):
 //                unset($resources[$key]);
@@ -324,7 +324,7 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
                         //neu user co role rieng
                         if ($role = $user->getRoles()):
                             $userRole = $role->getId();
-                            $isAllow = $acl->isAllowed($userRole, $route);
+                            $isAllow = $acl->isAllowed($userRole, $route) || $acl->isAllowed('user', $route);
                         else:
                             if (!empty($group_roles)):
                                 foreach ($group_roles as $role):
@@ -415,12 +415,16 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
         $roles = $em->getRepository('AppEntity\AppRoles')->findAll();
         $_roles = array(
             'guest' => [],
+            'user' => [],
             'admin' => []
         );
         if ($routerEmbeded = $this->embedRouter($routers)):
             foreach ($routerEmbeded as $key => $embeded):
                 if ($embeded['public'] == 'guest'):
                     $_roles['guest'][] = $key;
+                endif;
+                if ($embeded['public'] == 'user'):
+                    $_roles['user'][] = $key;
                 endif;
                 $_roles['admin'][] = $key;
             endforeach;

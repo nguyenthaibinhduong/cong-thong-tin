@@ -36,6 +36,12 @@ class AppRoles extends AbstractEntityModel{
      */
     protected $rules;
     /**
+     * @var text
+     *
+     * @ORM\Column(name="active_rules", type="text", nullable=true)
+     */
+    protected $activeRules;
+    /**
      * @var boolean
      *
      * @ORM\Column(name="is_default", type="boolean", nullable=true,options={"default":"0"})
@@ -153,5 +159,29 @@ class AppRoles extends AbstractEntityModel{
     public function getIsDefault()
     {
         return $this->isDefault;
+    }
+
+    /**
+     * Set activeRules.
+     *
+     * @param string|null $activeRules
+     *
+     * @return AppRoles
+     */
+    public function setActiveRules($activeRules = null)
+    {
+        $this->activeRules = $activeRules;
+
+        return $this;
+    }
+
+    /**
+     * Get activeRules.
+     *
+     * @return string|null
+     */
+    public function getActiveRules()
+    {
+        return $this->activeRules;
     }
 }
