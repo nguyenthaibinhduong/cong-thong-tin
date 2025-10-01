@@ -60,7 +60,7 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
                     <?php if ($settings['media']['logo_invert'] ?? $settings['media']['logo'] ?? '') : ?>
-                        <div class="max-w-40 mb-5">
+                        <div class="max-w-40 sm:max-w-24 mb-5">
                             <a href="/" title="<?php echo $settings['general']['sitename'] ?>">
                                 <img src="/<?php echo $settings['media']['mediapath'] . '/' . ($settings['media']['logo_invert'] ?? $settings['media']['logo']) ?>" width="220px" class="img-fluid logo-footer mb-3" alt="" />
                             </a>

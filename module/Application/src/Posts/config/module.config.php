@@ -8,7 +8,7 @@ use Application\Posts\Controller\PostsController;
 use Application\Posts\Controller\CategoriesController;
 use Application\Posts\Controller\CommentsController;
 use Application\Posts\Controller\TestimonialsController;
-use Application\Posts\Controller\PartnersController;
+use Application\Posts\Controller\RssCategoriesController;
 use Application\Posts\Controller\FaqsController;
 
 return [
@@ -196,6 +196,81 @@ return [
                                     ],
                                     'defaults' => array(
                                         'controller' => CategoriesController::class,
+                                        'action' => 'delete',
+                                    ),
+                                ],
+                            ],
+                        ]
+                    ],
+                    'feed-categories' => [
+                        'type' => Segment::class,
+                        'label' => 'Rss Categories',
+                        'group' => 'Rss Categories',
+                        'menu' => ['left'],
+                        'parent' => 'home/posts',
+                        'icon' => 'fa fa-bars',
+                        'level' => 1,
+                        'position' => 2,
+                        'options' => [
+                            'route' => '/feed-categories',
+                            'defaults' => array(
+                                'controller' => RssCategoriesController::class,
+                                'action' => 'list',
+                            ),
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'add' => [
+                                'type' => Segment::class,
+                                'label' => 'Add',
+                                'group' => 'Rss Categories',
+                                'options' => [
+                                    'route' => '/add',
+                                    'defaults' => array(
+                                        'controller' => RssCategoriesController::class,
+                                        'action' => 'add',
+                                    ),
+                                ],
+                            ],
+                            'translate' => [
+                                'type' => Segment::class,
+                                'label' => 'Translate',
+                                'public' => 'user',
+                                'group' => 'Rss Categories',
+                                'options' => [
+                                    'route' => '/translate/:id/:lang',
+                                    'defaults' => array(
+                                        'controller' => RssCategoriesController::class,
+                                        'action' => 'translate',
+                                    ),
+                                ],
+                            ],
+                            'edit' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit',
+                                'group' => 'Rss Categories',
+                                'options' => [
+                                    'route' => '/edit[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => RssCategoriesController::class,
+                                        'action' => 'edit',
+                                    ),
+                                ],
+                            ],
+                            'delete' => [
+                                'type' => Segment::class,
+                                'label' => 'Delete',
+                                'group' => 'Rss Categories',
+                                'options' => [
+                                    'route' => '/delete[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => RssCategoriesController::class,
                                         'action' => 'delete',
                                     ),
                                 ],

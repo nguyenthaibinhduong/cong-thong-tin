@@ -707,6 +707,7 @@ return [
     'Risk Management' => 'Quản lý rủi ro',
     'Roles' => 'Phân quyền',
     'Room amount' => 'Số lượng phòng',
+    'Rss Categories'=>'Danh mục Rss',
     'Run the ads campaign' => 'Tiến hành chạy quảng cáo',
     'SKU' => 'Mã sản phẩm',
     'SUBTOTAL' => 'Tạm tính',

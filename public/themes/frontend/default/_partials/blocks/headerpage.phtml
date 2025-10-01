@@ -21,8 +21,8 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
                         <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
                         <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
                         <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
-                        <li><a href='/' title='' class='text-white'>Giao diện đỏ</a></li>
-                        <li><a href='/?color=blue' title='' class='text-white'>Giao diện xanh</a></li>
+                        <li class="list-item sm:hidden"><a href='/' title='' class='text-white'>Giao diện đỏ</a></li>
+                        <li class="list-item sm:hidden"><a href='/?color=blue' title='' class='text-white'>Giao diện xanh</a></li>
                     </ul>
                     <?php if ($languages): ?>
                         <ul class='flex gap-x-2'>
@@ -48,8 +48,8 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
                     </div>
                     <div class="col-span-8 md:col-span-12">
                         <div class="flex flex-col justify-end sm:justify-start">
-                            <h3 class="text-2xl page-t-title text-<?php echo $mainColor ?>-700">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
-                            <h1 class="text-3xl font-bold page-title text-<?php echo $mainColor ?>-800">Hội đồng nhân dân thành phố Hồ Chí Minh</h1>
+                            <h3 class="text-2xl sm:text-lg page-t-title text-<?php echo $mainColor ?>-700 mb-3">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
+                            <h1 class="text-3xl sm:text-2xl font-bold page-title text-<?php echo $mainColor ?>-800">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
                         </div>
                     </div>
                     <div class="col-span-2 lg:col-span-2  md:hidden"></div>
@@ -72,8 +72,8 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
                     </ul>
                 </div>
                 <!-- /dl-menuwrapper -->
-                <div class="hidden md:block flex flex-1">
-                    <a class="flex items-center md:justify-center text-white pl-12" href="/">
+                <div class="hidden md:block flex flex-1 pl-12">
+                    <a class="flex items-center md:justify-center text-white" href="/">
                         <img class="max-h-16" src="<?php echo $logo ?>" alt="" />
                     </a>
                 </div>
@@ -86,7 +86,7 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
 
                 </ul>
                 <div class="flex items-center py-2">
-                    <div class="relative header-search-form-wrapper md:hidden">
+                    <div class="relative header-search-form-wrapper">
                         <div class="cart-search-contact text-center cursor-pointer">
                             <div class="search-toggle-btn  border border-white text-white
                                  w-10 h-10 rounded-[50%] leading-[55px]">
@@ -112,8 +112,8 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
     </div>
     <div class="<?php echo ($mainColor=='red')?'bg-amber-100':'bg-sky-100'?> min-h-8">
         <div class="wraper">
-            <div class="grid grid-cols-12 gap-4 items-center">
-                <div class="col-span-2">
+            <div class="grid grid-cols-12 gap-4 items-center py-3">
+                <div class="col-span-2 sm:hidden">
                     <div class="flex gap-x-2 text-gray-900 items-center">
                         <span>TPHCM</span>
                         <span>25° - 29°</span> 
@@ -121,7 +121,7 @@ $gradientColor = ($mainColor=='red')?'from-rose-600 via-red-500 to-rose-600':'fr
                     </div>
 
                 </div>
-                <div class="col-span-10">
+                <div class="col-span-10 sm:col-span-12">
                     <div class="marquee">
                         <div class="flex gap-x-2 text-gray-900 items-center text-sm">
                             <p class="my-0 me-4">

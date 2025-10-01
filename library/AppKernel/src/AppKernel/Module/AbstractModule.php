@@ -22,17 +22,37 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
     public $baseModel;
 
     /**
-     * 1. getConfig()
-     * 2. getAutoloaderConfig() [nếu dùng]
+     * 1. getAutoloaderConfig() [nếu dùng]
+     * 2. getConfig()
      * 3. getServiceConfig()
      * 4. getControllerConfig() / getControllerPluginConfig()
      * 5. getViewHelperConfig()
      * 6. onBootstrap(MvcEvent $e)
      */
+     /**
+     * 2. getAutoloaderConfig() [nếu dùng]
+     */
+    public function getAutoloaderConfig() {
+        $paths = explode(DIRECTORY_SEPARATOR, $this->currentPathModule);
+       $this->moduleName = end($paths);
+       return [];
+//        return [
+//            'Laminas\Loader\ClassMapAutoloader' => [
+//                __DIR__ . '/autoload_classmap.php',
+//            ],
+        
+//            \Laminas\Loader\StandardAutoloader::class => [
+//                'namespaces' => [
+//                    $this->currentPathModule,
+//                ],
+//            ],
+//        ];
+    }
+
     public function getConfig() {
 
-        $paths = explode(DIRECTORY_SEPARATOR, $this->currentPathModule);
-        $this->moduleName = end($paths);
+        
+        
         $configFile = $this->currentPathModule . DIRECTORY_SEPARATOR . 'config' . DIRECTORY_SEPARATOR . 'module.config.php';
         $controllerFolder = $this->currentPathModule . DIRECTORY_SEPARATOR . 'src' . DIRECTORY_SEPARATOR . $this->moduleName . DIRECTORY_SEPARATOR . 'Controller';
 
@@ -88,23 +108,7 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
         endif;
     }
 
-    /**
-     * 2. getAutoloaderConfig() [nếu dùng]
-     */
-    public function getAutoloaderConfig() {
-        return [];
-//        return [
-//            'Laminas\Loader\ClassMapAutoloader' => [
-//                __DIR__ . '/autoload_classmap.php',
-//            ],
-//            'Laminas\Loader\StandardAutoloader' => [
-//                'namespaces' => [
-//                    __NAMESPACE__ => __DIR__ . '/src/Posts',
-//                ],
-//            ],
-//        ];
-    }
-
+   
     /**
      * 3. getServiceConfig()
      */
