@@ -5,11 +5,11 @@ $_path = parse_url($current_url)['path'];
 $locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'en'])) ? $_COOKIE['flang'] : 'vi';
 $menus = $this->Entity()->getMenus('mainmenu', $locale);
 $search = (isset($_REQUEST['search']) && trim($_REQUEST['search'])) ? trim($_REQUEST['search']) : '';
-$htmlPath = $this->basePath('/html');
+$assetPath = $this->basePath('/assets');
 $translatorConfig = $this->Config()->getConfigs('translator');
 $languages = $translatorConfig['languages'] ?? [];
 $mainColor = $_REQUEST['color'] ?? 'red';
-$gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600' : 'from-sky-600 via-blue-500 to-sky-600';
+$gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600' : (($mainColor == 'blue')?'from-sky-600 via-blue-500 to-sky-600':'from-gray-300 to-gray-400');
 ?>
 
 <header class="relative sm:sticky z-[111] top-0">
@@ -17,16 +17,16 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
         <div class="bg-gradient-to-r <?php echo $gradientColor ?> min-h-8">
             <div class="wraper">
                 <div class='flex justify-between items-center py-2'>
-                    <ul class='flex gap-x-4'>
+                    <ul class='flex gap-x-3'>
                         <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
                         <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
                         <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
-                        <?php if ($mainColor != 'red'): ?>
-                            <li><a href='/' title='' class='text-white inline-block w-6 h-6 bg-red-600 rounded-full border border-white'></a></li>
-                        <?php else: 
-                            ?>
-                            <li><a href='/?color=blue' title='' class='text-white  inline-block w-6 h-6 bg-sky-600 rounded-full border border-white'></a></li>
-                        <?php endif; ?>
+                       
+                            <li><a href='/' title='' class='text-white inline-block w-6 h-6 bg-red-600 rounded-full <?php echo $mainColor=='red'?'border border-white':''?>'></a></li>
+                       
+                            <li><a href='/?color=blue' title='' class='text-white  inline-block w-6 h-6 bg-sky-600 rounded-full <?php echo $mainColor=='blue'?'border border-white':''?>'></a></li>
+                       
+                            <li><a href='/?color=gray' title='' class='text-white inline-block w-6 h-6 bg-gray-300 rounded-full <?php echo $mainColor=='gray'?'border border-white':''?>'></a></li>
                     </ul>
                     <?php if ($languages): ?>
                         <ul class='flex gap-x-2'>
@@ -42,7 +42,9 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                 </div>
             </div>
         </div>
-        <div class=" py-3 header-m <?php echo ($mainColor == 'red') ? 'bg-amber-400' : 'bg-sky-400' ?>">
+        <div class=" py-3 header-m <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue')?'bg-sky-800':'bg-gray-400') ?>"
+             style="background-image:url('<?php echo ($mainColor == 'red') ? $assetPath.'/images/bg-TrongDong-dbnd.png' :  $assetPath.'/images/bg-TrongDong-dbnd-blue.png' ?>')"
+             >
             <div class="wraper">
                 <div class="grid grid-cols-12 gap-4 items-center">
                     <div class="col-span-2 lg:col-span-2  md:hidden">
@@ -92,10 +94,14 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
 
                 </ul>
                 <div class="flex items-center py-2">
-                    <div class="relative header-search-form-wrapper">
+                    <div class="relative header-search-form-wrapper flex gap-x-3">
+                        <div class="flex flex-col text-center leading-none text-white text-sm">
+                            <span>Lượt truy cập</span>
+                            <div class="w-full border border-white py-1 mt-1 text-yellow-300">292123</div>
+                        </div>
                         <div class="cart-search-contact text-center cursor-pointer">
-                            <div class="search-toggle-btn  border border-white text-white w-10 h-10 rounded-[50%] flex items-center justify-center">
-                                <i class="fi flaticon-loupe text-xl leading-none"></i>
+                            <div class="search-toggle-btn bg-white text-<?php $mainColor?>-600 w-10 h-10 rounded-full flex items-center justify-center">
+                                <i class="fi flaticon-loupe text-xl leading-none "></i>
                             </div>
                         </div>
                         <div class="header-search-form absolute right-0 top-[120%] sm:top-[155%] w-[263px] bg-white z-20 p-[15px]
@@ -106,7 +112,7 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                                     <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
                                            border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
                                            placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
-                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : 'bg-sky-400' ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue')?'bg-sky-800':'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                                 </form>
                             </div>
                         </div>
@@ -115,28 +121,28 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
             </div>
         </div>
     </div>
-    <div class="<?php echo ($mainColor == 'red') ? 'bg-amber-100' : 'bg-sky-100' ?> min-h-8">
+    <div class="<?php echo ($mainColor == 'red') ? 'bg-amber-100' : (($mainColor == 'blue')?'bg-sky-100':'bg-gray-200') ?> min-h-8">
         <div class="wraper">
             <div class="grid grid-cols-12 gap-4 items-center py-3">
-                <div class="col-span-2 sm:hidden">
+<!--                <div class="col-span-2 sm:hidden">
                     <div class="flex gap-x-2 text-gray-900 items-center">
                         <span>TPHCM</span>
                         <span>25° - 29°</span> 
                         <img decoding="async" src="https://kttv.gov.vn/Upload/WeatherSymbol/2008/8/22/270.gif" alt="icon" class="softlite-dynamic-icon" /> 
                     </div>
 
-                </div>
-                <div class="col-span-10 sm:col-span-12">
+                </div>-->
+                <div class="col-span-12">
                     <div class="marquee">
                         <div class="flex gap-x-2 text-gray-900 items-center text-sm">
                             <p class="my-0 me-4">
                                 <a href="#"><i class="fa fa-star text-yellow-700"></i> Thông cáo báo chí Lễ khánh thành Khu lưu niệm Trưởng Ban Thường trực Quốc hội Bùi Bằng Đoàn</a>
                             </p>
                             <p class="my-0 me-4">
-                                <a href="#"><i class="fa fa-star text-yellow-700"></i>   TPHCM nâng mức trợ cấp hưu trí xã hội lên 650.000 đồng/tháng</a>
+                                <a href="#"><i class="fa fa-star text-yellow-700"></i> TPHCM nâng mức trợ cấp hưu trí xã hội lên 650.000 đồng/tháng</a>
                             </p>
                             <p class="my-0 me-4">
-                                <a href="#"><i class="fa fa-star text-yellow-700"></i>  Hà Nội: đón nhận Quyết định công nhận hoàn thành nhiệm vụ xây dựng nông thôn mới</a>
+                                <a href="#"><i class="fa fa-star text-yellow-700"></i> Hà Nội: đón nhận Quyết định công nhận hoàn thành nhiệm vụ xây dựng nông thôn mới</a>
                             </p>
                         </div>
                     </div>

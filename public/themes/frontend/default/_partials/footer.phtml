@@ -17,6 +17,7 @@ $flash = $this->flashMessenger();
 $htmlPath = $this->basePath('html');
 $regions = $this->Entity()->getBranches();
 $totalRegion = count($regions);
+$mainColor = $_REQUEST['color'] ?? 'red';
 if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMessages() || $flash->hasInfoMessages()):
     ?>
     <div 
@@ -54,8 +55,8 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
     </div>
 <?php endif; ?>
 <!-- start footer -->
-<section class="bg-[#1e2845] relative z-[1]">
-    <div class="py-[80px] md:pb-[60px] relative overflow-hidden">
+<section class="bg-red-800 relative z-[1] mainfooter">
+    <div class="py-10 md:pb-[60px] relative overflow-hidden">
         <div class="wraper">
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">

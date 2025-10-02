@@ -323,7 +323,7 @@ body,.font-base-font{
     cursor:pointer;
 }
 header .header-m{
-    background-image:url('../images/bg-TrongDong-dbnd.png');
+/*    background-image:url('../images/bg-TrongDong-dbnd.png');*/
     background-repeat: no-repeat;
     background-position: center center;
     /*    background-color:#febe5eff;*/
@@ -365,6 +365,11 @@ button.dl-trigger.bg-amber-400{
 .main-blue .back-to-top{
     background-color: rgba(0, 126, 237, 0.7);
     border: 2px solid #2a58e3;
+}
+.mainfooter{
+     background-image:url('../images/bg-footer.png');
+    background-repeat: repeat-y;
+    background-position: center center;
 }
 @media (max-width: 767px) {
     .page-wrapper{
