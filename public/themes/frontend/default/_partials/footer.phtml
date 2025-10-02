@@ -32,7 +32,7 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                     <div class="grid grid-cols-12 items-center">
                         <div class="col-span-12 md:col-span-12">
                             <div class="md:p-[30px_0] ml-4 pt-5">
-                                <!--<h5 class="font-bold text-[34px] mb-5 col:text-xl col:mb-0 text-center"><?php // echo $this->translate('Notification')        ?></h5>-->
+                                <!--<h5 class="font-bold text-[34px] mb-5 col:text-xl col:mb-0 text-center"><?php // echo $this->translate('Notification')         ?></h5>-->
                                 <h6 class="font-bold text-[28px] mb-[20px] col:text-xl text-center"><?php echo $this->translate('Notification') ?></h6>
 
                                 <div class="text-[#676767] text-[16px] text-center">
@@ -55,22 +55,23 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
     </div>
 <?php endif; ?>
 <!-- start footer -->
-<section class="bg-red-800 relative z-[1] mainfooter">
+<section class="<?php echo $mainColor == 'red' ? 'bg-red-800' : ($mainColor == 'blue' ? 'bg-blue-800' : 'bg-gray-400') ?> relative z-[1] mainfooter">
     <div class="py-10 md:pb-[60px] relative overflow-hidden">
         <div class="wraper">
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
-                    <?php if ($settings['media']['logo_invert'] ?? $settings['media']['logo'] ?? '') : ?>
+                    <?php if (false && ($settings['media']['logo_invert'] ?? $settings['media']['logo'] ?? '')) : ?>
                         <div class="max-w-40 sm:max-w-24 mb-5">
                             <a href="/" title="<?php echo $settings['general']['sitename'] ?>">
-                                <img src="/<?php echo $settings['media']['mediapath'] . '/' . ($settings['media']['logo_invert'] ?? $settings['media']['logo']) ?>" width="220px" class="img-fluid logo-footer mb-3" alt="" />
+                                <img src="/<?php echo $settings['media']['mediapath'] . '/' . ($settings['media']['logo_invert'] ?? $settings['media']['logo']) ?>" width="220px" class="img-fluid logo-footer mb-3 withfilter" alt="" />
                             </a>
                         </div>
                     <?php endif; ?>
-                    <?php if (isset($settings['general']) && $settings['general']['sitedesc']) : ?>
-                        <p class="mb-[10px] text-white text-[16px] leading-[30px]"><?php echo $settings['general']['sitedesc'] ?></p>
-                    <?php endif; ?>
 
+                    <?php if (isset($settings['general']) && $settings['general']['sitedesc']) : ?>
+                        <p class="mb-[10px] text-white text-[16px] leading-[30px] whitespace-pre-line"><?php echo $settings['general']['sitedesc'] ?></p>
+                    <?php endif; ?>
+                    <img src="https://hdnd.hochiminhcity.gov.vn/Content/images/NCSC.png"/>
                     <ul class="pt-[10px]">
                         <?php if ($settings['general']['facebook']) : ?>
                             <li class="inline-block text-[22px] text-white">
@@ -90,14 +91,16 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                                     <i class="ti-youtube"></i>
                                 </a>
                             <?php endif; ?>
-                            <!--                        <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
-                                                        <a class="text-white w-[36px] h-[36px] leading-[40px]
-                                                           bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
-                                                           text-[18px] transition-all-all
-                                                           hover:bg-[#F78914]" href="#">
-                                                            <i class="ti-twitter-alt"></i>
-                                                        </a>
-                                                    </li>
+                            <?php if ($settings['general']['twitter']) : ?>
+                            <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
+                                <a class="text-white w-[36px] h-[36px] leading-[40px]
+                                   bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
+                                   text-[18px] transition-all-all
+                                   hover:bg-[#F78914]" href="<?php echo $settings['general']['twitter'] ?>" target="_blank">
+                                    <i class="ti-twitter-alt"></i>
+                                </a>
+                            <?php endif; ?>
+                                                    
                                                     <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
                                                         <a class="text-white w-[36px] h-[36px] leading-[40px]
                                                            bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
@@ -113,8 +116,11 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                                                            hover:bg-[#F78914]" href="#">
                                                             <i class="ti-google"></i>
                                                         </a>
-                                                    </li>-->
+                                                    </li>
                     </ul>
+                    <div class="text-white mt-4">
+                        TỔNG LƯỢT TRUY CẬP: <b>292123</b> 
+                    </div>
                 </div>
                 <?php if ($menu1): ?>
                     <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
@@ -135,7 +141,7 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                     <div class="px-[20px] lg:px-0 ">
                         <div class="mb-[30px]">
                             <h3 class="text-[25px] text-white uppercase relative font-heading-font font-normal
-                                "><?php echo $this->translate('Contact'); ?></h3>
+                                ">HĐND TP HỒ CHÍ MINH</h3>
                         </div>
                         <ul>
                             <?php if ($settings['general']['contactaddress'] ?? ''): ?>
@@ -153,6 +159,11 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                                     <a href="mailto:<?php echo $settings['general']['contactemail'] ?>" title=""><i class="ti-email text-white"></i> <span><?php echo $settings['general']['contactemail'] ?></span></a>
                                 </li>
                             <?php endif; ?>
+                            <?php if ($settings['general']['hotline'] ?? ''): ?>
+                                <li class="mb-[10px] text-white text-[15px] ">
+                                    <a href="tel:<?php echo $this->Utils()->numberOnly($settings['general']['hotline']) ?>" title=""><i class="fas fa-phone text-white"></i> <span><?php echo $settings['general']['hotline'] ?></span></a>
+                                </li>
+                            <?php endif ?>
                             <?php if ($settings['general']['contactphone'] ?? ''): ?>
                                 <li class="mb-[10px] text-white text-[15px] ">
                                     <a href="tel:<?php echo $this->Utils()->numberOnly($settings['general']['contactphone']) ?>" title=""><i class="ti-mobile text-white"></i> <span><?php echo $settings['general']['contactphone'] ?></span></a>
@@ -162,17 +173,17 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                     </div>
                 </div>
                 <div class="col-span-3 lg:col-span-3 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-[30px]">
-                    <div class="mb-[30px]">
+<!--                    <div class="mb-[30px]">
                         <h3 class="text-[25px] text-white capitalize relative font-heading-font font-normal
                             ">Fanpage</h3>
-                    </div>
+                    </div>-->
 
                     <div class="fb-page" data-href="https://www.facebook.com/HDNDTPHCM/" data-tabs="timeline" data-width="" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/HDNDTPHCM/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/HDNDTPHCM/">Hội đồng nhân dân Thành phố Hồ Chí Minh</a></blockquote></div>
                 </div>
             </div>
         </div>
     </div>
-    <div class="text-center relative bg-[#141d37] py-[20px]">
+    <div class="text-center relative <?php echo $mainColor == 'red' ? 'bg-red-600' : ($mainColor == 'blue' ? 'bg-blue-600' : 'bg-gray-500') ?> py-[20px]">
         <div class="wraper">
             <div class="grid grid-cols-12 gap-4">
                 <div class="col-span-12">

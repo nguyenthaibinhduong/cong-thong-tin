@@ -3,6 +3,18 @@ body,.font-base-font{
     line-height:1.8;
     font-size:15px;
 }
+main-red a:visited {
+    color: rgba(153,27,27,0.8);
+    border-bottom: 1px dotted #eaeaea;
+}
+main-blue a:visited {
+    color: rgba(30,64,175,0.8);
+    border-bottom: 1px dotted #eaeaea;
+}
+main-gray a:visited {
+    color: rgba(30,64,175,0.8);
+    border-bottom: 1px dotted #eaeaea;
+}
 .font-heading-font{
     font-family: Roboto,arial,-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     line-height:1.8;
@@ -323,7 +335,7 @@ body,.font-base-font{
     cursor:pointer;
 }
 header .header-m{
-/*    background-image:url('../images/bg-TrongDong-dbnd.png');*/
+    /*    background-image:url('../images/bg-TrongDong-dbnd.png');*/
     background-repeat: no-repeat;
     background-position: center center;
     /*    background-color:#febe5eff;*/
@@ -366,10 +378,22 @@ button.dl-trigger.bg-amber-400{
     background-color: rgba(0, 126, 237, 0.7);
     border: 2px solid #2a58e3;
 }
+.main-gray .back-to-top{
+    background-color: rgba(209,213,219, 0.7);
+    border: 2px solid rgb(179, 182, 187);
+}
 .mainfooter{
-     background-image:url('../images/bg-footer.png');
+    background-image:url('../images/bg-footer.png');
     background-repeat: repeat-y;
     background-position: center center;
+}
+.main-gray img.withfilter{
+   filter: grayscale(.7);
+}
+.tab-panel-container #tab-video:checked ~ div.panel > #panel-video,
+.tab-panel-container #tab-image:checked ~ div.panel > #panel-image,
+.tab-panel-container #tab-infographic:checked ~ div.panel > #panel-infographic{
+    display: grid;
 }
 @media (max-width: 767px) {
     .page-wrapper{
