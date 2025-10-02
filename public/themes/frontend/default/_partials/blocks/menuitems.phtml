@@ -14,18 +14,18 @@
         $liClass = $liClass ?? '';
         $aClass = $aClass ?? '';
         ?>
-        <li class="<?php echo $liClass ?> <?php echo (isset($menu['href']) && ($menu['href'] == $currentUrl) || ($menu['href'] != '/' && ($menu['href'] && strpos($currentUrl, $menu['href']) !== false))) ? 'active' : '' ?>">
+<li class="<?php echo $liClass ?> <?php echo (isset($menu['href']) && ($menu['href'] == $currentUrl) || ($menu['href'] != '/' && ($menu['href'] && strpos($currentUrl, $menu['href']) !== false))) ? 'active' : '' ?> <?php echo ($menu['children'] ?? false)?'':''?>">
             <a class="<?php echo $aClass ?>" href="<?php echo $menu['href'] ?>" title="<?php echo (isset($menu['text' . $lang]) && $menu['text' . $lang]) ? $menu['text' . $lang] : $menu['text'] ?>">
                 <span class=" <?php echo $level ? '' : 'list-text' ?>">
                     <?php echo (isset($menu['icon']) && $menu['icon']) ? '<i class="' . $menu['icon'] . '"></i>' : '' ?> <?php echo (isset($menu['text' . $lang]) && $menu['text' . $lang]) ? $menu['text' . $lang] : $menu['text'] ?>
                 </span>
                 <?php if ($menu['children'] ?? false): ?>
-                <i class="fa fa-angle-down"></i>
+                <i class="fa fa-angle-down sm:hidden"></i>
                         <?php endif;?>
             </a>
             <?php if ($menu['children'] ?? false): ?>
-                <ul class="absolute w-[240px]  left-0 top-[110%] pt-[20px] pb-[15px] px-[7px] z-[111]  bg-[#fff] shadow-[0px_2px_20px_0px_rgba(62,65,159,0.09);] border  transition-all-all  opacity-0 invisible
-                    group-hover:opacity-100 group-hover:top-full group-hover:visible ">
+                <ul class="absolute  w-[240px]  left-0 top-[110%] pt-[20px] pb-[15px] px-[7px] z-[111]  bg-[#fff] shadow-[0px_2px_20px_0px_rgba(62,65,159,0.09);] border  transition-all-all  opacity-0 invisible
+                    group-hover:opacity-100 group-hover:top-full group-hover:visible dl-submenu sm:opacity-100 sm:visible">
                         <?php echo $this->partial('blocks/menuitems', ['menus' => $menu['children'], 'liClass' => '', 'aClass' => 'inline-block  px-3 capitalize
                                text-gray-800 group relative overflow-hidden font-bold transition-all-all
                                after:absolute after:left-[15px] after:bottom-0 after:w-0 after:h-[2px]
