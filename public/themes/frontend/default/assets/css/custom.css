@@ -395,10 +395,11 @@ button.dl-trigger.bg-amber-400{
 .tab-panel-container #tab-infographic:checked ~ div.panel > #panel-infographic{
     display: grid;
 }
-@media (max-width: 767px) {
-    .page-wrapper{
+.page-wrapper{
         overflow:visible;
     }
+@media (max-width: 767px) {
+    
 }
 @media (min-width: 576px) {
     .col-sm-1 {

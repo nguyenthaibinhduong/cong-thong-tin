@@ -12,7 +12,7 @@ $mainColor = $_REQUEST['color'] ?? 'red';
 $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600' : (($mainColor == 'blue')?'from-sky-600 via-blue-500 to-sky-600':'from-gray-300 to-gray-400');
 ?>
 
-<header class="relative sm:sticky z-[111] top-0">
+<header class="sticky z-[111] -top-[160px] sm:top-0">
     <div class="relative z-10 sm:hidden">
         <div class="bg-gradient-to-r <?php echo $gradientColor ?> min-h-8">
             <div class="wraper">
@@ -95,7 +95,7 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                 </ul>
                 <div class="flex items-center py-2">
                     <div class="relative header-search-form-wrapper flex gap-x-3">
-                        <div class="flex flex-col text-center leading-none text-white text-sm">
+                        <div class="flex flex-col text-center leading-none text-white text-sm sm:hidden">
                             <span>Lượt truy cập</span>
                             <div class="w-full border border-white py-1 mt-1 text-yellow-300">292123</div>
                         </div>
