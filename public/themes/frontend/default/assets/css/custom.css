@@ -116,6 +116,9 @@ main-gray a:visited {
     color:rgb(35 35 35/var(--tw-text-opacity,1));
 
 }
+.dl-menuwrapper li a.p-0{
+    padding:0
+}
 .group1:hover .group1-hover\:opacity-100,
 .group2:hover .group2-hover\:opacity-100,
 .group3:hover .group3-hover\:opacity-100{
@@ -379,6 +382,9 @@ button.dl-trigger.bg-sky-400{
 }
 button.dl-trigger.bg-amber-400{
     background-color:rgb(251,191,36);
+}
+button.dl-trigger.bg-gray-500{
+    background-color:rgb(107,114,128);
 }
 .main-red .back-to-top{
     background-color:rgba(237, 51, 0, 0.7);
