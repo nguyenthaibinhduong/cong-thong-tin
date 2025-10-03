@@ -49,15 +49,27 @@ trait ViewAwareTrait {
         if (!$urlRss):
             return;
         endif;
+        $lastUpdate = $blockconfig['lastUpdate'] ?? '';
+        if ($lastUpdate):
+            $last15min = new \DateTime();
+            $last15min->sub(new \DateInterval('PT60M')); // 15p
+            $lastUpdate = new \DateTime($lastUpdate);
+            if ($lastUpdate > $last15min):
+                return $this->em->getRepository(\AppEntity\AppFeeds::class)->createQueryBuilder('a')
+                ->select('a.id,a.title,a.description,a.content,a.image,a.thumb,a.link,a.pubDate')->where('a.category = ' . $category->getId())->getQuery()->getResult();
+            endif;
+        endif;
         $fetcher = new \AppKernel\Plugin\Rss\RssFetcher($urlRss);
 //        $fetcher = new \AppKernel\Plugin\Rss\RssFetcher('https://www.sggp.org.vn/rss/thegioi-143.rss');
+        $items = [];
         $articles = $fetcher->fetch();
         if ($articles):
-            $this->em->createQueryBuilder()->delete(\AppEntity\AppFeeds::class, 'au')->where('a.category = '.$category->getId())->getQuery()->execute();
+            $this->em->createQueryBuilder()->delete(\AppEntity\AppFeeds::class, 'au')->where('au.category = ' . $category->getId())->getQuery()->execute();
             foreach ($articles as $article):
                 $article['content'] = $article['description'];
                 $article['description'] = html_entity_decode(strip_tags($article['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8');
                 $article['category'] = $category;
+                $items[] = $article;
                 $item = new \AppEntity\AppFeeds();
                 foreach ($article as $key => $value):
                     $field = 'set' . ucfirst($key);
@@ -74,6 +86,11 @@ trait ViewAwareTrait {
         endif;
 
         try {
+
+            $now = new \DateTime();
+            $blockconfig['lastUpdate'] = $now->format('Y-m-d H:i:s');
+            $category->setAttr(json_encode($blockconfig));
+            $this->em->persist($category);
             $this->flush();
         } catch (Exception $ex) {
             echo '<pre>';

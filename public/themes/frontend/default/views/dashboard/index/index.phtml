@@ -41,6 +41,13 @@ $this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $th
 $assetPath = $this->basePath('assets');
 $htmlPath = $this->basePath('html');
 $mainColor = $_REQUEST['color'] ?? 'red';
+if($mainColor=='red'):
+    $titleClass="bg-red-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-red-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:top-0 before:left-full before:w-6 before:h-full before:bg-amber-600 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif($mainColor=='blue'):
+    $titleClass="bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:top-0 before:left-full before:w-6 before:h-full before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif($mainColor=='gray'):
+    $titleClass="bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:top-0 before:left-full before:w-6 before:h-full before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+endif;
 ?> 
 <div class="wraper my-2">
     <div class="grid grid-cols-3 gap-6 sm:grid-cols-1  sm:gap-0 sm:gap-y-4">
@@ -142,17 +149,40 @@ $mainColor = $_REQUEST['color'] ?? 'red';
 
         <!-- Sidebar (1/3) -->
         <aside class="col-span-1 flex flex-col gap-4">
-
-            <div class="w-full">
-                <img src="<?php echo $assetPath; ?>/images/weather.png" 
-                     alt="Banner 1" 
-                     class="w-full h-full ">
+            <div class="flex gap-3 w-full">
+                <div class="w-1/3 h-20 bg-gray-300">
+                    <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_26116973711759109917322_29083641389.jpg" class="w-full h-full object-cover rounded-md">
+                </div>
+                <div class="w-2/3">
+                    <h3 class="text-sm font-semibold line-clamp-2">
+                        <a href="#" title=""  class="text-slate-900">
+                            HĐND TP.HCM khai mạc kỳ họp chuyên đề: Quyết nghị nhiều vấn đề trọng yếu về thể chế, ngân sách và an sinh xã hội
+                        </a>
+                    </h3>
+                    <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
+                </div>
+            </div>
+            <div class="flex gap-3 w-full">
+                <div class="w-1/3 h-20 bg-gray-300">
+                    <img src="https://cdn2.tuoitre.vn/471584752817336320/2025/9/29/hiiiii-1759118424077359031889.jpg" class="w-full h-full object-cover rounded-md">
+                </div>
+                <div class="w-2/3">
+                    <h3 class="text-sm font-semibold line-clamp-2">
+                        <a href="#" title=""  class="text-slate-900">
+                            TP.HCM lý giải việc xin chuyển 0,2ha rừng phòng hộ Côn Đảo để xây đường khu trung tâm 
+                        </a>
+                    </h3>
+                    <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
+                </div>
             </div>
             <div class="w-full">
-                <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_CMS_LienKetHinhAnh/2025/9/Banner%20t%C3%A0i%20li%E1%BB%87u%20k%E1%BB%B3%20h%E1%BB%8Dp%20th%E1%BB%A9%204_26134550744.jpg" 
-                     alt="Banner 1" 
-                     class="w-full h-full withfilter">
+                <iframe src='https://dubaothoitiet.app/iframe?term=50&days=3&hC=%23ffffff&hB=%23<?php echo $mainColor == 'red' ? 'e11d48' : ($mainColor == 'blue' ? '3666DD' : '969696') ?>&bC=%23<?php echo $mainColor == 'red' ? 'e11d48' : ($mainColor == 'blue' ? '3666DD' : '969696') ?>&tC=%2318211e&lC=%23dddddd' id='widgeturl' width='100%' height='330' scrolling='no' frameborder='0' allowtransparency='true' style='border:none;overflow:hidden;'></iframe>
             </div>
+            <!--            <div class="w-full">
+                            <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_CMS_LienKetHinhAnh/2025/9/Banner%20t%C3%A0i%20li%E1%BB%87u%20k%E1%BB%B3%20h%E1%BB%8Dp%20th%E1%BB%A9%204_26134550744.jpg" 
+                                 alt="Banner 1" 
+                                 class="w-full h-full withfilter">
+                        </div>-->
 
         </aside>
     </div>
@@ -599,168 +629,66 @@ $mainColor = $_REQUEST['color'] ?? 'red';
              alt="Banner 3" 
              class="w-full h-full rounded-lg withfilter">
     </div>
-    <!--<h2 class="text-lg font-bold text-<?php echo $mainColor ?>-800 uppercase py-2 px-3">Tin tức mới nhất</h2>-->
-    <!--    <div class="grid grid-cols-3 gap-6 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4">
-    
-             Cột 1: 4 bản tin dọc 
-            <div class="col-span-2 flex flex-col gap-4 sm:gap-x-0">
-                 Một bản tin 
-                <div class="grid grid-cols-5 gap-3 -mx-3 sm:gap-0">
-                     Hình (2/5) 
-                    <div class="col-span-2 h-40 sm:h-32 overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2025-03-18/z6418539799108_464d77f401ffd10037fdde8ba1b8f2c0_-6Mihif80yoBVXNp.jpg"
-                             alt="Tin tức"
-                             class="w-full h-full object-cover rounded-md">
-                    </div>
-                     Nội dung (3/5) 
-                    <div class="col-span-3 flex flex-col">
-                        <h3 class="text-base font-semibold line-clamp-2 mb-4">
-                            Thúc đẩy thực hiện quyền tham chính của phụ nữ Việt Nam 
-                        </h3>
-                        <p class="text-sm text-gray-600 line-clamp-3">
-                            Ngày 18/3/2025, Ủy ban Công tác đại biểu phối hợp Văn phòng Quốc hội và Hanns Seidel Foundation (HSF) tổ chức Hội nghị Thúc đẩy thực hiện quyền tham chính của phụ nữ Việt Nam tại thành phố Hồ Chí Minh.
-                        </p>
-                    </div>
-                </div>
-                <div class="grid grid-cols-5 gap-3 -mx-3 sm:gap-0">
-                     Hình (2/5) 
-                    <div class="col-span-2 h-40 sm:h-32 overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-08/thumb/Mai%20son%20tay_wZqg2lmzxk61bOgg_jpg.jpg"
-                             alt="Tin tức"
-                             class="w-full h-full object-cover rounded-md">
-                    </div>
-                     Nội dung (3/5) 
-                    <div class="col-span-3 flex flex-col">
-                        <h3 class="text-base font-semibold line-clamp-2 mb-4">
-                            Phó Trưởng đoàn ĐBQH Phạm Thị Thanh Mai chính thức thôi giữ chức vụ Bí thư Thị ủy Sơn Tây
-                        </h3>
-                        <p class="text-sm text-gray-600 line-clamp-3">
-                            Phó Bí thư Thường trực Thành ủy tin tưởng, trên cương vị mới, bà Phạm Thị Thanh Mai sẽ phát huy những kinh nghiệm đã có, hoàn thành tốt vai trò là Phó Trưởng đoàn đại biểu Quốc hội chuyên trách khóa XV TP Hà Nội, xứng đáng với niềm tin và sự gửi gắm của cử tri.
-                        </p>
-                    </div>
-                </div>
-                <div class="grid grid-cols-5 gap-3 -mx-3 sm:gap-0">
-                     Hình (2/5) 
-                    <div class="col-span-2 h-40 sm:h-32 overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2022-02-28/z3188919323003_833d8f215f600d8a263d26d66c5ce222_Sv2yTp4KsEiZXWxO.jpg"
-                             alt="Tin tức"
-                             class="w-full h-full object-cover rounded-md">
-                    </div>
-                     Nội dung (3/5) 
-                    <div class="col-span-3 flex flex-col">
-                        <h3 class="text-base font-semibold line-clamp-2 mb-4">
-                            Quy chế phối hợp giữa Đoàn ĐBQH, Thường trực HĐND, UBND, UB MTTQ Việt Nam thành phố: Sự chủ động, kịp thời sẽ góp phần vào hiệu quả của nhiệm kỳ 
-                        </h3>
-                        <p class="text-sm text-gray-600 line-clamp-3">
-                            Đoàn ĐBQH, Thường trực HĐND, UBND, Ủy ban MTTQ Việt Nam thành phố Hà Nội vừa ký kết Quy chế phối hợp công tác giai đoạn 2021-2026. Đây là sự chủ động, kịp thời và cần thiết nhằm tiếp tục nâng cao chất lượng hoạt động của Đoàn ĐBQH, Thường trực HĐND, UBND, Ủy ban MTTQ Việt Nam thành phố, đồng thời đáp ứng yêu cầu thực tiễn khi triển khai các nhiệm vụ khi thực hiện thí điểm mô hình chính quyền đô thị và xây dựng, phát triển Thủ đô văn minh, hiện đại.
-                        </p>
-                    </div>
-                </div>
-                <div class="grid grid-cols-5 gap-3 -mx-3 sm:gap-0">
-                     Hình (2/5) 
-                    <div class="col-span-2 h-40 sm:h-32 overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2020-12/8aa56aa34b2fba71e33e_fNBso8EOCk2xcAmP.jpg"
-                             alt="Tin tức"
-                             class="w-full h-full object-cover rounded-md">
-                    </div>
-                     Nội dung (3/5) 
-                    <div class="col-span-3 flex flex-col">
-                        <h3 class="text-base font-semibold line-clamp-2 mb-4">
-                            Chánh Văn phòng Đoàn ĐBQH được điều động làm Bí thư Đảng ủy Khối Doanh nghiệp Hà Nội
-                        </h3>
-                        <p class="text-sm text-gray-600 line-clamp-3">
-                            Ban Thường vụ Thành ủy quyết định tiếp nhận, điều động đồng chí Nguyễn Trường Sơn, sinh ngày 08/7/1971, Chánh Văn phòng Đoàn Đại biểu Quốc hội thành phố Hà Nội đến nhận công tác tại Đảng ủy Khối Doanh nghiệp Hà Nội; chỉ định tham gia Ban Chấp hành, Ban Thường vụ, giữ chức vụ Bí thư Đảng ủy Khối Doanh nghiệp Hà Nội, nhiệm kỳ 2020-2025.
-                        </p>
-                    </div>
-                </div>
-            </div>
-    
-             Cột 2: 2 cột nhỏ, mỗi cột 1 bản tin 
-            <div class="col-span-1 grid grid-cols-2 gap-4">
-                <div class="flex flex-col">
-                    <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
-                             alt="Tin phụ"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                        Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
-                    </h4>
-                </div>
-                <div class="flex flex-col">
-                    <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
-                             alt="Tin phụ"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                        Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
-                    </h4>
-                </div>
-                <div class="flex flex-col">
-                    <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
-                             alt="Tin phụ"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                        Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
-                    </h4>
-                </div>
-                <div class="flex flex-col">
-                    <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
-                             alt="Tin phụ"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                        Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
-                    </h4>
-                </div>
-                <div class="flex flex-col">
-                    <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
-                             alt="Tin phụ"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                        Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
-                    </h4>
-                </div>
-                <div class="flex flex-col">
-                    <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
-                             alt="Tin phụ"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                        Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
-                    </h4>
-                </div>
-                <div class="flex flex-col">
-                    <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
-                             alt="Tin phụ"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                        Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
-                    </h4>
-                </div>
-                <div class="flex flex-col">
-                    <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                        <img src="https://dbndhanoi.gov.vn/Files/portal/Photos/2021-03/thumb/Doan%20tong%20ket_YlB7w2ZAEy7Cuklm_jpg.jpg"
-                             alt="Tin phụ"
-                             class="w-full h-full object-cover">
-                    </div>
-                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                        Tổng kết hoạt động Đoàn đại biểu Quốc hội thành phố Hà Nội khóa XIV, nhiệm kỳ 2016-2021
-                    </h4>
-                </div>
-    
-            </div>
-        </div>-->
+    <?php if ($totalFeed = count($tgFeeds)): ?>
+        <h2 class="text-lg font-bold uppercase py-2 px-3">
+            <span class="relative inline-block <?php echo $titleClass?>">
+                Tin thế giới
+            </span>
 
+        </h2>
+        <div class="grid grid-cols-3 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4">
+            <div class="col-span-2 flex flex-col gap-y-6 sm:gap-x-0">
+                <?php
+                for ($i = 0; $i < 5; $i++):
+                    if (!($tgFeeds[$i] ?? false)):
+                        break;
+                    endif;
+                    $feed = $tgFeeds[$i];
+                    ?>
+                    <div class="grid grid-cols-5  -mx-3">
+                        <div class="col-span-2 h-40 sm:h-32 overflow-hidden">
+                            <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
+                                 alt="<?php echo $feed['title'] ?: '' ?>"
+                                 class="w-full h-full object-cover rounded-md">
+                        </div>
+                        <div class="col-span-3 flex flex-col gap-y-3">
+                            <h3 class="text-base font-semibold line-clamp-2">
+                                <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                            </h3>
+                            <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
+                            <p class="text-sm text-gray-600 line-clamp-3">
+                                <?php echo $feed['description'] ?: '' ?>
+                            </p>
+                        </div>
+                    </div>
+                <?php endfor; ?>
+
+            </div>
+            <?php if ($totalFeed > 5): ?>
+                <div class="col-span-1 grid grid-cols-2 gap-4">
+                    <?php
+                    for ($i = 5; $i < 13; $i++):
+                        if (!($tgFeeds[$i] ?? false)):
+                            break;
+                        endif;
+                        $feed = $tgFeeds[$i];
+                        ?>
+                        <div class="flex flex-col">
+                            <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
+                                <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
+                                     alt="<?php echo $feed['title'] ?: '' ?>"
+                                     class="w-full h-full object-cover rounded-md">
+                            </div>
+                            <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                                <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                            </h4>
+                        </div>
+                    <?php endfor; ?>
+
+                </div>
+            <?php endif; ?>
+        </div>
+    <?php endif; ?>
     <div class="p-3">
         <div class="bg-<?php echo $mainColor != 'red' ? 'sky' : 'amber' ?>-50/60 rounded-lg border border-<?php echo $mainColor != 'red' ? 'sky' : 'amber' ?>-100">
             <div class="flex justify-between px-3 items-center ">
@@ -821,27 +749,33 @@ $mainColor = $_REQUEST['color'] ?? 'red';
             </table>
         </div>
     </div>
-    <h2 class="text-lg font-bold text-<?php echo $mainColor ?>-800 uppercase py-2 px-3 border-b">Liên kết website</h2>
-    <div class="grid grid-cols-3 gap-6 mt-4 text-center">
-        <div >
-            <a href="https://thanhuytphcm.vn/" title="" target="_blank" class="<?php echo $mainColor=='red'?'text-amber-600':($mainColor=='blue'?'text-blue-600':'text-gray-800') ?>">
-               <i class="fas fa-link"></i> Thành uỷ thành phố Hồ Chí Minh
-            </a>
-        </div>
-        <div>
-            <a href="https://quochoi.vn" title="" target="_blank" class="<?php echo $mainColor=='red'?'text-amber-600':($mainColor=='blue'?'text-blue-600':'text-gray-800') ?>">
-                <i class="fas fa-link"></i>
-                 Cổng thông tin điện tử Quốc Hội
-            </a>
-        </div>
-        <div>
-            <a href="https://hochiminhcity.gov.vn/" title="" target="_blank" class="<?php echo $mainColor=='red'?'text-amber-600':($mainColor=='blue'?'text-blue-600':'text-gray-800') ?>">
-               <i class="fas fa-link"></i>
-                UBND Thành phố Hồ Chí Minh
-            </a>
-        </div>
-    </div>
-    <?php
+    <div  class="p-3 ">
+        <div  class="p-3 border rounded-lg">
+            <h2 class="text-lg font-bold text-<?php echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray') ?>-800 uppercase py-2 flex items-center gap-x-3 border-b">
+                <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
+                <span>Liên kết website</span>
+            </h2>
+            <div class="grid grid-cols-3 gap-6 mt-4 text-center">
+                <div >
+                    <a href="https://thanhuytphcm.vn/" title="" target="_blank" class="<?php echo $mainColor == 'red' ? 'text-amber-600 visited:text-amber-900' : ($mainColor == 'blue' ? 'text-blue-600 visited:text-blue-900' : 'text-gray-800 visited:text-gray-500') ?>">
+                        <i class="fas fa-link"></i> Thành uỷ thành phố Hồ Chí Minh
+                    </a>
+                </div>
+                <div>
+                    <a href="https://quochoi.vn" title="" target="_blank" class="<?php echo $mainColor == 'red' ? 'text-amber-600 visited:text-amber-900' : ($mainColor == 'blue' ? 'text-blue-600 visited:text-blue-900' : 'text-gray-800 visited:text-gray-500') ?>">
+                        <i class="fas fa-link"></i>
+                        Cổng thông tin điện tử Quốc Hội
+                    </a>
+                </div>
+                <div>
+                    <a href="https://hochiminhcity.gov.vn/" title="" target="_blank" class="<?php echo $mainColor == 'red' ? 'text-amber-600 visited:text-amber-900' : ($mainColor == 'blue' ? 'text-blue-600 visited:text-blue-900' : 'text-gray-800 visited:text-gray-500') ?>">
+                        <i class="fas fa-link"></i>
+                        UBND Thành phố Hồ Chí Minh
+                    </a>
+                </div>
+            </div>
+
+            <?php
 //    $breakpoints = [
 //        1024 => [
 //            'slidesPerView' => 4
@@ -851,28 +785,30 @@ $mainColor = $_REQUEST['color'] ?? 'red';
 //        ],
 //        640 => ['slidesPerView' => 2]
 //    ];
-    ?>
-<!--    <div class="swiper-container w-full h-full left-0 top-0 h-32 relative my-3" data-slides-per-view="4" data-breakpoints='<?php // echo json_encode($breakpoints)  ?>'>
-        <div class="swiper-wrapper">
-            <div class="swiper-slide">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-            </div>
-            <div class="swiper-slide">
-                <img src="https://upload.wikimedia.org/wikipedia/vi/1/12/Bi%E1%BB%83u_tr%C6%B0ng_c%E1%BB%A7a_TP_HCM.svg" class="w-full h-full object-contain" />
-            </div>
-            <div class="swiper-slide">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-            </div>
-            <div class="swiper-slide">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-            </div>
-            <div class="swiper-slide">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-            </div>
-            <div class="swiper-slide">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-            </div>
+            ?>
+<!--    <div class="swiper-container w-full h-full left-0 top-0 h-32 relative my-3" data-slides-per-view="4" data-breakpoints='<?php // echo json_encode($breakpoints)         ?>'>
+    <div class="swiper-wrapper">
+        <div class="swiper-slide">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
         </div>
-    </div>-->
+        <div class="swiper-slide">
+            <img src="https://upload.wikimedia.org/wikipedia/vi/1/12/Bi%E1%BB%83u_tr%C6%B0ng_c%E1%BB%A7a_TP_HCM.svg" class="w-full h-full object-contain" />
+        </div>
+        <div class="swiper-slide">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+        </div>
+        <div class="swiper-slide">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+        </div>
+        <div class="swiper-slide">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+        </div>
+        <div class="swiper-slide">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
+        </div>
+    </div>
+</div>-->
+        </div>
+    </div>
 
 </div>

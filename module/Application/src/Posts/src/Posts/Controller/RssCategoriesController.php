@@ -26,7 +26,7 @@ class RssCategoriesController extends AbstractApplicationController {
         $this->config = $config;
         $this->container = $container;
         $this->mainEntity = \AppEntity\AppCategories::class;
-        $this->listRoute = 'home/post-categories';
+        $this->listRoute = 'home/feed-categories';
     }
 
     public function listAction() {
@@ -95,7 +95,7 @@ class RssCategoriesController extends AbstractApplicationController {
             return $this->redirect()->toRoute('home/login');
         endif;
         $item = ($id) ? $this->em->getRepository($this->mainEntity)->findOneBy(['id'=>$id,'mainSystem' => CURRENT_SYSTEM]) : null;
-        $form = new \Application\Posts\Form\Category($this->em, $item, $this->config);
+        $form = new \Application\Posts\Form\CategoryRss($this->em, $item, $this->config);
 
         $router = $this->params()->fromRoute();
         if ($request->isPost()) :
@@ -140,7 +140,8 @@ class RssCategoriesController extends AbstractApplicationController {
                 if ($check && $check['counter']):
                     $data['alias'] = $data['alias'] . '-' . $this->random(5);
                 endif;
-                $data['ordering'] = (int) $data['ordering'];
+                $data['ordering'] = (int)( $data['ordering']??0);
+                $data['attr'] = json_encode($data['attr']??null);
                 foreach ($data as $key => $value):
                     $field = 'set' . ucfirst($key);
                     if (method_exists($item, $field)):
