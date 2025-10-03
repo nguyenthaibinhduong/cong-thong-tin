@@ -202,7 +202,6 @@ var App = {
         //    })
 
         if (jQuery(".custom-file-input").length) {
-            console.log('xxx');
             var $default = jQuery(".custom-file-label").text();
             jQuery(".custom-file-input").change(function () {
                 var parent = jQuery(this).parent();
@@ -390,94 +389,6 @@ var App = {
             }
         }
     },
-    changeQtyCart: function ($this, $type) {
-        var $_this = jQuery($this),
-                $parent = $_this.parents("tr"),
-                $input = $parent.find("input.qty-input"),
-                $qty = $input.val();
-        var $_qty = parseInt($qty.replace(/(?!^-)\D/g, ""));
-        if ($type == "plus") {
-            $_qty++;
-        }
-        if ($type == "minus") {
-            if ($_qty <= 1) {
-                $_qty = 0;
-            } else {
-                $_qty--;
-            }
-        }
-        $input.val($_qty);
-        App.updateCartTotal();
-    },
-    changeQty: function ($target) {
-        var $data = jQuery($target).val();
-        if ($data != "") {
-            var $val = parseFloat($data.replace(/(?!^-)\D/g, ""));
-            if (isNaN($val)) {
-                $val = "";
-            }
-            if ($val != "" && $val >= 1000) {
-                $val = $val.toLocaleString("en-US");
-            }
-            if ($val < 0) {
-                $val = 0;
-            }
-        } else {
-            $val = 0;
-        }
-        jQuery($target).val($val);
-        App.changeQtyCart($target, "");
-    },
-    updateCartTotal: function () {
-        var $etable = jQuery(".table-cart");
-        if ($etable.length) {
-            if (jQuery(".table-cart .subtotal-price").length) {
-                var $total = 0;
-                jQuery(".table-cart .subtotal-price").each(function () {
-                    var $_this = jQuery(this),
-                            $parent = $_this.parents("tr"),
-                            $input = $parent.find("input.qty-input");
-                    var $qty = $input.val();
-                    var $_qty = parseInt($qty.replace(/(?!^-)\D/g, "")),
-                            $price = $_this.data("price"),
-                            subtotal = $price * $_qty;
-                    $total += subtotal;
-
-                    $_this.text(subtotal.toLocaleString("Vi"));
-                });
-
-                jQuery(".table-totals .subcart-total").text(
-                        $total.toLocaleString("Vi")
-                        );
-                if (jQuery(".discount-total").length) {
-                    $total -= parseFloat(jQuery(".discount-total").data("discount"));
-                }
-                if (jQuery(".shippingfee").length) {
-                    $total += parseFloat(jQuery(".shippingfee").data("price"));
-                }
-                jQuery(".table-totals .cart-total").text($total.toLocaleString("Vi"));
-            }
-        } else if (jQuery(".table-mini-cart").length) {
-            var $total = parseFloat(
-                    jQuery(".table-mini-cart").find(".subcart-total").data("price")
-                    );
-            if (jQuery(".discount-total").length) {
-                $total -= parseFloat(jQuery(".discount-total").data("discount"));
-            }
-            if (jQuery('[name="customDiscount"]').length) {
-                var $customDiscount = jQuery('[name="customDiscount"]').val();
-                var customDiscount = parseInt($customDiscount.replace(/(?!^-)\D/g, ""));
-                if (customDiscount) {
-                    $total -= customDiscount;
-                    jQuery(".discount-custom").text(customDiscount.toLocaleString("Vi"));
-                }
-            }
-            if (jQuery(".shippingfee").length) {
-                $total += parseFloat(jQuery(".shippingfee").data("price"));
-            }
-            jQuery(".table-mini-cart .cart-total").text($total.toLocaleString("Vi"));
-        }
-    },
 
     initSlide: function () {
         if (jQuery(".swiper-container").length) {
@@ -635,34 +546,11 @@ var App = {
             });
         }
     },
-    ScreenPreview: function (e) {
-        if (
-                jQuery("body").find(".header-page").hasClass("hidden") &&
-                jQuery("body").find(".footer-page").hasClass("hidden")
-                ) {
-            jQuery("body").find(".header-page").removeClass("hidden");
-            jQuery("body").find(".footer-page").removeClass("hidden");
-            jQuery("body").find(".btn-hiddenHeader i").removeClass("rotate");
-        } else {
-            jQuery("body").find(".header-page").addClass("hidden");
-            jQuery("body").find(".footer-page").addClass("hidden");
-            jQuery("body").find(".btn-hiddenHeader i").addClass("rotate");
-        }
-    },
     hideModal: function (element) {
         var modal = jQuery(element).parents('.modal');
         if (modal.length) {
             modal.fadeOut(500);
         }
-    },
-    tabSwitch: function (element) {
-        var i, tabcontent, tablinks;
-        var $this = jQuery(element);
-        var parent = $this.parents('.tab-wrapper');
-        parent.find(".tabcontent").addClass('hidden');
-        parent.find(".tablinks").removeClass('active');
-        $this.addClass('active');
-        parent.find(".tabcontent" + $this.data('target')).removeClass('hidden');
     },
     CountDown: function () {
         if (jQuery(".countdown-section").length) {
@@ -715,317 +603,6 @@ var App = {
                 }
             });
         }
-    },
-    searchProducts: function () {
-        var timer;
-        jQuery("input.product-search").keyup(function () {
-            var $this = jQuery(this);
-            var $value = jQuery.trim(jQuery(this).val());
-            var url = jQuery(this).data("url");
-            var categoryInput = jQuery(this)
-                    .parents("form")
-                    .find('[name="category"]');
-            var category = categoryInput.length ? categoryInput.val() : "";
-            if ($value.length > 2) {
-                if (timer) {
-                    clearTimeout(timer);
-                }
-                timer = setTimeout(function () {
-                    jQuery.ajax({
-                        method: "POST",
-                        url: url,
-                        data: {search: $value, category},
-                        success: function (result) {
-                            var list = $this
-                                    .parents(".autocomplete-container")
-                                    .find(".autocomplete-list");
-                            var html = "";
-                            var $length = result.products.length;
-                            if ($length) {
-                                for (var i = 0; i < $length; i++) {
-                                    var $hasSaleprice = !!(
-                                            result.products[i].saleprice &&
-                                            result.products[i].price &&
-                                            result.products[i].saleprice != result.products[i].price
-                                            );
-                                    html +=
-                                            '<li><a href="' +
-                                            result.products[i].link +
-                                            '" title="' +
-                                            result.products[i].name +
-                                            '" class="d-flex">';
-                                    if (result.products[i].image.length) {
-                                        html +=
-                                                '<img src="' +
-                                                result.products[i].image +
-                                                '" alt="' +
-                                                result.products[i].name +
-                                                '" class="img-prev img-fluid"/>';
-                                    }
-
-                                    html +=
-                                            '<div class="flex-grow-1"><h4 class="productname">' +
-                                            result.products[i].name +
-                                            "</h4>";
-                                    html += '<div class="price-box">';
-                                    if ($hasSaleprice) {
-                                        html +=
-                                                '<span class="old-price">' +
-                                                result.products[i].price +
-                                                '</span><span class="product-price">' +
-                                                result.products[i].saleprice +
-                                                "</span>";
-                                    } else {
-                                        html +=
-                                                '<span class="product-price">' +
-                                                result.products[i].price +
-                                                "</span>";
-                                    }
-
-                                    html += "</div></div></a></li>";
-                                }
-                            }
-                            list.html(html).removeClass("d-none");
-                        },
-                        failure: function () {
-                            console.log("Sorry something went wrong.");
-                        },
-                    });
-                    //                    $.post("remote.php", {'partial': this.value}, function (data) {
-                    //                        $("#gen_results").html(data);
-                    //                    });
-                }, 500);
-            }
-        });
-    },
-    checkShippingFee: function () {
-        var shippingMethod = jQuery('[name="shippingMethod"]:checked');
-        var eForm = shippingMethod.closest("form");
-        var eCity = eForm.find("#list-city");
-        var eDistrict = eForm.find("#list-district");
-        var eSubmit = eForm.find('[name="submit"]');
-        var eShippingfee = eForm.find(".shippingfee");
-
-        if (shippingMethod.length) {
-            var $sid = shippingMethod.val();
-            var url = shippingMethod.data("url");
-            jQuery.ajax({
-                method: "POST",
-                url: url,
-                data: {sid: $sid, city: eCity.val(), district: eDistrict.val()},
-                success: function (result) {
-                    if (result && result.status == 200) {
-                        eSubmit.prop("disabled", false);
-                        eShippingfee.text(result.price.toLocaleString("Vi"));
-                        eShippingfee.data("price", result.price);
-                        App.updateCartTotal();
-                    } else {
-                        App.updateCartTotal();
-                        eSubmit.prop("disabled", true);
-                    }
-                },
-                failure: function () {
-                    console.log("Sorry something went wrong.");
-                },
-            });
-        }
-    },
-    applyVoucher: function (element) {
-        var $this = jQuery(element);
-        var coupon = jQuery('#coupon').val();
-        if (coupon.length) {
-            var url = $this.attr("formaction");
-            jQuery.ajax({
-                method: "POST",
-                url: url,
-                data: {coupon},
-                success: function (result) {
-                    console.log('result', result);
-                    location.reload();
-                    if (result && result.status == 200) {
-
-                    } else {
-
-                    }
-                },
-                failure: function () {
-                    console.log("Sorry something went wrong.");
-                },
-            });
-        }
-    },
-    chooseCity: function ($citySelector, $districtSelector) {
-        var city = jQuery($citySelector).val();
-        var eDistrict = jQuery($districtSelector);
-        if (districts) {
-            var html = "";
-            if (city) {
-                var selected = "";
-                for (var i = 0; i < districts.length; i++) {
-                    if (districts[i].city == city) {
-                        selected = !i ? "selected" : "";
-                        html +=
-                                '<option value="' +
-                                districts[i].value +
-                                '" ' +
-                                selected +
-                                ">" +
-                                districts[i].label +
-                                "</option>";
-                    }
-                }
-            }
-            eDistrict.html(html).selectpicker("refresh");
-            eDistrict.trigger("change");
-        }
-    },
-    priceFilter: function () {
-        if (jQuery(".price-filter-range").length) {
-            jQuery(".price-filter-range").each(function () {
-                var $this = jQuery(this);
-                var wrapper = $this.closest(".price-range-wrapper");
-                var min_price = Math.round(
-                        parseInt(wrapper.find(".min_price").val()) / 1000000
-                        );
-                var max_price = Math.round(
-                        parseInt(wrapper.find(".max_price").val()) / 1000000
-                        );
-                $this.slider({
-                    range: true,
-                    orientation: "horizontal",
-                    min: 0,
-                    max: 100,
-                    values: [min_price, max_price],
-                    step: 1,
-                    slide: function (event, ui) {
-                        if (ui.values[0] == ui.values[1]) {
-                            return false;
-                        }
-
-                        wrapper.find(".min_price").val(ui.values[0] * 1000000);
-                        wrapper.find(".max_price").val(ui.values[1] * 1000000);
-                        wrapper
-                                .find(".price_label .from")
-                                .text((ui.values[0] * 1000000).toLocaleString("Vi"));
-                        wrapper
-                                .find(".price_label .to")
-                                .text((ui.values[1] * 1000000).toLocaleString("Vi"));
-                        //            " - $" + jQuery("#slider-range").slider("values", 1*1000000));
-                    },
-                });
-            });
-        }
-    },
-    loadProductComments: function () {
-        if (jQuery(".product-single-tabs .comments-data").length) {
-            App.loadComment(jQuery(".product-single-tabs .comments-data"));
-        }
-        if (jQuery(".post.single .comments-data").length) {
-            App.loadComment(jQuery(".post.single .comments-data"));
-        }
-    },
-    loadComment: function (element) {
-        var $this = jQuery(element);
-        var target = $this.data("target");
-        var page = parseInt($this.data("page"));
-        var type = $this.data("type");
-        if (type == "product") {
-            jQuery.ajax({
-                method: "POST",
-                url: "/get-product-comments",
-                data: {target, page},
-                success: function (result) {
-                    if (page == 1) {
-                        $this
-                                .parent()
-                                .find(".comments-data")
-                                .html(result.html ?? "");
-                        App.initEvent();
-                    } else {
-                        $this
-                                .parents(".product-reviews-content")
-                                .find("> .comment-list")
-                                .append(result.html ?? "");
-                        var $total = parseInt($this.data("total"));
-                        if ($total <= 10 * page) {
-                            $this.remove();
-                        } else {
-                            $this.data("page", page + 1);
-                        }
-                    }
-                },
-                failure: function () {
-                    console.log("Sorry something went wrong.");
-                },
-            });
-        }
-        if (type == "post") {
-            jQuery.ajax({
-                method: "POST",
-                url: "/get-post-comments",
-                data: {target, page},
-                success: function (result) {
-                    if (page == 1) {
-                        $this
-                                .parent()
-                                .find(".comments-data")
-                                .html(result.html ?? "");
-                        App.initEvent();
-                    } else {
-                        $this
-                                .parents(".post-reviews-content")
-                                .find("> .comment-list")
-                                .append(result.html ?? "");
-                        var $total = parseInt($this.data("total"));
-                        if ($total <= 10 * page) {
-                            $this.remove();
-                        } else {
-                            $this.data("page", page + 1);
-                        }
-                    }
-                },
-                failure: function () {
-                    console.log("Sorry something went wrong.");
-                },
-            });
-        }
-    },
-    showReply: function (element) {
-        var $this = jQuery(element);
-        var $target = jQuery($this.data("target"));
-        if ($target.length) {
-            $target.addClass("show").removeClass('hidden');
-            jQuery("body,html").animate(
-                    {scrollTop: $target.offset().top - 100},
-                    1000
-                    );
-        }
-    },
-    sendReply: function (element) {
-        var $this = jQuery(element);
-        var data = $this.serializeArray();
-        jQuery.ajax({
-            method: "POST",
-            url: "/gui-tra-loi",
-            data: data,
-            success: function (result) {
-                $this[0].reset();
-                if (result?.code == 200) {
-                    var $cl = $this.parents(".comment-item").find(">.comment-list");
-                    console.log("$cl", $cl);
-                    if ($cl && result.html) {
-                        $cl.append(result.html);
-                    }
-                } else {
-                    alert(result?.msg || "Không thể gửi trả lời, vui lòng thử lại sau");
-                    return false;
-                }
-            },
-            failure: function () {
-                console.log("Sorry something went wrong.");
-            },
-        });
-        return false;
     },
     setCookie: function (cname, cvalue, min) {
         var d = new Date();
@@ -1096,91 +673,19 @@ var App = {
             window.location.href = url;
         }
     },
-    changeBlockTemplate: function (element) {
-        var $this = jQuery(element);
-        var $type = '';
-        if ($this.attr('type') == 'radio') {
-            if ($this.is(':checked')) {
-                $type = $this.val();
-                jQuery(".showbyblocktype").hide();
-                jQuery(".showbyblocktype.blocktype-" + $type).show();
-            }
-        } else {
-            $type = $this.val();
-            jQuery(".showbyblocktype").hide();
-            jQuery(".showbyblocktype.blocktype-" + $type).show();
-        }
+    updateClock() {
+        if (typeof (moment) != 'undefined') {
+            const now = moment();
+            moment.locale('vi'); // sử dụng tiếng Việt
+            // Lấy thứ theo ngôn ngữ rồi viết hoa chữ cái đầu
+            const weekday = now.format('dddd'); // vd: "thứ sáu"
+            const weekdayCap = weekday.charAt(0).toUpperCase() + weekday.slice(1);
 
-    },
-    loadDataTable: function () {
-        var $table = $("#table-old-product");
-        if ($table.length) {
-            $table.DataTable();
-        }
-    },
-    ratingForm: function () {
-        if (jQuery('.rating-form .rating-stars > a').length) {
-            jQuery('.rating-form .rating-stars > a').click(function (e) {
-                var $star = jQuery(this);
-                $star.addClass("active").siblings().removeClass("active");
-                $star.parent().addClass("selected");
-                $star.closest(".rating-form").find("select").val($star.text());
-                e.preventDefault();
-            });
-        }
-
-    },
-    chooseAmountToDeposit: function (element) {
-        var $this = jQuery(element),
-                amount = $this.data('amount'),
-                target = jQuery($this.data('target'));
-        target.val(amount);
-
-    },
-    addToCart: function (btnCart) {
-        btnCart = jQuery(btnCart);
-        // self.$btnView = self.$wrapper.find(".view-cart");
-        // self.$cartMessage = self.$wrapper.find(".cart-message");
-        if (!btnCart.hasClass("disabled")) {
-            var url = btnCart.data("url");
-            var id = btnCart.data("id");
-            var attrid = btnCart.data("attrid");
-            var qty = 1;
-            if (jQuery('#product-count').length) {
-                qty = jQuery('#product-count').val();
-            }
-
-            jQuery.ajax({
-                method: "POST",
-                url: url,
-                data: {id, qty, attrid},
-                success: function (result) {
-                    if (result.code === 200) {
-                         jQuery("body,html").animate({ scrollTop: 0 }, 1000);
-                        jQuery(".mini-cart .mini-cart-content").html(result.shoppingcarthtml);
-                        jQuery(".mini-cart .cart-count").html(
-                                result.cartTotal > 99 ? "99+" : result.cartTotal
-                                );
-
-                        jQuery("body").toggleClass("cart-opened");
-
-                        btnCart.addClass("added-to-cart");
-                        // self.$btnView.removeClass("d-none");
-                        // self.$cartMessage.removeClass("d-none");
-                    } else {
-//                        jQuery.toaster({
-//                            priority: "danger",
-//                            title: "Thông báo",
-//                            message: result.msg,
-//                        });
-                    }
-                },
-                failure: function () {
-                    console.log("Sorry something went wrong.");
-                },
-            });
+            const formatted = `${weekdayCap}, ${now.format('DD/MM/YYYY HH:mm:ss')}`;
+            jQuery('#clock-realtime').html(formatted);
         }
     }
+
 };
 
 jQuery(document).ready(function (e) {
@@ -1188,13 +693,10 @@ jQuery(document).ready(function (e) {
     App.initCss();
     App.initEvent();
     App.initSlide();
-    App.ratingForm();
     App.CountDown();
-    App.searchProducts();
-    App.priceFilter();
-    App.loadDataTable();
     App.initStatistic();
-    App.loadProductComments();
+    App.updateClock();
+    setInterval(App.updateClock, 1000);
     setInterval(function () {
         App.initStatistic();
     }, 900000); // 15 phút

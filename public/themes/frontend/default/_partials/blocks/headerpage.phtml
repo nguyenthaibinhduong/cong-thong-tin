@@ -129,16 +129,14 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
     </div>
     <div class="<?php echo ($mainColor == 'red') ? 'bg-amber-100' : (($mainColor == 'blue')?'bg-sky-100':'bg-gray-200') ?> min-h-8">
         <div class="wraper">
-            <div class="grid grid-cols-12 gap-4 items-center py-3">
-<!--                <div class="col-span-2 sm:hidden">
-                    <div class="flex gap-x-2 text-gray-900 items-center">
-                        <span>TPHCM</span>
-                        <span>25° - 29°</span> 
-                        <img decoding="async" src="https://kttv.gov.vn/Upload/WeatherSymbol/2008/8/22/270.gif" alt="icon" class="softlite-dynamic-icon" /> 
+            <div class="grid grid-cols-[auto,1fr] gap-4 items-center py-1 sm:py-3 overflow-hidden">
+                <div class="sm:hidden">
+                    <div class="flex gap-x-2 text-gray-900 items-center whitespace-nowrap" id="clock-realtime">
+                        
                     </div>
 
-                </div>-->
-                <div class="col-span-12">
+                </div>
+                <div class="">
                     <div class="marquee">
                         <div class="flex gap-x-2 text-gray-900 items-center text-sm">
                             <p class="my-0 me-4">
