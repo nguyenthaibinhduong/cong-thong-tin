@@ -90,8 +90,10 @@ class IndexController extends AbstractApplicationController {
                 $var['template'] = 'index/' . $template;
             endif;
         endif;
-        $rssCate = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'tin-the-gioi']);
-        $var['tgFeeds'] = ($rssCate)?$this->getFeedByCategory($rssCate):[];
+        $rssCateTg = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'tin-the-gioi','contenttype'=>'feed']);
+        $rssCatePl = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'phap-luat','contenttype'=>'feed']);
+        $var['tgFeeds'] = ($rssCateTg)?$this->getFeedByCategory($rssCateTg):[];
+        $var['plFeeds'] = ($rssCatePl)?$this->getFeedByCategory($rssCatePl):[];
         $var['page'] = $page;
         $var['settings'] = $this->settings;
         return $this->display($var);

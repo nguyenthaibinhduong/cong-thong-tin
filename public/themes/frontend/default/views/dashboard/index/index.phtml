@@ -41,12 +41,12 @@ $this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $th
 $assetPath = $this->basePath('assets');
 $htmlPath = $this->basePath('html');
 $mainColor = $_REQUEST['color'] ?? 'red';
-if($mainColor=='red'):
-    $titleClass="bg-red-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-red-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:top-0 before:left-full before:w-6 before:h-full before:bg-amber-600 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
-elseif($mainColor=='blue'):
-    $titleClass="bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:top-0 before:left-full before:w-6 before:h-full before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
-elseif($mainColor=='gray'):
-    $titleClass="bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:top-0 before:left-full before:w-6 before:h-full before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+if ($mainColor == 'red'):
+    $titleClass = "bg-red-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-red-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-amber-600 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif ($mainColor == 'blue'):
+    $titleClass = "bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif ($mainColor == 'gray'):
+    $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 endif;
 ?> 
 <div class="wraper my-2">
@@ -377,21 +377,21 @@ endif;
                 <nav class="flex text-sm text-gray-600">
                     <ol class="flex items-center space-x-2">
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor ?>-800"></div>
+                            <i class="fab fa-youtube text-<?php echo $mainColor ?>-800"></i>
                             <label for="tab-video" class="hover:underline uppercase cursor-pointer text-<?php echo $mainColor ?>-700">Video</label>
                         </li>
                         <li class="sm:hidden">
                             <span class="mx-1">/</span>
                         </li>
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor ?>-800"></div>
+                            <i class="far fa-images text-<?php echo $mainColor ?>-800"></i>
                             <label for="tab-image" class="hover:underline uppercase cursor-pointer opacity-50">Hình Ảnh</label>
                         </li>
                         <li class="sm:hidden">
                             <span class="mx-1">/</span>
                         </li>
                         <li class="flex items-center gap-x-3">
-                            <div class="w-2 h-2 rounded-full bg-<?php echo $mainColor ?>-800"></div>
+                            <i class="far fa-file-image text-<?php echo $mainColor ?>-800"></i>
                             <label for="tab-infographic" class="hover:underline cursor-pointer uppercase opacity-50">Infographic</label>
                         </li>
                     </ol>
@@ -624,14 +624,16 @@ endif;
             </div>
         </div>
     </div>
-    <div class="w-full my-3 px-3">
-        <img src="<?php echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg" ?>" 
-             alt="Banner 3" 
-             class="w-full h-full rounded-lg withfilter">
-    </div>
+
     <?php if ($totalFeed = count($tgFeeds)): ?>
+        <div class="w-full my-3 px-3">
+            <img src="<?php echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg" ?>" 
+                 alt="Banner 3" 
+                 class="w-full h-full rounded-lg withfilter">
+        </div>
+        <!--plFeeds-->
         <h2 class="text-lg font-bold uppercase py-2 px-3">
-            <span class="relative inline-block <?php echo $titleClass?>">
+            <span class="relative inline-block <?php echo $titleClass ?>">
                 Tin thế giới
             </span>
 
@@ -689,17 +691,76 @@ endif;
             <?php endif; ?>
         </div>
     <?php endif; ?>
+    <?php if (count($plFeeds)): ?>
+        <div class="w-full my-3 px-3">
+            <img src="<?php echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg" ?>" 
+                 alt="Banner 3" 
+                 class="w-full h-full rounded-lg withfilter">
+        </div>
+        <!---->
+        <h2 class="text-lg font-bold uppercase py-2 px-3">
+            <span class="relative inline-block <?php echo $titleClass ?>">
+                Tin Pháp luật
+            </span>
+
+        </h2>
+        <div class="grid grid-cols-4 md:grid-cols-3 sm:grid-cols-1 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4">
+
+            <?php
+            for ($i = 0; $i < 12; $i++):
+                if (!($plFeeds[$i] ?? false)):
+                    break;
+                endif;
+                $feed = $plFeeds[$i];
+                ?>
+                <div class="flex flex-col gap-y-3">
+                    <div class="col-span-2 h-40 overflow-hidden">
+                        <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
+                             alt="<?php echo $feed['title'] ?: '' ?>"
+                             class="w-full h-full object-cover rounded-md">
+                    </div>
+                    <div class="col-span-3 flex flex-col gap-y-3">
+                        <h3 class="text-base font-semibold line-clamp-2">
+                            <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                        </h3>
+                        <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
+                        <p class="text-sm text-gray-600 line-clamp-3">
+                            <?php echo $feed['description'] ?: '' ?>
+                        </p>
+                    </div>
+                </div>
+            <?php endfor; ?>
+        </div>
+    <?php endif; ?>
     <div class="p-3">
-        <div class="bg-<?php echo $mainColor != 'red' ? 'sky' : 'amber' ?>-50/60 rounded-lg border border-<?php echo $mainColor != 'red' ? 'sky' : 'amber' ?>-100">
+        <div class="<?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-50/60' : 'bg-gray-50') : 'bg-amber-50/60' ?> rounded-lg ">
             <div class="flex justify-between px-3 items-center ">
                 <h2 class="text-lg font-bold text-<?php echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray') ?>-800 uppercase py-2 flex items-center gap-x-3">
                     <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
                     <span>Văn bản mới</span>
                 </h2>
-                <a href="#" class="text-<?php echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray') ?>-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>
+                <!--<a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray')  ?>-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>-->
 
             </div>
-            <table class="min-w-full border border-gray-100 text-sm">
+            <div class="grid grid-cols-4 gap-6">
+                <div class="text-center text-white text-2xl uppercase rounded-lg flex flex-col items-center justify-center gap-y-4 h-32 <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-300' : 'bg-gray-300') : 'bg-red-800' ?>">
+                    <i class="far fa-folder-open"></i>
+                    <span>Văn bản luật</span>
+                </div>
+                <div class="text-center text-white text-2xl uppercase rounded-lg flex flex-col items-center justify-center gap-y-4 h-32 <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-300' : 'bg-gray-300') : 'bg-red-800' ?>">
+                    <i class="far fa-folder-open"></i>
+                    <span>Thông tư</span>
+                </div>
+                <div class="text-center text-white text-2xl uppercase rounded-lg flex flex-col items-center justify-center gap-y-4 h-32 <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-300' : 'bg-gray-300') : 'bg-red-800' ?>">
+                    <i class="far fa-folder-open"></i>
+                    <span >Nghị quyết</span>
+                </div>
+                <div class="text-center text-white text-2xl uppercase rounded-lg flex flex-col items-center justify-center gap-y-4 h-32 <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-300' : 'bg-gray-300') : 'bg-red-800' ?>">
+                    <i class="far fa-folder-open"></i>
+                    <span>Kỳ họp</span>
+                </div>
+            </div>
+<!--            <table class="min-w-full border border-gray-100 text-sm">
                 <thead class="bg-gray-100">
                     <tr>
                         <th class="px-4 py-2 border-b text-left font-semibold text-gray-800">
@@ -746,7 +807,7 @@ endif;
                         </td>
                     </tr>
                 </tbody>
-            </table>
+            </table>-->
         </div>
     </div>
     <div  class="p-3 ">
@@ -755,7 +816,7 @@ endif;
                 <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
                 <span>Liên kết website</span>
             </h2>
-            <div class="grid grid-cols-3 gap-6 mt-4 text-center">
+            <div class="grid grid-cols-3 gap-6 mt-4 text-center sm:grid-cols-1 sm:text-left sm:border-b sm:border-dashed">
                 <div >
                     <a href="https://thanhuytphcm.vn/" title="" target="_blank" class="<?php echo $mainColor == 'red' ? 'text-amber-600 visited:text-amber-900' : ($mainColor == 'blue' ? 'text-blue-600 visited:text-blue-900' : 'text-gray-800 visited:text-gray-500') ?>">
                         <i class="fas fa-link"></i> Thành uỷ thành phố Hồ Chí Minh
@@ -786,7 +847,7 @@ endif;
 //        640 => ['slidesPerView' => 2]
 //    ];
             ?>
-<!--    <div class="swiper-container w-full h-full left-0 top-0 h-32 relative my-3" data-slides-per-view="4" data-breakpoints='<?php // echo json_encode($breakpoints)         ?>'>
+<!--    <div class="swiper-container w-full h-full left-0 top-0 h-32 relative my-3" data-slides-per-view="4" data-breakpoints='<?php // echo json_encode($breakpoints)          ?>'>
     <div class="swiper-wrapper">
         <div class="swiper-slide">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />

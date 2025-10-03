@@ -51,6 +51,20 @@ class RssFetcher {
 
                     endif;
                 endforeach;
+                if (!isset($item['image']) || !$item['image']):
+                    $html = ($item['description'] ?? $item['content'] ?? '');
+                    if ($html):
+                        $doc = new \DOMDocument();
+                        @$doc->loadHTML($html);
+                        $tags = $doc->getElementsByTagName('img');
+
+                        $src = null;
+                        if ($tags->length > 0):
+                            $src = $tags->item(0)->getAttribute('src');
+                        endif;
+                        $item['image'] = $src;
+                    endif;
+                endif;
                 $items[] = $item;
             }
 //            foreach ($feed as $entry) {

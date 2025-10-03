@@ -38,7 +38,7 @@ trait ViewAwareTrait {
 
     public function getFeedByCategory(\AppEntity\AppCategories $category) {
         if (!$category):
-            return;
+            return [];
         endif;
         $_blockconfig = $category->getAttr();
         $blockconfig = [];
@@ -47,7 +47,7 @@ trait ViewAwareTrait {
         endif;
         $urlRss = $blockconfig['urlrss'] ?? '';
         if (!$urlRss):
-            return;
+            return [];
         endif;
         $lastUpdate = $blockconfig['lastUpdate'] ?? '';
         if ($lastUpdate):
@@ -68,15 +68,15 @@ trait ViewAwareTrait {
             foreach ($articles as $article):
                 $article['content'] = $article['description'];
                 $article['description'] = html_entity_decode(strip_tags($article['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                $article['category'] = $category;
+                $article['pubDate'] =($article['pubDate']??false)?new \DateTime($article['pubDate']) : null;
+                $article['updated'] =($article['updated']??false)?new \DateTime($article['updated']) : null;
                 $items[] = $article;
+                $article['category'] = $category;
+               
                 $item = new \AppEntity\AppFeeds();
                 foreach ($article as $key => $value):
                     $field = 'set' . ucfirst($key);
                     if (method_exists($item, $field)):
-                        if (in_array($key, ['pubDate', 'updated'])):
-                            $value = ($value) ? new \DateTime($value) : null;
-                        endif;
                         $item->$field($value);
                     endif;
                 endforeach;
@@ -92,6 +92,7 @@ trait ViewAwareTrait {
             $category->setAttr(json_encode($blockconfig));
             $this->em->persist($category);
             $this->flush();
+            return $items;
         } catch (Exception $ex) {
             echo '<pre>';
             print_r($ex);

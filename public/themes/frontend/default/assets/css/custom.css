@@ -116,6 +116,16 @@ main-gray a:visited {
     color:rgb(35 35 35/var(--tw-text-opacity,1));
 
 }
+.group1:hover .group1-hover\:opacity-100,
+.group2:hover .group2-hover\:opacity-100,
+.group3:hover .group3-hover\:opacity-100{
+    opacity:1
+}
+.group1:hover .group1-hover\:visible,
+.group2:hover .group2-hover\:visible,
+.group3:hover .group3-hover\:visible{
+    visibility: visible
+}
 .content-wysiwyg p,
 .content-wysiwyg ul,
 .content-wysiwyg li{
