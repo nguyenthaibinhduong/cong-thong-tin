@@ -38,6 +38,13 @@ class EntityHelper extends AbstractHelper {
         endif;
     }
 
+    public function getTotalVisitor() {
+        return 1000+(int)$this->em->getRepository('AppEntity\AppVisitorStatistic')->createQueryBuilder('a')->select('count(a.id)')->getQuery()
+                        ->useQueryCache(true)
+                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'total-visitor')
+                        ->getSingleScalarResult();
+    }
+
     public function getBanners($id = 0, $limit = 6) {
         if (!$id) :
             return [];

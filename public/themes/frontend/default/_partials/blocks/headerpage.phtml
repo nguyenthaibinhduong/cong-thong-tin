@@ -103,7 +103,7 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                     <div class="relative header-search-form-wrapper flex gap-x-3">
                         <div class="flex flex-col text-center leading-none text-white text-sm sm:hidden">
                             <span>Lượt truy cập</span>
-                            <div class="w-full border border-white py-1 mt-1 text-yellow-300">292123</div>
+                            <div class="w-full border border-white py-1 mt-1 text-yellow-300"><?php echo $this->Utils()->numberFormat($totalVisitor)?></div>
                         </div>
                         <div class="cart-search-contact text-center cursor-pointer">
                             <div class="search-toggle-btn bg-white text-<?php $mainColor?>-600 w-10 h-10 rounded-full flex items-center justify-center">

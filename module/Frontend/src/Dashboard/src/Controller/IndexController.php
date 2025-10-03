@@ -96,6 +96,7 @@ class IndexController extends AbstractApplicationController {
         $var['tgFeeds'] = ($rssCateTg)?$this->getFeedByCategory($rssCateTg):[];
         $var['plFeeds'] = ($rssCatePl)?$this->getFeedByCategory($rssCatePl):[];
         $var['tnFeeds'] = ($rssCateTn)?$this->getFeedByCategory($rssCateTn):[];
+        $var['totalVisitor'] = $this->em->getRepository('AppEntity\AppVisitorStatistic')->createQueryBuilder('a')->select('count(a.id)')->getQuery()->getSingleScalarResult();;
         $var['page'] = $page;
         $var['settings'] = $this->settings;
         return $this->display($var);
