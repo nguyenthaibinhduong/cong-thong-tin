@@ -9,13 +9,15 @@
     ?>
     <?php
     @session_start();
+    $mainColor = $_REQUEST['color'] ?? 'red';
+    $themeColor =($mainColor=='red')?'#e11d48':(($mainColor=='blue')?'#0284c7':'#9ca3af');
     echo html_entity_decode($this->headMeta()
             ->appendName('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=2')
             ->appendHttpEquiv('X-UA-Compatible', 'IE=edge,chrome=1'));
     ?>
     <link rel="manifest" href="<?php echo $this->basePath('assets/manifest.json') ?>" />
 
-    <meta name="theme-color" content="#f55858" />
+    <meta name="theme-color" content="<?php echo $themeColor?>" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <?php
@@ -73,7 +75,7 @@
         <meta property="article:publisher" content="<?php echo $settings['general']['facebook'] ?>" />
 <?php endif ?>
     <meta property="og:locale" itemprop="inLanguage" content="vi_VN" />
-    <meta property="og:locale:alternate" itemprop="inLanguage" content="ko_KR" />
+    <meta property="og:locale:alternate" itemprop="inLanguage" content="en_US" />
     <!--<meta property="og:site_name" content="<?php // echo ucwords($config['settings']['webapp']['company-name']);        
 ?>"/>-->
     <?php if ($settings['general']['facebookapp']) : ?>
@@ -88,7 +90,7 @@
     <?php if (php_sapi_name() != 'cli') : ?>
         <link rel="canonical" href="<?php echo $this->serverUrl(true); ?>" /> <!-- fixed duplicated meta data -->
 <?php endif; ?>
-    <meta content='#f55858' name='msapplication-TileColor' />
+    <meta content='<?php echo $themeColor?>' name='msapplication-TileColor' />
 
     <link rel='dns-prefetch' href='//maps.google.com' />
     <link rel='dns-prefetch' href='//www.gstatic.com' />

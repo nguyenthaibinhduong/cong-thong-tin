@@ -352,7 +352,7 @@ header .header-m{
     background-repeat: no-repeat;
     background-position: center center;
     /*    background-color:#febe5eff;*/
-    background-size: cover;
+    background-size: 102%;
 }
 header .page-t-title{
     text-align: center;
