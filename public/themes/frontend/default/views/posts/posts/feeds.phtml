@@ -1,10 +1,13 @@
 <?php
 $mainColor = $_REQUEST['color'] ?? 'blue';
 if ($mainColor == 'red'):
+    $aClass='hover:text-red-600 visited:text-gray-400';
     $titleClass = "bg-red-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-red-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-amber-600 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 elseif ($mainColor == 'blue'):
+    $aClass='hover:text-blue-600 visited:text-gray-400';
     $titleClass = "bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 elseif ($mainColor == 'gray'):
+    $aClass='hover:text-blue-600 visited:text-gray-400';
     $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 endif;
 ?>
@@ -27,7 +30,7 @@ endif;
                 </div>
                 <div class="flex flex-col col-span-1 gap-y-2">
                     <h3 class="text-base font-semibold line-clamp-2">
-                        <a href="<?php echo $posts[0]['link'] ?: '#' ?>" target="_blank" title="<?php echo $posts[0]['title'] ?: '' ?>"><?php echo $posts[0]['title'] ?: '' ?></a>
+                        <a href="<?php echo $posts[0]['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass?>" title="<?php echo $posts[0]['title'] ?: '' ?>"><?php echo $posts[0]['title'] ?: '' ?></a>
                     </h3>
                     <div class="text-gray-400 text-xs"><?php echo $posts[0]['pubDate']->format('d/m/Y') ?></div>
                     <p class="text-sm text-gray-600 line-clamp-3">
@@ -52,7 +55,7 @@ endif;
                             </div>
                             <div class="flex flex-col">
                                 <h3 class="text-base font-semibold line-clamp-2">
-                                    <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                                    <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
                                 </h3>
                             </div>
                         </div>
@@ -78,7 +81,7 @@ endif;
                             </div>
                             <div class="col-span-3 flex flex-col gap-y-3">
                                 <h3 class="text-base font-semibold line-clamp-2">
-                                    <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                                    <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
                                 </h3>
                                 <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
                                 <p class="text-sm text-gray-600 line-clamp-3">
@@ -105,7 +108,7 @@ endif;
                                          class="w-full h-full object-cover rounded-md">
                                 </div>
                                 <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                                    <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                                    <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
                                 </h4>
                             </div>
                         <?php endfor; ?>
@@ -133,7 +136,7 @@ endif;
                         </div>
                         <div class="col-span-3 flex flex-col gap-y-3">
                             <h3 class="text-base font-semibold line-clamp-2">
-                                <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                                <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
                             </h3>
                             <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
                             <p class="text-sm text-gray-600 line-clamp-3">
