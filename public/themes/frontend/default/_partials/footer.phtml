@@ -17,7 +17,7 @@ $flash = $this->flashMessenger();
 $htmlPath = $this->basePath('html');
 $regions = $this->Entity()->getBranches();
 $totalRegion = count($regions);
-$mainColor = $_REQUEST['color'] ?? 'red';
+$mainColor = $_REQUEST['color'] ?? 'blue';
 if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMessages() || $flash->hasInfoMessages()):
     ?>
     <div 
