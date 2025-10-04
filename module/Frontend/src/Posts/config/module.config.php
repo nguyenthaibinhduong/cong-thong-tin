@@ -36,6 +36,20 @@ return [
                             ],
                         ]
                     ],
+                    'feeds' => [
+                        'type' => Segment::class,
+                        'priority' => 2,
+                        'options' => [
+                            'route' => 'feeds[/:cate][/]',
+                            'defaults' => array(
+                                'controller' => PostsController::class,
+                                'action' => 'feeds',
+                                'cate' => 'c'
+                            ),
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => []
+                    ],
                     'get-post-comments' => [
                         'type' => Segment::class,
                         'options' => [

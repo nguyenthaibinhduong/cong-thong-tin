@@ -162,6 +162,32 @@ class PostsController extends AbstractApplicationController {
         ];
         return $this->display($variables);
     }
+    public function feedsAction() {
+        $cate = ($_cate = trim($this->params()->fromRoute('cate', 'c'))) ? $_cate : 'c';
+        $category = null;
+        if ($cate && $cate != 'c'):
+            $cacheKey = '-c-' . $cate;
+            $category = $this->em->getRepository(\AppEntity\AppCategories::class)
+                    ->createQueryBuilder('a')
+//                    ->select('a.name,a.alias,a.id')
+                    ->where("a.contenttype='feed' and a.alias='$cate' and a.status=1")
+                    ->setMaxResults(1)
+                    ->getQuery()
+                    ->useQueryCache(true)
+                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-detail-feed-alias-' . $cacheKey)
+                    ->getOneOrNullResult();
+        endif;
+        $items = $this->getFeedByCategory($category);
+        if(!$category || !$items):
+            return $this->redirect()->toRoute('home/blogs');
+        endif;
+        $variables = [
+            'settings' => $this->settings,
+            'category' => $category,
+            'posts' => array_values($items),
+        ];
+        return $this->display($variables);
+    }
 
     public function detailAction() {
         $user = $this->identity();

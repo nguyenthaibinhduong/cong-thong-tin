@@ -90,12 +90,12 @@ class IndexController extends AbstractApplicationController {
                 $var['template'] = 'index/' . $template;
             endif;
         endif;
-        $rssCateTn = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'tin-trong-nuoc','contenttype'=>'feed']);
-        $rssCateTg = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'tin-the-gioi','contenttype'=>'feed']);
-        $rssCatePl = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'phap-luat','contenttype'=>'feed']);
-        $var['tgFeeds'] = ($rssCateTg)?$this->getFeedByCategory($rssCateTg):[];
-        $var['plFeeds'] = ($rssCatePl)?$this->getFeedByCategory($rssCatePl):[];
-        $var['tnFeeds'] = ($rssCateTn)?$this->getFeedByCategory($rssCateTn):[];
+        $var['rssCateTn'] = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'tin-trong-nuoc','contenttype'=>'feed']);
+        $var['rssCateTg'] = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'tin-the-gioi','contenttype'=>'feed']);
+        $var['rssCatePl'] = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'phap-luat','contenttype'=>'feed']);
+        $var['tgFeeds'] = ($var['rssCateTg'])?$this->getFeedByCategory($var['rssCateTg']):[];
+        $var['plFeeds'] = ($var['rssCatePl'])?$this->getFeedByCategory($var['rssCatePl']):[];
+        $var['tnFeeds'] = ($var['rssCateTn'])?$this->getFeedByCategory($var['rssCateTn']):[];
         $var['page'] = $page;
         $var['settings'] = $this->settings;
         return $this->display($var);
