@@ -9,7 +9,7 @@ $assetPath = $this->basePath('/assets');
 $translatorConfig = $this->Config()->getConfigs('translator');
 $languages = $translatorConfig['languages'] ?? [];
 $mainColor = $_REQUEST['color'] ?? 'blue';
-$gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600' : (($mainColor == 'blue')?'from-sky-600 via-blue-500 to-sky-600':'from-gray-300 to-gray-400');
+$gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600' : (($mainColor == 'blue') ? 'from-sky-600 via-blue-500 to-sky-600' : 'from-gray-300 to-gray-400');
 ?>
 
 <header class="sticky z-[111] -top-[160px] sm:top-0">
@@ -21,12 +21,12 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                         <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
                         <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
                         <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
-                       
-<!--                            <li><a href='/?color=red' title='' class='text-white inline-block w-6 h-6 bg-red-600 rounded-full <?php // echo $mainColor=='red'?'border border-white':''?>'></a></li>
-                       
-                            <li><a href='/?color=blue' title='' class='text-white  inline-block w-6 h-6 bg-sky-600 rounded-full <?php // echo $mainColor=='blue'?'border border-white':''?>'></a></li>
-                       
-                            <li><a href='/?color=gray' title='' class='text-white inline-block w-6 h-6 bg-gray-300 rounded-full <?php // echo $mainColor=='gray'?'border border-white':''?>'></a></li>-->
+
+<!--                            <li><a href='/?color=red' title='' class='text-white inline-block w-6 h-6 bg-red-600 rounded-full <?php // echo $mainColor=='red'?'border border-white':''  ?>'></a></li>
+
+     <li><a href='/?color=blue' title='' class='text-white  inline-block w-6 h-6 bg-sky-600 rounded-full <?php // echo $mainColor=='blue'?'border border-white':''  ?>'></a></li>
+
+     <li><a href='/?color=gray' title='' class='text-white inline-block w-6 h-6 bg-gray-300 rounded-full <?php // echo $mainColor=='gray'?'border border-white':''  ?>'></a></li>-->
                     </ul>
                     <?php if ($languages): ?>
                         <ul class='flex gap-x-2'>
@@ -42,8 +42,8 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                 </div>
             </div>
         </div>
-        <div class=" py-3 header-m <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue')?'bg-sky-800':'bg-gray-400') ?>"
-             style="background-image:url('<?php echo ($mainColor == 'red') ? $assetPath.'/images/bg-TrongDong-dbnd.png' :  $assetPath.'/images/6.png' ?>')"
+        <div class=" py-3 header-m <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-800' : 'bg-gray-400') ?>"
+             style="background-image:url('<?php echo ($mainColor == 'red') ? $assetPath . '/images/bg-TrongDong-dbnd.png' : ($mainColor == 'blue' ? $assetPath . '/images/6.png' : $assetPath . '/images/6-gray.png') ?>')"
              >
             <div class="wraper">
                 <div class="grid grid-cols-12 gap-4 items-center">
@@ -54,8 +54,8 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                     </div>
                     <div class="col-span-8 md:col-span-12">
                         <div class="flex flex-col justify-end sm:justify-start">
-                            <h3 class="text-2xl sm:text-lg page-t-title text-<?php echo $mainColor ?>-700 mb-3">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
-                            <h1 class="text-3xl sm:text-2xl font-bold page-title text-<?php echo $mainColor ?>-800">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
+                            <h3 class="text-2xl sm:text-lg page-t-title <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-3">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
+                            <h1 class="text-3xl sm:text-2xl font-bold page-title <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
                         </div>
                     </div>
                     <div class="col-span-2 lg:col-span-2  md:hidden"></div>
@@ -68,18 +68,18 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
             <div
                 class="flex items-center justify-between rounded-[5px] relative z-10 md:py-[10px]">
                 <div id="dl-menu" class="dl-menuwrapper hidden md:block">
-                    <button class="dl-trigger <?php echo ($mainColor == 'red') ? 'bg-amber-400' : ($mainColor=='blue'?'bg-sky-400':'bg-gray-500') ?>">Open Menu</button>
+                    <button class="dl-trigger <?php echo ($mainColor == 'red') ? 'bg-amber-400' : ($mainColor == 'blue' ? 'bg-sky-400' : 'bg-gray-500') ?>">Open Menu</button>
                     <ul class="dl-menu">
                         <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
                         <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
                         <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
                         <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
                         <li class="p-4"> <ul class="flex gap-x-2 mb-2">
-                         <li><a href='/?color=red' title='' class='p-0 inline-block w-6 h-6 bg-red-600 rounded-full <?php echo $mainColor=='red'?'border border-white':''?>'></a></li>
-                       
-                            <li><a href='/?color=blue' title='' class='p-0 inline-block w-6 h-6 bg-sky-600 rounded-full <?php echo $mainColor=='blue'?'border border-white':''?>'></a></li>
-                       
-                            <li><a href='/?color=gray' title='' class='p-0 inline-block w-6 h-6 bg-gray-300 rounded-full <?php echo $mainColor=='gray'?'border border-white':''?>'></a></li>
+                                <li><a href='/?color=red' title='' class='p-0 inline-block w-6 h-6 bg-red-600 rounded-full <?php echo $mainColor == 'red' ? 'border border-white' : '' ?>'></a></li>
+
+                                <li><a href='/?color=blue' title='' class='p-0 inline-block w-6 h-6 bg-sky-600 rounded-full <?php echo $mainColor == 'blue' ? 'border border-white' : '' ?>'></a></li>
+
+                                <li><a href='/?color=gray' title='' class='p-0 inline-block w-6 h-6 bg-gray-300 rounded-full <?php echo $mainColor == 'gray' ? 'border border-white' : '' ?>'></a></li>
                             </ul>
                         </li>
                     </ul>
@@ -103,10 +103,10 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                     <div class="relative header-search-form-wrapper flex gap-x-3">
                         <div class="flex flex-col text-center leading-none text-white text-sm sm:hidden">
                             <span>Lượt truy cập</span>
-                            <div class="w-full border border-white py-1 mt-1 text-yellow-300"><?php echo $this->Utils()->numberFormat($totalVisitor)?></div>
+                            <div class="w-full border border-white py-1 mt-1 text-yellow-300"><?php echo $this->Utils()->numberFormat($totalVisitor) ?></div>
                         </div>
-                        <div class="cart-search-contact text-center cursor-pointer">
-                            <div class="search-toggle-btn bg-white text-<?php $mainColor?>-600 w-10 h-10 rounded-full flex items-center justify-center">
+                        <div class="cart-search-contact text-center cursor-pointer hidden sm:block">
+                            <div class="search-toggle-btn bg-white text-<?php $mainColor ?>-600 w-10 h-10 rounded-full flex items-center justify-center">
                                 <i class="fi flaticon-loupe text-xl leading-none "></i>
                             </div>
                         </div>
@@ -118,7 +118,7 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                                     <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
                                            border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
                                            placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
-                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue')?'bg-sky-800':'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-800' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                                 </form>
                             </div>
                         </div>
@@ -127,16 +127,17 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
             </div>
         </div>
     </div>
-    <div class="<?php echo ($mainColor == 'red') ? 'bg-amber-100' : (($mainColor == 'blue')?'bg-sky-100':'bg-gray-200') ?> min-h-8">
+    <div class="<?php echo ($mainColor == 'red') ? 'bg-amber-100' : (($mainColor == 'blue') ? 'bg-sky-100' : 'bg-gray-200') ?> min-h-8">
         <div class="wraper">
             <div class="grid grid-cols-[auto,1fr] gap-4 items-center py-1 sm:py-3 overflow-hidden">
                 <div class="sm:hidden">
                     <div class="flex gap-x-2 text-gray-900 items-center whitespace-nowrap" id="clock-realtime">
-                        
+
                     </div>
 
                 </div>
-                <div class="">
+
+                <div class="grid grid-cols-[1fr,auto] gap-4 items-center sm:py-3">
                     <div class="marquee">
                         <div class="flex gap-x-2 text-gray-900 items-center text-sm">
                             <p class="my-0 me-4">
@@ -150,7 +151,16 @@ $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600'
                             </p>
                         </div>
                     </div>
+                    <div class="sm:hidden">
+                        <form class="relative" method="get" action="/search">
+                            <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
+                                   border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
+                                   placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
+                            <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-800' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                        </form>
+                    </div>
                 </div>
+
             </div>
         </div>
     </div>
