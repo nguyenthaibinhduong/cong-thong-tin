@@ -354,6 +354,9 @@ header .header-m{
     /*    background-color:#febe5eff;*/
     background-size: 102%;
 }
+.main-blue header .header-m{
+     background-image:url('../images/6.png')
+}
 header .page-t-title{
     text-align: center;
     text-shadow: rgb(255, 255, 255) 1px 0px 1px, rgb(255, 255, 255) 0px 1px 1px, rgb(255, 255, 255) -1px 0px 1px, rgb(255, 255, 255) 0px -1px 1px, rgb(255, 255, 255) 1px 1px 1px;
@@ -366,6 +369,13 @@ header .page-title{
     text-transform: uppercase;
     line-height: 1.5;
     letter-spacing: -1px;
+}
+.main-blue header .header-m .page-title,
+.main-blue header .page-t-title{
+    color:#fff;
+    text-shadow:none;
+    /*rgb(255, 255, 0) 1px 0px 1px, rgb(255, 255, 0) 0px 1px 1px, rgb(255, 255, 0) -1px 0px 1px, rgb(255, 255, 0) 0px -1px 1px, rgb(255, 255, 0) 1px 1px 1px*/
+    
 }
 .marquee {
     width: 100%;
@@ -394,13 +404,14 @@ button.dl-trigger.bg-gray-500{
     background-color: rgba(0, 126, 237, 0.7);
     border: 2px solid #2a58e3;
 }
+
 .main-gray .back-to-top{
     background-color: rgba(209,213,219, 0.7);
     border: 2px solid rgb(179, 182, 187);
 }
 .mainfooter{
     background-image:url('../images/bg-footer.png');
-    background-repeat: repeat-y;
+    background-repeat: repeat;
     background-position: center center;
 }
 .main-gray img.withfilter{

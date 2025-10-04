@@ -518,7 +518,7 @@ var App = {
                     }
                     if ($this.data("swiper-autoplay")) {
                         $option.autoplay = $this.data("swiper-autoplay");
-                        $option.autoplay = $this.data("swiper-autoplay");
+//                        $option.autoplay = $this.data("swiper-autoplay");
                     }
                     if ($this.data("space-between")) {
                         $option.spaceBetween = $this.data("space-between");
