@@ -19,8 +19,8 @@ $mainColor = $_REQUEST['color']??'blue';
             <?php
             if ($settings['general']['facebookapp']):
                 ?>
-                <div id="fb-root"></div>
-                <script async defer crossorigin="anonymous" src="https://connect.facebook.net/<?php echo $lang ?>/sdk.js#xfbml=1&version=v23.0&appId=<?php echo $settings['general']['facebookapp'] ?>&autoLogAppEvents=1" nonce="vz4059pA"></script>
+<!--                <div id="fb-root"></div>
+                <script async defer crossorigin="anonymous" src="https://connect.facebook.net/<?php // echo $lang ?>/sdk.js#xfbml=1&version=v23.0&appId=<?php // echo $settings['general']['facebookapp'] ?>&autoLogAppEvents=1" nonce="vz4059pA"></script>-->
             <?php endif ?>
             <?php echo $this->partial('blocks/headerpage', ['settings' => $settings,'totalVisitor'=>$totalVisitor]); ?>
             <main class="main">

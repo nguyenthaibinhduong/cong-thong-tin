@@ -743,12 +743,12 @@ jQuery(document).ready(function (e) {
     }, 900000); // 15 phút
     setTimeout(function() {
         // Thêm thẻ SDK
-//        const fbScript = document.createElement('script');
-//        fbScript.async = true;
-//        fbScript.defer = true;
-//        fbScript.crossOrigin = "anonymous";
-//        fbScript.src = "https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v23.0&appId=1136944690388135";
-//        document.body.appendChild(fbScript);
+        const fbScript = document.createElement('script');
+        fbScript.async = true;
+        fbScript.defer = true;
+        fbScript.crossOrigin = "anonymous";
+        fbScript.src = "https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v23.0&appId=1136944690388135";
+        document.body.appendChild(fbScript);
 
         // Thêm phần tử fb-page
         jQuery('#fb-container').html(`<div class="fb-page w-full" data-href="https://www.facebook.com/HDNDTPHCM/" data-tabs="timeline" data-width="" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/HDNDTPHCM/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/HDNDTPHCM/">Hội đồng nhân dân Thành phố Hồ Chí Minh</a></blockquote></div>`);
