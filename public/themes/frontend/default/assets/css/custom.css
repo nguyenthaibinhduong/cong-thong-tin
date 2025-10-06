@@ -18,6 +18,15 @@ body,.font-base-font{
     color: rgba(30,64,175,0.8);
     border-bottom: 1px dotted #eaeaea;
 }*/
+.dl-menuwrapper li > a:not(:only-child)::after{
+    right:10px;
+    left:auto;
+}
+.dl-menuwrapper .dl-subviewopen li > a:not(:only-child)::after{
+    right:17px;
+    left:auto;
+
+}
 .font-heading-font{
     font-family: Roboto,arial,-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     line-height:1.8;
@@ -358,7 +367,7 @@ header .header-m{
     background-size: 102%;
 }
 .main-blue header .header-m{
-     background-image:url('../images/6.png')
+    background-image:url('../images/6.png')
 }
 header .page-t-title{
     text-align: center;
@@ -378,7 +387,7 @@ header .page-title{
     color:#fff;
     text-shadow:none;
     /*rgb(255, 255, 0) 1px 0px 1px, rgb(255, 255, 0) 0px 1px 1px, rgb(255, 255, 0) -1px 0px 1px, rgb(255, 255, 0) 0px -1px 1px, rgb(255, 255, 0) 1px 1px 1px*/
-    
+
 }
 .main-gray header .page-title,
 .main-gray header .page-t-title{
@@ -431,7 +440,7 @@ button.dl-trigger.bg-gray-500{
     background-position: center center;
 }
 .main-gray img.withfilter{
-   filter: grayscale(.7);
+    filter: grayscale(.7);
 }
 .tab-panel-container #tab-video:checked ~ div.panel > #panel-video,
 .tab-panel-container #tab-image:checked ~ div.panel > #panel-image,
@@ -439,12 +448,15 @@ button.dl-trigger.bg-gray-500{
     display: grid;
 }
 .page-wrapper{
-        overflow:visible;
-    }
+    overflow:visible;
+}
 @media (max-width: 767px) {
-    
+
 }
 @media (min-width: 576px) {
+    .wraper {
+        overflow: hidden;
+    }
     .col-sm-1 {
         flex: 0 0 auto;
         width: 8.333333%;
