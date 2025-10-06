@@ -655,7 +655,18 @@ endif;
                 <div class="hidden grid grid-cols-1 gap-6 py-3 sm:gap-0 sm:gap-y-4" id="panel-image">
                     <!-- Cột 1: Bản tin lớn -->
                     <div class="col-span-1 flex flex-col">
-                        <div data-class="swiper-container" class=" w-full h-full left-0 top-0 relative my-3" data-slides-per-view="2" data-space-between="30" data-swiper-autoplay="3000" data-breakpoints='<?php // echo json_encode($breakpoints)                      ?>'>
+                        <?php
+                        $breakpoints = [
+                            1024 => [
+                                'slidesPerView' => 2
+                            ],
+                            768 => [
+                                'slidesPerView' => 2
+                            ],
+                            640 => ['slidesPerView' => 1]
+                        ];
+                        ?>
+                        <div data-class="swiper-container" class=" w-full h-full left-0 top-0 relative my-3" data-slides-per-view="2" data-space-between="30" data-swiper-autoplay="3000" data-breakpoints='<?php echo json_encode($breakpoints) ?>'>
                             <div class="swiper-wrapper h-96 ">
                                 <div class="swiper-slide">
                                     <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986250468_24435e6f7c97a45c79138b16df038348_15111221242.jpg" class="w-full h-full object-cover" />
@@ -719,9 +730,9 @@ endif;
                                      alt="Tin nhỏ"
                                      class="w-full h-full object-cover">
                             </div>
-<!--                            <h3 class="mt-2 text-sm font-normal line-clamp-2">
-                                <a href="#" class="<?php // echo $aClass ?>">Kỳ họp thứ 25 HĐND Thành phố Hà Nội</a>
-                            </h3>-->
+                            <!--                            <h3 class="mt-2 text-sm font-normal line-clamp-2">
+                                                            <a href="#" class="<?php // echo $aClass  ?>">Kỳ họp thứ 25 HĐND Thành phố Hà Nội</a>
+                                                        </h3>-->
                         </div>
 
                         <!-- Lặp lại cho đủ 6 tin -->
@@ -730,7 +741,7 @@ endif;
                                 <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                 <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5d202d78-18fd-4c81-bf7d-a5e4f5fd68e7/thumb/z6771031214517_848f6a12bdae77583788371a1eef2e29.jpg" class="w-full h-full object-cover">
                             </div>
-                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass ?>">Hội nghị thông tin về kỳ họp thường lệ giữa năm 2025 của HĐND thành phố Hà Nội khóa XVI </a></h3>-->
+                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass  ?>">Hội nghị thông tin về kỳ họp thường lệ giữa năm 2025 của HĐND thành phố Hà Nội khóa XVI </a></h3>-->
                         </div>
 
                         <div class="flex flex-col">
@@ -738,7 +749,7 @@ endif;
                                 <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                 <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/d2b6d3be-7594-47de-92f9-14cd6db8867d/thumb/tuan.jpg" class="w-full h-full object-cover">
                             </div>
-                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass ?>">Lãnh đạo HĐND Thành phố tham dự kỳ họp thứ nhất của HĐND xã, phường</a></h3>-->
+                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass  ?>">Lãnh đạo HĐND Thành phố tham dự kỳ họp thứ nhất của HĐND xã, phường</a></h3>-->
                         </div>
 
                         <div class="flex flex-col">
@@ -746,7 +757,7 @@ endif;
                                 <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                 <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9a72ee6a-521d-4e63-94c1-be066cd1a9d8/thumb/z6777152405159_00bc7f7d143f73ef9b3fee5a77ce48c0.jpg" class="w-full h-full object-cover">
                             </div>
-                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass ?>">Lễ công bố Nghị quyết, Quyết định của Trung ương và Thành uỷ Hà Nội về thành lập 126 xã, phường mới của Thủ đô</a></h3>-->
+                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass  ?>">Lễ công bố Nghị quyết, Quyết định của Trung ương và Thành uỷ Hà Nội về thành lập 126 xã, phường mới của Thủ đô</a></h3>-->
                         </div>
 
                         <div class="flex flex-col">
@@ -754,7 +765,7 @@ endif;
                                 <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                 <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986355012_3afec928a48f5dcf24727b44926050d7_15111223382.jpg" class="w-full h-full object-cover">
                             </div>
-                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass ?>">Kỳ họp thứ 04 HĐND TP Khóa XVI</a></h3>-->
+                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass  ?>">Kỳ họp thứ 04 HĐND TP Khóa XVI</a></h3>-->
                         </div>
 
                         <div class="flex flex-col">
@@ -762,21 +773,21 @@ endif;
                                 <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                 <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986357678_81423dcf5489b3034027fd2829bf202e_15111223523.jpg" class="w-full h-full object-cover">
                             </div>
-                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass  ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                         </div>
                         <div class="flex flex-col">
                             <div class="w-full h-44 rounded-md overflow-hidden relative">
                                 <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                 <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986368075_e1645a591f0ee0baaf0c56bd47f768e8_15111223726.jpg" class="w-full h-full object-cover">
                             </div>
-                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass  ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                         </div>
                         <div class="flex flex-col">
                             <div class="w-full h-44 rounded-md overflow-hidden relative">
                                 <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                 <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986338204_035b5287478283952b604154ec689044_15111222898.jpg" class="w-full h-full object-cover">
                             </div>
-                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                            <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass  ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                         </div>
                     </div>
                 </div>
@@ -860,7 +871,7 @@ endif;
 
     <?php if ($totalTnFeeds = count($tnFeeds)): ?>
         <!--        <div class="w-full my-3 px-3">
-                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"      ?>" 
+                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"       ?>" 
                          alt="Banner 3" 
                          class="w-full h-full rounded-lg withfilter">
                 </div>-->
@@ -926,7 +937,7 @@ endif;
     <?php endif; ?>
     <?php if ($totalFeed = count($tgFeeds)): ?>
         <!--        <div class="w-full my-3 px-3">
-                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"      ?>" 
+                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"       ?>" 
                          alt="Banner 3" 
                          class="w-full h-full rounded-lg withfilter">
                 </div>-->
@@ -992,7 +1003,7 @@ endif;
     <?php endif; ?>
     <?php if (count($plFeeds)): ?>
         <!--        <div class="w-full my-3 px-3">
-                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"      ?>" 
+                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"       ?>" 
                          alt="Banner 3" 
                          class="w-full h-full rounded-lg withfilter">
                 </div>-->
@@ -1037,7 +1048,7 @@ endif;
                 <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
                 <span>Văn bản mới</span>
             </h2>
-            <!--<a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray')               ?>-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>-->
+            <!--<a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray')                ?>-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>-->
 
         </div>
         <div class="grid grid-cols-4 sm:grid-cols-2 gap-6 sm:gap-2">
@@ -1079,7 +1090,7 @@ endif;
             </thead>
             <tbody>
                 <tr class="hover:bg-gray-50">
-                    <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')     ?>">123/QĐ-UB</a></td>
+                    <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')      ?>">123/QĐ-UB</a></td>
                     <td class="px-4 py-2 border-b">28/09/2025</td>
                     <td class="px-4 py-2 border-b text-gray-700 sm:hidden">Quyết định về việc ban hành quy định quản lý sử dụng văn bản</td>
                     <td class="px-4 py-2 border-b">
@@ -1088,7 +1099,7 @@ endif;
                 </tr>
                 <tr class="hover:bg-gray-50">
                     <td class="px-4 py-2 border-b font-semibold">
-                        <a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')     ?>">456/BC-UB</a>
+                        <a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')      ?>">456/BC-UB</a>
                     </td>
                     <td class="px-4 py-2 border-b">15/09/2025</td>
                     <td class="px-4 py-2 border-b text-gray-700 sm:hidden">Báo cáo tình hình kinh tế xã hội quý III năm 2025</td>
@@ -1097,7 +1108,7 @@ endif;
                     </td>
                 </tr>
                 <tr class="hover:bg-gray-50">
-                    <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')     ?>">789/CT-UB</a></td>
+                    <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')      ?>">789/CT-UB</a></td>
                     <td class="px-4 py-2 border-b">05/08/2025</td>
                     <td class="px-4 py-2 border-b text-gray-700 sm:hidden">Chỉ thị về công tác chuẩn bị năm học mới 2025 - 2026</td>
                     <td class="px-4 py-2 border-b">
@@ -1143,7 +1154,7 @@ endif;
 //        640 => ['slidesPerView' => 2]
 //    ];
         ?>
-<!--    <div class="swiper-container w-full h-full left-0 top-0 h-32 relative my-3" data-slides-per-view="4" data-breakpoints='<?php // echo json_encode($breakpoints)                      ?>'>
+<!--    <div class="swiper-container w-full h-full left-0 top-0 h-32 relative my-3" data-slides-per-view="4" data-breakpoints='<?php // echo json_encode($breakpoints)                       ?>'>
     <div class="swiper-wrapper">
         <div class="swiper-slide">
             <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
