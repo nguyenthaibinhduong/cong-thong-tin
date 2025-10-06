@@ -15,26 +15,12 @@ $mainColor = $_REQUEST['color']??'blue';
     ?>
     <body class="loaded main-<?php echo $mainColor?>">
         <div class="page-wrapper">
-            <?php if (false && (APPLICATION_ENV == 'production')) : ?>
-                <!-- start preloader -->
-                <div class="preloader">
-                    <div class="vertical-centered-box">
-                        <div class="content">
-                            <div class="loader-circle"></div>
-                            <div class="loader-line-mask">
-                                <div class="loader-line"></div>
-                            </div>
-                            <img src="assets/images/preloader.png" alt="" />
-                        </div>
-                    </div>
-                </div>
-            <?php endif; ?>
 
             <?php
             if ($settings['general']['facebookapp']):
                 ?>
                 <div id="fb-root"></div>
-                <script async defer crossorigin="anonymous" src="https://connect.facebook.net/<?php echo $lang ?>/sdk.js#xfbml=1&version=v8.0&appId=<?php echo $settings['general']['facebookapp'] ?>&autoLogAppEvents=1" nonce="vz4059pA"></script>
+                <script async defer crossorigin="anonymous" src="https://connect.facebook.net/<?php echo $lang ?>/sdk.js#xfbml=1&version=v23.0&appId=<?php echo $settings['general']['facebookapp'] ?>&autoLogAppEvents=1" nonce="vz4059pA"></script>
             <?php endif ?>
             <?php echo $this->partial('blocks/headerpage', ['settings' => $settings,'totalVisitor'=>$totalVisitor]); ?>
             <main class="main">

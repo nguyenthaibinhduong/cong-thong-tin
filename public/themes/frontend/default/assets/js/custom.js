@@ -112,14 +112,14 @@ var App = {
                 if (jQuery($hash).length) {
                     jQuery("body,html").animate(
                             {
-                                scrollTop: jQuery($hash).offset().top - topnavHeight,
+                                scrollTop: jQuery($hash).offset().top - topnavHeight
                             },
                             1000
                             );
                 } else if (jQuery($class).length) {
                     jQuery("body,html").animate(
                             {
-                                scrollTop: jQuery($class).offset().top - topnavHeight,
+                                scrollTop: jQuery($class).offset().top - topnavHeight
                             },
                             1000
                             );
@@ -482,7 +482,7 @@ var App = {
                         $option.breakpoints = $this.data("breakpoints");
                     }
                     $option.thumbs = {
-                        swiper: galleryThumbs,
+                        swiper: galleryThumbs
                     };
                     var galleryTop = new Swiper($this, $option);
                 }
@@ -686,18 +686,42 @@ var App = {
         }
     },
     initSlideAfter: function () {
-        if (jQuery("[data-class='swiper-container']")) {
+        if (jQuery("[data-class='swiper-container']").length) {
             jQuery("[data-class='swiper-container']").each(function () {
                 var $this = jQuery(this);
                 var $moreClass = $this.data("class");
                 $this.addClass($moreClass);
-                $this.data('class', '');
-                
+                $this.removeAttr('data-class');
+
                 setTimeout(function () {
                     App.initSlide();
                     $this.find('.loading').remove();
                 }, 300); // 15 phút
 
+            });
+        }
+    },
+    initTab: function () {
+        if (jQuery('.tab-tailwind-panel').length) {
+            jQuery('.tab-tailwind-panel').each(function () {
+                var $this = jQuery(this);
+                var activeClass = $this.data('active-class');
+                var parent = $this.parents('.tab-container');
+                $this.find('li').click(function () {
+                    var _this = jQuery(this);
+
+                    $this.find('span.cursor-pointer').removeClass(activeClass).addClass('opacity-50');
+                    _this.find('span.cursor-pointer').addClass(activeClass).removeClass('opacity-50');
+                    if (_this.data('click')) {
+                        var fn = jQuery(this).data("click");
+                        eval(fn);
+                    }
+                    var target = parent.find('.tab-panel-container .tab-pabel-content' + _this.data('target'));
+                    if (target.length) {
+                        parent.find('.tab-panel-container  .tab-pabel-content').fadeOut(0);
+                        target.fadeIn(300);
+                    }
+                });
             });
         }
     }
@@ -712,9 +736,22 @@ jQuery(document).ready(function (e) {
     App.CountDown();
     App.initStatistic();
     App.updateClock();
+    App.initTab();
     setInterval(App.updateClock, 1000);
     setInterval(function () {
         App.initStatistic();
     }, 900000); // 15 phút
+    setTimeout(function() {
+        // Thêm thẻ SDK
+//        const fbScript = document.createElement('script');
+//        fbScript.async = true;
+//        fbScript.defer = true;
+//        fbScript.crossOrigin = "anonymous";
+//        fbScript.src = "https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v23.0&appId=1136944690388135";
+//        document.body.appendChild(fbScript);
+
+        // Thêm phần tử fb-page
+        jQuery('#fb-container').html(`<div class="fb-page w-full" data-href="https://www.facebook.com/HDNDTPHCM/" data-tabs="timeline" data-width="" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/HDNDTPHCM/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/HDNDTPHCM/">Hội đồng nhân dân Thành phố Hồ Chí Minh</a></blockquote></div>`);
+    }, 2000); // 1 giây
 });
 
