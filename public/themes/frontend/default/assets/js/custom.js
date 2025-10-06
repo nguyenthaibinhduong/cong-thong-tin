@@ -751,7 +751,7 @@ jQuery(document).ready(function (e) {
         document.body.appendChild(fbScript);
 
         // Thêm phần tử fb-page
-        jQuery('#fb-container').html(`<div class="fb-page w-full" data-href="https://www.facebook.com/HDNDTPHCM/" data-tabs="timeline" data-width="" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/HDNDTPHCM/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/HDNDTPHCM/">Hội đồng nhân dân Thành phố Hồ Chí Minh</a></blockquote></div>`);
+        jQuery('#fb-container').html(`<div class="fb-page" data-href="https://www.facebook.com/HDNDTPHCM/" data-tabs="timeline" data-width="405" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/HDNDTPHCM/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/HDNDTPHCM/">Hội đồng nhân dân Thành phố Hồ Chí Minh</a></blockquote></div>`);
     }, 2000); // 1 giây
 });
 
