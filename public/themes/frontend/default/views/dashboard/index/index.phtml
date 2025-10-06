@@ -1049,7 +1049,7 @@ endif;
             <?php endfor; ?>
         </div>
     <?php endif; ?>
-    <div class="grid grid-cols-2">
+    <div class="grid grid-cols-2 sm:grid-cols-1">
         <div class="<?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-50/60' : 'bg-gray-50') : 'bg-amber-50/60' ?> rounded-lg mb-4">
             <div class="flex justify-between px-3 items-center ">
                 <h2 class="text-lg font-bold text-<?php echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray') ?>-800 uppercase py-2 flex items-center gap-x-3">
@@ -1060,19 +1060,19 @@ endif;
 
             </div>
             <div class="grid grid-cols-2 gap-6 sm:gap-2 p-3 ">
-                <div class="document-bg text-center bg-white text-2xl sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600 ' ?>">
+                <div class="document-bg text-center bg-white text-2xl sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 sm:h-24 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600 ' ?>">
                     <i class="far fa-folder-open"></i>
                     <span>Văn bản luật</span>
                 </div>
-                <div class="document-bg text-center bg-white text-2xl sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
+                <div class="document-bg text-center bg-white text-2xl sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 sm:h-24 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
                     <i class="far fa-folder-open"></i>
                     <span>Thông tư</span>
                 </div>
-                <div class="document-bg text-center bg-white text-2xl sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
+                <div class="document-bg text-center bg-white text-2xl sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 sm:h-24 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
                     <i class="far fa-folder-open"></i>
                     <span >Nghị quyết</span>
                 </div>
-                <div class="document-bg text-center bg-white text-2xl sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
+                <div class="document-bg text-center bg-white text-2xl sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 sm:h-24 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
                     <i class="far fa-folder-open"></i>
                     <span>Văn bản khác</span>
                 </div>
@@ -1126,7 +1126,7 @@ endif;
                 </tbody>
             </table>-->
         </div>
-        <div class="grid grid-cols-2 col-span-1 gap-x-6">
+        <div class="grid grid-cols-2 col-span-1 gap-x-6 sm:hidden">
             <div class='flex flex-col gap-y-6'>
                 <div class="w-full h-40">
                     <a href='https://vbpl.vn/pages/portal.aspx' target='_blank'>

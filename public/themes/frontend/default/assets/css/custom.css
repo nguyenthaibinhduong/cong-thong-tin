@@ -393,11 +393,15 @@ header .page-title{
 .main-gray header .page-t-title{
     text-shadow:none;
 }
+.document-bg{
+    background-size:cover;
+    background-repeat:no-repeat;
+}
 .main-red .document-bg {
     background-image:url('../images/dinamod-orange-bg-sm.png')
 }
 .main-blue .document-bg {
-    background-image:url('../images/dinamod-blue-bg-sm.png')
+    background-image:url('../images/dinamod-blue-bg-sm.png');
 }
 .main-gray .document-bg {
     background-image:url('../images/dinamod-gray-bg-sm.png')
