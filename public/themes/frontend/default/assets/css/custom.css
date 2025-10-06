@@ -435,7 +435,7 @@ button.dl-trigger.bg-gray-500{
     border: 2px solid rgb(179, 182, 187);
 }
 .mainfooter{
-    background-image:url('../images/bg-footer.png');
+    background-image:url('../images/bg-footer_1.png');
     background-repeat: repeat;
     background-position: center center;
 }
@@ -447,6 +447,11 @@ button.dl-trigger.bg-gray-500{
 .tab-panel-container #tab-infographic:checked ~ div.panel > #panel-infographic{
     display: grid;
 }
+.swiper-button.style-1{
+    width:30px;
+}
+.swiper-button.style-1.swiper-button-next{right:0;border-right: 0;border-radius: 15px 0 0 15px;}
+.swiper-button.style-1.swiper-button-prev{left:0;border-left: 0;border-radius: 0 15px 15px 0;}
 .page-wrapper{
     overflow:visible;
 }

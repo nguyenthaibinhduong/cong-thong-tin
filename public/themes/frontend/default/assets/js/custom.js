@@ -402,17 +402,17 @@ var App = {
                     // If we need pagination
                     pagination: {
                         el: $this.find(".swiper-pagination"),
-                        clickable: true,
+                        clickable: true
                     },
                     // Navigation arrows
                     navigation: {
                         nextEl: $this.find(".swiper-button-next"),
-                        prevEl: $this.find(".swiper-button-prev"),
+                        prevEl: $this.find(".swiper-button-prev")
                     },
                     // And if we need scrollbar
                     scrollbar: {
-                        el: $this.find(".swiper-scrollbar"),
-                    },
+                        el: $this.find(".swiper-scrollbar")
+                    }
                 };
                 if ($this.data("loop")) {
                     $option.loop = $this.data("loop");
@@ -517,7 +517,7 @@ var App = {
                         $option.loop = $this.data("loop");
                     }
                     if ($this.data("swiper-autoplay")) {
-                        $option.autoplay = $this.data("swiper-autoplay");
+                        $option.autoplay = true;
 //                        $option.autoplay = $this.data("swiper-autoplay");
                     }
                     if ($this.data("space-between")) {
@@ -673,7 +673,7 @@ var App = {
             window.location.href = url;
         }
     },
-    updateClock() {
+    updateClock: function () {
         if (typeof (moment) != 'undefined') {
             const now = moment();
             moment.locale('vi'); // sử dụng tiếng Việt
@@ -683,6 +683,22 @@ var App = {
 
             const formatted = `${weekdayCap}, ${now.format('DD/MM/YYYY HH:mm:ss')}`;
             jQuery('#clock-realtime').html(formatted);
+        }
+    },
+    initSlideAfter: function () {
+        if (jQuery("[data-class='swiper-container']")) {
+            jQuery("[data-class='swiper-container']").each(function () {
+                var $this = jQuery(this);
+                var $moreClass = $this.data("class");
+                $this.addClass($moreClass);
+                $this.data('class', '');
+                
+                setTimeout(function () {
+                    App.initSlide();
+                    $this.find('.loading').remove();
+                }, 300); // 15 phút
+
+            });
         }
     }
 
