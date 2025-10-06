@@ -459,7 +459,7 @@ button.dl-trigger.bg-gray-500{
 
 }
 @media (min-width: 576px) {
-    .wraper {
+    .main .wraper {
         overflow: hidden;
     }
     .col-sm-1 {
