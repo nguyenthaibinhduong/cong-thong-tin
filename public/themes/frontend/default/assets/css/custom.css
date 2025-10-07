@@ -444,7 +444,7 @@ button.dl-trigger.bg-gray-500{
     background-position: center center;
 }
 .main-gray img.withfilter{
-    filter: grayscale(.7);
+    filter: grayscale(1);
 }
 .tab-panel-container #tab-video:checked ~ div.panel > #panel-video,
 .tab-panel-container #tab-image:checked ~ div.panel > #panel-image,
