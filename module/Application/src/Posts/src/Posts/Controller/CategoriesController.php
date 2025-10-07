@@ -63,7 +63,7 @@ class CategoriesController extends AbstractApplicationController {
         if (($limit > -1) && (int) $limit):
             $qb->setMaxResults($limit);
         endif;
-        $qb->orderBy('a.rgt', 'asc');
+        $qb->orderBy('a.lft', 'asc');
         $items = $qb->addOrderBy($order, $typeOrder)->getQuery()->setFirstResult($firstResult)->getResult();
 
         $total = $qb->select('count(a.id)')->getQuery()->setFirstResult(0)->setMaxResults(null)->getSingleResult();

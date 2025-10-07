@@ -8,7 +8,7 @@ $search = (isset($_REQUEST['search']) && trim($_REQUEST['search'])) ? trim($_REQ
 $assetPath = $this->basePath('/assets');
 $translatorConfig = $this->Config()->getConfigs('translator');
 $languages = $translatorConfig['languages'] ?? [];
-$mainColor = $_REQUEST['color'] ?? 'blue';
+$mainColor = MAINCOLOR;
 $gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600' : (($mainColor == 'blue') ? 'from-sky-600 via-blue-500 to-sky-600' : 'from-gray-300 to-gray-400');
 ?>
 

@@ -356,8 +356,10 @@ class AbstractRestfulJsonController extends AbstractRestfulController {
     public function getSettings($type = 'general') {
         $settings = $this->config['settings'];
         if ($type == 'all'):
-            $settings['general'] = $settings['general'. CURRENT_SYSTEM]??$settings['general']??[];
-            $settings['media'] = $settings['media'. CURRENT_SYSTEM]??$settings['media']??[];
+            $settings['general'] = $settings['general' . CURRENT_SYSTEM] ?? $settings['general'] ?? [];
+            unset($settings['general' . CURRENT_SYSTEM]);
+            $settings['media'] = $settings['media' . CURRENT_SYSTEM] ?? $settings['media'] ?? [];
+            unset($settings['media' . CURRENT_SYSTEM]);
             return $settings;
         elseif (isset($settings[$type])):
             return [$type => $settings[$type]];

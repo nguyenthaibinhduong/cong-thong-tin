@@ -152,11 +152,21 @@ class PostsController extends AbstractApplicationController {
         endif;
         $uid = $user->getId();
         $loginUser = $this->em->getRepository(\AppEntity\AppAdminUsers::class)->find($uid);
+        $allowApprove = !!($user->getIsAdmin());
+        if (!$allowApprove):
+            $roles = $loginUser->getRoles();
+            $role = [];
+            if ($roles && $rules = $roles->getRules()):
+                $role = json_decode($rules, true);
+            endif;
+            $allowApprove = (bool) ($role['home/posts/approve'] ?? 0);
+        endif;
+
         $item = ($id) ? $this->em->getRepository($this->mainEntity)->find($id) : null;
         if (in_array($router['action'], ['add', 'edit-own'])):
             $form = new \Application\Posts\Form\PostOwn($this->em, $item, $this->config);
         elseif (in_array($router['action'], ['edit'])):
-            $form = new \Application\Posts\Form\Post($this->em, $item, $this->config);
+            $form = new \Application\Posts\Form\Post($this->em, $item, $this->config, $allowApprove);
         elseif (in_array($router['action'], ['approve'])):
             $form = new \Application\Posts\Form\PostApprove($this->em, $item, $this->config);
         endif;
@@ -168,6 +178,7 @@ class PostsController extends AbstractApplicationController {
             if ($form->isValid()):
                 $sendtoreview = (isset($data['sendtoreview']));
                 $isApproved = (isset($data['approve']));
+                $changetoapprove = (isset($data['changetoapprove']));
                 $isRejected = (isset($data['reject']));
 
                 if ($data['id'] and $router['action'] != 'clone'):
@@ -212,8 +223,27 @@ class PostsController extends AbstractApplicationController {
                 if (in_array($router['action'], ['add', 'edit-own', 'edit'])):
                     $data['modifiedBy'] = $loginUser;
                 endif;
-                if (in_array($router['action'], ['approve'])):
+                if ($isApproved || in_array($router['action'], ['approve'])):
+                    $data['status'] = 3;
                     $data['approvedBy'] = $loginUser;
+                    if ($data['publishedFrom']):
+                        $data['publishedFrom'] = new \DateTime($data['publishedFrom']);
+                    else:
+                        $data['publishedFrom'] = null;
+                    endif;
+                    if ($data['publishedTo']):
+                        $data['publishedTo'] = new \DateTime($data['publishedTo']);
+                    else:
+                        $data['publishedTo'] = null;
+                    endif;
+                    if ($data['publishedFrom'] && $data['publishedTo'] && ($data['publishedFrom'] > $data['publishedTo'])):
+                        $this->flashMessenger()->addErrorMessage('Thời gian xuất bản không hợp lệ');
+                        return $this->redirect()->toRoute($this->listRoute . '/approve', ['id' => $data['id']]);
+                    endif;
+                endif;
+                if ($changetoapprove):
+                    $data['status'] = 2;
+                    $data['modifiedBy'] = $loginUser;
                 endif;
 
                 $preview = (isset($data['preview']));
@@ -320,6 +350,9 @@ class PostsController extends AbstractApplicationController {
                     echo $id;
                     exit;
                 endif;
+                if ($changetoapprove):
+                    return $this->redirect()->toRoute($this->listRoute . '/approve', ['id' => $id]);
+                endif;
                 if ($data['sendtoreview']):
                     $this->flashMessenger()->addSuccessMessage('Sent for review, please wait');
 
@@ -334,6 +367,14 @@ class PostsController extends AbstractApplicationController {
                         $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/approve/' . $id);
                     endif;
                     return $this->redirect()->toRoute($this->listRoute);
+                endif;
+                if ($isApproved || in_array($router['action'], ['approve'])):
+                    $adminUsers = [$item->getCreatedBy()];
+
+                    $heading = 'Bài viết của bạn vừa được duyệt';
+                    $content = $user->getName() . ' vừa duyệt bài "' . $item->getName() . '" của bạn';
+                    $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
+                    return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
 
                 return (isset($data['return'])) ? $this->redirect()->toRoute($this->listRoute . '/edit-own', ['id' => $id], ['query' => $currentQuery]) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);

@@ -9,7 +9,7 @@
     ?>
     <?php
     @session_start();
-    $mainColor = $_REQUEST['color'] ?? 'blue';
+    $mainColor = MAINCOLOR;
     $themeColor = ($mainColor == 'red') ? '#e11d48' : (($mainColor == 'blue') ? '#0284c7' : '#9ca3af');
     echo html_entity_decode($this->headMeta()
                     ->appendName('viewport', 'width=device-width, initial-scale=1.0, maximum-scale=2')

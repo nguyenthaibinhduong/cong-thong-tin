@@ -1,0 +1,30 @@
+<div class="bg-gradient-to-br from-gray-100 to-blue-300 flex items-center justify-center min-h-screen">
+
+  <div class="text-center p-8 bg-white rounded-2xl shadow-xl max-w-md w-full">
+    <!-- Logo -->
+    
+    <div class="flex justify-center mb-6">
+        <img src="<?php echo $settings['media']['mediapath'] . '/' .( $settings['media']['logo_invert'] ?? $settings['media']['logo'] ?? '')?>" alt="Logo bảo trì" class="w-20 h-20 animate-bounce">
+    </div>
+
+    <!-- Tiêu đề -->
+    <h1 class="text-3xl font-bold text-gray-800 mb-4">Trang đang bảo trì</h1>
+
+    <!-- Mô tả -->
+    <p class="text-gray-600 mb-6">
+      Hệ thống của chúng tôi đang được bảo trì để nâng cấp hiệu suất.  
+      Vui lòng quay lại sau ít phút nữa.
+    </p>
+
+    <!-- Thanh loading -->
+    <div class="w-full bg-gray-200 rounded-full h-2.5 mb-4">
+      <div class="bg-blue-600 h-2.5 rounded-full animate-pulse" style="width: 60%"></div>
+    </div>
+
+    <!-- Thông tin thêm -->
+    <p class="text-sm text-gray-500">
+      Cảm ơn bạn đã kiên nhẫn 💙
+    </p>
+  </div>
+
+</div>

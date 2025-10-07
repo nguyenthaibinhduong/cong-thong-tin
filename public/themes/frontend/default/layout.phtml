@@ -5,7 +5,6 @@ $lang = 'vi_VN';
 if ($locale != 'vi'):
     $lang = 'en_US';
 endif;
-$mainColor = $_REQUEST['color']??'blue';
 ?>
 <html lang="<?php echo $locale ?>">
     <?php
@@ -13,20 +12,26 @@ $mainColor = $_REQUEST['color']??'blue';
     $totalVisitor = $this->Entity()->getTotalVisitor();
     echo $this->partial('header', ['settings' => $settings]);
     ?>
-    <body class="loaded main-<?php echo $mainColor?>">
+    <body class="loaded main-<?php echo MAINCOLOR ?>">
         <div class="page-wrapper">
-
             <?php
-            if ($settings['general']['facebookapp']):
-                ?>
-<!--                <div id="fb-root"></div>
-                <script async defer crossorigin="anonymous" src="https://connect.facebook.net/<?php // echo $lang ?>/sdk.js#xfbml=1&version=v23.0&appId=<?php // echo $settings['general']['facebookapp'] ?>&autoLogAppEvents=1" nonce="vz4059pA"></script>-->
-            <?php endif ?>
-            <?php echo $this->partial('blocks/headerpage', ['settings' => $settings,'totalVisitor'=>$totalVisitor]); ?>
-            <main class="main">
-                <?php echo $this->content ?>
-            </main>
-            <?php echo $this->partial('footer', ['settings' => $settings,'totalVisitor'=>$totalVisitor]); ?>
+            if (SITEMODE == -1):
+                echo $this->partial('maintenance', ['settings' => $settings]);
+            else:
+                if ($settings['general']['facebookapp']):
+                    ?>
+                    <!--                <div id="fb-root"></div>
+                                    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/<?php // echo $lang    ?>/sdk.js#xfbml=1&version=v23.0&appId=<?php // echo $settings['general']['facebookapp']    ?>&autoLogAppEvents=1" nonce="vz4059pA"></script>-->
+                <?php endif ?>
+                <?php echo $this->partial('blocks/headerpage', ['settings' => $settings, 'totalVisitor' => $totalVisitor]); ?>
+                <main class="main">
+                    <?php echo $this->content ?>
+                </main>
+                <?php
+                echo $this->partial('footer', ['settings' => $settings, 'totalVisitor' => $totalVisitor]);
+            endif;
+//           
+            ?>
         </div>
     </body>
 </html>

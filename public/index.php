@@ -79,20 +79,6 @@ defined("CURRENT_DOMAIN") || define("CURRENT_DOMAIN", $currentDomain);
 defined("CURRENT_SYSTEM") || define("CURRENT_SYSTEM", $currentSystem);
 require __DIR__ . '/../config/define.php';
 
-$_settingfile = __DIR__ . '/../config/autoload/settings.general.' . APPLICATION_ENV . '.php';
-
-if (is_file($_settingfile) && ($settings = require_once($_settingfile)) && isset($settings['settings']) && isset($settings['settings']['general'])):
-
-    if (isset($settings['settings']['general']['ismaintenance']) && $settings['settings']['general']['ismaintenance'] && (strpos($_SERVER['REQUEST_URI'], '/admin') !== 0)):
-        if (strtolower($_SERVER['REQUEST_METHOD']) == 'post'):
-            echo json_encode(['status' => 201, 'msg' => 'Hệ thống đang bảo trì. Vui lng trở lại sau']);
-        else:
-            header('Location: /maintenance.php');
-        endif;
-        exit;
-
-    endif;
-endif;
 $doctrineFile = realpath(__DIR__ . '/../config/autoload/doctrine.' . APPLICATION_ENV . '.php');
 if (!$doctrineFile || !is_file($doctrineFile)):
     header('Location: /install.php');

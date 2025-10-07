@@ -50,8 +50,10 @@ class MediaHelper extends AbstractHelper {
     {
         $settings = $this->config['settings'];
         if ($type == 'all'):
-             $settings['general'] = $settings['general'. CURRENT_SYSTEM]??$settings['general']??[];
-            $settings['media'] = $settings['media'. CURRENT_SYSTEM]??$settings['general']??[];
+            $settings['general'] = $settings['general' . CURRENT_SYSTEM] ?? $settings['general'] ?? [];
+            unset($settings['general' . CURRENT_SYSTEM]);
+            $settings['media'] = $settings['media' . CURRENT_SYSTEM] ?? $settings['media'] ?? [];
+            unset($settings['media' . CURRENT_SYSTEM]);
             return $settings;
         else:
             return [$type=>$settings[$type. CURRENT_SYSTEM]??$settings[$type]??[]];

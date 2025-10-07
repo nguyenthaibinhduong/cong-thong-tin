@@ -619,6 +619,7 @@ return [
     'Posts' => 'Tin tức',
     'Post Categories' => 'Danh mục tin tức',
     'Post date'=>'Ngày đăng',
+    'Post group'=>'Nhóm tin',
     'Post Related' => 'Tin tức liên quan',
     'Post now' => 'Đăng tin',
     'Pre Order' => 'Đặt trước',

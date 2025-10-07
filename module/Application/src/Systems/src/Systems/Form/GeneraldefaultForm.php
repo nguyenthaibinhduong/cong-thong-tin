@@ -46,6 +46,23 @@ class GeneraldefaultForm extends Form {
                     )
                 ))
                 ->add(array(
+                    'name' => 'sitemode',
+                    'type' => 'Select',
+                    'options' => array(
+                        'label' => 'Chế độ website',
+                        'value_options'=>[
+                            1=>'Bình thường',
+                            2=>'Màu xám (quốc tang)',
+                            -1=>'Bảo trì'
+                        ]
+                    ),
+                    'attributes' => array(
+                        'class' => 'form-control',
+                        'data-desc' => 'Khi chuyển sang chế độ bảo trì, Frontend sẽ được chuyển sang thông báo đang bảo trì',
+                        'data-class' => 'col-sm-12'
+                    )
+                ))
+                ->add(array(
                     'name' => 'divider1',
                     'type' => 'hidden',
                     'options' => array(

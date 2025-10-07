@@ -113,6 +113,12 @@ return [
             2 => 'In Review',
             3 => 'Published',
         ],
+        'post-types'=>[
+          0=>'Không',
+          3=>'Tin chủ tịch',
+          2=> 'Tin phó chủ tịch',
+          1=>'Phòng ban khác'
+        ],
         'post-features' => [
             0 => 'boolNo',
             1 => 'Breaking News',

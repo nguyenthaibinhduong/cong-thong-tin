@@ -160,7 +160,7 @@ class AbstractApplicationController extends AbstractActionController {
             exit;
         }
 
-        
+
         if ($_folders):
             $files = array_diff($_folders, ['.', '..']);
             foreach ($files as $file):
@@ -443,7 +443,9 @@ class AbstractApplicationController extends AbstractActionController {
         $settings = $this->config['settings'];
         if ($type == 'all'):
             $settings['general'] = $settings['general' . CURRENT_SYSTEM] ?? $settings['general'] ?? [];
+            unset($settings['general' . CURRENT_SYSTEM]);
             $settings['media'] = $settings['media' . CURRENT_SYSTEM] ?? $settings['media'] ?? [];
+            unset($settings['media' . CURRENT_SYSTEM]);
             return $settings;
         else:
             return [$type => $settings[$type . CURRENT_SYSTEM] ?? $settings[$type] ?? []];
@@ -539,8 +541,8 @@ class AbstractApplicationController extends AbstractActionController {
         $message->setBody($body);
         $transport->setOptions($options);
         $logger = $this->container->build('Logger', [
-                'name' => __FUNCTION__
-            ]);
+            'name' => __FUNCTION__
+        ]);
         try {
             $transport->send($message);
             $logger->info(
@@ -1343,7 +1345,7 @@ class AbstractApplicationController extends AbstractActionController {
                 try {
                     $menuConfig = $application->getServiceManager()->get('menuConfig');
                     $variables['title'] = $this->translator->translate($menuConfig[$currentRoute] ?? '');
-                    if(!$variables['title']):
+                    if (!$variables['title']):
                         $variables['title'] = $this->translator->translate($_rmParams['label'] ?? ucfirst($_rmParams['action']) ?? '');
                     endif;
                 } catch (\Exception $exc) {

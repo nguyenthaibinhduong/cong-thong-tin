@@ -48,6 +48,7 @@ Hội đồng nhân dân thành phố Hồ Chí Minh',
             'tiktok' => 'https://www.tiktok.com/en/',
             'shortaddress' => 'Thủ Đức, TP.HCM',
             'contactOfficeAddress' => '',
+            'sitemode' => '1',
         ),
     ),
 );

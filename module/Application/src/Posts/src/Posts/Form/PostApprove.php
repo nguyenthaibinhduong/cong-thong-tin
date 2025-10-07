@@ -30,7 +30,16 @@ class PostApprove extends AbstractForm {
                     'type' => 'Select',
                     'options' => ['label' => 'Featured', 'value_options' => $settings['post-features']],
                     'attributes' => ['data-desc' => 'Articles will be prioritized for display',
-                        'data-class' => 'col-xs-12 col-sm-6',
+                        'data-class' => 'col-xs-12 col-sm-4',
+                        $viewtype => 'publish',
+                        "{$viewtype}-label" => 'Publish'
+                    ]
+                        ]) ->addElement([
+                    'name' => 'type',
+                    'type' => 'Select',
+                    'options' => ['label' => 'Post group', 'value_options' => $settings['post-types']],
+                    'attributes' => ['data-desc' => 'Articles will be prioritized for display',
+                        'data-class' => 'col-xs-12 col-sm-4',
                         $viewtype => 'publish',
                         "{$viewtype}-label" => 'Publish'
                     ]
@@ -39,7 +48,7 @@ class PostApprove extends AbstractForm {
                     'type' => 'number',
                     'options' => ['label' => 'Ordering'],
                     'attributes' => ['data-desc' => 'Articles will be prioritized for display or displayed in special positions.',
-                        'data-class' => 'col-xs-12 col-sm-6',
+                        'data-class' => 'col-xs-12 col-sm-4',
                         $viewtype => 'publish',
                         "{$viewtype}-label" => 'Publish'
                     ]
@@ -59,7 +68,7 @@ class PostApprove extends AbstractForm {
                     ],
                 ])
                 ->addElement([
-                    'name' => 'Published To',
+                    'name' => 'publishedTo',
                     'options' => ['label' => 'Published To'],
                     'attributes' => [
                         'class' => 'form-control datepickertime daterange dateto',

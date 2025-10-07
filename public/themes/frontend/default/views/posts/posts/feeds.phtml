@@ -1,5 +1,5 @@
 <?php
-$mainColor = $_REQUEST['color'] ?? 'blue';
+$mainColor = MAINCOLOR;
 if ($mainColor == 'red'):
     $aClass='hover:text-red-600 visited:text-gray-400';
     $titleClass = "bg-red-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-red-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-amber-600 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
