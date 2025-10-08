@@ -10,15 +10,16 @@ if (method_exists($item, $function)):
     $nestData = $item->$function();
     if ($nestData !== null):
         if (is_object($nestData)):
+            $label = ($value['label'] ?? '')?"{$value['label']}: ":'';
             if ($nestData instanceof \AppEntity\AppMedia):
                 echo '<div class="user-avatar xs bg-success mr-1"><span><img height="26" src="/' . $settings['media']['mediapath'] . '/' . $nestData . '" /></span></div>';
             elseif ($nestData instanceof \DateTime):
                 $format = (isset($value['format'])) ? $value['format'] : 'd-m-Y H:i';
-                echo $nestData->format($format);
+                echo $label.$nestData->format($format);
             elseif (($nestData instanceof \DoctrineORMModule\Proxy\__CG__\AppEntity\AppCustomers) || ($nestData instanceof \AppEntity\AppCustomers)):
-                echo $nestData->getName() . ' (' . $nestData->getId() . ')';
+                echo $label.$nestData->getName() . ' (' . $nestData->getId() . ')';
             elseif (method_exists($nestData, 'getName')):
-                echo $nestData->getName() . ' (' . $nestData->getId() . ')';
+                echo $label.$nestData->getName() . ' (' . $nestData->getId() . ')';
             else:
                 if (($nestData instanceof \Doctrine\ORM\PersistentCollection) && $nestData->count()):
                     $names = [];
@@ -31,7 +32,7 @@ if (method_exists($item, $function)):
                             echo '</pre>';
                         endif;
                     endforeach;
-                    echo implode(', ', $names);
+                    echo $label.implode(', ', $names);
                 endif;
             endif;
         else:
@@ -104,7 +105,7 @@ if ($value['subfields'] ?? false):
         else:
             $partial = $this->partial('customfield/field', ['item' => $item, 'value' => $subfieldValue, 'key' => $subfieldKey, 'inline' => true, 'className' => $className, 'settings' => $settings]);
             if ($partial):
-                $html .= '<div class="subfield">' . $partial . '</div>';
+                $html .= '<div class="subfield d-flex">' . $partial . '</div>';
             endif;
         endif;
     endforeach;

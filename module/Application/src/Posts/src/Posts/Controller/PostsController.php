@@ -164,7 +164,12 @@ class PostsController extends AbstractApplicationController {
 
         $item = ($id) ? $this->em->getRepository($this->mainEntity)->find($id) : null;
         if (in_array($router['action'], ['add', 'edit-own'])):
-            $form = new \Application\Posts\Form\PostOwn($this->em, $item, $this->config);
+            if ($allowApprove):
+                $form = new \Application\Posts\Form\Post($this->em, $item, $this->config, $allowApprove);
+            else:
+                $form = new \Application\Posts\Form\PostOwn($this->em, $item, $this->config);
+            endif;
+
         elseif (in_array($router['action'], ['edit'])):
             $form = new \Application\Posts\Form\Post($this->em, $item, $this->config, $allowApprove);
         elseif (in_array($router['action'], ['approve'])):
@@ -229,7 +234,7 @@ class PostsController extends AbstractApplicationController {
                     if ($data['publishedFrom']):
                         $data['publishedFrom'] = new \DateTime($data['publishedFrom']);
                     else:
-                        $data['publishedFrom'] = null;
+                        $data['publishedFrom'] = new \DateTime();
                     endif;
                     if ($data['publishedTo']):
                         $data['publishedTo'] = new \DateTime($data['publishedTo']);
@@ -298,23 +303,24 @@ class PostsController extends AbstractApplicationController {
                         else:
                             $data['created'] = new \DateTime();
                         endif;
-                        if (!trim($data['alias'])):
-                            $data['alias'] = $this->createAlias($data['name']);
-                        else:
-                            $data['alias'] = $this->createAlias(trim($data['alias']));
-                        endif;
-                        $qbcheck = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a');
-                        $qbcheck->select('count(a.id) counter');
-                        $qbcheck->where('a.alias =:alias')
-                                ->setParameter('alias', $data['alias']);
-                        $check = $qbcheck->andWhere("a.id!= $id")->setMaxResults(1)->getQuery()->getOneOrNullResult();
-                        if ($check && $check['counter']):
-                            $data['alias'] = $data['alias'] . '_' . $this->random(5);
-                        endif;
+
                     else:
                         unset($data['created']);
-                        unset($data['alias']);
                     endif;
+                    if (!trim($data['alias'])):
+                        $data['alias'] = $this->createAlias($data['name']);
+                    else:
+                        $data['alias'] = $this->createAlias(trim($data['alias']));
+                    endif;
+                    $qbcheck = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a');
+                    $qbcheck->select('count(a.id) counter');
+                    $qbcheck->where('a.alias =:alias')
+                            ->setParameter('alias', $data['alias']);
+                    $check = $qbcheck->andWhere("a.id!= $id")->setMaxResults(1)->getQuery()->getOneOrNullResult();
+                    if ($check && $check['counter']):
+                        $data['alias'] = $data['alias'] . '_' . $this->random(5);
+                    endif;
+
                     $tags = (isset($data['tags']) && trim($data['tags'])) ? explode(',', $data['tags']) : [];
                     if ($tags):
                         foreach ($tags as $key => $_tag):
@@ -353,7 +359,7 @@ class PostsController extends AbstractApplicationController {
                 if ($changetoapprove):
                     return $this->redirect()->toRoute($this->listRoute . '/approve', ['id' => $id]);
                 endif;
-                if ($data['sendtoreview']):
+                if ($data['sendtoreview'] ?? false):
                     $this->flashMessenger()->addSuccessMessage('Sent for review, please wait');
 
                     $adminUsers = $this->em->getRepository(\AppEntity\AppAdminUsers::class)->createQueryBuilder('a', 'a.id')
@@ -374,7 +380,7 @@ class PostsController extends AbstractApplicationController {
                     $heading = 'Bài viết của bạn vừa được duyệt';
                     $content = $user->getName() . ' vừa duyệt bài "' . $item->getName() . '" của bạn';
                     $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
-                    return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
+                    return $this->redirect()->toRoute($this->listRoute);
                 endif;
 
                 return (isset($data['return'])) ? $this->redirect()->toRoute($this->listRoute . '/edit-own', ['id' => $id], ['query' => $currentQuery]) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);

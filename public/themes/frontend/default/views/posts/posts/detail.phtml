@@ -10,112 +10,20 @@ $pid = $post->getId();
 $link = $this->serverUrl(true);
 $this->partial('blocks/seo', ['title' => $title, 'desc' => $post->getMetadesc(), 'ogurl' => $link, 'keywords' => $post->getMetakey(), 'img' => ($image) ? $this->serverUrl() . $image : '']);
 $htmlPath = $this->basePath('html');
+if (MAINCOLOR == 'blue'):
+    $aClass = 'hover:text-blue-600 visited:text-blue-900';
+    $titleClass = "bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'hover:text-blue-600 visited:text-gray-400';
+    $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+endif;
 ?>
-<!-- start wpo-page-title -->
-<section
-    class="relative bg-no-repeat bg-center bg-cover min-h-[450px] flex justify-center flex-col z-10
-    sm:min-h-[250px]  before:absolute before:left-0 before:top-0 before:w-full before:h-full before:bg-[#040128] before:-z-10 before:opacity-[0.65]"
-    style="background-image: url('<?php echo $htmlPath ?>/assets/images/page-title.jpg')"
-    >
-    <div class="wraper">
-        <div class="grid grid-cols-12">
-            <div class="col-span-12">
-                <div class="text-center">
-                    <h2
-                        class="text-[60px] text-white leading-[60px]m mt-[-10px] mb-5 font-heading-font font-medium sm:text-[30px] sm:leading-[35px] sm:mb-[10px]"><?php echo $title ?></h2>
-                    <ol class="wpo-breadcumb-wrap">
-                        <li
-                            class="inline-block px-1 pr-[15px] text-white relative text-xl sm:text-lg 
-                            after:absolute after:right-0 after:top-1/2 after:-translate-y-1/2 after:w-[8px] after:h-[8px] after:bg-white after:rounded-[50%]">
-                            <a href="<?php echo $this->url('home'); ?>"
-                               class="text-white text-lg transition-all hover:text-[#F78914]"><?php echo $this->translate('Home'); ?></a>
-                        </li>
-                        <li class="inline-block px-1 pr-[15px] text-white relative text-xl sm:text-lg"><?php echo $title ?></li>
-                    </ol>
-                </div>
-            </div>
-        </div> <!-- end row -->
-    </div> <!-- end container -->
-</section>
-<section class="py-[120px] md:py-[90px] sm:py-[80px] post single">
+
+<section class="py-10 md:py-7 sm:py-5 post single">
     <div class="wraper">
         <div class="grid grid-cols-12 gap-3">
-            <div class="col-span-4 md:col-span-12">
-
-                <div class="bg-[#f5f5f5] p-[40px_20px] lg:p-[30px_20px] rounded-[5px]">
-                    <h3 class="text-[23px] relative text-[#0a272c] text-left font-heading-font capitalize pb-[20px] font-bold">
-                        <?php echo $this->translate('Search'); ?>
-                    </h3>
-                    <form>
-                        <div class="relative">
-                            <input type="text" class="form-control w-full text-[16px] rounded-[5px] h-[70px] p] border-0 pl-[10px] focus:outline-0 focus:shadow-none bg-white text-[#687693]"
-                                   placeholder="<?php echo $this->translate('Enter your keywords'); ?>"
-                                   name="search" value="<?php echo $search ?? '' ?>"
-                                   >
-                            <button type="submit" class="text-[20px] text-white  bg-[#F78914] absolute right-[10px] top-[52%] h-[50px]
-                                    leading-[50px] w-[50px] rounded-[6px] transform -translate-y-1/2">
-                                <i class="ti-search"></i>
-                            </button>
-                        </div>
-                    </form>
-                </div>
-                <?php if ($categories):
-                    ?>
-                    <div class="mt-[65px] bg-[#f5f5f5] p-[40px_20px] lg:p-[30px_20px] rounded-[5px]">
-                        <h3 class="text-[23px] relative text-[#0a272c] text-left font-heading-font capitalize pb-[20px] font-bold">
-                            <?php echo $this->translate('Post Categories'); ?>
-                        </h3>
-                        <ul>
-                            <?php foreach ($categories as $cate): ?>
-                                <li class=" mt-[15px] group transition-all ">
-                                    <a href="<?php echo $this->url('home/blogs', ['cate' => $cate['alias']]); ?>" class="<?php echo ($category?->alias == $cate['alias']) ? 'text-white bg-[#F78914]' : 'text-[#687693] bg-white' ?> rounded-[5px] p-[10px_20px]  group font-base-font text-[16px] font-normal  block transition-all relative group-hover:bg-[#F78914] group-hover:text-white">
-                                        <?php echo $cate['name'] ?>
-                                    </a>
-                                </li>
-                            <?php endforeach; ?>
-
-                        </ul>
-                    </div>
-                <?php endif; ?>
-                <?php if ($mostViews): ?>
-                    <div class="mt-[65px] bg-[#f5f5f5] p-[40px_20px] lg:p-[30px_20px] rounded-[5px]">
-                        <h3 class="text-[23px] relative text-[#0a272c] text-left font-heading-font capitalize pb-[20px] font-bold
-                            "><?php echo $this->translate('Most Popular'); ?></h3>
-                        <div class="mt-[15px]">
-                            <?php
-                            foreach ($mostViews as $item):
-                                $imagesrc = '';
-                                if ($iimage = $item->getImage()):
-                                    $imagesrc = '/' . $iimage;
-                                endif;
-                                $postName = $item->getName();
-                                $created = $item->getCreated();
-                                $postExcerpt = $item->getExcerpt();
-                                $cateName = '';
-                                $cateAlias = '';
-                                if ($_category = $item->getCategory()):
-                                    $cateAlias = $_category->getAlias();
-                                    $_routeParams = [
-                                        'cate' => $cateAlias,
-                                        'alias' => $item->getAlias(),
-                                    ];
-                                    $cateName = $_category->getName();
-                                else:
-                                    $_routeParams = ['alias' => $item->getAlias()];
-                                endif;
-                                $postLink = $this->url('home/blogs/blog', $_routeParams);
-
-                                echo $this->partial('posts/posts/partial/item-sidebar', ['postName' => $postName, 'postImage' => $imagesrc, 'postLink' => $postLink, 'postExcerpt' => $postExcerpt, 'created' => $created, 'settings' => $settings, 'class' => 'col-span-6 sm:col-span-12 mb-8', 'itemBg' => 'bg-[#f5f5f5]']);
-                            endforeach;
-                            ?>
-
-                        </div>
-                    </div>
-                <?php endif; ?>
-
-            </div>
             <div class="col-span-8 md:col-span-12">
-                <article class="mb-16" itemtype="https://schema.org/Article">
+                <article class="mb-8" itemtype="https://schema.org/Article">
                     <?php if ($image): ?>
                         <div class="post-media">
                             <img src="<?php echo $image ?>" alt="<?php echo $title ?>"  class="w-full rounded-t-lg"  />
@@ -123,33 +31,25 @@ $htmlPath = $this->basePath('html');
                     <?php endif ?>
                     <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
                     <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
-                    <div class="overflow-hidden my-[35px]">
-                        <ul>
-                            <!--                            <li  class="text-[14px] font-medium uppercase float-left col:float-none col:block col:ml-[0px] col:mb-[5px] text-[#687693]">
-                                                            <i class="relative top-0 mr-[3px] text-[15px] text-[#687693]  fi flaticon-user"></i>
-                                                            By <a class="text-[#687693] transition-all hover:text-[#F78914]" href="#">Jenny Watson</a> 
-                                                        </li>-->
-                            <li
-                                class="text-[14px] font-medium uppercase float-left col:float-none col:block col:ml-[0px] col:mb-[5px] text-[#687693] ml-[20px] pl-[20px] relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 before:bg-[#F78914] z-10 before:-z-10">
-                                <i class="relative top-0 mr-[3px] text-[15px] text-[#687693]  fi flaticon-comment-white-oval-bubble"></i>
+                    <div class="overflow-hidden my-5">
+                        <ul class="flex gap-x-3 items-center">
+                            <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10">
                                 <?php echo $this->translate('Views'); ?> - <?php echo $this->Utils()->numberFormat($post->views); ?> </li>
-                            <li
-                                class="text-[14px] font-medium uppercase float-left col:float-none col:block col:ml-[0px] col:mb-[5px] text-[#687693] ml-[20px] pl-[20px] relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 before:bg-[#F78914] z-10 before:-z-10">
-                                <i class="relative top-0 mr-[3px] text-[15px] text-[#687693]  fi flaticon-calendar-1"></i>
-                                <?php echo ($created = $post->created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?>
+                            <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10">
+                                <?php echo ($created = ($post->publishedFrom ?: $post->created)) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?>
                             </li>
                         </ul>
                     </div>
                     <?php if ($postExcerpt = $post->excerpt): ?>
-                        <p class="text-[#687693] leading-[24px] text-[16px] mb-[20px] italic"><?php echo $postExcerpt ?></p>
+                        <p class="text-gray-600 leading-[24px] text-md mb-5 italic"><?php echo $postExcerpt ?></p>
                     <?php endif ?>
-                    <div class="content content-wysiwyg text-[16px] text-[#232323]">
+                    <div class="content content-wysiwyg text-gray-600">
                         <?php echo $post->content ?>
                     </div>
 
 
                 </article>
-                <div class="border-b border-[#ebebeb] mt-[75px] pb-[30px] sm:mb-[40px]">
+                <div class="border-b pb-6">
                     <div class="flex items-center">
                         <?php echo $this->partial('blocks/fb', ['type' => 'share', 'link' => $link]) ?>
                         <div class="social-icons mr-2">
@@ -160,12 +60,13 @@ $htmlPath = $this->basePath('html');
                         </div>
                     </div>
                 </div>
-                <div class="mt-16">
-                    <div  class="comment p-3 border rounded-lg text-left">
-                        <h3 class="text-[30px] md:text-[25px] sm:text-[20px] uppercase tracking-[3px] text-[#232f4b] font-medium font-heading-font leading-[40px] mb-[20px]"><?php echo $this->translate('Comments'); ?></h3>
-                        <div class="comments-data" data-type="post" data-target="<?php echo $pid ?>" data-page="1"></div>
-                        <div class="divider"></div>
-                        <?php if ($commentForm): ?>
+                <?php if ($commentForm ?? false): ?>
+                    <div class="mt-16">
+                        <div  class="comment p-3 border rounded-lg text-left">
+                            <h3 class="text-[30px] md:text-[25px] sm:text-[20px] uppercase tracking-[3px] text-[#232f4b] font-medium font-heading-font leading-[40px] mb-[20px]"><?php echo $this->translate('Comments'); ?></h3>
+                            <div class="comments-data" data-type="post" data-target="<?php echo $pid ?>" data-page="1"></div>
+                            <div class="divider"></div>
+
                             <div class="add-product-review">
                                 <h3 class="review-title"><?php echo $this->translate('Add a review'); ?></h3>
                                 <?php
@@ -179,17 +80,138 @@ $htmlPath = $this->basePath('html');
                                     $commentForm->setAttributes($attribute);
                                     $commentForm->prepare();
                                     echo $this->partial('form', ['form' => $commentForm, 'config' => $settings, 'currentQuery' => [], 'item' => null]);
-                                endif;
+                                    ?>
+
+                                </div>
+                            <?php else: ?>
+                                <div class="text-red-500"><?php echo $this->translate('Please login to review this post'); ?></div>
+                            <?php endif; ?>
+                        </div>
+
+                    </div> <!-- end comments-area -->
+                <?php endif; ?>
+            </div>
+            <div class="col-span-4 md:col-span-12 relative">
+                <div class="sticky top-20 flex gap-y-10 flex-col">
+                    <div class="">
+
+                        <h3 class="flex justify-between  border-b">
+                            <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+                                <?php echo $this->translate('Search'); ?>
+                            </span>
+                        </h3>
+                        <form class="bg-gray-50 p-3">
+                            <div class="relative">
+                                <input type="text" class="form-control w-full text-[16px] rounded-[5px] h-[70px] p] border-0 pl-[10px] focus:outline-0 focus:shadow-none bg-white text-[#687693]"
+                                       placeholder="<?php echo $this->translate('Enter your keywords'); ?>"
+                                       name="search" value="<?php echo $search ?? '' ?>"
+                                       >
+                                <button type="submit" class="text-[20px] text-white <?php echo MAINCOLOR == 'blue' ? 'bg-blue-700' : 'bg-gray-700' ?> absolute right-[10px] top-1/2 h-[50px] leading-[50px] w-[50px] rounded-[6px] transform -translate-y-1/2">
+                                    <i class="ti-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <?php if ($categories ?? false):
+                        ?>
+                        <div class="">
+
+                            <h3 class="flex justify-between">
+                                <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+                                    <?php echo $this->translate('Post Categories'); ?>
+                                </span>
+                            </h3>
+                            <ul class="bg-gray-50 p-3">
+                                <?php foreach ($categories as $i => $cate): ?>
+                                    <li class="group transition-all <?php echo $i ? 'border-t border-gray-200 border-dashed' : '' ?>">
+                                        <a href="<?php echo $this->url('home/blogs', ['cate' => $cate['alias']]); ?>" class="text-gray-800 rounded-md p-3  group  text-lg font-semibold  block transition-all relative <?php echo MAINCOLOR == 'blue' ? 'group-hover:text-blue-700' : 'group-hover:bg-gray-400 group-hover:text-gray-800' ?>">
+                                            <?php echo $cate['name'] ?>
+                                        </a>
+                                    </li>
+                                <?php endforeach; ?>
+
+                            </ul>
+                        </div>
+                    <?php endif; ?>
+                    <?php if ($mostViews ?? false): ?>
+                        <div class="">
+                            <h3 class="flex justify-between">
+                                <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+                                    <?php echo $this->translate('Most Popular'); ?>
+                                </span>
+                            </h3>
+                            <div class="bg-gray-50 p-3">
+                                <?php
+                                foreach ($mostViews as $item):
+                                    $imagesrc = '';
+                                    if ($iimage = $item->getImage()):
+                                        $imagesrc = '/' . $iimage;
+                                    endif;
+                                    $postName = $item->getName();
+                                    $created = $item->getCreated();
+                                    $postExcerpt = $item->getExcerpt();
+                                    $cateName = '';
+                                    $cateAlias = '';
+                                    if ($_category = $item->getCategory()):
+                                        $cateAlias = $_category->getAlias();
+                                        $_routeParams = [
+                                            'cate' => $cateAlias,
+                                            'alias' => $item->getAlias(),
+                                        ];
+                                        $cateName = $_category->getName();
+                                    else:
+                                        $_routeParams = ['alias' => $item->getAlias()];
+                                    endif;
+                                    $postLink = $this->url('home/blogs/blog', $_routeParams);
+
+                                    echo $this->partial('posts/posts/partial/item-sidebar', ['postName' => $postName, 'postImage' => $imagesrc, 'postLink' => $postLink, 'postExcerpt' => $postExcerpt, 'created' => $created, 'aClass' => $aClass, 'settings' => $settings, 'class' => 'col-span-6 sm:col-span-12 mb-8', 'itemBg' => 'bg-[#f5f5f5]']);
+                                endforeach;
                                 ?>
 
                             </div>
-                        <?php else: ?>
-                            <div class="text-red-500"><?php echo $this->translate('Please login to review this product'); ?></div>
-                        <?php endif; ?>
-                    </div>
+                        </div>
+                    <?php endif; ?>
+                </div>
 
-                </div> <!-- end comments-area -->
             </div>
+
         </div>
+        <?php if ($relatedNews): ?>
+            <h3 class="flex justify-between  border-b mt-10 mb-5">
+                <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+                    <?php echo $this->translate('Related News'); ?>
+                </span>
+            </h3>
+        <div class="grid grid-cols-4 md:grid-cols-3 sm:grid-cols-1 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4 -mx-3">
+
+        <?php
+                                        foreach ($relatedNews as $item):
+                                           $imagesrc = '';
+                                    if ($iimage = $item->getImage()):
+                                        $imagesrc = '/' . $iimage;
+                                    endif;
+                                    $postName = $item->getName();
+                                    $created = $item->getCreated();
+                                    $postExcerpt = $item->getExcerpt();
+                                    $cateName = '';
+                                    $cateAlias = '';
+                                    if ($_category = $item->getCategory()):
+                                        $cateAlias = $_category->getAlias();
+                                        $_routeParams = [
+                                            'cate' => $cateAlias,
+                                            'alias' => $item->getAlias(),
+                                        ];
+                                        $cateName = $_category->getName();
+                                    else:
+                                        $_routeParams = ['alias' => $item->getAlias()];
+                                    endif;
+                                    $postLink = $this->url('home/blogs/blog', $_routeParams);
+
+                                    echo $this->partial('posts/posts/partial/item-list-style-col', ['postName' => $postName, 'postImage' => $imagesrc, 'postLink' => $postLink, 'postExcerpt' => $postExcerpt, 'created' => $created, 'aClass' => $aClass, 'settings' => $settings, 'class' => 'col-span-6 sm:col-span-12 mb-8', 'itemBg' => 'bg-[#f5f5f5]']);
+            ?>
+            
+        <?php endforeach; ?>
+    </div>
+        <?php endif; ?>
     </div>
 </section>

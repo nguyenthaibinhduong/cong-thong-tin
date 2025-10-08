@@ -460,12 +460,12 @@ button.dl-trigger.bg-gray-500{
     overflow:visible;
 }
 @media (max-width: 767px) {
-
-}
-@media (min-width: 576px) {
-    .main .wraper {
+.main .wraper {
         overflow: hidden;
     }
+}
+@media (min-width: 576px) {
+    
     .col-sm-1 {
         flex: 0 0 auto;
         width: 8.333333%;

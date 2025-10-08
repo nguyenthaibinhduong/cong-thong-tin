@@ -14,7 +14,10 @@ $form->prepare();
     <div class="card-inner">
         <h5 class="card-title"><?php echo $title ?></h5>
         <?php
-        echo $this->partial('form2col', ['form' => $form, 'config' => $config, 'currentRouter' => $currentRouter, 'currentQuery' => $currentQuery, 'item' => null]);
+        echo $this->partial('form2col', ['form' => $form, 'config' => $config, 'currentRouter' => $currentRouter, 'currentQuery' => $currentQuery, 'item' => null,'nocontrol'=>true,'otherActions'=>[
+            '<button type="submit" class="btn btn-success btn-submit mr-1" name="return"><i class="fa fa-check"></i> '.$this->translate('Save as draft').'</button>',
+//            '<button type="submit" class="btn btn-danger btn-submit mr-1" name="reject"><i class="fa fa-times"></i> '.$this->translate('Reject').'</button>'
+        ]]);
         ?>
     </div>
 </div>

@@ -162,6 +162,7 @@ class PostsController extends AbstractApplicationController {
         ];
         return $this->display($variables);
     }
+
     public function feedsAction() {
         $cate = ($_cate = trim($this->params()->fromRoute('cate', 'c'))) ? $_cate : 'c';
         $category = null;
@@ -178,7 +179,7 @@ class PostsController extends AbstractApplicationController {
                     ->getOneOrNullResult();
         endif;
         $items = $this->getFeedByCategory($category);
-        if(!$category || !$items):
+        if (!$category || !$items):
             return $this->redirect()->toRoute('home/blogs');
         endif;
         $variables = [
@@ -193,18 +194,32 @@ class PostsController extends AbstractApplicationController {
         $user = $this->identity();
         $alias = (($_alias = trim($this->params()->fromRoute('alias', ''))) ) ? $_alias : '';
         $now = new \DateTime();
-        if (!$alias || !($post = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
-                ->where("a.status=1 and a.alias='$alias'")
-                ->andWhere("(a.created <= :tocreateddate or a.created is null)")->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
-                ->getQuery()
-                ->useQueryCache(true)
-                ->setMaxResults(1)
-                ->useResultCache($this->cacheEnable, $this->cacheTime, 'post-' . $alias)
-                ->getOneOrNullResult())):
+        if (!$alias):
             $variables['template'] = 'posts/error';
             return $this->display($variables);
         endif;
-        if (!isset($_COOKIE['viewed'])):
+        $qb = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a');
+        $qb->where('a.alias = :alias')->setParameter('alias', $alias);
+        $cacheKey = 'post-' . $alias;
+        $isPreview = ($_REQUEST['preview'] ?? '');
+        if (!$isPreview):
+            $qb->andWhere("a.status=3"); //public
+            $qb->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
+        else:
+            $cacheKey .= '-preview';
+        endif;
+        $post = $qb->getQuery()
+                ->useQueryCache(true)
+                ->setMaxResults(1)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'post-' . $alias)
+                ->getOneOrNullResult();
+        if (!$post):
+            $variables['template'] = 'posts/error';
+            return $this->display($variables);
+        endif;
+        if (!$isPreview && !isset($_COOKIE['viewed'])):
             $url = $this->request->getRequestUri();
             setcookie('viewed', 1, $now->getTimestamp() + 10 * 60, "$url"); // 10 phút
             $post->setViews((int) $post->getViews() + 1);
@@ -216,63 +231,72 @@ class PostsController extends AbstractApplicationController {
         $qbcate->leftJoin('a.category', 'c')
                 ->groupBy('c.id');
         $qbcate->select('c.name,c.alias,c.id,count(a.id) counter');
-        $qbcate->where("c.contenttype='post' and a.status=1 and c.status=1")
-                ->andWhere("(a.created <= :tocreateddate or a.created is null)")->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
+        $qbcate->where("c.contenttype='post' and a.status=3 and c.status=1")
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
+
         $categories = $qbcate->setMaxResults(10)
+                ->orderBy('c.lft', 'asc')
+                ->addOrderBy('c.ordering', 'asc')
                 ->getQuery()
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'top-categories')
                 ->getResult();
-        // banner trai
         $settings = $this->settings;
         // tin tuc lien quan
         $pid = $post->getId();
-//        $qbrelated = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
-//        $qbrelated->where('a.status = 1 and a.translateOf is null and a.id !=' . $pid);
+        $qbrelated = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
+        $qbrelated->where('a.status = 3 and a.id !=' . $pid);
+        $cate = $post->getCategory();
         $_cate = [];
-
-        if ($cate = $post->getCategory()):
+        if ($cate):
             $_cate[] = $cate->getId();
+            $qbrelated->andWhere('(a.category in (:category))')
+                    ->setParameters([
+                        'category' => $_cate,
+            ]);
         endif;
-
-//        if ($_cate):
-//            $qbrelated->andWhere('(a.category in (:category))')
-//                    ->setParameters([
-//                        'category' => $_cate,
-//            ]);
-//        endif;
-//        $relatedNews = $qbrelated->setMaxResults(3)->getQuery()
-//                 ->useResultCache($this->cacheEnable,$this->cacheTime, 'post-related-' . $alias)
-//                ->getResult();
-
+        $relatedNews = $qbrelated->setMaxResults(4)
+                ->orderBy('a.type', 'desc')
+                ->addOrderBy('a.featured', 'desc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.ordering', 'asc')
+                ->addOrderBy('a.id', 'desc')
+                ->getQuery()
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'post-related-' . $alias)
+                ->getResult();
+//
         $qbMostViews = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
-        $qbMostViews->where('a.status = 1')
-                ->andWhere("(a.created <= :tocreateddate or a.created is null)")
+        $qbMostViews->where('a.status = 3')
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
                 ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
-                ->leftJoin('a.category', 'c');
+//                ->leftJoin('a.category', 'c')
+        ;
         $mostViews = $qbMostViews->setMaxResults(5)->orderBy('a.views', 'desc')
                 ->getQuery()
                 ->useQueryCache(true)
 //                ->useResultCache($cacheEnable, $cacheTime,'most-views')
                 ->getResult();
-        // có thể check điều kiện là cho phép comment ở đây hay không
-        $commentForm = new \Frontend\Dashboard\Form\Comment(!!$user);
-        $commentForm->get('type')->setValue('post');
-        $commentForm->get('target')->setValue($pid);
-        if (!$user):
-            $formSession = new \Laminas\Session\Container('comment');
-            $sessionData = $formSession->getArrayCopy('comment-form');
-            $commentForm->get('createdName')->setValue($sessionData['comment-form']['createdName'] ?? '');
-            $commentForm->get('email')->setValue($sessionData['comment-form']['email'] ?? '');
-            $commentForm->get('phone')->setValue($sessionData['comment-form']['phone'] ?? '');
-        endif;
+//        // có thể check điều kiện là cho phép comment ở đây hay không
+//        $commentForm = new \Frontend\Dashboard\Form\Comment(!!$user);
+//        $commentForm->get('type')->setValue('post');
+//        $commentForm->get('target')->setValue($pid);
+//        if (!$user):
+//            $formSession = new \Laminas\Session\Container('comment');
+//            $sessionData = $formSession->getArrayCopy('comment-form');
+//            $commentForm->get('createdName')->setValue($sessionData['comment-form']['createdName'] ?? '');
+//            $commentForm->get('email')->setValue($sessionData['comment-form']['email'] ?? '');
+//            $commentForm->get('phone')->setValue($sessionData['comment-form']['phone'] ?? '');
+//        endif;
         $variables = [
-            'relatedNews' => [], //$relatedNews,
+            'relatedNews' => $relatedNews,
             'settings' => $settings,
             'categories' => $categories,
             'category' => $cate,
             'post' => $post,
             'mostViews' => $mostViews,
-            'commentForm' => $commentForm
+//            'commentForm' => $commentForm
         ];
         return $this->display($variables);
     }

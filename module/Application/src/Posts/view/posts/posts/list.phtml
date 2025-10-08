@@ -28,13 +28,12 @@ $_languages = [];
                                 'status' => $status,
                                 'items' => $items,
                                 'fields' => [
-                                    'image' =>['title'=> $this->translate('Title'),'className'=>'d-flex gx-2','showtype'=>'image','subfieldInline'=>true,'subfields'=>['name'=>[],'category'=>[]]],
+                                    'image' =>['title'=> $this->translate('Title'),'className'=>'d-flex gx-2 max-w-80','showtype'=>'image','subfieldInline'=>true,'subfields'=>['name'=>[],'category'=>[]]],
                                     'views' => $this->translate('Views'),
-                                    'createdBy' => ['title' => $this->translate('Author')],
-                                    'modifiedBy' => ['title' => $this->translate('Last modified by')],
-                                    'approvedBy' => ['title' => $this->translate('Approved By')],
+                                    'createdBy' => ['title' => $this->translate('Trách nhiệm'),'label'=>'<b>'.$this->translate('Author').'</b>','subfieldInline'=>true,'subfields'=>['modifiedBy'=>['label'=>'<b>'.$this->translate('Last modified by').'</b>'],'approvedBy'=>['label'=>'<b>'.$this->translate('Approved By').'</b>']]],
+                                    'type' => ['title' => $this->translate('Post group'),'text' => $settings['post-types']],
                                     'status' => ['title' => $this->translate('Status'), 'text' => $settings['post-statuses']],
-//                                    'created' => ['title' => $this->translate('Posted date'), 'format' => 'd-m-Y'],
+                                    
                                 ],
                                 'currentQuery' => $currentQuery,
                                 'rules' => [

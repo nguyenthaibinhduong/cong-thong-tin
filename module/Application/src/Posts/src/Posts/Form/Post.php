@@ -33,7 +33,7 @@ class Post extends AbstractForm {
         if ($isRoot):
             $this->addElement([
                         'name' => 'alias',
-                        'options' => ['label' => 'alias'],
+                        'options' => ['label' => 'Alias'],
                         'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
                     ])->addElement([
                         'name' => 'category',
@@ -62,11 +62,6 @@ class Post extends AbstractForm {
             ]);
         endif;
         $this->addElement([
-                    'name' => 'metatitle',
-                    'type' => 'Textarea',
-                    'options' => ['label' => 'Metatitle'],
-                    'attributes' => ['class' => 'form-control countchar', 'rows' => 2, 'disabled' => $isDisabledAll]
-                ])->addElement([
                     'name' => 'excerpt',
                     'type' => 'Textarea',
                     'options' => ['label' => 'Excerption'],
@@ -91,6 +86,12 @@ class Post extends AbstractForm {
                         'placeholder' => '',
                         'data-role' => 'tagsinput',
                     ]
+                ])
+                ->addElement([
+                    'name' => 'metatitle',
+                    'type' => 'Textarea',
+                    'options' => ['label' => 'Metatitle'],
+                    'attributes' => ['class' => 'form-control countchar', 'rows' => 2, 'disabled' => $isDisabledAll]
                 ])
                 ->addElement([
                     'name' => 'metakey',
