@@ -51,507 +51,273 @@ elseif ($mainColor == 'gray'):
     $aClass = 'hover:text-blue-600 visited:text-gray-400';
     $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 endif;
+$featuredPosts = [
+    [
+        'id' => 0,
+        'image' => 'https://images.hcmcpv.org.vn/res/news/2025/09/29-09-2025-chu-tich-hdnd-tphcm-vo-van-minh-bien-co-che-dac-thu-thanh-dong-luc-dac-biet-de-phat-trien-801BBFC0-details.jpg',
+        'name' => 'Chủ tịch HĐND TPHCM Võ Văn Minh: Biến cơ chế đặc thù thành động lực đặc biệt để phát triển',
+        'link' => 'https://www.hcmcpv.org.vn/tin-tuc/chu-tich-hdnd-tphcm-vo-van-minh-bien-co-che-dac-thu-thanh-dong-luc-dac-biet-de-phat-trien-1491939238',
+        'excerpt' => 'Ngày 29/9, kỳ họp thứ 4 (kỳ họp chuyên đề) HĐND TPHCM khóa X, nhiệm kỳ 2021-2026 đã bế mạc sau một ngày làm việc khẩn trương, trách nhiệm. Đến dự kỳ họp có đồng chí Trần Lưu Quang, Bí thư Trung ương Đảng, Bí thư Thành ủy TPHCM.'
+    ],
+    [
+        'id' => 1,
+        'image' => 'https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_59837109611758856908590_26101954743.jpg',
+        'name' => 'Đồng chí Phạm Thành Kiên dự và chỉ đạo Hội nghị Ban Chấp hành Đảng bộ xã Thái Mỹ lần thứ ba (mở rộng)',
+        'link' => 'https://hdnd.hochiminhcity.gov.vn/dong-chi-pham-thanh-kien-du-va-chi-dao-hoi-nghi-ban-chap-hanh-dang-bo-xa-thai-my-lan-thu-ba-mo-rong',
+        'excerpt' => 'Ngày 26/9/2025, tại Hội trường Đảng ủy xã Thái Mỹ, Ban Chấp hành Đảng bộ xã tổ chức Hội nghị lần thứ ba (mở rộng) nhằm tổng kết công tác tổ chức Đại hội đại biểu Đảng bộ xã lần thứ nhất, nhiệm kỳ 2025 - 2030 và triển khai nhiệm vụ những tháng cuối năm. Đồng chí Phạm Thành Kiên, Ủy viên Ban Thường vụ Thành ủy, Phó Chủ tịch Thường trực HĐND Thành phố Hồ Chí Minh đến dự và phát biểu chỉ đạo.'
+    ],
+    [
+        'id' => 2,
+        'image' => 'https://dangcongsan.org.vn/upload/2006988/20250624/70503122510058749a8167debdc578f88fa941c7b0.png_vs%3D26072025110323.jpg',
+        'name' => 'Phó Chủ tịch HĐND TPHCM Trần Văn Tuấn thăm người có công ở xã Long Điền và Long Hải',
+        'link' => 'https://dangcongsan.org.vn/tphochiminh/xay-dung-dang/pho-chu-tich-hdnd-tphcm-tran-van-tuan-tham-nguoi-co-cong-o-xa-long-dien-va-long-hai.html',
+        'excerpt' => 'Nhân kỷ niệm 78 năm Ngày Thương binh – Liệt sĩ (27/7/1947 – 27/7/2025), chiều 26/7, Đoàn lãnh đạo Thành ủy - HĐND - UBND - Ủy ban MTTQ Việt Nam TPHCM do đồng chí Trần Văn Tuấn, Ủy viên Ban Thường vụ Thành ủy, Phó Chủ tịch HĐND TPHCM, làm Trưởng đoàn đã đến thăm các gia đình chính sách tại xã Long Điền và Long Hải (TPHCM).'
+    ],
+    [
+        'id' => 3,
+        'image' => 'https://image.sggp.org.vn/w680/Uploaded/2025/gdjwcadwp/2025_07_17/img-0440-2888-9451.jpg.webp',
+        'name' => 'Phó Chủ tịch HĐND TPHCM Huỳnh Thanh Nhân khảo sát tình hình hoạt động tại phường Thủ Dầu Một',
+        'link' => 'https://www.sggp.org.vn/pho-chu-tich-hdnd-tphcm-huynh-thanh-nhan-khao-sat-tinh-hinh-hoat-dong-tai-phuong-thu-dau-mot-post804087.html',
+        'excerpt' => 'Sáng 17-7, ngay sau khi khảo sát Trung tâm phục vụ hành chính công phường Thủ Dầu Một, Đoàn Công tác số 4 – Thường trực HĐND TPHCM do Phó Chủ tịch HĐND TPHCM Huỳnh Thanh Nhân làm Trưởng đoàn đã làm việc với lãnh đạo Đảng ủy, HĐND, UBND phường về tình hình tổ chức, hoạt động của bộ máy chính quyền cơ sở.'
+    ],
+    [
+        'id' => 4,
+        'image' => 'https://images.hcmcpv.org.vn/res/news/2025/07/22-07-2025-pho-chu-tich-hdnd-tphcm-nguyen-truong-nhat-phuong-tham-tang-qua-cac-gia-dinh-chinh-sach-81137325-details.png',
+        'name' => 'Phó Chủ tịch HĐND TPHCM Nguyễn Trường Nhật Phượng thăm, tặng quà các gia đình chính sách',
+        'link' => 'https://www.hcmcpv.org.vn/tin-tuc/pho-chu-tich-hdnd-tphcm-nguyen-truong-nhat-phuong-tham-tang-qua-cac-gia-dinh-chinh-sach-1491937821',
+        'excerpt' => 'Sáng 22/7, Đoàn công tác của Thành ủy, HĐND, UBND, Ủy ban MTTQ Việt Nam TPHCM do Phó Chủ tịch HĐND TPHCM Nguyễn Trường Nhật Phượng làm Trưởng đoàn đã đến thăm, tặng quà các gia đình chính sách trên địa bàn các xã Thanh An, Minh Thạnh, Long Hòa, Dầu Tiếng của TPHCM, nhân kỷ niệm 78 năm Ngày Thương binh liệt sĩ (27/7/1947 – 27/7/2025).'
+    ],
+    [
+        'id' => 5,
+        'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17590671923022079616272-17594807892151629643900.jpeg',
+        'name' => 'Đại hội Đảng bộ TP.HCM lần I không sử dụng tài liệu giấy',
+        'link' => 'https://tuoitre.vn/dai-hoi-dang-bo-tp-hcm-lan-i-khong-su-dung-tai-lieu-giay-20251003154343988.htm',
+        'excerpt' => 'Thực hiện tinh thần chuyển đổi số toàn diện, Đại hội đại biểu Đảng bộ TP.HCM lần I sẽ không sử dụng tài liệu giấy, trừ tài liệu mật.'
+    ],
+    [
+        'id' => 6,
+        'image' => 'https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_26116973711759109917322_29083641389.jpg',
+        'name' => 'HĐND TP.HCM khai mạc kỳ họp chuyên đề: Quyết nghị nhiều vấn đề trọng yếu về thể chế, ngân sách và an sinh xã hội',
+        'link' => 'https://hdnd.hochiminhcity.gov.vn/hdnd-tphcm-khai-mac-ky-hop-chuyen-de-quyet-nghi-nhieu-van-de-trong-yeu-ve-the-che-ngan-sach-va-an-sinh-xa-hoi',
+        'excerpt' => 'Sáng 29/9/2025, tại Trung tâm Hội nghị 272 (số 272 Võ Thị Sáu, TP.HCM), Hội đồng nhân dân TP.HCM khóa X, nhiệm kỳ 2021 - 2026 đã long trọng khai mạc kỳ họp thứ tư (kỳ họp chuyên đề năm 2025).'
+    ],
+];
+$topCategories = [
+    [
+        'id' => 0,
+        'name' => 'Ban Kinh tế - Ngân sách',
+        'link' => '',
+        'posts' => [
+            [
+                'id' => 0,
+                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/07cdde1e-76a1-4f5a-9491-460318c3148a/thumb/image.jpg',
+                'name' => 'Thông cáo báo chí Lễ khánh thành Khu lưu niệm Trưởng Ban Thường trực Quốc hội Bùi Bằng Đoàn',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 1,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/9/29/hiiiii-1759118424077359031889.jpg',
+                'name' => 'TP.HCM lý giải việc xin chuyển 0,2ha rừng phòng hộ Côn Đảo để xây đường khu trung tâm',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 2,
+                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/7e389ff9-903d-4e0e-9ef8-dee7dd933985/thumb/genhz7051902049112626eed07c6e3c9a07259e4195125d7101758863943.jpg',
+                'name' => 'Đón nhận Quyết định công nhận hoàn thành nhiệm vụ xây dựng nông thôn mới',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 3,
+                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/046d4ff4-cc06-48d4-ad42-164a4c7e98fd/thumb/qhluuniem.jpg',
+                'name' => 'Đại hội đại biểu Đảng bộ Quốc hội lần thứ I, nhiệm kỳ 2025-2030',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 4,
+                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/c758e02a-bbb3-45ac-abbd-42e5d398aef6/thumb/bcp.cdnchinhphu.vn3348949745246822402025918_1066202517581682545121907965887.jpg',
+                'name' => 'Khẩn trương triển khai công tác chuẩn bị bầu cử đại biểu Quốc hội và HĐND các cấp',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+        ]
+    ],
+    [
+        'id' => 1,
+        'name' => 'Ban Pháp chế',
+        'link' => '',
+        'posts' => [
+            [
+                'id' => 0,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/4/base64-17595492922591713311676.jpeg',
+                'name' => 'Chủ tịch UBND TP.HCM, Tổng lãnh sự Nhật dự khai trương AEON Tân An ở Tây Ninh',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 1,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/4/h2-lotte-tto-17595421990741815781722.jpg',
+                'name' => 'Được TP.HCM kiến nghị tháo gỡ vướng mắc, Eco Smart City tiếp tục triển khai',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 2,
+                'image' => 'https://cdn2.tuoitre.vn/zoom/260_163/471584752817336320/2025/10/3/ttct2827-7-2025p18-17534193634061944526850-296-88-1525-2055-crop-1759466604510856387192.jpg',
+                'name' => 'TP.HCM hướng tới 100% người dân được khám sức khỏe ít nhất 1 lần/năm',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 3,
+                'image' => 'https://cdn2.tuoitre.vn/471584752817336320/2025/10/3/tbt-1759499597328626941359.jpg',
+                'name' => 'Tổng Bí thư Tô Lâm: Không thể nói cán bộ cấp xã thiếu trình độ chuyên môn',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 4,
+                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/0b842702-33c2-4a84-967f-efd4275b8477/thumb/z7044198971759_473a023a6ab983de3a9b8b03fd377b39.jpg',
+                'name' => 'Đồng chí Nguyễn Ngọc Tuấn tiếp xúc cử tri trước kỳ họp thứ 10, Quốc hội khoá XV',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+        ]
+    ],
+    [
+        'id' => 2,
+        'name' => 'Ban Đô thị',
+        'link' => '',
+        'posts' => [
+            [
+                'id' => 0,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/9/22/vach-ke-via-he-17585042546861861372568.jpg',
+                'name' => 'TP.HCM rà soát để kiến nghị sử dụng tạm lòng đường, vỉa hè hiệu quả, ngăn lấn chiếm',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 1,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/rach-xuyen-tamtto-17586880008771409070725-1759486529903298255626.jpeg',
+                'name' => 'Chủ tịch UBND TP.HCM yêu cầu hoàn thành giải phóng mặt bằng dự án rạch Xuyên Tâm trong tháng 11-2025',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 2,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2024/2/14/nong-do-con-2-1707886198266989030644.jpg',
+                'name' => '10 xã, phường có nhiều vi phạm nồng độ cồn nhất cả nước trong 2 tháng',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 3,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/anh-chup-man-hinh-2025-10-03-luc-161659-1759483034724820367355.png',
+                'name' => 'Từ khai giảng không hoa, ngành giáo dục TP.HCM góp hơn 17 tỉ đồng ủng hộ đồng bào vùng lũ',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 4,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17594853562811760477228.jpeg',
+                'name' => 'TP.HCM sẽ hỗ trợ người cao tuổi \'khởi nghiệp\' hoặc làm việc bán thời gian',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+        ]
+    ],
+    [
+        'id' => 3,
+        'name' => 'Ban Văn hoá - Xã hội',
+        'link' => '',
+        'posts' => [
+            [
+                'id' => 0,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17594942074651502623982.jpeg',
+                'name' => 'Xin chữ thư pháp miễn phí tại Nhà văn hóa Thanh niên TP.HCM',
+                'link' => 'https://tuoitre.vn/xin-chu-thu-phap-mien-phi-tai-nha-van-hoa-thanh-nien-tp-hcm-20251003193025431.htm',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 1,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/chu-tich-tphcmtto-1759481629714928110209.jpg',
+                'name' => 'Lotte tiếp tục dự án Thủ Thiêm Eco Smart City, TP.HCM khẳng định đồng hành',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 2,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/1100/471584752817336320/2025/10/3/base64-17594784248322019472447.jpeg',
+                'name' => 'Mưa lớn gây ngập sâu ở TP.HCM, xe chết máy hàng loạt',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 3,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/a1-1759477402610737841336.jpg',
+                'name' => 'Tây Ninh mở rộng ĐT.830C nối Nguyễn Hữu Trí, cùng vành đai 3 TP.HCM tăng kết nối giữa hai địa phương',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+            [
+                'id' => 4,
+                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/asdfas-1759474364289588632826.jpg',
+                'name' => 'TP.HCM sẽ mở rộng kẻ mắt võng, gọt vỉa hè để thêm lối rẽ phải',
+                'link' => '#',
+                'excerpt' => ''
+            ],
+        ]
+    ]
+];
 ?> 
 <div class="wraper my-2">
-    <div class="grid grid-cols-3 md:grid-cols-2 sm:grid-cols-1 my-4 sm:gap-0 sm:gap-y-4 -mx-3">
+    <div class="grid grid-cols-12 md:grid-cols-2 sm:grid-cols-1 my-4 sm:gap-0 sm:gap-y-4 -mx-3">
         <!-- Spotlight (1/3) -->
-        <div class="col-span-1 grid grid-cols-1 gap-6">
-            <div class="flex flex-col">
-                <div class="w-full h-64 bg-gray-300">
-                    <img src="https://images.hcmcpv.org.vn/res/news/2025/09/29-09-2025-chu-tich-hdnd-tphcm-vo-van-minh-bien-co-che-dac-thu-thanh-dong-luc-dac-biet-de-phat-trien-801BBFC0-details.jpg?vs=29092025013657" 
-                         alt="Tin mới nhất" 
-                         class="w-full h-full object-cover rounded-lg withfilter">
-                </div>
-                <h2 class="mt-3 text-xl font-bold line-clamp-3">
-                    <a href="https://www.hcmcpv.org.vn/tin-tuc/chu-tich-hdnd-tphcm-vo-van-minh-bien-co-che-dac-thu-thanh-dong-luc-dac-biet-de-phat-trien-1491939238" title="Đồng chí Phạm Thành Kiên dự và chỉ đạo Hội nghị Ban Chấp hành Đảng bộ xã Thái Mỹ lần thứ ba (mở rộng)" class="<?php echo $aClass ?>">
-                        Chủ tịch HĐND TPHCM Võ Văn Minh: Biến cơ chế đặc thù thành động lực đặc biệt để phát triển
-                    </a>
-                </h2>
-                <!--<div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>-->
-                <div class="mt-2 text-gray-600 text-sm line-clamp-4">
-                    Ngày 29/9, kỳ họp thứ 4 (kỳ họp chuyên đề) HĐND TPHCM khóa X, nhiệm kỳ 2021-2026 đã bế mạc sau một ngày làm việc khẩn trương, trách nhiệm. Đến dự kỳ họp có đồng chí Trần Lưu Quang, Bí thư Trung ương Đảng, Bí thư Thành ủy TPHCM.
-                </div>
-            </div>
-
-
+        <div class="col-span-5 grid grid-cols-1 gap-6">
+            <?php echo $this->partial('posts/posts/partial/item-featured-home-big', ['post' => $featuredPosts[0]]) ?>
         </div>
-        <aside class="col-span-2 md:col-span-1 grid grid-cols-1 gap-4">
+        <aside class="col-span-7 md:col-span-1 grid grid-cols-1 gap-4">
             <!-- Cột 1: 4 tin theo -->
             <div class="grid grid-cols-2 gap-4">
-                <div class="flex gap-3 md:flex-col">
-                    <div class="w-1/3 md:w-full h-32 md:h-24">
-                        <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_59837109611758856908590_26101954743.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                    </div>
-                    <div class="w-2/3 md:w-full">
-                        <h3 class="text-sm font-semibold line-clamp-2">
-                            <a href="https://hdnd.hochiminhcity.gov.vn/dong-chi-pham-thanh-kien-du-va-chi-dao-hoi-nghi-ban-chap-hanh-dang-bo-xa-thai-my-lan-thu-ba-mo-rong" title=""  class="<?php echo $aClass ?>">
-                                Đồng chí Phạm Thành Kiên dự và chỉ đạo Hội nghị Ban Chấp hành Đảng bộ xã Thái Mỹ lần thứ ba (mở rộng)
-                            </a>
-                        </h3>
-                        <div class='md:hidden sm:block'>
-                            <div class="mt-2 text-gray-600 text-sm line-clamp-4">
-                                Ngày 26/9/2025, tại Hội trường Đảng ủy xã Thái Mỹ, Ban Chấp hành Đảng bộ xã tổ chức Hội nghị lần thứ ba (mở rộng) nhằm tổng kết công tác tổ chức Đại hội đại biểu Đảng bộ xã lần thứ nhất, nhiệm kỳ 2025 - 2030 và triển khai nhiệm vụ những tháng cuối năm. Đồng chí Phạm Thành Kiên, Ủy viên Ban Thường vụ Thành ủy, Phó Chủ tịch Thường trực HĐND Thành phố Hồ Chí Minh đến dự và phát biểu chỉ đạo.
+                <?php
+                for ($i = 1; $i < 5; $i++):
+                    echo $this->partial('posts/posts/partial/item-featured-home-small', ['post' => $featuredPosts[$i]]);
+                endfor;
+                ?>
 
-                            </div>
-                        </div>
-
-                    </div> 
-                </div>
-                <div class="flex gap-3 md:flex-col">
-                    <div class="w-1/3 md:w-full h-32 md:h-24">
-                        <img src="https://dangcongsan.org.vn/upload/2006988/20250624/70503122510058749a8167debdc578f88fa941c7b0.png_vs%3D26072025110323.jpg" 
-                             alt="Tin nhỏ" 
-                             class="w-full h-full object-cover rounded-md withfilter">
-                    </div>
-                    <div class="w-2/3 md:w-full">
-                        <h3 class="text-sm font-semibold line-clamp-2">
-                            <a href="https://dangcongsan.org.vn/tphochiminh/xay-dung-dang/pho-chu-tich-hdnd-tphcm-tran-van-tuan-tham-nguoi-co-cong-o-xa-long-dien-va-long-hai.html" title=""  class="<?php echo $aClass ?>">
-                                Phó Chủ tịch HĐND TPHCM Trần Văn Tuấn thăm người có công ở xã Long Điền và Long Hải
-                            </a>
-                        </h3>
-                        <div class='md:hidden sm:block'>
-                            <div class=" mt-2 text-gray-600 text-sm line-clamp-4">
-                                Nhân kỷ niệm 78 năm Ngày Thương binh – Liệt sĩ (27/7/1947 – 27/7/2025), chiều 26/7, Đoàn lãnh đạo Thành ủy - HĐND - UBND - Ủy ban MTTQ Việt Nam TPHCM do đồng chí Trần Văn Tuấn, Ủy viên Ban Thường vụ Thành ủy, Phó Chủ tịch HĐND TPHCM, làm Trưởng đoàn đã đến thăm các gia đình chính sách tại xã Long Điền và Long Hải (TPHCM).
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex gap-3 md:flex-col">
-                    <div class="w-1/3 md:w-full h-32 md:h-24">
-                        <img src="https://image.sggp.org.vn/w680/Uploaded/2025/gdjwcadwp/2025_07_17/img-0440-2888-9451.jpg.webp" class="w-full h-full object-cover rounded-md withfilter">
-                    </div>
-                    <div class="w-2/3 md:w-full">
-                        <h3 class="text-sm font-semibold line-clamp-2">
-                            <a href="https://www.sggp.org.vn/pho-chu-tich-hdnd-tphcm-huynh-thanh-nhan-khao-sat-tinh-hinh-hoat-dong-tai-phuong-thu-dau-mot-post804087.html" title="" class="<?php echo $aClass ?>">
-                                Phó Chủ tịch HĐND TPHCM Huỳnh Thanh Nhân khảo sát tình hình hoạt động tại phường Thủ Dầu Một 
-                            </a>
-                        </h3>
-                        <div class='md:hidden sm:block'>
-                            <div class="mt-2 text-gray-600 text-sm line-clamp-4">
-                                Sáng 17-7, ngay sau khi khảo sát Trung tâm phục vụ hành chính công phường Thủ Dầu Một, Đoàn Công tác số 4 – Thường trực HĐND TPHCM do Phó Chủ tịch HĐND TPHCM Huỳnh Thanh Nhân làm Trưởng đoàn đã làm việc với lãnh đạo Đảng ủy, HĐND, UBND phường về tình hình tổ chức, hoạt động của bộ máy chính quyền cơ sở.
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex gap-3 md:flex-col">
-                    <div class="w-1/3 md:w-full h-32 md:h-24">
-                        <img src="https://images.hcmcpv.org.vn/res/news/2025/07/22-07-2025-pho-chu-tich-hdnd-tphcm-nguyen-truong-nhat-phuong-tham-tang-qua-cac-gia-dinh-chinh-sach-81137325-details.png" class="w-full h-full object-cover rounded-md withfilter">
-                    </div>
-                    <div class="w-2/3 md:w-full">
-                        <h3 class="text-sm font-semibold line-clamp-2">
-                            <a href="https://www.hcmcpv.org.vn/tin-tuc/pho-chu-tich-hdnd-tphcm-nguyen-truong-nhat-phuong-tham-tang-qua-cac-gia-dinh-chinh-sach-1491937821" title="" class="<?php echo $aClass ?>">
-                                Phó Chủ tịch HĐND TPHCM Nguyễn Trường Nhật Phượng thăm, tặng quà các gia đình chính sách
-                            </a>
-                        </h3>
-                        <div class='md:hidden sm:block'>
-                            <div class="mt-2 text-gray-600 text-sm line-clamp-4">
-                                Sáng 22/7, Đoàn công tác của Thành ủy, HĐND, UBND, Ủy ban MTTQ Việt Nam TPHCM do Phó Chủ tịch HĐND TPHCM Nguyễn Trường Nhật Phượng làm Trưởng đoàn đã đến thăm, tặng quà các gia đình chính sách trên địa bàn các xã Thanh An, Minh Thạnh, Long Hòa, Dầu Tiếng của TPHCM, nhân kỷ niệm 78 năm Ngày Thương binh liệt sĩ (27/7/1947 – 27/7/2025).
-                            </div>
-                        </div>
-
-                        <!--<div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>-->
-                    </div>
-                </div>
 
 
             </div>
             <div class="grid grid-cols-2 gap-4 ">
-                <div class="flex gap-3 md:flex-col">
-                    <div class="w-1/3 md:w-full h-32 md:h-24">
-                        <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17590671923022079616272-17594807892151629643900.jpeg" class="w-full h-full object-cover rounded-md withfilter">
-                    </div>
-                    <div class="w-2/3 md:w-full">
-                        <h3 class="text-sm font-semibold line-clamp-2">
-                            <a href="https://tuoitre.vn/dai-hoi-dang-bo-tp-hcm-lan-i-khong-su-dung-tai-lieu-giay-20251003154343988.htm" title="" class="<?php echo $aClass ?>">
-                                Đại hội Đảng bộ TP.HCM lần I không sử dụng tài liệu giấy
-                            </a>
-                        </h3>
-                        <div class='md:hidden'>
-                            <div class="mt-2 text-gray-600 text-sm line-clamp-4">
-                                Thực hiện tinh thần chuyển đổi số toàn diện, Đại hội đại biểu Đảng bộ TP.HCM lần I sẽ không sử dụng tài liệu giấy, trừ tài liệu mật. 
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="flex gap-3 md:flex-col">
-                    <div class="w-1/3 md:w-full h-32 md:h-24">
-                        <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_26116973711759109917322_29083641389.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                    </div>
-                    <div class="w-2/3 md:w-full">
-                        <h3 class="text-sm font-semibold line-clamp-2">
-                            <a href="#" title="" class="<?php echo $aClass ?>">
-                                HĐND TP.HCM khai mạc kỳ họp chuyên đề: Quyết nghị nhiều vấn đề trọng yếu về thể chế, ngân sách và an sinh xã hội
-                            </a>
-                        </h3>
-                        <div class='md:hidden'>
-                            <div class="mt-2 text-gray-600 text-sm line-clamp-4">
-                                Sáng 29/9/2025, tại Trung tâm Hội nghị 272 (số 272 Võ Thị Sáu, TP.HCM), Hội đồng nhân dân TP.HCM khóa X, nhiệm kỳ 2021 - 2026 đã long trọng khai mạc kỳ họp thứ tư (kỳ họp chuyên đề năm 2025).
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!--            <div class="flex gap-3 w-full">
-                                <div class="w-1/3 h-20 bg-gray-300">
-                                    <img src="https://cdn2.tuoitre.vn/471584752817336320/2025/9/29/hiiiii-1759118424077359031889.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                                </div>
-                                <div class="w-2/3">
-                                    <h3 class="text-sm font-semibold line-clamp-2">
-                                        <a href="#" title=""  class="text-slate-900">
-                                            TP.HCM lý giải việc xin chuyển 0,2ha rừng phòng hộ Côn Đảo để xây đường khu trung tâm 
-                                        </a>
-                                    </h3>
-                                    <div><a href="#" class="text-gray-400">Tin tổng hợp</a></div>
-                                </div>
-                            </div>-->
-                <!--            <div class="w-full">
-                                <iframe src='https://dubaothoitiet.app/iframe?term=50&days=3&hC=%23ffffff&hB=%23<?php echo $mainColor == 'red' ? 'e11d48' : ($mainColor == 'blue' ? '3666DD' : '969696') ?>&bC=%23<?php echo $mainColor == 'red' ? 'e11d48' : ($mainColor == 'blue' ? '3666DD' : '969696') ?>&tC=%2318211e&lC=%23dddddd' id='widgeturl' width='100%' height='330' scrolling='no' frameborder='0' allowtransparency='true' style='border:none;overflow:hidden;'></iframe>
-                            </div>-->
-                <!--            <div class="w-full">
-                                <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_CMS_LienKetHinhAnh/2025/9/Banner%20t%C3%A0i%20li%E1%BB%87u%20k%E1%BB%B3%20h%E1%BB%8Dp%20th%E1%BB%A9%204_26134550744.jpg" 
-                                     alt="Banner 1" 
-                                     class="w-full h-full withfilter">
-                            </div>-->
+                <?php
+                for ($i = 5; $i < 7; $i++):
+                    echo $this->partial('posts/posts/partial/item-featured-home-small', ['post' => $featuredPosts[$i]]);
+                endfor;
+                ?>
             </div>
 
         </aside>
     </div>
     <div class="w-full my-3">
-        <?php if ($mainColor == 'red'): ?>
-            <div class="swiper-container w-full h-40 relative my-3 sm:hidden" data-slides-per-view="1" data-swiper-autoplay="3000" >
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <img src="<?php echo "{$assetPath}/images/banner-full-red.jpeg" ?>" class="w-full h-full rounded-lg withfilter" />
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo "{$assetPath}/images/banner-full-red-1.jpg" ?>" class="w-full h-full rounded-lg withfilter" />
-                    </div>
-                </div>
-            </div>
-        <?php else:
-            ?>
-            <div class="swiper-container w-full h-40 relative my-3 sm:hidden" data-slides-per-view="1" data-swiper-autoplay="3000">
-                <div class="swiper-wrapper">
-                    <div class="swiper-slide">
-                        <img src="<?php echo "{$assetPath}/images/phan-anh.jpeg" ?>" class="w-full h-full rounded-lg withfilter" />
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo "{$assetPath}/images/quy-hoach.jpeg" ?>" class="w-full h-full rounded-lg withfilter" />
-                    </div>
-                    <div class="swiper-slide">
-                        <img src="<?php echo "{$assetPath}/images/doi-ngoai.jpeg" ?>" class="w-full h-full rounded-lg withfilter" />
-                    </div>
-                </div>
-                <div class="swiper-button-prev style-1 swiper-button"></div>
-                <div class="swiper-button-next  style-1 swiper-button"></div>
-            </div>
         <?php
-        endif;
+        echo $this->partial('blocks/banners/slide-style-1');
         ?>
     </div>
-    <div class="grid grid-cols-4  md:grid-cols-2 gap-6 py-2 sm:grid-cols-1 sm:gap-0 sm:gap-y-4">
-        <!-- Tin tức (3/4) -->
-
-
-        <!-- Một danh mục -->
-        <div class="flex flex-col gap-4">
-            <!-- Tiêu đề danh mục -->
-            <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor ?>-800">
-                <a href="#" title="Ban Kinh tế - Ngân sách" class="<?php echo $aClass ?>">
-                    Ban Kinh tế - Ngân sách
-                </a>
-            </h2>
-
-            <!-- Tin đầu tiên -->
-            <div class="border-b">
-                <div class="w-full h-40">
-                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/07cdde1e-76a1-4f5a-9491-460318c3148a/thumb/image.jpg" 
-                         alt="Tin đầu tiên" 
-                         class="w-full h-full object-cover rounded-lg">
-                </div>
-                <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
-                    <a href="#" class="<?php echo $aClass ?>">
-                        Thông cáo báo chí Lễ khánh thành Khu lưu niệm Trưởng Ban Thường trực Quốc hội Bùi Bằng Đoàn
-                    </a>
-                </h3>
-            </div>
-
-            <!-- 3 tin nhỏ -->
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/9/29/hiiiii-1759118424077359031889.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3">
-                        <a href="#" class="<?php echo $aClass ?>">
-                            TP.HCM lý giải việc xin chuyển 0,2ha rừng phòng hộ Côn Đảo để xây đường khu trung tâm 
-                        </a>
-                    </h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/7e389ff9-903d-4e0e-9ef8-dee7dd933985/thumb/genhz7051902049112626eed07c6e3c9a07259e4195125d7101758863943.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3">
-                        <a href="#" class="<?php echo $aClass ?>">
-                            Đón nhận Quyết định công nhận hoàn thành nhiệm vụ xây dựng nông thôn mới
-                        </a>
-                    </h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/046d4ff4-cc06-48d4-ad42-164a4c7e98fd/thumb/qhluuniem.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3">
-                        <a href="#" class="<?php echo $aClass ?>">
-                            Đại hội đại biểu Đảng bộ Quốc hội lần thứ I, nhiệm kỳ 2025-2030
-                        </a>
-                    </h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/c758e02a-bbb3-45ac-abbd-42e5d398aef6/thumb/bcp.cdnchinhphu.vn3348949745246822402025918_1066202517581682545121907965887.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3">
-                        <a href="#" class="<?php echo $aClass ?>">
-                            Khẩn trương triển khai công tác chuẩn bị bầu cử đại biểu Quốc hội và HĐND các cấp
-                        </a>
-                    </h4>
-                </div>
-            </div>
+    <?php if ($topCategories): ?>
+        <div class="grid grid-cols-4  md:grid-cols-2 gap-6 py-2 sm:grid-cols-1 sm:gap-0 sm:gap-y-4">
+            <?php
+            foreach ($topCategories as $topCategory):
+                echo $this->partial('posts/posts/partial/top-category', ['category' => $topCategory]);
+            endforeach;
+            ?>
         </div>
-
-        <!-- Lặp lại danh mục -->
-        <div class="flex flex-col gap-4">
-            <h2 class="text-lg font-bold border-b pb-2  text-<?php echo $mainColor ?>-800">
-                <a href="#" title="Ban Kinh tế - Ngân sách" class="<?php echo $aClass ?>">
-                    Ban Pháp chế
-                </a>
-            </h2>
-            <div class="border-b">
-                <div class="w-full h-40">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/4/base64-17595492922591713311676.jpeg" class="w-full h-full object-cover rounded-lg" />
-                </div>
-                <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
-                    <a href="#" class="<?php echo $aClass ?>">
-                        Chủ tịch UBND TP.HCM, Tổng lãnh sự Nhật dự khai trương AEON Tân An ở Tây Ninh
-                    </a>
-                </h3>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/4/h2-lotte-tto-17595421990741815781722.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3">
-                        <a href="#" class="<?php echo $aClass ?>">
-                            Được TP.HCM kiến nghị tháo gỡ vướng mắc, Eco Smart City tiếp tục triển khai
-                        </a>
-                    </h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/zoom/260_163/471584752817336320/2025/10/3/ttct2827-7-2025p18-17534193634061944526850-296-88-1525-2055-crop-1759466604510856387192.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">TP.HCM hướng tới 100% người dân được khám sức khỏe ít nhất 1 lần/năm</a></h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/471584752817336320/2025/10/3/tbt-1759499597328626941359.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">Tổng Bí thư Tô Lâm: Không thể nói cán bộ cấp xã thiếu trình độ chuyên môn</a></h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/0b842702-33c2-4a84-967f-efd4275b8477/thumb/z7044198971759_473a023a6ab983de3a9b8b03fd377b39.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">Đồng chí Nguyễn Ngọc Tuấn tiếp xúc cử tri trước kỳ họp thứ 10, Quốc hội khoá XV</a></h4>
-                </div>
-            </div>
-        </div>
-
-        <div class="flex flex-col gap-4">
-            <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor ?>-800">
-                <a href="#" title="Ban Kinh tế - Ngân sách" class="<?php echo $aClass ?>">
-                    Ban Đô thị
-                </a>
-            </h2>
-            <div class="border-b">
-                <div class="w-full h-40">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/9/22/vach-ke-via-he-17585042546861861372568.jpg" class="w-full h-full object-cover rounded-lg" />
-                </div>
-                <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
-                    <a href="#" class="<?php echo $aClass ?>">TP.HCM rà soát để kiến nghị sử dụng tạm lòng đường, vỉa hè hiệu quả, ngăn lấn chiếm</a>
-                </h3>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/rach-xuyen-tamtto-17586880008771409070725-1759486529903298255626.jpeg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">Chủ tịch UBND TP.HCM yêu cầu hoàn thành giải phóng mặt bằng dự án rạch Xuyên Tâm trong tháng 11-2025</a></h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2024/2/14/nong-do-con-2-1707886198266989030644.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">10 xã, phường có nhiều vi phạm nồng độ cồn nhất cả nước trong 2 tháng</a></h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/anh-chup-man-hinh-2025-10-03-luc-161659-1759483034724820367355.png" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">Từ khai giảng không hoa, ngành giáo dục TP.HCM góp hơn 17 tỉ đồng ủng hộ đồng bào vùng lũ</a></h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17594853562811760477228.jpeg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">TP.HCM sẽ hỗ trợ người cao tuổi 'khởi nghiệp' hoặc làm việc bán thời gian</a></h4>
-                </div>
-            </div>
-        </div>
-        <div class="flex flex-col gap-4">
-            <h2 class="text-lg font-bold border-b pb-2 text-<?php echo $mainColor ?>-800">
-                <a href="#" title="Ban Kinh tế - Ngân sách" class="<?php echo $aClass ?>">
-                    Ban Văn hoá - Xã hội
-                </a>
-            </h2>
-            <div class="border-b">
-                <div class="w-full h-40">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17594942074651502623982.jpeg" class="w-full h-full object-cover rounded-lg" />
-                </div>
-                <h3 class="mt-2 text-base font-semibold line-clamp-3 h-20">
-                    <a href="https://tuoitre.vn/xin-chu-thu-phap-mien-phi-tai-nha-van-hoa-thanh-nien-tp-hcm-20251003193025431.htm" class="<?php echo $aClass ?>">Xin chữ thư pháp miễn phí tại Nhà văn hóa Thanh niên TP.HCM</a>
-                </h3>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/chu-tich-tphcmtto-1759481629714928110209.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">Lotte tiếp tục dự án Thủ Thiêm Eco Smart City, TP.HCM khẳng định đồng hành</a></h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/1100/471584752817336320/2025/10/3/base64-17594784248322019472447.jpeg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">Mưa lớn gây ngập sâu ở TP.HCM, xe chết máy hàng loạt</a></h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/a1-1759477402610737841336.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">Tây Ninh mở rộng ĐT.830C nối Nguyễn Hữu Trí, cùng vành đai 3 TP.HCM tăng kết nối giữa hai địa phương</a></h4>
-                </div>
-            </div>
-            <div class="flex gap-3">
-                <div class="w-1/3 h-16">
-                    <img src="https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/asdfas-1759474364289588632826.jpg" class="w-full h-full object-cover rounded-md withfilter">
-                </div>
-                <div class="w-2/3">
-                    <h4 class="text-sm font-normal line-clamp-3"><a href="#" class="<?php echo $aClass ?>">TP.HCM sẽ mở rộng kẻ mắt võng, gọt vỉa hè để thêm lối rẽ phải</a></h4>
-                </div>
-            </div>
-
-        </div>
-        <!-- Sidebar (1/4) -->
-        <!--        <aside class="col-span-1 flex flex-col gap-y-3">
-                    <div class="w-full">
-                        <h2 class="text-lg font-bold uppercase py-2">
-                            <a href="https://hdnd.hochiminhcity.gov.vn/lich-tiep-xuc-cu-tri-5"  target="_blank" class="relative inline-block <?php echo $titleClass ?>">
-                                Lịch tiếp xúc cử tri
-                            </a>
-        
-                        </h2>
-                    </div>
-                    <div class="w-full">
-                        <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9d88f818-b08d-4c44-9c89-8b490c66da68/Thitkchactn.png" 
-                             alt="Banner 3" 
-                             class="w-full object-cover  withfilter">
-                    </div>
-                    <div class="w-full ">
-                        <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/CMS_LienKetHinhAnh/2023/8/Item-2_20072501129.png" 
-                             alt="Banner 2" 
-                             class="w-full h-full  rounded-lg withfilter">
-                    </div>
-        
-        
-                    <div class="w-full">
-                        <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/CMS_LienKetHinhAnh/2023/8/Item-3_20072538599.png" 
-                             alt="Banner 3" 
-                             class="w-full object-cover rounded-lg withfilter">
-                    </div>
-        
-                                <div class="w-full">
-                                    <h2 class="text-lg font-bold uppercase py-2">
-                                        <a href="https://hdnd.hochiminhcity.gov.vn/thong-tin-kien-nghi-cua-cu-tri" target="_blank" class="relative inline-block <?php echo $titleClass ?>">
-                                            thông tin kiến nghị cử tri
-                                        </a>
-                    
-                                    </h2>
-                                </div>
-                                <div class="w-full">
-                                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/3fd57ecb-d029-494f-b265-db47c9d1a6f9/image77.png" 
-                                         alt="Banner 3" 
-                                         class="w-full object-cover rounded-lg">
-                                </div>
-                                <div class="w-full">
-                                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/63a07c51-58e9-4f4e-be5c-1db1e4b71ef0/image80.png" 
-                                         alt="Banner 3" 
-                                         class="w-full object-cover rounded-lg">
-                                </div>
-                                <div class="w-full">
-                                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/2a2eb6ed-ab42-4e86-9b6c-65f96ac55d97/image81.png" 
-                                         alt="Banner 3" 
-                                         class="w-full object-cover rounded-lg">
-                                </div>
-                                <div class="w-full">
-                                    <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/ed8df64b-628b-475d-b452-85a6612db4e8/image83.png" 
-                                         alt="Banner 3" 
-                                         class="w-full object-cover rounded-lg">
-                                </div>
-        
-                </aside>-->
-    </div>
-
-    <div class="w-full my-3 sm:hidden">
-        <?php if ($mainColor == 'red'): ?>
-            <img src="<?php echo "{$assetPath}/images/banner-full-red.jpg" ?>" 
-                 alt="Banner 3" 
-                 class="w-full h-full rounded-lg withfilter">
-             <?php elseif ($mainColor == 'blue'): ?>
-            <img src="<?php echo "{$assetPath}/images/banner-full-blue.jpg" ?>" 
-                 alt="Banner 3" 
-                 class="w-full h-full rounded-lg withfilter" />
-             <?php else: ?>
-            <img src="<?php echo "{$assetPath}/images/banner-full-gray.jpg" ?>" 
-                 alt="Banner 3" 
-                 class="w-full h-full rounded-lg withfilter" />
-             <?php endif;
-             ?>
-    </div>
+    <?php endif; ?>
+    <?php
+    echo $this->partial('blocks/banners/banner-full');
+    ?>
     <div class="my-4 <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-50' : 'bg-gray-50') : 'bg-amber-50' ?> rounded-lg border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'border-sky-300' : 'border-gray-300') : 'border-amber-300' ?>">
         <div class="tab-container">
             <div class="flex justify-between px-3 sm:flex-col ">
@@ -742,7 +508,7 @@ endif;
                                              class="w-full h-full object-cover">
                                     </div>
                                     <!--                            <h3 class="mt-2 text-sm font-normal line-clamp-2">
-                                                                    <a href="#" class="<?php // echo $aClass           ?>">Kỳ họp thứ 25 HĐND Thành phố Hà Nội</a>
+                                                                    <a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 25 HĐND Thành phố Hà Nội</a>
                                                                 </h3>-->
                                 </div>
 
@@ -752,7 +518,7 @@ endif;
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5d202d78-18fd-4c81-bf7d-a5e4f5fd68e7/thumb/z6771031214517_848f6a12bdae77583788371a1eef2e29.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass           ?>">Hội nghị thông tin về kỳ họp thường lệ giữa năm 2025 của HĐND thành phố Hà Nội khóa XVI </a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Hội nghị thông tin về kỳ họp thường lệ giữa năm 2025 của HĐND thành phố Hà Nội khóa XVI </a></h3>-->
                                 </div>
 
                                 <div class="flex flex-col">
@@ -760,7 +526,7 @@ endif;
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/d2b6d3be-7594-47de-92f9-14cd6db8867d/thumb/tuan.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass           ?>">Lãnh đạo HĐND Thành phố tham dự kỳ họp thứ nhất của HĐND xã, phường</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Lãnh đạo HĐND Thành phố tham dự kỳ họp thứ nhất của HĐND xã, phường</a></h3>-->
                                 </div>
 
                                 <div class="flex flex-col">
@@ -768,7 +534,7 @@ endif;
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9a72ee6a-521d-4e63-94c1-be066cd1a9d8/thumb/z6777152405159_00bc7f7d143f73ef9b3fee5a77ce48c0.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass           ?>">Lễ công bố Nghị quyết, Quyết định của Trung ương và Thành uỷ Hà Nội về thành lập 126 xã, phường mới của Thủ đô</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Lễ công bố Nghị quyết, Quyết định của Trung ương và Thành uỷ Hà Nội về thành lập 126 xã, phường mới của Thủ đô</a></h3>-->
                                 </div>
 
                                 <div class="flex flex-col">
@@ -776,7 +542,7 @@ endif;
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986355012_3afec928a48f5dcf24727b44926050d7_15111223382.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass           ?>">Kỳ họp thứ 04 HĐND TP Khóa XVI</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 04 HĐND TP Khóa XVI</a></h3>-->
                                 </div>
 
                                 <div class="flex flex-col">
@@ -784,21 +550,21 @@ endif;
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986357678_81423dcf5489b3034027fd2829bf202e_15111223523.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass           ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                                 </div>
                                 <div class="flex flex-col">
                                     <div class="w-full h-44 rounded-md overflow-hidden relative">
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986368075_e1645a591f0ee0baaf0c56bd47f768e8_15111223726.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass           ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                                 </div>
                                 <div class="flex flex-col">
                                     <div class="w-full h-44 rounded-md overflow-hidden relative">
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986338204_035b5287478283952b604154ec689044_15111222898.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass           ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                                 </div>
                             </div>
                         </div>
@@ -884,348 +650,11 @@ endif;
     </div>
 
 
-    <?php if ($totalTnFeeds = count($tnFeeds)): ?>
-        <!--        <div class="w-full my-3 px-3">
-                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"                ?>" 
-                         alt="Banner 3" 
-                         class="w-full h-full rounded-lg withfilter">
-                </div>-->
-        <!--plFeeds-->
-        <h2 class="flex justify-between my-3  border-b">
-            <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
-                Tin trong nước
-            </span>
-            <a href="<?php echo $this->url('home/feeds', ['cate' => $rssCateTn->getAlias()]) ?>">Xem thêm <i class="fas fa-angle-double-right"></i></a>
-        </h2>
-        <div class="grid grid-cols-12 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4 -mx-3">
-            <div class="col-span-7 flex flex-col gap-y-6 sm:gap-x-0">
-                <?php
-                for ($i = 0; $i < 5; $i++):
-                    if (!($tnFeeds[$i] ?? false)):
-                        break;
-                    endif;
-                    $feed = $tnFeeds[$i];
-                    ?>
-                    <div class="grid grid-cols-5  -mx-3">
-                        <div class="col-span-2 h-40 sm:h-32 overflow-hidden">
-                            <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
-                                 alt="<?php echo $feed['title'] ?: '' ?>"
-                                 class="w-full h-full object-cover rounded-md withfilter">
-                        </div>
-                        <div class="col-span-3 flex flex-col gap-y-3">
-                            <h3 class="text-base font-semibold line-clamp-2">
-                                <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
-                            </h3>
-                            <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
-                            <p class="text-sm text-gray-600 line-clamp-3">
-                                <?php echo $feed['description'] ?: '' ?>
-                            </p>
-                        </div>
-                    </div>
-                <?php endfor; ?>
-
-            </div>
-            <?php if ($totalTnFeeds > 5): ?>
-                <div class="col-span-5 grid grid-cols-2 gap-4">
-                    <?php
-                    for ($i = 5; $i < 13; $i++):
-                        if (!($tgFeeds[$i] ?? false)):
-                            break;
-                        endif;
-                        $feed = $tnFeeds[$i];
-                        ?>
-                        <div class="flex flex-col">
-                            <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                                <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
-                                     alt="<?php echo $feed['title'] ?: '' ?>"
-                                     class="w-full h-full object-cover rounded-md withfilter">
-                            </div>
-                            <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                                <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
-                            </h4>
-                        </div>
-                    <?php endfor; ?>
-
-                </div>
-            <?php endif; ?>
-        </div>
-    <?php endif; ?>
-    <?php if ($totalFeed = count($tgFeeds)): ?>
-        <!--        <div class="w-full my-3 px-3">
-                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"                ?>" 
-                         alt="Banner 3" 
-                         class="w-full h-full rounded-lg withfilter">
-                </div>-->
-        <!--plFeeds-->
-        <h2 class="flex justify-between my-3  border-b">
-            <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
-                Tin thế giới
-            </span>
-            <a href="<?php echo $this->url('home/feeds', ['cate' => $rssCateTg->getAlias()]) ?>">Xem thêm <i class="fas fa-angle-double-right"></i></a>
-        </h2>
-        <div class="grid grid-cols-12 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4 -mx-3">
-            <div class="col-span-7 flex flex-col gap-y-6 sm:gap-x-0">
-                <?php
-                for ($i = 0; $i < 5; $i++):
-                    if (!($tgFeeds[$i] ?? false)):
-                        break;
-                    endif;
-                    $feed = $tgFeeds[$i];
-                    ?>
-                    <div class="grid grid-cols-5  -mx-3">
-                        <div class="col-span-2 h-40 sm:h-32 overflow-hidden">
-                            <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
-                                 alt="<?php echo $feed['title'] ?: '' ?>"
-                                 class="w-full h-full object-cover rounded-md withfilter">
-                        </div>
-                        <div class="col-span-3 flex flex-col gap-y-3">
-                            <h3 class="text-base font-semibold line-clamp-2">
-                                <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
-                            </h3>
-                            <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
-                            <p class="text-sm text-gray-600 line-clamp-3">
-                                <?php echo $feed['description'] ?: '' ?>
-                            </p>
-                        </div>
-                    </div>
-                <?php endfor; ?>
-
-            </div>
-            <?php if ($totalFeed > 5): ?>
-                <div class="col-span-5 grid grid-cols-2 gap-4">
-                    <?php
-                    for ($i = 5; $i < 13; $i++):
-                        if (!($tgFeeds[$i] ?? false)):
-                            break;
-                        endif;
-                        $feed = $tgFeeds[$i];
-                        ?>
-                        <div class="flex flex-col">
-                            <div class="w-full h-32 bg-gray-300 rounded-md overflow-hidden">
-                                <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
-                                     alt="<?php echo $feed['title'] ?: '' ?>"
-                                     class="w-full h-full object-cover rounded-md withfilter">
-                            </div>
-                            <h4 class="mt-2 text-sm font-semibold line-clamp-2">
-                                <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
-                            </h4>
-                        </div>
-                    <?php endfor; ?>
-
-                </div>
-            <?php endif; ?>
-        </div>
-    <?php endif; ?>
-    <?php if (count($plFeeds)): ?>
-        <!--        <div class="w-full my-3 px-3">
-                    <img src="<?php // echo "{$assetPath}/images/banner-full-{$mainColor}.jpeg"                ?>" 
-                         alt="Banner 3" 
-                         class="w-full h-full rounded-lg withfilter">
-                </div>-->
-        <h2 class="flex justify-between my-3  border-b">
-            <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
-                Tin Pháp luật
-            </span>
-            <a href="<?php echo $this->url('home/feeds', ['cate' => $rssCatePl->getAlias()]) ?>" class="<?php echo $aClass ?>">Xem thêm <i class="fas fa-angle-double-right"></i></a>
-        </h2>
-        <div class="grid grid-cols-4 md:grid-cols-3 sm:grid-cols-1 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4 -mx-3">
-
-            <?php
-            for ($i = 0; $i < 12; $i++):
-                if (!($plFeeds[$i] ?? false)):
-                    break;
-                endif;
-                $feed = $plFeeds[$i];
-                ?>
-                <div class="flex flex-col gap-y-3">
-                    <div class="col-span-2 h-40 overflow-hidden">
-                        <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
-                             alt="<?php echo $feed['title'] ?: '' ?>"
-                             class="w-full h-full object-cover rounded-md withfilter">
-                    </div>
-                    <div class="col-span-3 flex flex-col gap-y-3">
-                        <h3 class="text-base font-semibold line-clamp-2">
-                            <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
-                        </h3>
-                        <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
-                        <p class="text-sm text-gray-600 line-clamp-3">
-                            <?php echo $feed['description'] ?: '' ?>
-                        </p>
-                    </div>
-                </div>
-            <?php endfor; ?>
-        </div>
-    <?php endif; ?>
-    <div class="grid grid-cols-12 sm:grid-cols-1">
-        <div class="<?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-50/60' : 'bg-gray-50') : 'bg-amber-50/60' ?> rounded-lg mb-4 col-span-6 md:col-span-8">
-            <div class="flex justify-between px-3 items-center ">
-                <h2 class="text-lg font-bold text-<?php echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray') ?>-800 uppercase py-2 flex items-center gap-x-3">
-                    <img class="w-6 h-6" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
-                    <span>Văn bản mới</span>
-                </h2>
-                <!--<a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray')                         ?>-600">Xem tất cả <i class="fa fa-arrow-right"></i></a>-->
-
-            </div>
-            <div class="grid grid-cols-2 gap-6 sm:gap-2 p-3 ">
-                <div class="document-bg text-center bg-white text-2xl md:text-lg sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 sm:h-24 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600 ' ?>">
-                    <i class="far fa-folder-open"></i>
-                    <span>Văn bản luật</span>
-                </div>
-                <div class="document-bg text-center bg-white text-2xl md:text-lg sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 sm:h-24 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
-                    <i class="far fa-folder-open"></i>
-                    <span>Thông tư</span>
-                </div>
-                <div class="document-bg text-center bg-white text-2xl md:text-lg sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 sm:h-24 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
-                    <i class="far fa-folder-open"></i>
-                    <span >Nghị quyết</span>
-                </div>
-                <div class="document-bg text-center bg-white text-2xl md:text-lg sm:text-lg uppercase rounded-lg font-bold flex flex-col items-center justify-center gap-y-4 h-32 sm:h-24 border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'text-sky-800 border-blue-100' : 'bg-gray-300') : 'text-red-600' ?>">
-                    <i class="far fa-folder-open"></i>
-                    <span>Văn bản khác</span>
-                </div>
-            </div>
-    <!--            <table class="min-w-full border border-gray-100 text-sm">
-                <thead class="bg-gray-100">
-                    <tr>
-                        <th class="px-4 py-2 border-b text-left font-semibold text-gray-800">
-                            <span class="sm:hidden">Số ký hiệu</span>
-                            <span class="hidden sm:inline">Số</span>
-                        </th>
-                        <th class="px-4 py-2 border-b text-left font-semibold text-gray-800">
-                            <span class="sm:hidden">Ngày ban hành</span>
-                            <span class="hidden sm:inline">Ngày</span>
-                        </th>
-                        <th class="px-4 py-2 border-b text-left font-semibold text-gray-800 sm:hidden">Trích yếu</th>
-                        <th class="px-4 py-2 border-b text-left font-semibold text-gray-800">
-    
-                            <span class="sm:hidden"> Tài liệu đính kèm</span>
-                            <span class="hidden sm:inline">Tài liệu</span>
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')               ?>">123/QĐ-UB</a></td>
-                        <td class="px-4 py-2 border-b">28/09/2025</td>
-                        <td class="px-4 py-2 border-b text-gray-700 sm:hidden">Quyết định về việc ban hành quy định quản lý sử dụng văn bản</td>
-                        <td class="px-4 py-2 border-b">
-                            <a href="#" class="text-blue-600 hover:underline"><i class="fa fa-download"></i> <span class="sm:hidden"> Tải về</span</a>
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold">
-                            <a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')               ?>">456/BC-UB</a>
-                        </td>
-                        <td class="px-4 py-2 border-b">15/09/2025</td>
-                        <td class="px-4 py-2 border-b text-gray-700 sm:hidden">Báo cáo tình hình kinh tế xã hội quý III năm 2025</td>
-                        <td class="px-4 py-2 border-b">
-                            <a href="#" class="text-blue-600 hover:underline"><i class="fa fa-download"></i> <span class="sm:hidden"> Tải về</span</a>
-                        </td>
-                    </tr>
-                    <tr class="hover:bg-gray-50">
-                        <td class="px-4 py-2 border-b font-semibold"><a href="#" class="text-<?php // echo $mainColor == 'red' ? 'amber-800' : ($mainColor == 'blue' ? 'blue-400' : 'gray-800')               ?>">789/CT-UB</a></td>
-                        <td class="px-4 py-2 border-b">05/08/2025</td>
-                        <td class="px-4 py-2 border-b text-gray-700 sm:hidden">Chỉ thị về công tác chuẩn bị năm học mới 2025 - 2026</td>
-                        <td class="px-4 py-2 border-b">
-                            <a href="#" class="text-blue-600 hover:underline"><i class="fa fa-download"></i> <span class="sm:hidden">Tải về</span></a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>-->
-        </div>
-        <div class="grid grid-cols-2 col-span-6 gap-6  md:col-span-4 md:gap-2 md:grid-cols-1 sm:hidden ">
-            <div class='flex flex-col gap-y-6 md:gap-2'>
-                <div class="w-full h-40 md:h-24">
-                    <a href='https://vbpl.vn/pages/portal.aspx' target='_blank'>
-                        <img src="<?php echo $assetPath ?>/images/luat.jpeg" 
-                             alt="Banner 3" 
-                             class="w-full h-full object-cover rounded-lg withfilter"/>
-                    </a>
-                </div>
-                <div class="w-full h-40 md:h-24">
-                    <a href='https://hdnd.hochiminhcity.gov.vn/thong-tin-kien-nghi-cua-cu-tri' target='_blank'>
-                        <img src="<?php echo $assetPath ?>/images/thong-tin-kien-nghi-cu-tri.jpeg" 
-                             alt="Banner 3" 
-                             class="w-full h-full object-cover rounded-lg withfilter"/>
-                    </a>
-                </div>
-            </div>
-            <div class='flex flex-col gap-y-6 md:gap-2'>
-                <div class="w-full h-40 md:h-24">
-                    <a href='https://cloud.binhduong.gov.vn/index.php/s/QguQhEvhpoU0Unr' target='_blank'>
-                        <img src="<?php echo $assetPath ?>/images/ky-hop.jpeg" 
-                             alt="Banner 3" 
-                             class="w-full h-full object-cover rounded-lg withfilter"/>
-                    </a>
-                </div>
-                <div class="w-full h-40 md:h-24">
-                    <a href='https://drive.google.com/file/d/1f5gM3rRZ1okqUoJtS_TvOQpS2GUJRuNV/view?usp=sharing' target='_blank'>
-                        <img src="<?php echo $assetPath ?>/images/hien-phap.jpeg" 
-                             alt="Banner 3" 
-                             class="w-full h-full object-cover rounded-lg withfilter"/>
-                    </a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div  class="p-3 border rounded-lg">
-        <h2 class="text-lg font-bold text-<?php echo $mainColor == 'red' ? 'amber' : ($mainColor == 'blue' ? 'blue' : 'gray') ?>-800 uppercase py-2 flex items-center gap-x-3 border-b">
-            <img class="w-6 h-6 withfilter" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
-            <span>Liên kết website</span>
-        </h2>
-        <div class="grid grid-cols-3 gap-6 mt-4 text-center sm:grid-cols-1 sm:text-left sm:border-b sm:border-dashed">
-            <div >
-                <a href="https://thanhuytphcm.vn/" title="" target="_blank" class="<?php echo $aClass . ($mainColor == 'red' ? ' text-amber-600' : ($mainColor == 'blue' ? ' text-blue-600' : ' text-gray-800')) ?>">
-                    <i class="fas fa-link"></i> Thành uỷ thành phố Hồ Chí Minh
-                </a>
-            </div>
-            <div>
-                <a href="https://quochoi.vn" title="" target="_blank" class="<?php echo $aClass . ($mainColor == 'red' ? ' text-amber-600' : ($mainColor == 'blue' ? ' text-blue-600' : ' text-gray-800')) ?>">
-                    <i class="fas fa-link"></i>
-                    Cổng thông tin điện tử Quốc Hội
-                </a>
-            </div>
-            <div>
-                <a href="https://hochiminhcity.gov.vn/" title="" target="_blank" class="<?php echo $aClass . ($mainColor == 'red' ? ' text-amber-600' : ($mainColor == 'blue' ? ' text-blue-600' : ' text-gray-800')) ?>">
-                    <i class="fas fa-link"></i>
-                    UBND Thành phố Hồ Chí Minh
-                </a>
-            </div>
-        </div>
-
-        <?php
-//    $breakpoints = [
-//        1024 => [
-//            'slidesPerView' => 4
-//        ],
-//        768 => [
-//            'slidesPerView' => 3
-//        ],
-//        640 => ['slidesPerView' => 2]
-//    ];
-        ?>
-<!--    <div class="swiper-container w-full h-full left-0 top-0 h-32 relative my-3" data-slides-per-view="4" data-breakpoints='<?php // echo json_encode($breakpoints)                                ?>'>
-    <div class="swiper-wrapper">
-        <div class="swiper-slide">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-        </div>
-        <div class="swiper-slide">
-            <img src="https://upload.wikimedia.org/wikipedia/vi/1/12/Bi%E1%BB%83u_tr%C6%B0ng_c%E1%BB%A7a_TP_HCM.svg" class="w-full h-full object-contain" />
-        </div>
-        <div class="swiper-slide">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-        </div>
-        <div class="swiper-slide">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-        </div>
-        <div class="swiper-slide">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-        </div>
-        <div class="swiper-slide">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/National_Assembly_of_Vietnam_logo.svg/1200px-National_Assembly_of_Vietnam_logo.svg.png" class="w-full h-full object-contain" />
-        </div>
-    </div>
-</div>-->
-    </div>
-
+    <?php
+    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tnFeeds,  'limit' => 13,'category'=>$rssCateTn]);
+    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tgFeeds, 'limit' => 13,'category'=>$rssCateTg]);
+    echo $this->partial('blocks/feeds/cat-feeds-style-2', ['feeds' => $plFeeds, 'limit' => 13,'category'=>$rssCatePl]);
+    echo $this->partial('blocks/block-content/documents');
+    echo $this->partial('blocks/block-content/partners');
+    ?>
 </div>

@@ -1,0 +1,34 @@
+<?php
+if (MAINCOLOR == 'blue'):
+    $aClass = 'text-blue-600 hover:text-blue-400 visited:text-blue-900';
+
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'text-gray-800 hover:text-blue-600 visited:text-gray-400';
+
+endif;
+?>
+<div  class="p-3 border rounded-lg">
+    <h2 class="text-lg font-bold <?php echo (MAINCOLOR == 'blue' ? 'text-blue-800' : 'text-gray-800') ?> uppercase py-2 flex items-center gap-x-3 border-b">
+        <img class="w-6 h-6 withfilter" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
+        <span>Liên kết website</span>
+    </h2>
+    <div class="grid grid-cols-3 gap-6 mt-4 text-center sm:grid-cols-1 sm:text-left sm:border-b sm:border-dashed">
+        <div >
+            <a href="https://thanhuytphcm.vn/" title="" target="_blank" class="<?php echo $aClass ?>">
+                <i class="fas fa-link"></i> Thành uỷ thành phố Hồ Chí Minh
+            </a>
+        </div>
+        <div>
+            <a href="https://quochoi.vn" title="" target="_blank" class="<?php echo $aClass ?>">
+                <i class="fas fa-link"></i>
+                Cổng thông tin điện tử Quốc Hội
+            </a>
+        </div>
+        <div>
+            <a href="https://hochiminhcity.gov.vn/" title="" target="_blank" class="<?php echo $aClass ?>">
+                <i class="fas fa-link"></i>
+                UBND Thành phố Hồ Chí Minh
+            </a>
+        </div>
+    </div>
+</div>
