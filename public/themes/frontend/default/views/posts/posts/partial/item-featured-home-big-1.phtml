@@ -8,7 +8,7 @@ endif;
 $postName = $post->name;
 ?>
 <div class="flex flex-col">
-    <div class="w-full h-80 bg-gray-300">
+    <div class="w-full aspect-[16/9]">
         <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="w-full h-full object-cover rounded-lg withfilter" />
     </div>
     <h2 class="mt-3 text-xl font-bold line-clamp-3">
