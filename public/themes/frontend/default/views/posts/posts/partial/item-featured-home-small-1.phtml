@@ -19,12 +19,14 @@ if ($post):
     $postLink = $this->url('home/blogs/blog', $_routeParams);
     ?>
     <div class="flex gap-3 md:flex-col">
-        <div class="w-2/5 md:w-full h-28 md:h-24">
-            <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter" />
+        <div class="w-1/2">
+            <div class=" aspect-[4/3]">
+                <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter" />
+            </div>
         </div>
-        <div class="w-3/5 md:w-full">
+        <div class="w-1/2">
             <h3 class="text-sm font-semibold line-clamp-2">
-                <a href="<?php echo $postLink  ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="<?php echo $aClass ?>">
+                <a href="<?php echo $postLink ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="<?php echo $aClass ?>">
                     <?php echo $postName ?>
                 </a>
             </h3>
