@@ -97,7 +97,7 @@ class IndexController extends AbstractApplicationController {
         $var['plFeeds'] = ($var['rssCatePl'])?$this->getFeedByCategory($var['rssCatePl']):[];
         $var['tnFeeds'] = ($var['rssCateTn'])?$this->getFeedByCategory($var['rssCateTn']):[];
         $var['youtubeFeedCategory'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find(9);
-        $var['youtubeFeeds'] = $this->getYoutubeFeedByCategory($var['youtubeFeedCategory'],5);
+        $var['youtubeFeeds'] = ($var['youtubeFeedCategory'])?$this->getYoutubeFeedByCategory($var['youtubeFeedCategory'],5):[];
         
         $var['page'] = $page;
         $var['settings'] = $this->settings;
