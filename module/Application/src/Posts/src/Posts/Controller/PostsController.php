@@ -298,12 +298,11 @@ class PostsController extends AbstractApplicationController {
                     endif;
 
                     if (in_array($router['action'], ['add'])):
-                        if ($data['created']):
+                        if ($data['created']??false):
                             $data['created'] = new \DateTime($data['created']);
                         else:
                             $data['created'] = new \DateTime();
                         endif;
-
                     else:
                         unset($data['created']);
                     endif;
