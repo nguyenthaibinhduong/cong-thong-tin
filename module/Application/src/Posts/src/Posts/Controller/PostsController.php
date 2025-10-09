@@ -405,8 +405,8 @@ class PostsController extends AbstractApplicationController {
                     $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
                 endif;
                 $fieldTypes = [
-                    'manytoonefields' => ['category', 'createdBy'],
-                    'datetimefields' => ['created'],
+                    'manytoonefields' => ['category', 'createdBy','modifiedBy','approvedBy'],
+                    'datetimefields' => ['created','publishedFrom','publishedTo'],
                     'tagsFields' => ['tags']
                 ];
                 $form->bindForm($item, $fieldTypes);
