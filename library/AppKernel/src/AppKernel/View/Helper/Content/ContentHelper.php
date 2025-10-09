@@ -619,4 +619,56 @@ class ContentHelper extends AbstractHelper {
             return $view->render($template, ['attr' => $attr, 'banners' => $banners, 'settings' => $settings, 'block' => $block]);
         endif;
     }
+    public function getSpotLight(){
+        
+        $now = new \DateTime();
+        $top1Posts = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
+                ->where("a.status=3") //public
+                ->andWhere('a.featured=2')// tin noi bat
+                ->andWhere('a.type=3')// tin chu tich
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->setMaxResults(1)
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top1')
+                ->getOneOrNullResult();
+        $top2Posts = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
+                ->where("a.status=3") //public
+                ->andWhere('a.featured=2')// tin noi bat
+                ->andWhere('a.type=2')// tin pho chu tich
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->setMaxResults(4)
+                ->orderBy('a.ordering','asc')
+                ->addOrderBy('a.publishedFrom','desc')
+                ->addOrderBy('a.id','desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top2')
+                ->getResult();
+        $top3Posts = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
+                ->where("a.status=3") //public
+                ->andWhere('a.featured=2')// tin noi bat
+                ->andWhere('(a.type is null or a.type not in (2,3))')// tin binh thuong
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->setMaxResults(2)
+                 ->orderBy('a.ordering','asc')
+                ->addOrderBy('a.publishedFrom','desc')
+                ->addOrderBy('a.id','desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top3')
+                ->getResult();
+        return [
+            'top1'=>$top1Posts,// tin chu tich
+            'top2'=>$top2Posts,// tin pho chu tich
+            'top3'=>$top3Posts// phong ban khac
+        ];
+        ;
+    }
 }

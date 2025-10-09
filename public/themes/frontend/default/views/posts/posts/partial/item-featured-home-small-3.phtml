@@ -1,0 +1,38 @@
+<?php
+if ($post):
+    if (MAINCOLOR == 'blue'):
+        $aClass = 'hover:text-blue-600 visited:text-blue-900';
+    elseif (MAINCOLOR == 'gray'):
+        $aClass = 'hover:text-blue-600 visited:text-gray-400';
+    endif;
+    $postName = $post->name;
+    if ($_category = $post->getCategory()):
+        $cateAlias = $_category->getAlias();
+        $_routeParams = [
+            'cate' => $cateAlias,
+            'alias' => $post->getAlias(),
+        ];
+        $cateName = $_category->getName();
+    else:
+        $_routeParams = ['alias' => $post->getAlias()];
+    endif;
+    $postLink = $this->url('home/blogs/blog', $_routeParams);
+    ?>
+    <div class="flex gap-3 md:flex-col">
+        <div class="w-2/5 md:w-full h-24 md:h-24">
+            <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter" />
+        </div>
+        <div class="w-3/5 md:w-full">
+            <h3 class="text-sm font-semibold line-clamp-2">
+                <a href="<?php echo $postLink  ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="<?php echo $aClass ?>">
+                    <?php echo $postName ?>
+                </a>
+            </h3>
+            <div class='md:hidden sm:block'>
+                <div class=" mt-2 text-gray-600 text-sm line-clamp-2">
+                    <?php echo $post->excerpt ?>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

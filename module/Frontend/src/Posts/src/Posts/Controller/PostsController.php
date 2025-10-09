@@ -43,7 +43,7 @@ class PostsController extends AbstractApplicationController {
         $tag = (isset($currentQuery['tag']) && trim($currentQuery['tag'])) ? trim($currentQuery['tag']) : '';
         $qb = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
         $now = new \DateTime();
-        $qb->where('a.status=1')
+        $qb->where('a.status=3')
                 ->andWhere("(a.created <= :tocreateddate or a.created is null)")
                 ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
         $category = null;
@@ -191,7 +191,7 @@ class PostsController extends AbstractApplicationController {
     }
 
     public function detailAction() {
-        $user = $this->identity();
+//        $user = $this->identity();
         $alias = (($_alias = trim($this->params()->fromRoute('alias', ''))) ) ? $_alias : '';
         $now = new \DateTime();
         if (!$alias):
