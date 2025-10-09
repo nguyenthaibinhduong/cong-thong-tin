@@ -1,0 +1,90 @@
+<?php if ($counter = count($feeds)): ?>
+    <div class="bg-gradient-to-b from-sky-200 to-gray-100 overflow-hidden px-3 py-5 rounded-xl youtube-list">
+        <h2 class="px-3 mb-5 text-xl font-bold line-clamp-3">
+            <?php echo $category->name ?>
+        </h2>
+        <div class=" grid <?php echo $counter > 1 ? 'grid-cols-12' : 'grid-cols-1' ?> sm:grid-cols-1 gap-2">
+            <!-- Cột trái: Video chính -->
+            <div class="space-y-4 col-span-7">
+
+                <div class="aspect-video rounded-xl overflow-hidden shadow-md">
+                    <iframe 
+                        class="w-full h-full main-iframe"
+                        src="https://www.youtube.com/embed/<?php echo $feeds[0]['ytId'] ?>" 
+                        title="<?php echo htmlspecialchars($feeds[0]['title'], ENT_QUOTES) ?>"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+                <h4 class="text-lg font-bold text-gray-800 main-title"><?php echo $feeds[0]['title'] ?></h4>
+            </div>
+            <?php
+//            unset($feeds[0]);
+            if ($feeds):
+                ?>
+                <!-- Cột phải: Danh sách 7 video -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4  col-span-5">
+                    <?php foreach ($feeds as $feed): ?>
+                        <div class="space-y-2 grid grid-cols-12 cursor-pointer youtube-item"
+                             data-id="<?php echo $feed['ytId'] ?>" 
+                             data-title="<?php echo htmlspecialchars($feed['title'], ENT_QUOTES) ?>"
+                             >
+                            <div class="col-span-4" >
+                                <div class="aspect-video rounded-lg overflow-hidden shadow relative">
+                                    <img 
+                                        src="https://img.youtube.com/vi/<?php echo $feed['ytId'] ?>/hqdefault.jpg" 
+                                        alt="<?php echo htmlspecialchars($feed['title'], ENT_QUOTES) ?>"
+                                        class="w-full h-full object-cover group-hover:scale-105 transition"
+                                        />
+                                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center transition">
+                                        <i class="fab fa-youtube fa-2x text-red-600"></i>
+                                        <svg
+                                            xmlns="http://www.w3.org/2000/svg"
+                                            viewBox="0 0 36 36"
+                                            width="36"
+                                            height="36"
+                                            class="fill-white"
+                                            >
+                                            <rect class="bar" x="6"  y="10" width="4" height="16" rx="2"></rect>
+                                            <rect class="bar" x="16" y="6"  width="4" height="24" rx="2"></rect>
+                                            <rect class="bar" x="26" y="12" width="4" height="12" rx="2"></rect>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-8">
+                                <p class="text-sm font-semibold text-gray-700 line-clamp-3 mb-3"><?php echo $feed['title'] ?></p>
+                                <div class="text-gray-500 text-xs"><?php echo ($feed['published']) ? $this->Utils()->dateFormat($feed['published'], 'dd MMMM, Y') : '' ?></div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+    </div>
+<?php endif; ?>
+<style>
+    .bar {
+        animation: bounce 1.2s ease-in-out infinite;
+        transform-origin: center bottom;
+    }
+    .bar:nth-child(1) {
+        animation-delay: 0s;
+    }
+    .bar:nth-child(2) {
+        animation-delay: 0.2s;
+    }
+    .bar:nth-child(3) {
+        animation-delay: 0.4s;
+    }
+
+    @keyframes bounce {
+        0%, 100% {
+            transform: scaleY(0.3);
+        }
+        50%      {
+            transform: scaleY(1);
+        }
+    }
+</style>

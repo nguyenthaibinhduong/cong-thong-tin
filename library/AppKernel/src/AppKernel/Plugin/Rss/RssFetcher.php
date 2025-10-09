@@ -92,4 +92,28 @@ class RssFetcher {
 //            throw new \RuntimeException("RSS fetch error: " . $e->getMessage());
         }
     }
+
+    public function youtubeFetch(): array {
+        try {
+            $feed = simplexml_load_file($this->feedUrl);
+            $items = [];
+            foreach ($feed->entry as $entry):
+                $item = [];
+                $item['url'] = (string) $entry->link['href'];
+                if (strpos($item['url'], '/shorts/') !== false):
+                    continue; // Bỏ qua short
+                endif;
+                $item['ytId'] = (string) $entry->children('yt', true)->videoId;
+                $item['title'] = (string) $entry->title;
+                $item['url'] = (string) $entry->link['href'];
+                $item['published'] = new \DateTime((string) $entry->published);
+                $items[] = $item;
+            endforeach;
+
+            return $items;
+        } catch (RuntimeException $e) {
+            return [];
+//            throw new \RuntimeException("RSS fetch error: " . $e->getMessage());
+        }
+    }
 }

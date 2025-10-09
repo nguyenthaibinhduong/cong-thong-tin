@@ -1,12 +1,12 @@
 <div class="overflow-hidden flex mb-2" itemscope itemtype="https://schema.org/Article">
     <?php if ($postImage): ?>
         <div class="w-24">
-            <img class="rounded-md w-full h-20 object-cover" src="<?php echo $postImage ?>" alt="<?php echo $postName ?>" />
+            <img class="rounded-md w-full h-20 object-cover" src="<?php echo $postImage ?>" alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" />
         </div>
     <?php endif; ?>
     <div class="pl-[20px] w-[calc(100%-90px)]">
         <h4 class="mb-2">
-            <a href="<?php $postLink ?>" class="leading-tight font-medium  transition-all line-clamp-3 <?php echo $aClass?>">
+            <a href="<?php $postLink ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="leading-tight font-medium  transition-all line-clamp-3 <?php echo $aClass?>">
                 <?php echo $postName ?>
             </a>
             <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>

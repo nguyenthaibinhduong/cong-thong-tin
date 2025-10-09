@@ -724,6 +724,28 @@ var App = {
                 });
             });
         }
+    },
+    playYoutube: function () {
+        var $list = jQuery('.youtube-list');
+        if($list.length){
+            $list.find('.youtube-item').click(function(){
+                var $item = jQuery(this);
+                 const videoId = $item.data('id');
+                 console.log('videoId',$list.find('.main-title'));
+                const title = $item.data('title');
+                $list.find('.main-title').text(title);
+                $list.find('.main-iframe').attr('src',`https://www.youtube.com/embed/${videoId}?autoplay=1`);
+            });
+        }
+        document.querySelectorAll('#video-list [data-id]').forEach(item => {
+            item.addEventListener('click', () => {
+                const videoId = item.getAttribute('data-id');
+                const title = item.getAttribute('data-title');
+
+                document.getElementById('main-title').textContent = title;
+                document.getElementById('main-iframe').src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+            });
+        });
     }
 
 };
@@ -737,11 +759,12 @@ jQuery(document).ready(function (e) {
     App.initStatistic();
     App.updateClock();
     App.initTab();
+    App.playYoutube();
     setInterval(App.updateClock, 1000);
     setInterval(function () {
         App.initStatistic();
     }, 900000); // 15 phút
-    setTimeout(function() {
+    setTimeout(function () {
         // Thêm thẻ SDK
         const fbScript = document.createElement('script');
         fbScript.async = true;

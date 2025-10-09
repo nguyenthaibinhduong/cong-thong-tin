@@ -5,7 +5,7 @@ $itemBg = $itemBg??'bg-white';
     <div class="<?php echo $itemBg;?> rounded-2xl overflow-hidden h-full">
         <?php if ($postImage): ?>
             <div>
-                <img src="<?php echo $postImage ?>" alt="<?php echo $postName ?>" class="w-full h-64 object-cover" />
+                <img src="<?php echo $postImage ?>" alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-64 object-cover" />
             </div>
         <?php endif; ?>
         <div class="p-7 sm:p-5 pt-2">
@@ -15,7 +15,7 @@ $itemBg = $itemBg??'bg-white';
             <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
             <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
             <h3 class="mb-7 mt-2 text-2xl xl:text-xl">
-                <a href="<?php echo $postLink ?>" class="text-[#232323] transition-all-all hover:text-[#F78914]"><?php echo $postName ?></a>
+                <a href="<?php echo $postLink ?>" class="text-[#232323] transition-all-all hover:text-[#F78914]" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"><?php echo $postName ?></a>
             </h3>
             <?php if ($postExcerpt): ?>
                 <div class="my-3 text-md line-clamp-3"><?php echo $postExcerpt ?></div>

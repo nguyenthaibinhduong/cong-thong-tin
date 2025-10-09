@@ -26,7 +26,7 @@ endif;
                 <article class="mb-8" itemtype="https://schema.org/Article">
                     <?php if ($image): ?>
                         <div class="post-media">
-                            <img src="<?php echo $image ?>" alt="<?php echo $title ?>"  class="w-full rounded-t-lg"  />
+                            <img src="<?php echo $image ?>" alt="<?php echo htmlspecialchars($title, ENT_QUOTES) ?>"  class="w-full rounded-t-lg"  />
                         </div><!-- End .post-media -->
                     <?php endif ?>
                     <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
@@ -93,10 +93,10 @@ endif;
             </div>
             <div class="col-span-4 md:col-span-12 relative">
                 <div class="sticky top-20 flex gap-y-10 flex-col">
-                    <div class="">
+                    <div class="sm:hidden">
 
                         <h3 class="flex justify-between  border-b">
-                            <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+                            <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
                                 <?php echo $this->translate('Search'); ?>
                             </span>
                         </h3>
@@ -114,10 +114,10 @@ endif;
                     </div>
                     <?php if ($categories ?? false):
                         ?>
-                        <div class="">
+                        <div class="sm:hidden">
 
                             <h3 class="flex justify-between">
-                                <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+                                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
                                     <?php echo $this->translate('Post Categories'); ?>
                                 </span>
                             </h3>
@@ -136,7 +136,7 @@ endif;
                     <?php if ($mostViews ?? false): ?>
                         <div class="">
                             <h3 class="flex justify-between">
-                                <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+                                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
                                     <?php echo $this->translate('Most Popular'); ?>
                                 </span>
                             </h3>
@@ -178,40 +178,40 @@ endif;
         </div>
         <?php if ($relatedNews): ?>
             <h3 class="flex justify-between  border-b mt-10 mb-5">
-                <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
                     <?php echo $this->translate('Related News'); ?>
                 </span>
             </h3>
-        <div class="grid grid-cols-4 md:grid-cols-3 sm:grid-cols-1 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4 -mx-3">
+            <div class="grid grid-cols-4 md:grid-cols-3 sm:grid-cols-1 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4 -mx-3">
 
-        <?php
-                                        foreach ($relatedNews as $item):
-                                           $imagesrc = '';
-                                    if ($iimage = $item->getImage()):
-                                        $imagesrc = '/' . $iimage;
-                                    endif;
-                                    $postName = $item->getName();
-                                    $created = $item->getCreated();
-                                    $postExcerpt = $item->getExcerpt();
-                                    $cateName = '';
-                                    $cateAlias = '';
-                                    if ($_category = $item->getCategory()):
-                                        $cateAlias = $_category->getAlias();
-                                        $_routeParams = [
-                                            'cate' => $cateAlias,
-                                            'alias' => $item->getAlias(),
-                                        ];
-                                        $cateName = $_category->getName();
-                                    else:
-                                        $_routeParams = ['alias' => $item->getAlias()];
-                                    endif;
-                                    $postLink = $this->url('home/blogs/blog', $_routeParams);
+                <?php
+                foreach ($relatedNews as $item):
+                    $imagesrc = '';
+                    if ($iimage = $item->getImage()):
+                        $imagesrc = '/' . $iimage;
+                    endif;
+                    $postName = $item->getName();
+                    $created = $item->getCreated();
+                    $postExcerpt = $item->getExcerpt();
+                    $cateName = '';
+                    $cateAlias = '';
+                    if ($_category = $item->getCategory()):
+                        $cateAlias = $_category->getAlias();
+                        $_routeParams = [
+                            'cate' => $cateAlias,
+                            'alias' => $item->getAlias(),
+                        ];
+                        $cateName = $_category->getName();
+                    else:
+                        $_routeParams = ['alias' => $item->getAlias()];
+                    endif;
+                    $postLink = $this->url('home/blogs/blog', $_routeParams);
 
-                                    echo $this->partial('posts/posts/partial/item-list-style-col', ['postName' => $postName, 'postImage' => $imagesrc, 'postLink' => $postLink, 'postExcerpt' => $postExcerpt, 'created' => $created, 'aClass' => $aClass, 'settings' => $settings, 'class' => 'col-span-6 sm:col-span-12 mb-8', 'itemBg' => 'bg-[#f5f5f5]']);
-            ?>
-            
-        <?php endforeach; ?>
-    </div>
+                    echo $this->partial('posts/posts/partial/item-list-style-col', ['postName' => $postName, 'postImage' => $imagesrc, 'postLink' => $postLink, 'postExcerpt' => $postExcerpt, 'created' => $created, 'aClass' => $aClass, 'settings' => $settings, 'class' => 'col-span-6 sm:col-span-12 mb-8', 'itemBg' => 'bg-[#f5f5f5]']);
+                    ?>
+
+                <?php endforeach; ?>
+            </div>
         <?php endif; ?>
     </div>
 </section>

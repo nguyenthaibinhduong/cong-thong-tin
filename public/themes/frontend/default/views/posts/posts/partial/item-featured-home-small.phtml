@@ -7,11 +7,11 @@ endif;
 ?>
 <div class="flex gap-3 md:flex-col">
     <div class="w-2/5 md:w-full h-32 md:h-24">
-        <img src="<?php echo $post['image'] ?>"  alt="<?php echo $post['name'] ?>" class="w-full h-full object-cover rounded-md withfilter" />
+        <img src="<?php echo $post['image'] ?>"  alt="<?php echo htmlspecialchars($post['name'], ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter" />
     </div>
     <div class="w-3/5 md:w-full">
         <h3 class="text-sm font-semibold line-clamp-2">
-            <a href="<?php echo $post['link'] ?>" title="<?php echo $post['name'] ?>"  class="<?php echo $aClass ?>">
+            <a href="<?php echo $post['link'] ?>" title="<?php echo htmlspecialchars($post['name'], ENT_QUOTES) ?>"  class="<?php echo $aClass ?>">
                  <?php echo $post['name'] ?>
             </a>
         </h3>

@@ -51,12 +51,12 @@ trait ViewAwareTrait {
         endif;
         $lastUpdate = $blockconfig['lastUpdate'] ?? '';
         if ($lastUpdate):
-            $last15min = new \DateTime();
-            $last15min->sub(new \DateInterval('PT60M')); // 15p
+            $lastTimeUpdated = new \DateTime();
+            $lastTimeUpdated->sub(new \DateInterval('PT60M')); // 15p
             $lastUpdate = new \DateTime($lastUpdate);
-            if ($lastUpdate > $last15min):
+            if ($lastUpdate > $lastTimeUpdated):
                 return $this->em->getRepository(\AppEntity\AppFeeds::class)->createQueryBuilder('a')
-                ->select('a.id,a.title,a.description,a.content,a.image,a.thumb,a.link,a.pubDate')->where('a.category = ' . $category->getId())->getQuery()->getResult();
+                                ->select('a.id,a.title,a.description,a.content,a.image,a.thumb,a.link,a.pubDate')->where('a.category = ' . $category->getId())->getQuery()->getResult();
             endif;
         endif;
         $fetcher = new \AppKernel\Plugin\Rss\RssFetcher($urlRss);
@@ -68,11 +68,11 @@ trait ViewAwareTrait {
             foreach ($articles as $article):
                 $article['content'] = $article['description'];
                 $article['description'] = html_entity_decode(strip_tags($article['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                $article['pubDate'] =($article['pubDate']??false)?new \DateTime($article['pubDate']) : null;
-                $article['updated'] =($article['updated']??false)?new \DateTime($article['updated']) : null;
+                $article['pubDate'] = ($article['pubDate'] ?? false) ? new \DateTime($article['pubDate']) : null;
+                $article['updated'] = ($article['updated'] ?? false) ? new \DateTime($article['updated']) : null;
                 $items[] = $article;
                 $article['category'] = $category;
-               
+
                 $item = new \AppEntity\AppFeeds();
                 foreach ($article as $key => $value):
                     $field = 'set' . ucfirst($key);
@@ -93,6 +93,75 @@ trait ViewAwareTrait {
             $this->em->persist($category);
             $this->flush();
             return $items;
+        } catch (Exception $ex) {
+            echo '<pre>';
+            print_r($ex);
+            echo '</pre>';
+            exit;
+        }
+        exit;
+    }
+
+    public function getYoutubeFeedByCategory(\AppEntity\AppCategories $category,$limit=10) {
+        if (!$category):
+            return [];
+        endif;
+        $_blockconfig = $category->getAttr();
+        $blockconfig = [];
+        if ($_blockconfig):
+            $blockconfig = json_decode($_blockconfig, true);
+        endif;
+        $channelId = $blockconfig['channelId'] ?? '';
+        if (!$channelId):
+            return [];
+        endif;
+        $urlRss = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . $channelId;
+        $lastUpdate = $blockconfig['lastUpdate'] ?? '';
+        if ($lastUpdate):
+            $lastTimeUpdated = new \DateTime();
+            $lastTimeUpdated->sub(new \DateInterval('PT60M')); // 15p
+            $lastUpdate = new \DateTime($lastUpdate);
+            if ($lastUpdate > $lastTimeUpdated):
+                return $this->em->getRepository(\AppEntity\AppYoutubeFeeds::class)->createQueryBuilder('a')
+                                ->select('a.id,a.title,a.url,a.ytId,a.image,a.published')->where('a.category = ' . $category->getId())
+                                ->orderBy('a.published', 'desc')
+                                ->addOrderBy('a.id', 'desc')
+                    ->setMaxResults($limit)
+                                ->getQuery()->getResult();
+            endif;
+        endif;
+        $fetcher = new \AppKernel\Plugin\Rss\RssFetcher($urlRss);
+        $items = [];
+        $articles = $fetcher->youtubeFetch();
+
+        if ($articles):
+            foreach ($articles as $article):
+                $item = $this->em->getRepository(\AppEntity\AppYoutubeFeeds::class)->findOneBy(['ytId' => $article['ytId']]);
+                if (!$item):
+                    $item = new \AppEntity\AppYoutubeFeeds();
+                endif;
+                $items[] = $article;
+                $article['category'] = $category;
+                foreach ($article as $key => $value):
+                    $field = 'set' . ucfirst($key);
+                    if (method_exists($item, $field)):
+                        $item->$field($value);
+                    endif;
+                endforeach;
+                $this->em->persist($item);
+
+            endforeach;
+        endif;
+
+        try {
+
+            $now = new \DateTime();
+            $blockconfig['lastUpdate'] = $now->format('Y-m-d H:i:s');
+            $category->setAttr(json_encode($blockconfig));
+            $this->em->persist($category);
+            $this->flush();
+            $limited = array_slice($items, 0, $limit);
+            return $limited;
         } catch (Exception $ex) {
             echo '<pre>';
             print_r($ex);

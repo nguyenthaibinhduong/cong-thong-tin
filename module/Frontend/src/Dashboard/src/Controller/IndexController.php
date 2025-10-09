@@ -32,7 +32,7 @@ class IndexController extends AbstractApplicationController {
     }
 
     public function indexAction() {
-
+       
         $params = $this->params();
         $pageAlias = $this->createAlias($params->fromRoute('pagealias', ''));
         $settings = $this->settings['general'];
@@ -96,6 +96,9 @@ class IndexController extends AbstractApplicationController {
         $var['tgFeeds'] = ($var['rssCateTg'])?$this->getFeedByCategory($var['rssCateTg']):[];
         $var['plFeeds'] = ($var['rssCatePl'])?$this->getFeedByCategory($var['rssCatePl']):[];
         $var['tnFeeds'] = ($var['rssCateTn'])?$this->getFeedByCategory($var['rssCateTn']):[];
+        $var['youtubeFeedCategory'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find(9);
+        $var['youtubeFeeds'] = $this->getYoutubeFeedByCategory($var['youtubeFeedCategory'],5);
+        
         $var['page'] = $page;
         $var['settings'] = $this->settings;
         return $this->display($var);

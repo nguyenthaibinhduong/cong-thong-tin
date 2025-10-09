@@ -9,7 +9,7 @@ $assetPath = $this->basePath('/assets');
 $translatorConfig = $this->Config()->getConfigs('translator');
 $languages = $translatorConfig['languages'] ?? [];
 $mainColor = MAINCOLOR;
-$gradientColor = ($mainColor == 'red') ? 'from-rose-600 via-red-500 to-rose-600' : (($mainColor == 'blue') ? 'from-sky-600 via-blue-500 to-sky-600' : 'from-gray-300 to-gray-400');
+$gradientColor =  ($mainColor == 'blue') ? 'from-sky-600 via-blue-500 to-sky-600' : 'from-gray-300 to-gray-400';
 ?>
 
 <header class="sticky z-[111] -top-[160px] sm:top-0">

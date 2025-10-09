@@ -9,6 +9,7 @@ use Application\Posts\Controller\CategoriesController;
 use Application\Posts\Controller\CommentsController;
 use Application\Posts\Controller\TestimonialsController;
 use Application\Posts\Controller\RssCategoriesController;
+use Application\Posts\Controller\YoutubeRssCategoriesController;
 use Application\Posts\Controller\FaqsController;
 
 return [
@@ -271,6 +272,68 @@ return [
                                     ],
                                     'defaults' => array(
                                         'controller' => RssCategoriesController::class,
+                                        'action' => 'delete',
+                                    ),
+                                ],
+                            ],
+                        ]
+                    ],
+                    'youtubefeed-channels' => [
+                        'type' => Segment::class,
+                        'label' => 'Youtube Rss Channels',
+                        'group' => 'Youtube Rss Channels',
+                        'menu' => ['left'],
+                        'parent' => 'home/posts',
+                        'icon' => 'fa fa-bars',
+                        'level' => 1,
+                        'position' => 3,
+                        'options' => [
+                            'route' => '/youtubefeed-channels',
+                            'defaults' => array(
+                                'controller' => YoutubeRssCategoriesController::class,
+                                'action' => 'list',
+                            ),
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'add' => [
+                                'type' => Segment::class,
+                                'label' => 'Add',
+                                'group' => 'Youtube Rss Channels',
+                                'options' => [
+                                    'route' => '/add',
+                                    'defaults' => array(
+                                        'controller' => YoutubeRssCategoriesController::class,
+                                        'action' => 'add',
+                                    ),
+                                ],
+                            ],
+                            'edit' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit',
+                                'group' => 'Youtube Rss Channels',
+                                'options' => [
+                                    'route' => '/edit[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => YoutubeRssCategoriesController::class,
+                                        'action' => 'edit',
+                                    ),
+                                ],
+                            ],
+                            'delete' => [
+                                'type' => Segment::class,
+                                'label' => 'Delete',
+                                'group' => 'Youtube Rss Channels',
+                                'options' => [
+                                    'route' => '/delete[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => YoutubeRssCategoriesController::class,
                                         'action' => 'delete',
                                     ),
                                 ],

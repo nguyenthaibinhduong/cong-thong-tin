@@ -953,6 +953,7 @@ return [
     'Your sales registration application has been rejected due to insufficient requirements'=>'Hồ sơ đang ký bán hàng của bạn đã bị từ chối không đủ yêu cầu',
     'Your sales registration has been submitted, please wait'=>'Hồ sơ đăng ký bán hàng của bạn đã được gửi, vui lòng chờ',
     'Your session has been expired, please re-login' => 'Phiên đăng nhập của bạn đã hết hạn, vui lòng đăng nhập lại',
+    'Youtube Rss Channels'=>'Rss kênh youtube',
     'Zalo Number' => 'Số zalo',
     'best sell' => 'Bán chạy',
     'boolNo' => 'Không',

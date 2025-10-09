@@ -26,11 +26,11 @@ if ($totalFeeds = count($feeds)):
             ?>
             <div class="flex flex-col gap-y-3">
                 <div class="col-span-2 h-40 overflow-hidden">
-                    <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>" alt="<?php echo $feed['title'] ?: '' ?>" class="w-full h-full object-cover rounded-md withfilter">
+                    <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>" alt="<?php echo htmlspecialchars(($feed['title']), ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter">
                 </div>
                 <div class="col-span-3 flex flex-col gap-y-3">
                     <h3 class="text-base font-semibold line-clamp-2">
-                        <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                        <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars(($feed['title']), ENT_QUOTES) ?>"><?php echo $feed['title'] ?: '' ?></a>
                     </h3>
                     <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
                     <p class="text-sm text-gray-600 line-clamp-3">

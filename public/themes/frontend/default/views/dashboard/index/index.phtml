@@ -317,7 +317,12 @@ $topCategories = [
     <?php endif; ?>
     <?php
     echo $this->partial('blocks/banners/banner-full');
+    echo $this->partial('blocks/feeds/youtube', ['category' => $youtubeFeedCategory, 'feeds' => $youtubeFeeds]);
     ?>
+
+
+
+    <?php echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tnFeeds, 'limit' => 13, 'category' => $rssCateTn]); ?>
     <div class="my-4 <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'bg-sky-50' : 'bg-gray-50') : 'bg-amber-50' ?> rounded-lg border <?php echo $mainColor != 'red' ? ($mainColor == 'blue' ? 'border-sky-300' : 'border-gray-300') : 'border-amber-300' ?>">
         <div class="tab-container">
             <div class="flex justify-between px-3 sm:flex-col ">
@@ -508,7 +513,7 @@ $topCategories = [
                                              class="w-full h-full object-cover">
                                     </div>
                                     <!--                            <h3 class="mt-2 text-sm font-normal line-clamp-2">
-                                                                    <a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 25 HĐND Thành phố Hà Nội</a>
+                                                                    <a href="#" class="<?php // echo $aClass                    ?>">Kỳ họp thứ 25 HĐND Thành phố Hà Nội</a>
                                                                 </h3>-->
                                 </div>
 
@@ -518,7 +523,7 @@ $topCategories = [
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/5d202d78-18fd-4c81-bf7d-a5e4f5fd68e7/thumb/z6771031214517_848f6a12bdae77583788371a1eef2e29.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Hội nghị thông tin về kỳ họp thường lệ giữa năm 2025 của HĐND thành phố Hà Nội khóa XVI </a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                    ?>">Hội nghị thông tin về kỳ họp thường lệ giữa năm 2025 của HĐND thành phố Hà Nội khóa XVI </a></h3>-->
                                 </div>
 
                                 <div class="flex flex-col">
@@ -526,7 +531,7 @@ $topCategories = [
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/d2b6d3be-7594-47de-92f9-14cd6db8867d/thumb/tuan.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Lãnh đạo HĐND Thành phố tham dự kỳ họp thứ nhất của HĐND xã, phường</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                    ?>">Lãnh đạo HĐND Thành phố tham dự kỳ họp thứ nhất của HĐND xã, phường</a></h3>-->
                                 </div>
 
                                 <div class="flex flex-col">
@@ -534,7 +539,7 @@ $topCategories = [
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/9a72ee6a-521d-4e63-94c1-be066cd1a9d8/thumb/z6777152405159_00bc7f7d143f73ef9b3fee5a77ce48c0.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Lễ công bố Nghị quyết, Quyết định của Trung ương và Thành uỷ Hà Nội về thành lập 126 xã, phường mới của Thủ đô</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                    ?>">Lễ công bố Nghị quyết, Quyết định của Trung ương và Thành uỷ Hà Nội về thành lập 126 xã, phường mới của Thủ đô</a></h3>-->
                                 </div>
 
                                 <div class="flex flex-col">
@@ -542,7 +547,7 @@ $topCategories = [
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986355012_3afec928a48f5dcf24727b44926050d7_15111223382.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 04 HĐND TP Khóa XVI</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                    ?>">Kỳ họp thứ 04 HĐND TP Khóa XVI</a></h3>-->
                                 </div>
 
                                 <div class="flex flex-col">
@@ -550,21 +555,21 @@ $topCategories = [
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986357678_81423dcf5489b3034027fd2829bf202e_15111223523.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                    ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                                 </div>
                                 <div class="flex flex-col">
                                     <div class="w-full h-44 rounded-md overflow-hidden relative">
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986368075_e1645a591f0ee0baaf0c56bd47f768e8_15111223726.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                    ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                                 </div>
                                 <div class="flex flex-col">
                                     <div class="w-full h-44 rounded-md overflow-hidden relative">
                                         <!--<i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>-->
                                         <img src="https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_HinhAnh/2025/5/z5907986338204_035b5287478283952b604154ec689044_15111222898.jpg" class="w-full h-full object-cover">
                                     </div>
-                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                   ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
+                                    <!--<h3 class="mt-2 text-sm font-normal line-clamp-2"><a href="#" class="<?php // echo $aClass                    ?>">Kỳ họp thứ 03 HĐND TP Khóa XVI</a></h3>-->
                                 </div>
                             </div>
                         </div>
@@ -648,12 +653,9 @@ $topCategories = [
             </div>
         </div>
     </div>
-
-
     <?php
-    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tnFeeds,  'limit' => 13,'category'=>$rssCateTn]);
-    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tgFeeds, 'limit' => 13,'category'=>$rssCateTg]);
-    echo $this->partial('blocks/feeds/cat-feeds-style-2', ['feeds' => $plFeeds, 'limit' => 13,'category'=>$rssCatePl]);
+    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tgFeeds, 'limit' => 13, 'category' => $rssCateTg]);
+    echo $this->partial('blocks/feeds/cat-feeds-style-2', ['feeds' => $plFeeds, 'limit' => 13, 'category' => $rssCatePl]);
     echo $this->partial('blocks/block-content/documents');
     echo $this->partial('blocks/block-content/partners');
     ?>
