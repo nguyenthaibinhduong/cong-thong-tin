@@ -661,7 +661,7 @@ var App = {
                 url: "/statistic",
                 data: obj,
                 success: function (data) {
-                    console.log("data", data);
+//                    console.log("data", data);
                 },
             });
         }
@@ -725,27 +725,45 @@ var App = {
             });
         }
     },
+    isInViewport: function ($el) {
+        const elementTop = $el.offset().top;
+        const elementBottom = elementTop + $el.outerHeight();
+        const viewportTop = jQuery(window).scrollTop();
+        const viewportBottom = viewportTop + jQuery(window).height();
+        const visibleHeight = Math.min(elementBottom, viewportBottom) - Math.max(elementTop, viewportTop);
+        const visibilityRatio = visibleHeight / $el.outerHeight();
+        return visibilityRatio >= 0.5; // ít nhất 50% hiển thị
+    },
     playYoutube: function () {
         var $list = jQuery('.youtube-list');
-        if($list.length){
-            $list.find('.youtube-item').click(function(){
+        if ($list.length) {
+            $list.find('.youtube-item').click(function () {
                 var $item = jQuery(this);
-                 const videoId = $item.data('id');
-                 console.log('videoId',$list.find('.main-title'));
+                const videoId = $item.data('id');
                 const title = $item.data('title');
+                $list.find('.play-button').removeClass('playing');
+                $item.find('.play-button').addClass('playing');
                 $list.find('.main-title').text(title);
-                $list.find('.main-iframe').attr('src',`https://www.youtube.com/embed/${videoId}?autoplay=1`);
+                $list.find('.main-iframe').attr('src', `https://www.youtube.com/embed/${videoId}?autoplay=1`);
+            });
+            jQuery(window).on('scroll resize', function () {
+                const $iframe = $list.find('.main-iframe');
+                const src = $iframe.attr('src');
+                const hasAutoplay = src.includes('autoplay=1');
+
+//                if (App.isInViewport($iframe)) {
+//                    if (!hasAutoplay) {
+//                        const newSrc = src.includes('?') ? src + '&autoplay=1&mute=1' : src + '?autoplay=1&mute=1';
+//                        $iframe.attr('src', newSrc);
+//                    }
+//                } else {
+//                    if (hasAutoplay) {
+//                        const cleanSrc = src.replace('&autoplay=1', '').replace('?autoplay=1', '');
+//                        $iframe.attr('src', cleanSrc);
+//                    }
+//                }
             });
         }
-        document.querySelectorAll('#video-list [data-id]').forEach(item => {
-            item.addEventListener('click', () => {
-                const videoId = item.getAttribute('data-id');
-                const title = item.getAttribute('data-title');
-
-                document.getElementById('main-title').textContent = title;
-                document.getElementById('main-iframe').src = `https://www.youtube.com/embed/${videoId}?autoplay=1`;
-            });
-        });
     }
 
 };

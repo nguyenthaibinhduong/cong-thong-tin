@@ -10,7 +10,7 @@
                 <div class="aspect-video rounded-xl overflow-hidden shadow-md">
                     <iframe 
                         class="w-full h-full main-iframe"
-                        src="https://www.youtube.com/embed/<?php echo $feeds[0]['ytId'] ?>" 
+                        src="https://www.youtube.com/embed/<?php echo $feeds[0]['ytId'] ?>?enablejsapi=1" 
                         title="<?php echo htmlspecialchars($feeds[0]['title'], ENT_QUOTES) ?>"
                         frameborder="0" 
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -25,7 +25,7 @@
                 ?>
                 <!-- Cột phải: Danh sách 7 video -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4  col-span-5">
-                    <?php foreach ($feeds as $feed): ?>
+                    <?php foreach ($feeds as $i=>$feed): ?>
                         <div class="space-y-2 grid grid-cols-12 cursor-pointer youtube-item"
                              data-id="<?php echo $feed['ytId'] ?>" 
                              data-title="<?php echo htmlspecialchars($feed['title'], ENT_QUOTES) ?>"
@@ -37,14 +37,14 @@
                                         alt="<?php echo htmlspecialchars($feed['title'], ENT_QUOTES) ?>"
                                         class="w-full h-full object-cover group-hover:scale-105 transition"
                                         />
-                                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center transition">
-                                        <i class="fab fa-youtube fa-2x text-red-600"></i>
+                                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center transition <?php echo (!$i)?'playing':''?> play-button">
+                                        <i class="fab fa-youtube fa-2x text-red-600 pause"></i>
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             viewBox="0 0 36 36"
-                                            width="36"
-                                            height="36"
-                                            class="fill-white"
+                                            width="20"
+                                            height="20"
+                                            class="fill-white running"
                                             >
                                             <rect class="bar" x="6"  y="10" width="4" height="16" rx="2"></rect>
                                             <rect class="bar" x="16" y="6"  width="4" height="24" rx="2"></rect>
@@ -79,12 +79,4 @@
         animation-delay: 0.4s;
     }
 
-    @keyframes bounce {
-        0%, 100% {
-            transform: scaleY(0.3);
-        }
-        50%      {
-            transform: scaleY(1);
-        }
-    }
 </style>

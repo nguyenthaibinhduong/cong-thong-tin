@@ -93,6 +93,12 @@ body,.font-base-font{
     flex: 0 0 auto;
     width: 100%;
 }
+.playing .pause,.play-button .running{
+    display:none;
+}
+.playing .running{
+    display:block;
+}
 .dl-menuwrapper .dl-menu.dl-menuopen{
     width: calc(100vw - 20px);
 }
