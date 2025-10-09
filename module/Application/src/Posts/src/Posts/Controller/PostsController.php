@@ -339,6 +339,8 @@ class PostsController extends AbstractApplicationController {
                         endforeach;
                     endif;
                     $data['content'] = (isset($data['content'])) ? $this->replaceLinkFile($data['content']) : '';
+                else:
+                    unset($data['category']);
                 endif;
 //                $data['likes'] = (int) $data['likes'];
                 foreach ($data as $key => $value):
