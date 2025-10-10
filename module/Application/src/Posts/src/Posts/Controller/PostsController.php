@@ -257,6 +257,8 @@ class PostsController extends AbstractApplicationController {
                     $cate = $item->getCategory();
                     if ($cate):
                         $link .= $cate->getAlias() . '/';
+                    else:
+                        $link .= 'c/';
                     endif;
                     $link .= $item->getAlias() . '?preview=1';
                     echo $link;
