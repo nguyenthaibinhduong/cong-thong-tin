@@ -19,7 +19,7 @@ else:
     $env = APPLICATION_ENV;
 endif;
 if(APPLICATION_ENV=='development'):
-//       $modules[] ='Laminas\DeveloperTools';
+       $modules[] ='Laminas\DeveloperTools';
 endif;
 
 return [

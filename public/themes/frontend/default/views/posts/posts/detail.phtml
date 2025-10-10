@@ -19,10 +19,18 @@ elseif (MAINCOLOR == 'gray'):
 endif;
 ?>
 
+
 <section class="py-10 md:py-7 sm:py-5 post single">
     <div class="wraper">
+
         <div class="grid grid-cols-12 gap-3">
             <div class="col-span-8 md:col-span-12">
+                <h1 class="text-2xl font-bold mb-5 border-b pb-3">
+                    <?php echo $title ?>
+                </h1>
+                <?php if ($postExcerpt = $post->excerpt): ?>
+                    <p class="text-gray-600 leading-[24px] text-md mb-5 italic"><?php echo $postExcerpt ?></p>
+                <?php endif ?>
                 <article class="mb-8" itemtype="https://schema.org/Article">
                     <?php if ($image): ?>
                         <div class="post-media">
@@ -40,9 +48,7 @@ endif;
                             </li>
                         </ul>
                     </div>
-                    <?php if ($postExcerpt = $post->excerpt): ?>
-                        <p class="text-gray-600 leading-[24px] text-md mb-5 italic"><?php echo $postExcerpt ?></p>
-                    <?php endif ?>
+
                     <div class="content content-wysiwyg text-gray-600">
                         <?php echo $post->content ?>
                     </div>

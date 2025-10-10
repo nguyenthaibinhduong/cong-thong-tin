@@ -694,7 +694,7 @@ class ContentHelper extends AbstractHelper {
             $cate['posts'] = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
                     ->select('a.id,a.name,a.image,a.alias,a.excerpt')
                     ->where("a.status=3") //public
-                    ->andWhere('a.category='.$cateId)
+                    ->andWhere('a.category=' . $cateId)
 //                ->andWhere('a.featured=2')// tin noi bat
                     ->andWhere('(a.type is null or a.type not in (2,3))')// tin binh thuong
                     ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
@@ -710,5 +710,26 @@ class ContentHelper extends AbstractHelper {
                     ->getResult();
         endforeach;
         return $categories;
+    }
+
+    public function getBreakingPosts() {
+        $now = new \DateTime();
+        return $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
+                        ->select('a.id,a.name,a.image,a.alias,a.excerpt,c.alias category')
+                        ->leftJoin('a.category', 'c')
+                        ->where("a.status=3") //public
+                        ->andWhere('a.featured=1')// tin nong
+                        ->andWhere('(a.type is null or a.type not in (2,3))')// tin binh thuong
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->setMaxResults(5)
+                        ->orderBy('a.ordering', 'asc')
+                        ->addOrderBy('a.publishedFrom', 'desc')
+                        ->addOrderBy('a.id', 'desc')
+                        ->getQuery()
+                        ->useQueryCache(true)
+                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-breaking-5')
+                        ->getResult();
     }
 }

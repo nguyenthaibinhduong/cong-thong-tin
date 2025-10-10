@@ -24,6 +24,7 @@ class PostsController extends AbstractApplicationController {
     protected $cacheTime;
 
     public function __construct(EntityManager $em, $translator, $config, $container) {
+        
         $this->em = $em;
         $this->translator = $translator;
         $this->config = $config;
