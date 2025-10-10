@@ -94,7 +94,7 @@ class RssCategoriesController extends AbstractApplicationController {
         if (!$user):
             return $this->redirect()->toRoute('home/login');
         endif;
-        $item = ($id) ? $this->em->getRepository($this->mainEntity)->findOneBy(['id'=>$id,'mainSystem' => CURRENT_SYSTEM]) : null;
+        $item = ($id) ? $this->em->getRepository($this->mainEntity)->findOneBy(['id' => $id, 'mainSystem' => CURRENT_SYSTEM]) : null;
         $form = new \Application\Posts\Form\CategoryRss($this->em, $item, $this->config);
 
         $router = $this->params()->fromRoute();
@@ -140,8 +140,13 @@ class RssCategoriesController extends AbstractApplicationController {
                 if ($check && $check['counter']):
                     $data['alias'] = $data['alias'] . '-' . $this->random(5);
                 endif;
-                $data['ordering'] = (int)( $data['ordering']??0);
-                $data['attr'] = json_encode($data['attr']??null);
+                $data['ordering'] = (int) ( $data['ordering'] ?? 0);
+                $attr = ($data['attr'] ?? null);
+                if ($attr['urlrss'] ?? false):
+                    $attr['urlrss'] = array_filter($attr['urlrss']);
+                    $attr['urlrss'] = array_slice($attr['urlrss'], 0, 10);
+                endif;
+                $data['attr'] = json_encode($attr);
                 foreach ($data as $key => $value):
                     $field = 'set' . ucfirst($key);
                     if (method_exists($item, $field)):

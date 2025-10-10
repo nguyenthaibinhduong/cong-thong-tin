@@ -1,0 +1,83 @@
+<?php
+$values = $element->getValue();
+$attrs = $element->getAttributes();
+if ($values):
+    if (is_string($values)):
+        $values = [$values];
+    endif;
+else:
+    $values = [];
+endif;
+?>
+<div class="rating-form col-12">
+    <label for="rating"><?php echo $this->translate('Your rating'); ?> <span class="required">*</span></label>
+    <div class="card card-repeater">
+        <div class="card-header d-flex flex-row justify-content-between pb-2 bg-info-light">
+            <span><?php echo $element->getLabel() ?></span>
+            <span>
+                <button type="button" onclick="cloneSub(this)" class="btn btn-success btn-xs btn-add"><i class="fa fa-plus-circle mr-0"></i></button>
+            </span>
+        </div>
+        <div class="card-body">
+            <?php
+            if ($values):
+                foreach ($values as $value):
+                    ?>
+                    <div class="row field-container">
+                        <div class="col-sm-9">
+                            <input name="<?php echo $attrs['name'] ?>" value="<?php echo $value ?: '' ?>" class="form-control" placeholder="<?php echo $attrs['placeholder'] ?? $attrs['label'] ?? 'https://' ?>" />
+                        </div>
+                        <div class="col-sm-3">
+                            <a href="javascript:;" title="<?php echo $this->translate('Delete'); ?>" onclick="removeRow(this)" class="btn btn-xs btn-danger"><i class="fa fa-times mr-0"></i></a>
+                        </div>
+                    </div>
+                    <?php
+                endforeach;
+            else:
+                ?>
+                <div class="row field-container">
+                    <div class="col-sm-9">
+                        <input name="<?php echo $attrs['name'] ?>" value="" class="form-control" placeholder="<?php echo $attrs['placeholder'] ?? $attrs['label'] ?? 'https://' ?>" />
+                    </div>
+                    <div class="col-sm-3">
+                        <a href="javascript:;" title="<?php echo $this->translate('Delete'); ?>" onclick="removeRow(this)" class="btn btn-xs btn-danger"><i class="fa fa-times mr-0"></i></a>
+                    </div>
+                </div>
+            <?php
+            endif;
+            ?>
+        </div>
+    </div>
+</div>
+<style>
+    .field-container ~ .field-container{
+        border-top:1px solid #eaeaea;
+        padding-top: 1rem;
+        margin-top:1rem;
+    }
+    .viewfile .thumbnail{
+        width:150px
+    }
+</style>
+<script>
+    function cloneSub(element) {
+        var $this = jQuery(element);
+        var $body = $this.parents('.card-repeater').find('> .card-body');
+        if($body.find('.field-container').length>=10){
+           var $option = {
+                type: 'error',
+                title: 'Quá nhiều Url',
+                html: 'Nhập tối đa 10 RSS URL'
+            };
+            swal($option);
+            return false;
+        }
+        var $clone = $body.find('> .field-container:first-child').clone();
+        $clone.find('input').val('');
+        $body.append($clone);
+    }
+    function removeRow(element) {
+        var $this = jQuery(element);
+        $this.parents('.field-container').remove();
+    }
+</script>

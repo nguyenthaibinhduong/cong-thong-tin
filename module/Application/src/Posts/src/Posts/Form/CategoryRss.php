@@ -38,15 +38,17 @@ class CategoryRss extends AbstractForm {
                 ->addElement(['name' => 'ordering','type' => 'number','options' => [ 'label' => 'Ordering'],'attributes' => ['data-col' => 'right']]);
         endif;
         $this->addElement([
-            'name' => 'attr[urlrss]',
+            'name' => 'attr[urlrss][]',
             'type' => 'text',
             'options' => [
-                'label' => 'Rss url',
+                'label' => 'Danh sách Rss Url',
             ],
             'attributes' => [
                 'data-class' => 'col-xs-12 col-sm-12 showbyblocktype blocktype-cols',
                 'data-desc' => 'Mỗi hàng sẽ có số cột tương ứng',
-                'value' =>($blockconfig['urlrss'] ?? '')
+                'placeholder'=>'Nhập url',
+                'data-partial'=>'customfield/urlrss',
+                'value' =>($blockconfig['urlrss'] ?? [])
             ]
         ]);
 //        $this->addElement(['name' => 'image', 'type' => 'File', 'options' => ['label' => 'Picture'], 'attributes' => ['data-col' => 'right']]);

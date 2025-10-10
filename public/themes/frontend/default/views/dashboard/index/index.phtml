@@ -52,57 +52,6 @@ elseif ($mainColor == 'gray'):
     $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 endif;
 $featuredPosts = $this->Content()->getSpotLight();
-//$featuredPosts = [
-//    [
-//        'id' => 0,
-//        'image' => 'https://images.hcmcpv.org.vn/res/news/2025/09/29-09-2025-chu-tich-hdnd-tphcm-vo-van-minh-bien-co-che-dac-thu-thanh-dong-luc-dac-biet-de-phat-trien-801BBFC0-details.jpg',
-//        'name' => 'Chủ tịch HĐND TPHCM Võ Văn Minh: Biến cơ chế đặc thù thành động lực đặc biệt để phát triển',
-//        'link' => 'https://www.hcmcpv.org.vn/tin-tuc/chu-tich-hdnd-tphcm-vo-van-minh-bien-co-che-dac-thu-thanh-dong-luc-dac-biet-de-phat-trien-1491939238',
-//        'excerpt' => 'Ngày 29/9, kỳ họp thứ 4 (kỳ họp chuyên đề) HĐND TPHCM khóa X, nhiệm kỳ 2021-2026 đã bế mạc sau một ngày làm việc khẩn trương, trách nhiệm. Đến dự kỳ họp có đồng chí Trần Lưu Quang, Bí thư Trung ương Đảng, Bí thư Thành ủy TPHCM.'
-//    ],
-//    [
-//        'id' => 1,
-//        'image' => 'https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_59837109611758856908590_26101954743.jpg',
-//        'name' => 'Đồng chí Phạm Thành Kiên dự và chỉ đạo Hội nghị Ban Chấp hành Đảng bộ xã Thái Mỹ lần thứ ba (mở rộng)',
-//        'link' => 'https://hdnd.hochiminhcity.gov.vn/dong-chi-pham-thanh-kien-du-va-chi-dao-hoi-nghi-ban-chap-hanh-dang-bo-xa-thai-my-lan-thu-ba-mo-rong',
-//        'excerpt' => 'Ngày 26/9/2025, tại Hội trường Đảng ủy xã Thái Mỹ, Ban Chấp hành Đảng bộ xã tổ chức Hội nghị lần thứ ba (mở rộng) nhằm tổng kết công tác tổ chức Đại hội đại biểu Đảng bộ xã lần thứ nhất, nhiệm kỳ 2025 - 2030 và triển khai nhiệm vụ những tháng cuối năm. Đồng chí Phạm Thành Kiên, Ủy viên Ban Thường vụ Thành ủy, Phó Chủ tịch Thường trực HĐND Thành phố Hồ Chí Minh đến dự và phát biểu chỉ đạo.'
-//    ],
-//    [
-//        'id' => 2,
-//        'image' => 'https://dangcongsan.org.vn/upload/2006988/20250624/70503122510058749a8167debdc578f88fa941c7b0.png_vs%3D26072025110323.jpg',
-//        'name' => 'Phó Chủ tịch HĐND TPHCM Trần Văn Tuấn thăm người có công ở xã Long Điền và Long Hải',
-//        'link' => 'https://dangcongsan.org.vn/tphochiminh/xay-dung-dang/pho-chu-tich-hdnd-tphcm-tran-van-tuan-tham-nguoi-co-cong-o-xa-long-dien-va-long-hai.html',
-//        'excerpt' => 'Nhân kỷ niệm 78 năm Ngày Thương binh – Liệt sĩ (27/7/1947 – 27/7/2025), chiều 26/7, Đoàn lãnh đạo Thành ủy - HĐND - UBND - Ủy ban MTTQ Việt Nam TPHCM do đồng chí Trần Văn Tuấn, Ủy viên Ban Thường vụ Thành ủy, Phó Chủ tịch HĐND TPHCM, làm Trưởng đoàn đã đến thăm các gia đình chính sách tại xã Long Điền và Long Hải (TPHCM).'
-//    ],
-//    [
-//        'id' => 3,
-//        'image' => 'https://image.sggp.org.vn/w680/Uploaded/2025/gdjwcadwp/2025_07_17/img-0440-2888-9451.jpg.webp',
-//        'name' => 'Phó Chủ tịch HĐND TPHCM Huỳnh Thanh Nhân khảo sát tình hình hoạt động tại phường Thủ Dầu Một',
-//        'link' => 'https://www.sggp.org.vn/pho-chu-tich-hdnd-tphcm-huynh-thanh-nhan-khao-sat-tinh-hinh-hoat-dong-tai-phuong-thu-dau-mot-post804087.html',
-//        'excerpt' => 'Sáng 17-7, ngay sau khi khảo sát Trung tâm phục vụ hành chính công phường Thủ Dầu Một, Đoàn Công tác số 4 – Thường trực HĐND TPHCM do Phó Chủ tịch HĐND TPHCM Huỳnh Thanh Nhân làm Trưởng đoàn đã làm việc với lãnh đạo Đảng ủy, HĐND, UBND phường về tình hình tổ chức, hoạt động của bộ máy chính quyền cơ sở.'
-//    ],
-//    [
-//        'id' => 4,
-//        'image' => 'https://images.hcmcpv.org.vn/res/news/2025/07/22-07-2025-pho-chu-tich-hdnd-tphcm-nguyen-truong-nhat-phuong-tham-tang-qua-cac-gia-dinh-chinh-sach-81137325-details.png',
-//        'name' => 'Phó Chủ tịch HĐND TPHCM Nguyễn Trường Nhật Phượng thăm, tặng quà các gia đình chính sách',
-//        'link' => 'https://www.hcmcpv.org.vn/tin-tuc/pho-chu-tich-hdnd-tphcm-nguyen-truong-nhat-phuong-tham-tang-qua-cac-gia-dinh-chinh-sach-1491937821',
-//        'excerpt' => 'Sáng 22/7, Đoàn công tác của Thành ủy, HĐND, UBND, Ủy ban MTTQ Việt Nam TPHCM do Phó Chủ tịch HĐND TPHCM Nguyễn Trường Nhật Phượng làm Trưởng đoàn đã đến thăm, tặng quà các gia đình chính sách trên địa bàn các xã Thanh An, Minh Thạnh, Long Hòa, Dầu Tiếng của TPHCM, nhân kỷ niệm 78 năm Ngày Thương binh liệt sĩ (27/7/1947 – 27/7/2025).'
-//    ],
-//    [
-//        'id' => 5,
-//        'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17590671923022079616272-17594807892151629643900.jpeg',
-//        'name' => 'Đại hội Đảng bộ TP.HCM lần I không sử dụng tài liệu giấy',
-//        'link' => 'https://tuoitre.vn/dai-hoi-dang-bo-tp-hcm-lan-i-khong-su-dung-tai-lieu-giay-20251003154343988.htm',
-//        'excerpt' => 'Thực hiện tinh thần chuyển đổi số toàn diện, Đại hội đại biểu Đảng bộ TP.HCM lần I sẽ không sử dụng tài liệu giấy, trừ tài liệu mật.'
-//    ],
-//    [
-//        'id' => 6,
-//        'image' => 'https://hdnd.hochiminhcity.gov.vn/admin/Uploads/Folder_FileEditor/2025/9/mceu_26116973711759109917322_29083641389.jpg',
-//        'name' => 'HĐND TP.HCM khai mạc kỳ họp chuyên đề: Quyết nghị nhiều vấn đề trọng yếu về thể chế, ngân sách và an sinh xã hội',
-//        'link' => 'https://hdnd.hochiminhcity.gov.vn/hdnd-tphcm-khai-mac-ky-hop-chuyen-de-quyet-nghi-nhieu-van-de-trong-yeu-ve-the-che-ngan-sach-va-an-sinh-xa-hoi',
-//        'excerpt' => 'Sáng 29/9/2025, tại Trung tâm Hội nghị 272 (số 272 Võ Thị Sáu, TP.HCM), Hội đồng nhân dân TP.HCM khóa X, nhiệm kỳ 2021 - 2026 đã long trọng khai mạc kỳ họp thứ tư (kỳ họp chuyên đề năm 2025).'
-//    ],
-//];
 $topCategories = [
     [
         'id' => 0,
