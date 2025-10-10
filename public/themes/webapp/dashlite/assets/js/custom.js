@@ -1630,7 +1630,7 @@ var App = {
                 "advlist autolink lists link image charmap print preview hr anchor pagebreak",
                 "searchreplace wordcount visualblocks visualchars code fullscreen",
                 "insertdatetime media nonbreaking save table contextmenu directionality",
-                "emoticons template paste textcolor colorpicker textpattern bootstrap",
+                "emoticons template paste textcolor colorpicker textpattern bootstrap"
             ],
             toolbar1:
                     "insertfile undo redo | styleselect | bold italic | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | link image",
@@ -1645,36 +1645,66 @@ var App = {
             image_class_list: [
                 {title: "None", value: ""},
                 {title: "Image Responsive (bootstrap 3)", value: "img-responsive"},
-                {title: "Image Fluid (bootstrap 4)", value: "img-fluid"},
+                {title: "Image Fluid (bootstrap 4)", value: "img-fluid"}
             ],
             bootstrapConfig: {
-                imagesPath: "/filemanager/userfiles/", // replace with your images folder path
-                //                    'bootstrapIconFont': 'materialdesign'
+                imagesPath: "/filemanager/userfiles/" // replace with your images folder path
+                        //                    'bootstrapIconFont': 'materialdesign'
             },
             templates: [
                 {
                     title: "Block",
                     content: '[block id="1"]',
-                    description:
-                            'Có thể thêm các params type="posts", catid="1", ids="1,2,3", "css-class"="customclass"',
+                    description: 'Có thể thêm các params type="posts", catid="1", ids="1,2,3", "css-class"="customclass"'
                 },
                 {
                     title: "Banner",
                     content: '[position id="1" template="default"]',
-                    description:
-                            'Dùng 1 trong những mẫu: template="default/slide-small/slide/slide-big"',
+                    description: 'Dùng 1 trong những mẫu: template="default/slide-small/slide/slide-big"'
                 },
                 {
                     title: "Button",
-                    content:
-                            '[button content="content" iconclass="" href="/" buttonclass=""]',
-                    description:
-                            'content="Xem thêm" iconclass="fa fa-arrow-right" buttonclass="customclass" href="/"',
-                },
+                    content: '[button content="content" iconclass="" href="/" buttonclass=""]',
+                    description: 'content="Xem thêm" iconclass="fa fa-arrow-right" buttonclass="customclass" href="/"'
+                }
             ],
+            valid_styles: {
+                '*': 'color,text-align'
+            },
+            setup: function (editor) {
+                editor.on('GetContent', function (e) {
+                    e.content = e.content.replace(/font-family:[^;"]*;?/gi, '');
+                    e.content = e.content.replace(/<span[^>]*>(.*?)<\/span>/gi, '$1');
+                });
+                editor.on('PastePreProcess', function (e) {
+                    e.content = e.content.replace(/font-family:[^;"]*;?/gi, '');
+                    e.content = e.content.replace(/<font[^>]*>/gi, '');
+
+                });
+                editor.on('PastePostProcess', function (e) {
+                    // Tạo node tạm để duyệt
+                    const tmp = document.createElement('div');
+                    tmp.innerHTML = e.node.innerHTML;
+
+                    // Chọn tất cả các thẻ liên quan đến table
+                    tmp.querySelectorAll('table, tr, td, th, col, colgroup').forEach(el => {
+                        // Xóa style width/height nếu có
+                        if (el.style) {
+                            el.style.width = null;
+                            el.style.height = null;
+                        }
+
+                        // Xóa luôn thuộc tính width/height nếu tồn tại
+                        el.removeAttribute('width');
+                        el.removeAttribute('height');
+                    });
+
+                    e.node.innerHTML = tmp.innerHTML;
+                });
+            },
             relative_urls: false,
             remove_script_host: false,
-            
+
             // convert_urls : true,
             document_base_url: window.location.origin,
             file_browser_callback: function (field_name, url, type, win) {
@@ -1718,14 +1748,14 @@ var App = {
                 var readonly = jQuery(this).prop('disabled') || jQuery(this).prop('readonly');
                 editor_config.selector = "textarea.editor#" + id;
                 editor_config.readonly = readonly;
-                if(readonly){
-                    editor_config.toolbar1= false;
-                    editor_config.toolbar2= false;
-                    editor_config.toolbar3= false;
-                    editor_config.toolbar= false;
-                    editor_config.menubar= false;
-                    editor_config.statusbar= false;
-                    editor_config.resize= false;
+                if (readonly) {
+                    editor_config.toolbar1 = false;
+                    editor_config.toolbar2 = false;
+                    editor_config.toolbar3 = false;
+                    editor_config.toolbar = false;
+                    editor_config.menubar = false;
+                    editor_config.statusbar = false;
+                    editor_config.resize = false;
                 }
                 tinymce.init(editor_config);
             });

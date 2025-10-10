@@ -258,10 +258,10 @@ class PostsController extends AbstractApplicationController {
             ]);
         endif;
         $relatedNews = $qbrelated->setMaxResults(4)
-                ->orderBy('a.type', 'desc')
-                ->addOrderBy('a.featured', 'desc')
+//                ->orderBy('a.type', 'desc')
+//                ->addOrderBy('a.featured', 'desc')
                 ->addOrderBy('a.publishedFrom', 'desc')
-                ->addOrderBy('a.ordering', 'asc')
+                ->orderBy('a.ordering', 'asc')
                 ->addOrderBy('a.id', 'desc')
                 ->getQuery()
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'post-related-' . $alias)
