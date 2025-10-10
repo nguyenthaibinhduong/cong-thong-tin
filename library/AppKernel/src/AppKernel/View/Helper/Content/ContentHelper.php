@@ -619,16 +619,17 @@ class ContentHelper extends AbstractHelper {
             return $view->render($template, ['attr' => $attr, 'banners' => $banners, 'settings' => $settings, 'block' => $block]);
         endif;
     }
-    public function getSpotLight(){
-        
+
+    public function getSpotLight() {
+
         $now = new \DateTime();
         $top1Posts = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
                 ->where("a.status=3") //public
                 ->andWhere('a.featured=2')// tin noi bat
                 ->andWhere('a.type=3')// tin chu tich
                 ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
-                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
-                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
                 ->setMaxResults(1)
                 ->getQuery()
                 ->useQueryCache(true)
@@ -639,12 +640,12 @@ class ContentHelper extends AbstractHelper {
                 ->andWhere('a.featured=2')// tin noi bat
                 ->andWhere('a.type=2')// tin pho chu tich
                 ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
-                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
-                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
                 ->setMaxResults(4)
-                ->orderBy('a.ordering','asc')
-                ->addOrderBy('a.publishedFrom','desc')
-                ->addOrderBy('a.id','desc')
+                ->orderBy('a.ordering', 'asc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.id', 'desc')
                 ->getQuery()
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top2')
@@ -654,21 +655,60 @@ class ContentHelper extends AbstractHelper {
                 ->andWhere('a.featured=2')// tin noi bat
                 ->andWhere('(a.type is null or a.type not in (2,3))')// tin binh thuong
                 ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
-                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
-                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
                 ->setMaxResults(2)
-                 ->orderBy('a.ordering','asc')
-                ->addOrderBy('a.publishedFrom','desc')
-                ->addOrderBy('a.id','desc')
+                ->orderBy('a.ordering', 'asc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.id', 'desc')
                 ->getQuery()
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top3')
                 ->getResult();
         return [
-            'top1'=>$top1Posts,// tin chu tich
-            'top2'=>$top2Posts,// tin pho chu tich
-            'top3'=>$top3Posts// phong ban khac
+            'top1' => $top1Posts, // tin chu tich
+            'top2' => $top2Posts, // tin pho chu tich
+            'top3' => $top3Posts// phong ban khac
         ];
         ;
+    }
+
+    public function getFeaturedCategories() {
+        $categories = $this->em->getRepository(\AppEntity\AppCategories::class)->createQueryBuilder('a', 'a.id')
+                ->where("a.status=1") //public
+                ->select('a.id,a.name,a.alias')
+                ->andWhere('a.id in (2,3,4,8)')// nhập id ở đây
+                ->setMaxResults(8)
+                ->orderBy('a.lft', 'asc')
+                ->addOrderBy('a.ordering', 'asc')
+                ->addOrderBy('a.id', 'desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-featured')
+                ->getResult();
+        if (!$categories):
+            return [];
+        endif;
+        $now = new \DateTime();
+        foreach ($categories as $cateId => &$cate):
+            $cate['posts'] = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
+                    ->select('a.id,a.name,a.image,a.alias,a.excerpt')
+                    ->where("a.status=3") //public
+                    ->andWhere('a.category='.$cateId)
+//                ->andWhere('a.featured=2')// tin noi bat
+                    ->andWhere('(a.type is null or a.type not in (2,3))')// tin binh thuong
+                    ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                    ->setMaxResults(5)
+                    ->orderBy('a.ordering', 'asc')
+                    ->addOrderBy('a.publishedFrom', 'desc')
+                    ->addOrderBy('a.id', 'desc')
+                    ->getQuery()
+                    ->useQueryCache(true)
+                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-category-5-' . $cateId)
+                    ->getResult();
+        endforeach;
+        return $categories;
     }
 }

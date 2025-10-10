@@ -19,7 +19,7 @@ $postName = $post->name;
     $postLink = $this->url('home/blogs/blog', $_routeParams);
 ?>
 <div class="flex flex-col">
-    <div class="w-full aspect-[16/9]">
+    <div class="w-full aspect-[4/3]">
         <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="w-full h-full object-cover rounded-lg withfilter" />
     </div>
     <h2 class="mt-3 text-xl font-bold line-clamp-3">

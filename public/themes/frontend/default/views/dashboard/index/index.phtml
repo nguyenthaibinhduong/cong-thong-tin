@@ -52,190 +52,21 @@ elseif ($mainColor == 'gray'):
     $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 endif;
 $featuredPosts = $this->Content()->getSpotLight();
-$topCategories = [
-    [
-        'id' => 0,
-        'name' => 'Ban Kinh tế - Ngân sách',
-        'link' => '',
-        'posts' => [
-            [
-                'id' => 0,
-                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/07cdde1e-76a1-4f5a-9491-460318c3148a/thumb/image.jpg',
-                'name' => 'Thông cáo báo chí Lễ khánh thành Khu lưu niệm Trưởng Ban Thường trực Quốc hội Bùi Bằng Đoàn',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 1,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/9/29/hiiiii-1759118424077359031889.jpg',
-                'name' => 'TP.HCM lý giải việc xin chuyển 0,2ha rừng phòng hộ Côn Đảo để xây đường khu trung tâm',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 2,
-                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/7e389ff9-903d-4e0e-9ef8-dee7dd933985/thumb/genhz7051902049112626eed07c6e3c9a07259e4195125d7101758863943.jpg',
-                'name' => 'Đón nhận Quyết định công nhận hoàn thành nhiệm vụ xây dựng nông thôn mới',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 3,
-                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/046d4ff4-cc06-48d4-ad42-164a4c7e98fd/thumb/qhluuniem.jpg',
-                'name' => 'Đại hội đại biểu Đảng bộ Quốc hội lần thứ I, nhiệm kỳ 2025-2030',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 4,
-                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/c758e02a-bbb3-45ac-abbd-42e5d398aef6/thumb/bcp.cdnchinhphu.vn3348949745246822402025918_1066202517581682545121907965887.jpg',
-                'name' => 'Khẩn trương triển khai công tác chuẩn bị bầu cử đại biểu Quốc hội và HĐND các cấp',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-        ]
-    ],
-    [
-        'id' => 1,
-        'name' => 'Ban Pháp chế',
-        'link' => '',
-        'posts' => [
-            [
-                'id' => 0,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/4/base64-17595492922591713311676.jpeg',
-                'name' => 'Chủ tịch UBND TP.HCM, Tổng lãnh sự Nhật dự khai trương AEON Tân An ở Tây Ninh',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 1,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/4/h2-lotte-tto-17595421990741815781722.jpg',
-                'name' => 'Được TP.HCM kiến nghị tháo gỡ vướng mắc, Eco Smart City tiếp tục triển khai',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 2,
-                'image' => 'https://cdn2.tuoitre.vn/zoom/260_163/471584752817336320/2025/10/3/ttct2827-7-2025p18-17534193634061944526850-296-88-1525-2055-crop-1759466604510856387192.jpg',
-                'name' => 'TP.HCM hướng tới 100% người dân được khám sức khỏe ít nhất 1 lần/năm',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 3,
-                'image' => 'https://cdn2.tuoitre.vn/471584752817336320/2025/10/3/tbt-1759499597328626941359.jpg',
-                'name' => 'Tổng Bí thư Tô Lâm: Không thể nói cán bộ cấp xã thiếu trình độ chuyên môn',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 4,
-                'image' => 'https://dbndhanoi.gov.vn/Files/Others/AttachmentDto/0b842702-33c2-4a84-967f-efd4275b8477/thumb/z7044198971759_473a023a6ab983de3a9b8b03fd377b39.jpg',
-                'name' => 'Đồng chí Nguyễn Ngọc Tuấn tiếp xúc cử tri trước kỳ họp thứ 10, Quốc hội khoá XV',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-        ]
-    ],
-    [
-        'id' => 2,
-        'name' => 'Ban Đô thị',
-        'link' => '',
-        'posts' => [
-            [
-                'id' => 0,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/9/22/vach-ke-via-he-17585042546861861372568.jpg',
-                'name' => 'TP.HCM rà soát để kiến nghị sử dụng tạm lòng đường, vỉa hè hiệu quả, ngăn lấn chiếm',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 1,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/rach-xuyen-tamtto-17586880008771409070725-1759486529903298255626.jpeg',
-                'name' => 'Chủ tịch UBND TP.HCM yêu cầu hoàn thành giải phóng mặt bằng dự án rạch Xuyên Tâm trong tháng 11-2025',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 2,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2024/2/14/nong-do-con-2-1707886198266989030644.jpg',
-                'name' => '10 xã, phường có nhiều vi phạm nồng độ cồn nhất cả nước trong 2 tháng',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 3,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/anh-chup-man-hinh-2025-10-03-luc-161659-1759483034724820367355.png',
-                'name' => 'Từ khai giảng không hoa, ngành giáo dục TP.HCM góp hơn 17 tỉ đồng ủng hộ đồng bào vùng lũ',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 4,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17594853562811760477228.jpeg',
-                'name' => 'TP.HCM sẽ hỗ trợ người cao tuổi \'khởi nghiệp\' hoặc làm việc bán thời gian',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-        ]
-    ],
-    [
-        'id' => 3,
-        'name' => 'Ban Văn hoá - Xã hội',
-        'link' => '',
-        'posts' => [
-            [
-                'id' => 0,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/base64-17594942074651502623982.jpeg',
-                'name' => 'Xin chữ thư pháp miễn phí tại Nhà văn hóa Thanh niên TP.HCM',
-                'link' => 'https://tuoitre.vn/xin-chu-thu-phap-mien-phi-tai-nha-van-hoa-thanh-nien-tp-hcm-20251003193025431.htm',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 1,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/chu-tich-tphcmtto-1759481629714928110209.jpg',
-                'name' => 'Lotte tiếp tục dự án Thủ Thiêm Eco Smart City, TP.HCM khẳng định đồng hành',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 2,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/1100/471584752817336320/2025/10/3/base64-17594784248322019472447.jpeg',
-                'name' => 'Mưa lớn gây ngập sâu ở TP.HCM, xe chết máy hàng loạt',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 3,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/a1-1759477402610737841336.jpg',
-                'name' => 'Tây Ninh mở rộng ĐT.830C nối Nguyễn Hữu Trí, cùng vành đai 3 TP.HCM tăng kết nối giữa hai địa phương',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-            [
-                'id' => 4,
-                'image' => 'https://cdn2.tuoitre.vn/thumb_w/730/471584752817336320/2025/10/3/asdfas-1759474364289588632826.jpg',
-                'name' => 'TP.HCM sẽ mở rộng kẻ mắt võng, gọt vỉa hè để thêm lối rẽ phải',
-                'link' => '#',
-                'excerpt' => ''
-            ],
-        ]
-    ]
-];
+$featuredCategories = $this->Content()->getFeaturedCategories();
 ?> 
 <div class="wraper my-2">
-    <?php echo (($_REQUEST['t']??1)==1)?$this->partial('posts/posts/partial/spotlight-style-1', ['featuredPosts' => $featuredPosts]):$this->partial('posts/posts/partial/spotlight-style-2', ['featuredPosts' => $featuredPosts]) ?>
+    <?php echo $this->partial('posts/posts/partial/spotlight-style-2', ['featuredPosts' => $featuredPosts]) ?>
     
     <div class="w-full my-3">
         <?php
         echo $this->partial('blocks/banners/slide-style-1');
         ?>
     </div>
-    <?php if ($topCategories): ?>
+    <?php if ($featuredCategories): ?>
         <div class="grid grid-cols-4  md:grid-cols-2 gap-6 py-2 sm:grid-cols-1 sm:gap-0 sm:gap-y-4">
             <?php
-            foreach ($topCategories as $topCategory):
-                echo $this->partial('posts/posts/partial/top-category', ['category' => $topCategory]);
+            foreach ($featuredCategories as $featuredCategory):
+                echo $this->partial('posts/posts/partial/top-category', ['category' => $featuredCategory]);
             endforeach;
             ?>
         </div>

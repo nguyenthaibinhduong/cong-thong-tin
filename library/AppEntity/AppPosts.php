@@ -212,8 +212,13 @@ class AppPosts extends AbstractEntityModel{
      * @ORM\Column(name="note", type="text",nullable=true)
      */
     protected $note;
-
-   
+    
+    /**
+     * @var smallint
+     *
+     * @ORM\Column(name="is_e_magazine", type="smallint", nullable=true, options={"default":"0"})
+     */
+    protected $isEMagazine;
 
     /**
      * @var string
@@ -938,5 +943,29 @@ class AppPosts extends AbstractEntityModel{
     public function getType()
     {
         return $this->type;
+    }
+
+    /**
+     * Set isEMagazine.
+     *
+     * @param int|null $isEMagazine
+     *
+     * @return AppPosts
+     */
+    public function setIsEMagazine($isEMagazine = null)
+    {
+        $this->isEMagazine = $isEMagazine;
+
+        return $this;
+    }
+
+    /**
+     * Get isEMagazine.
+     *
+     * @return int|null
+     */
+    public function getIsEMagazine()
+    {
+        return $this->isEMagazine;
     }
 }
