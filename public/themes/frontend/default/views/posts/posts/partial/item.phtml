@@ -1,26 +1,31 @@
-<?php $class = $class??'col-span-4 lg:col-span-6 sm:col-span-12 mb-8';
-$itemBg = $itemBg??'bg-white';
+<?php
+$class = $class ?? 'col-span-4 lg:col-span-6 sm:col-span-12 mb-8';
+$itemBg = $itemBg ?? 'bg-white';
+if (MAINCOLOR == 'blue'):
+    $aClass = 'hover:text-blue-600 visited:text-blue-900';
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'hover:text-blue-600 visited:text-gray-400';
+endif;
 ?>
-<article class="<?php echo $class?>">
-    <div class="<?php echo $itemBg;?> rounded-2xl overflow-hidden h-full">
+<article class="<?php echo $class ?>">
+    <div class="<?php echo $itemBg; ?> rounded-2xl overflow-hidden h-full">
         <?php if ($postImage): ?>
-            <div>
-                <img src="<?php echo $postImage ?>" alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-64 object-cover" />
+            <div class="aspect-[4/3]">
+                <img src="<?php echo $postImage ?>" alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full object-cover withfilter" />
             </div>
         <?php endif; ?>
-        <div class="p-7 sm:p-5 pt-2">
+        <div class="p-3">
             <ul class="flex text-xs">
-                <li class="text-[#F78914] uppercase" itemprop="datePublished"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?></li>
+                <li class="text-gray-400 uppercase" itemprop="datePublished"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?></li>
             </ul>
             <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
             <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
-            <h3 class="mb-7 mt-2 text-2xl xl:text-xl">
-                <a href="<?php echo $postLink ?>" class="text-[#232323] transition-all-all hover:text-[#F78914]" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"><?php echo $postName ?></a>
+            <h3 class="mb-7 mt-2 text-lg line-clamp-3">
+                <a href="<?php echo $postLink ?>" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"><?php echo $postName ?></a>
             </h3>
             <?php if ($postExcerpt): ?>
                 <div class="my-3 text-md line-clamp-3"><?php echo $postExcerpt ?></div>
             <?php endif; ?>
-            <a href="<?php echo $postLink ?>" class="theme-btn-s2"><?php echo $this->translate('Read more'); ?></a>
         </div>
     </div>
 </article>

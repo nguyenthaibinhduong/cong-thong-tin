@@ -1,59 +1,65 @@
 <div class="pagination mt-[60px] text-left">
-<ul class="inline-block overflow-hidden text-center">
+    <ul class="inline-block overflow-hidden text-center">
 
-    <?php
-    $firstPage = $lastPage = 0;
-    $totalPage = ceil($total / $limit);
-    if ($totalPage > 15):
-        $firstPage = $page + 4;
-        if ($firstPage + 5 > $totalPage):
-            $firstPage = 5;
+        <?php
+        
+        $firstPage = $lastPage = 0;
+        $totalPage = ceil($total / $limit);
+        if ($totalPage > 15):
+            $firstPage = $page + 4;
+            if ($firstPage + 5 > $totalPage):
+                $firstPage = 5;
+            endif;
+            $lastPage = $totalPage - 5;
         endif;
-        $lastPage = $totalPage - 5;
-    endif;
-    if (!isset($query)):
-        $query = [];
-    endif;
-    if (!isset($routeParams)):
-        $routeParams = [];
-    endif;
-    $aClass='font-heading-font-s2 font-bold w-[50px] h-[50px] leading-[50px] text-[#0a272c] block bg-[#f5f5f5] transition-all hover:bg-[#F78914] hover:text-white';
-    $aClassActive = 'font-heading-font-s2 font-bold w-[50px] h-[50px] leading-[50px] text-white block bg-[#F78914] transition-all hover:bg-[#F78914]';
-    ?>
-    <?php if ($page > 1): ?>
-        <?php $query['page'] = 1 ?>
-        <li class="float-left mr-2"><a class="<?php echo $aClass?>" title="" href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?> "style="margin-right: 8px;"><em class="fa fa-angle-double-left"></em></a></li>
-        <?php $query['page'] = $page - 1 ?>
-        <li class="float-left mr-2"><a class="<?php echo $aClass?>" title="" href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>" style="margin-bottom: 4px;"><i class="fi ti-angle-left"></i></a></li>
-    <?php endif; ?>
-    <?php if ($firstPage): ?>
-        <?php for ($i = ($firstPage - 4); $i <= $firstPage; $i++): ?>
-            <?php $query['page'] = $i ?>
-            <li class="float-left mr-2 page-number <?php echo ($i == $page) ? ' active' : '' ?>" >
-                <a class="<?php echo ($i == $page) ? $aClassActive : $aClass ?>" title="" href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>"><?php echo $i ?>
-                </a>
-            </li>
-        <?php endfor; ?>
-        <li class="float-left mr-2 page-number <?php echo ($i == $page) ? ' active' : '' ?>" ><a class="<?php echo ($i == $page) ? $aClassActive : $aClass ?>" title="" href="javascript:;">...</a></li>
-        <?php for ($i = $lastPage; $i <= $totalPage; $i++): ?>
-            <?php $query['page'] = $i ?>
-            <li class="float-left mr-2 page-number <?php echo ($i == $page) ? ' active' : '' ?>" >
-                <a class="<?php echo ($i == $page) ? $aClassActive : $aClass ?>" title="" href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>"><?php echo $i ?></a>
-            </li>
-        <?php endfor; ?>
-    <?php else: ?>
-        <?php for ($i = 1; $i <= $totalPage; $i++): ?>
-            <?php $query['page'] = $i ?>
-            <li class="float-left mr-2 page-number <?php echo ($i == $page) ? ' active' : '' ?>" >
-                <a class="<?php echo ($i == $page) ? $aClassActive : $aClass ?> title="" href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>"><?php echo $i ?></a>
-            </li>
-        <?php endfor; ?>
-    <?php endif; ?>
-    <?php if ($page < $totalPage): ?>
-        <?php $query['page'] = $page + 1 ?>
-        <li class="float-left mr-2" ><a class="<?php echo $aClass?>" title="" href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>"><i class="fi ti-angle-right"></i></a></li>
-        <?php $query['page'] = $totalPage ?>
-        <li class="float-left mr-2" ><a class="<?php echo $aClass?>" title="" href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>"><em class="fa fa-angle-double-right"></em></a></li>
-            <?php endif; ?>
-</ul>
+        if (!isset($query)):
+            $query = [];
+        endif;
+        if (!isset($routeParams)):
+            $routeParams = [];
+        endif;
+        $aClass = 'font-heading-font-s2 font-bold w-[50px] h-[50px] leading-[50px] text-gray-700 block bg-gray-200 transition-all hover:bg-blue-600 hover:text-white';
+        $aClassActive = 'font-heading-font-s2 font-bold w-[50px] h-[50px] leading-[50px] text-white block bg-[#F78914] transition-all hover:bg-[#F78914]';
+        if (MAINCOLOR == 'blue'):
+            $aClassActive = 'font-heading-font-s2 font-bold w-[50px] h-[50px] leading-[50px] text-white block bg-blue-800 transition-all hover:bg-blue-600';
+        elseif (MAINCOLOR == 'gray'):
+            $aClassActive = 'font-heading-font-s2 font-bold w-[50px] h-[50px] leading-[50px] text-white block bg-gray-400 transition-all hover:bg-gray-600';
+        endif;
+        ?>
+        <?php if ($page > 1): ?>
+            <?php $query['page'] = 1 ?>
+            <li class="float-left mr-2"><a class="<?php echo $aClass ?>" title="" href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?> "style="margin-right: 8px;"><em class="fa fa-angle-double-left"></em></a></li>
+            <?php $query['page'] = $page - 1 ?>
+            <li class="float-left mr-2"><a class="<?php echo $aClass ?>" title="" href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>" style="margin-bottom: 4px;"><i class="fi ti-angle-left"></i></a></li>
+                <?php endif; ?>
+                <?php if ($firstPage): ?>
+                    <?php for ($i = ($firstPage - 4); $i <= $firstPage; $i++): ?>
+                        <?php $query['page'] = $i ?>
+                <li class="float-left mr-2 page-number <?php echo ($i == $page) ? ' active' : '' ?>" >
+                    <a class="<?php echo ($i == $page) ? $aClassActive : $aClass ?>" title="" href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>"><?php echo $i ?>
+                    </a>
+                </li>
+            <?php endfor; ?>
+            <li class="float-left mr-2 page-number <?php echo ($i == $page) ? ' active' : '' ?>" ><a class="<?php echo ($i == $page) ? $aClassActive : $aClass ?>" title="" href="javascript:;">...</a></li>
+            <?php for ($i = $lastPage; $i <= $totalPage; $i++): ?>
+                <?php $query['page'] = $i ?>
+                <li class="float-left mr-2 page-number <?php echo ($i == $page) ? ' active' : '' ?>" >
+                    <a class="<?php echo ($i == $page) ? $aClassActive : $aClass ?>" title="" href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>"><?php echo $i ?></a>
+                </li>
+            <?php endfor; ?>
+        <?php else: ?>
+            <?php for ($i = 1; $i <= $totalPage; $i++): ?>
+                <?php $query['page'] = $i ?>
+                <li class="float-left mr-2 page-number <?php echo ($i == $page) ? ' active' : '' ?>" >
+                    <a class="<?php echo ($i == $page) ? $aClassActive : $aClass ?> title="" href="<?php echo ($i == $page) ? 'javascript:;' : $this->url($route, $routeParams, ['query' => $query]) ?>"><?php echo $i ?></a>
+                </li>
+            <?php endfor; ?>
+        <?php endif; ?>
+        <?php if ($page < $totalPage): ?>
+            <?php $query['page'] = $page + 1 ?>
+            <li class="float-left mr-2" ><a class="<?php echo $aClass ?>" title="" href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>"><i class="fi ti-angle-right"></i></a></li>
+            <?php $query['page'] = $totalPage ?>
+            <li class="float-left mr-2" ><a class="<?php echo $aClass ?>" title="" href="<?php echo $this->url($route, $routeParams, ['query' => $query]) ?>"><em class="fa fa-angle-double-right"></em></a></li>
+        <?php endif; ?>
+    </ul>
 </div>

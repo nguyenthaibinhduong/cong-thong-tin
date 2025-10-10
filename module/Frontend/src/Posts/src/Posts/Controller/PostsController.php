@@ -24,7 +24,7 @@ class PostsController extends AbstractApplicationController {
     protected $cacheTime;
 
     public function __construct(EntityManager $em, $translator, $config, $container) {
-        
+
         $this->em = $em;
         $this->translator = $translator;
         $this->config = $config;
@@ -44,12 +44,13 @@ class PostsController extends AbstractApplicationController {
         $tag = (isset($currentQuery['tag']) && trim($currentQuery['tag'])) ? trim($currentQuery['tag']) : '';
         $qb = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
         $now = new \DateTime();
-        $qb->where('a.status=3')
-                ->andWhere("(a.created <= :tocreateddate or a.created is null)")
-                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
+        $qb->where('a.status=3') //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
         $category = null;
-        $limit = 24;
-        $offset = ($page - 1) * $limit;
+        
         $cacheKey = '';
         if ($cate && $cate != 'c'):
             $template = 'list';
@@ -113,6 +114,8 @@ class PostsController extends AbstractApplicationController {
                     ->andWhere('t.alias=:tag')
                     ->setParameter('tag', $tag);
         endif;
+        $limit = ($template == 'spotlight') ? 50 : 24;
+        $offset = ($page - 1) * $limit;
         $qbtotal = clone $qb;
         $_cacheKey = md5($cacheKey);
 
@@ -124,29 +127,34 @@ class PostsController extends AbstractApplicationController {
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-list' . $_cacheKey)
                 ->getResult();
-
         // danh mục tin tuc
         $qbcate = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
-        $qbcate->join('a.category', 'c')->groupBy('c.id');
+        $qbcate->leftJoin('a.category', 'c')
+                ->groupBy('c.id');
         $qbcate->select('c.name,c.alias,c.id,count(a.id) counter');
-        $qbcate->where("a.id is not null and c.contenttype='post' and a.status=1 and c.status=1")->andWhere("(a.created <= :tocreateddate or a.created is null)")->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
+        $qbcate->where("c.contenttype='post' and a.status=3 and c.status=1")
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
+
         $categories = $qbcate->setMaxResults(10)
+                ->orderBy('c.lft', 'asc')
+                ->addOrderBy('c.ordering', 'asc')
                 ->getQuery()
-                ->useQueryCache(true)
-                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-top-post-10')
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'top-categories')
                 ->getResult();
         // Xem nhieu
-        $qbMostViews = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
-        $qbMostViews->where('a.status = 1')
-//                ->andWhere('a.translateOf is null')
-                ->leftJoin('a.category', 'c');
-
-        $mostViews = $qbMostViews->setMaxResults(5)->orderBy('a.views', 'desc')
-                ->getQuery()
-                ->useQueryCache(true)
-                ->useQueryCache(true)
-                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-list-most-views')
-                ->getResult();
+//        $qbMostViews = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
+//        $qbMostViews->where('a.status = 1')
+////                ->andWhere('a.translateOf is null')
+//                ->leftJoin('a.category', 'c');
+//
+//        $mostViews = $qbMostViews->setMaxResults(5)->orderBy('a.views', 'desc')
+//                ->getQuery()
+//                ->useQueryCache(true)
+//                ->useQueryCache(true)
+//                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-list-most-views')
+//                ->getResult();
 
         $variables = [
             'limit' => $limit,
@@ -158,7 +166,7 @@ class PostsController extends AbstractApplicationController {
             'category' => $category,
             'categories' => $categories,
             'posts' => array_values($posts),
-            'mostViews' => $mostViews,
+//            'mostViews' => $mostViews,
             'template' => $template,
         ];
         return $this->display($variables);

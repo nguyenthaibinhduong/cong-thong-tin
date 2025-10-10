@@ -1,0 +1,364 @@
+<?php
+$routename = 'home/blogs';
+$locale = (isset($_COOKIE['flang'])) ? $_COOKIE['flang'] : 'vi';
+$method = 'getName' . $locale;
+if (isset($category) && $category):
+    $routeParams = ['cate' => $category->getAlias()];
+    $__category = null;
+    if ($locale != 'vi'):
+        $__category = $this->Entity('getTranslateEntity', $category, $locale);
+    endif;
+    $title = ($__category) ? $__category->getName() : $category->getName();
+else:
+    $routeParams = [];
+    $title = $this->translate('News');
+endif;
+$this->partial('blocks/seo', ['title' => $title, 'desc' => '', 'ogurl' => $this->url(null, [], ['force_canonical' => true]), 'keywords' => '', 'img' => '']);
+$assetsPath = $this->basePath('assets');
+$schemas = [];
+$serverUrl = $this->serverUrl();
+if (MAINCOLOR == 'blue'):
+    $aClass = 'hover:text-blue-600 visited:text-blue-900';
+    $titleClass = "bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'hover:text-blue-600 visited:text-gray-400';
+    $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+endif;
+?>
+<div class="wraper my-2">
+    <div class="grid grid-cols-12 md:grid-cols-2 sm:grid-cols-1 gap-y-6 my-4 sm:gap-0 sm:gap-y-4 -mx-3">
+        <!-- Spotlight (1/3) -->
+        <div class="col-span-7 grid grid-cols-1 gap-6">
+            <?php echo $this->partial('posts/posts/partial/item-featured-home-big-2', ['post' => $posts[0] ?? null]) ?>
+        </div>
+        <div class="col-span-5 md:col-span-1 grid grid-cols-1 gap-4">
+            <!-- Cột 1: 4 tin theo -->
+            <div class="grid grid-cols-2 gap-4">
+                <?php
+                $post1 = array_slice($posts, 1, 6);
+                foreach ($post1 as $post):
+                    $imagesrc = '';
+                    if ($image = $post->getImage()):
+
+                        $imagesrc = '/' . $image;
+                    endif;
+                    $postName = $post->getName();
+                    $postexcerpt = $post->getExcerpt();
+
+                    $created = $post->getPublishedFrom();
+                    $createdFormated = $created->format('Y-m-d');
+
+                    if ($_category = $post->getCategory()):
+                        $cateAlias = $_category->getAlias();
+                        $_routeParams = [
+                            'cate' => $cateAlias,
+                            'alias' => $post->getAlias(),
+                        ];
+                    else:
+                        $_routeParams = ['cate' => 'c', 'alias' => $post->getAlias()];
+                    endif;
+                    $link = $this->url('home/blogs/blog', $_routeParams);
+                    $schemas[] = [
+                        '@context' => "http://schema.org",
+                        'name' => $postName,
+                        'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                        "@type" => "Article",
+                        "author" => [
+                            "@type" => "Person",
+                            "name" => $post->getCreatedBy()->name,
+                        ],
+                        "publisher" => [
+                            "@type" => "Organization",
+                            "name" => $settings['general']['sitename'],
+                            "logo" => [
+                                "@type" => "ImageObject",
+                                "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                            ]
+                        ],
+                        "datePublished" => $createdFormated,
+                        "dateModified" => $createdFormated
+                    ];
+                    echo $this->partial('posts/posts/partial/item-featured-home-small-2', ['post' => $post]);
+                endforeach;
+                ?>
+            </div>
+
+        </div>
+
+        <?php
+        $post2 = array_slice($posts, 7, 4);
+        if ($post2):
+            ?>
+            <div class="col-span-12 gap-4 grid grid-cols-4">
+
+                <?php
+                foreach ($post2 as $post):
+                    $imagesrc = '';
+                    if ($image = $post->getImage()):
+                        $imagesrc = '/' . $image;
+                    endif;
+                    $postName = $post->getName();
+                    $postexcerpt = $post->getExcerpt();
+
+                    $created = $post->getPublishedFrom();
+                    $createdFormated = $created->format('Y-m-d');
+
+                    if ($_category = $post->getCategory()):
+                        $cateAlias = $_category->getAlias();
+                        $_routeParams = [
+                            'cate' => $cateAlias,
+                            'alias' => $post->getAlias(),
+                        ];
+                    else:
+                        $_routeParams = ['cate' => 'c', 'alias' => $post->getAlias()];
+                    endif;
+                    $link = $this->url('home/blogs/blog', $_routeParams);
+                    $schemas[] = [
+                        '@context' => "http://schema.org",
+                        'name' => $postName,
+                        'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                        "@type" => "Article",
+                        "author" => [
+                            "@type" => "Person",
+                            "name" => $post->getCreatedBy()->name,
+                        ],
+                        "publisher" => [
+                            "@type" => "Organization",
+                            "name" => $settings['general']['sitename'],
+                            "logo" => [
+                                "@type" => "ImageObject",
+                                "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                            ]
+                        ],
+                        "datePublished" => $createdFormated,
+                        "dateModified" => $createdFormated
+                    ];
+                    echo $this->partial('posts/posts/partial/item-featured-home-small-1', ['post' => $post]);
+                endforeach;
+                ?>
+            </div>
+            <?php
+        endif;
+        $post3 = array_slice($posts, 11, 13);
+        if ($totalPost3 = count($post3)):
+            ?>
+            <div class="col-span-12">
+                <div class="grid grid-cols-12 gap-2 my-4 sm:grid-cols-1 sm:gap-0 sm:gap-y-4 -mx-3">
+                    <div class="col-span-7 flex flex-col gap-y-6 sm:gap-x-0">
+                        <?php
+                        for ($i = 0; $i < 5; $i++):
+                            if (!($post3[$i] ?? false)):
+                                break;
+                            endif;
+                            $post = $post3[$i];
+                            $imagesrc = '';
+                            if ($image = $post->getImage()):
+                                $imagesrc = '/' . $image;
+                            endif;
+                            $postName = $post->getName();
+                            $postexcerpt = $post->getExcerpt();
+
+                            $created = $post->getPublishedFrom();
+                            $createdFormated = $created->format('Y-m-d');
+
+                            if ($_category = $post->getCategory()):
+                                $cateAlias = $_category->getAlias();
+                                $_routeParams = [
+                                    'cate' => $cateAlias,
+                                    'alias' => $post->getAlias(),
+                                ];
+                            else:
+                                $_routeParams = ['cate' => 'c', 'alias' => $post->getAlias()];
+                            endif;
+                            $link = $this->url('home/blogs/blog', $_routeParams);
+                            ?>
+                            <div class="grid grid-cols-5  -mx-3">
+                                <div class="col-span-2">
+                                    <div class="aspect-[16/9]">
+                                        <img src="<?php echo $imagesrc ?>" alt="<?php echo htmlspecialchars(($postName), ENT_QUOTES) ?>"  class="w-full h-full object-cover rounded-md withfilter"/>
+                                    </div>
+                                </div>
+                                <div class="col-span-3 flex flex-col gap-y-3">
+                                    <h3 class="text-base font-semibold line-clamp-2">
+                                        <a href="<?php echo $link ?>" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars(($postName), ENT_QUOTES) ?>"><?php echo $postName ?></a>
+                                    </h3>
+                                    <div class="text-gray-400 text-xs">
+                                        <?php echo ( $created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?>
+                                    </div>
+                                    <p class="text-sm text-gray-600 line-clamp-3">
+                                        <?php echo $postexcerpt ?>
+                                    </p>
+                                </div>
+                            </div>
+                        <?php endfor; ?>
+
+                    </div>
+                    <?php if ($totalPost3 > 5): ?>
+                        <div class="col-span-5 grid grid-cols-2 gap-4">
+                            <?php
+                            for ($i = 5; $i < 13; $i++):
+                                if (!($post3[$i] ?? false)):
+                                    break;
+                                endif;
+                                $post = $post3[$i];
+                                $imagesrc = '';
+                                if ($image = $post->getImage()):
+                                    $imagesrc = '/' . $image;
+                                endif;
+                                $postName = $post->getName();
+                                $postexcerpt = $post->getExcerpt();
+
+                                $created = $post->getPublishedFrom();
+                                $createdFormated = $created->format('Y-m-d');
+
+                                if ($_category = $post->getCategory()):
+                                    $cateAlias = $_category->getAlias();
+                                    $_routeParams = [
+                                        'cate' => $cateAlias,
+                                        'alias' => $post->getAlias(),
+                                    ];
+                                else:
+                                    $_routeParams = ['cate' => 'c', 'alias' => $post->getAlias()];
+                                endif;
+                                $link = $this->url('home/blogs/blog', $_routeParams);
+                                ?>
+                                <div class="flex flex-col gap-y-2">
+                                    <div class="w-full aspect-[16/9] rounded-md overflow-hidden">
+                                        <img src="<?php echo $imagesrc ?>" alt="<?php echo htmlspecialchars(($postName), ENT_QUOTES) ?>"  class="w-full h-full object-cover rounded-md withfilter"/>
+                                    </div>
+                                    <h4 class="mt-2 text-sm font-semibold line-clamp-2">
+                                        <a href="<?php echo $link ?>" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars(($postName), ENT_QUOTES) ?>"><?php echo $postName ?></a>
+                                    </h4>
+                                    <div class="text-gray-400 text-xs">
+                                        <?php echo ( $created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?>
+                                    </div>
+                                </div>
+                            <?php endfor; ?>
+
+                        </div>
+                    <?php endif; ?>
+                </div>
+            </div>
+
+            <?php
+        endif;
+        ?>
+    </div>
+    <?php if (count($posts) > 26):
+        ?>
+        <div class="grid grid-cols-12 gap-3">
+            <div class="col-span-8 md:col-span-12">
+                <div class="grid grid-cols-3 gap-4">
+                    <?php
+                    $posts4 = array_slice($posts, 26, 24);
+                    foreach ($posts4 as $post):
+                        $imagesrc = '';
+                        if ($image = $post->getImage()):
+
+                            $imagesrc = '/' . $image;
+                        endif;
+                        $postName = $post->getName();
+                        $postexcerpt = $post->getExcerpt();
+
+                        $created = $post->getPublishedFrom();
+                        $createdFormated = $created->format('Y-m-d');
+
+                        if ($_category = $post->getCategory()):
+                            $cateAlias = $_category->getAlias();
+                            $_routeParams = [
+                                'cate' => $cateAlias,
+                                'alias' => $post->getAlias(),
+                            ];
+                        else:
+                            $_routeParams = ['cate' => 'c', 'alias' => $post->getAlias()];
+                        endif;
+                        $link = $this->url('home/blogs/blog', $_routeParams);
+                        $schemas[] = [
+                            '@context' => "http://schema.org",
+                            'name' => $postName,
+                            'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                            "@type" => "Article",
+                            "author" => [
+                                "@type" => "Person",
+                                "name" => $post->getCreatedBy()->name,
+                            ],
+                            "publisher" => [
+                                "@type" => "Organization",
+                                "name" => $settings['general']['sitename'],
+                                "logo" => [
+                                    "@type" => "ImageObject",
+                                    "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                                ]
+                            ],
+                            "datePublished" => $createdFormated,
+                            "dateModified" => $createdFormated
+                        ];
+                        echo $this->partial('posts/posts/partial/item-featured-home-small-2', ['post' => $post]);
+                    endforeach;
+                    ?>
+                </div>
+            </div>
+            <div class="col-span-4 md:col-span-12 relative">
+                <div class="sticky top-28 flex gap-y-10 flex-col">
+                    <div class="sm:hidden">
+
+                        <h3 class="flex justify-between  border-b">
+                            <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                                <?php echo $this->translate('Search'); ?>
+                            </span>
+                        </h3>
+                        <form class="bg-gray-50 p-3">
+                            <div class="relative">
+                                <input type="text" class="form-control w-full text-[16px] rounded-[5px] h-[70px] p] border-0 pl-[10px] focus:outline-0 focus:shadow-none bg-white text-[#687693]"
+                                       placeholder="<?php echo $this->translate('Enter your keywords'); ?>"
+                                       name="search" value="<?php echo $search ?? '' ?>"
+                                       >
+                                <button type="submit" class="text-[20px] text-white <?php echo MAINCOLOR == 'blue' ? 'bg-blue-700' : 'bg-gray-700' ?> absolute right-[10px] top-1/2 h-[50px] leading-[50px] w-[50px] rounded-[6px] transform -translate-y-1/2">
+                                    <i class="ti-search"></i>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <?php if ($categories ?? false):
+                        ?>
+                        <div class="sm:hidden">
+
+                            <h3 class="flex justify-between">
+                                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                                    <?php echo $this->translate('Post Categories'); ?>
+                                </span>
+                            </h3>
+                            <ul class="bg-gray-50 p-3">
+                                <?php foreach ($categories as $i => $cate): ?>
+                                    <li class="group transition-all <?php echo $i ? 'border-t border-gray-200 border-dashed' : '' ?>">
+                                        <a href="<?php echo $this->url('home/blogs', ['cate' => $cate['alias']]); ?>" class="text-gray-800 rounded-md p-3  group  text-lg font-semibold  block transition-all relative <?php echo MAINCOLOR == 'blue' ? 'group-hover:text-blue-700' : 'group-hover:bg-gray-400 group-hover:text-gray-800' ?>">
+                                            <?php echo $cate['name'] ?>
+                                        </a>
+                                    </li>
+                                <?php endforeach; ?>
+
+                            </ul>
+                        </div>
+                    <?php endif; ?>
+                    
+                </div>
+
+            </div>
+        </div>
+    <?php endif ?>
+</div>
+
+<?php if (!empty($schemas)): ?>
+    <script type="application/ld+json">
+    <?php echo json_encode($schemas) ?>
+    </script>
+    <?php
+
+
+
+
+
+
+
+
+ endif?>
