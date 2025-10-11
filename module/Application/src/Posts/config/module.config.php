@@ -11,6 +11,7 @@ use Application\Posts\Controller\RssCategoriesController;
 use Application\Posts\Controller\YoutubeRssCategoriesController;
 use Application\Posts\Controller\PostVideoController;
 use Application\Posts\Controller\PostPhotoController;
+use Application\Posts\Controller\PostInfographicController;
 
 //use Application\Posts\Controller\FaqsController;
 
@@ -802,6 +803,102 @@ return [
                                     ],
                                     'defaults' => array(
                                         'controller' => PostPhotoController::class,
+                                        'action' => 'delete',
+                                    ),
+                                ],
+                            ],
+                        ]
+                    ],
+                    'infographics' => [
+                        'type' => Segment::class,
+                        'label' => 'Infographic',
+                        'group' => 'Infographic',
+                        'menu' => ['left'],
+                        'icon' => 'fa fa-video-camera',
+                        'parent' => 'home/infographic',
+                        'level' => 1,
+                        'position' => 2,
+                        'options' => [
+                            'route' => '/infographics',
+                            'label' => 'Infographic',
+                            'defaults' => array(
+                                'controller' => PostInfographicController::class,
+                                'action' => 'list',
+                            ),
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'add' => [
+                                'type' => Segment::class,
+                                'label' => 'Add',
+                                'group' => 'Infographic',    
+                                'options' => [
+                                    'route' => '/add',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostInfographicController::class,
+                                        'action' => 'add',
+                                    ),
+                                ],
+                            ],
+                            'edit' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit',
+                                'group' => 'Infographic',
+                                'options' => [
+                                    'route' => '/edit[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostInfographicController::class,
+                                        'action' => 'edit',
+                                    ),
+                                ],
+                            ],
+                            'edit-own' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit post if is the author',
+                                'group' => 'Infographic',
+                                'options' => [
+                                    'route' => '/edit-own[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostInfographicController::class,
+                                        'action' => 'edit-own',
+                                    ),
+                                ],
+                            ],
+                            'approve' => [
+                                'type' => Segment::class,
+                                'label' => 'Review & approval',
+                                'group' => 'Infographic',
+                                'options' => [
+                                    'route' => '/approve[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostInfographicController::class,
+                                        'action' => 'approve',
+                                    ),
+                                ],
+                            ],
+                            'delete' => [
+                                'type' => Segment::class,
+                                'label' => 'Delete',
+                                'group' => 'Infographic',
+                                'options' => [
+                                    'route' => '/delete[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostInfographicController::class,
                                         'action' => 'delete',
                                     ),
                                 ],

@@ -137,6 +137,19 @@ class AppPostInfogaphic extends AbstractEntityModel{
      * @ORM\Column(name="image", type="string", length=1024, precision=0, scale=0, nullable=true, unique=false)
      */
     protected $image;
+    /**
+     * @var text
+     *
+     * @ORM\Column(name="excerpt", type="text", nullable=true)
+     */
+    protected $excerpt;
+
+    /**
+     * @var text
+     *
+     * @ORM\Column(name="content", type="text", nullable=true)
+     */
+    protected $content;
    
     
 
@@ -508,5 +521,53 @@ class AppPostInfogaphic extends AbstractEntityModel{
     public function getModifiedBy()
     {
         return $this->modifiedBy;
+    }
+
+    /**
+     * Set excerpt.
+     *
+     * @param string|null $excerpt
+     *
+     * @return AppPostInfogaphic
+     */
+    public function setExcerpt($excerpt = null)
+    {
+        $this->excerpt = $excerpt;
+
+        return $this;
+    }
+
+    /**
+     * Get excerpt.
+     *
+     * @return string|null
+     */
+    public function getExcerpt()
+    {
+        return $this->excerpt;
+    }
+
+    /**
+     * Set content.
+     *
+     * @param string|null $content
+     *
+     * @return AppPostInfogaphic
+     */
+    public function setContent($content = null)
+    {
+        $this->content = $content;
+
+        return $this;
+    }
+
+    /**
+     * Get content.
+     *
+     * @return string|null
+     */
+    public function getContent()
+    {
+        return $this->content;
     }
 }

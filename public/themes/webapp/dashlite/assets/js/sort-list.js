@@ -5,8 +5,6 @@ jQuery(document).ready(function () {
     _el = element;
   });
 
-  console.log(el);
-
   var sortable = new Sortable(_el ??  el, {
     onChange: function (evt) {
       var imageUrls = [];

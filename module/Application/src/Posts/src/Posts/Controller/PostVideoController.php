@@ -44,7 +44,7 @@ class PostVideoController extends AbstractApplicationController {
         $limit = (!isset($datas['limit']) || ((int) $datas['limit'] < 1)) ? $default_limit : (int) $datas['limit'];
         $author = (!isset($datas['author']) || ((int) $datas['author'] < 1)) ? "" : (int) $datas['author'];
         $status = (!isset($datas['status']) || (trim($datas['status']) == '' || trim($datas['status']) == 'all')) ? '' : (int) $datas['status'];
-        $language = (!isset($datas['language']) || (trim($datas['language']) == '' || trim($datas['language']) == 'all')) ? '' : trim($datas['language']);
+//        $language = (!isset($datas['language']) || (trim($datas['language']) == '' || trim($datas['language']) == 'all')) ? '' : trim($datas['language']);
 
         $from_date = (!isset($datas['from-date'])) ? "" : $datas['from-date'];
         $to_date = (!isset($datas['to-date'])) ? "" : $datas['to-date'];
@@ -62,7 +62,7 @@ class PostVideoController extends AbstractApplicationController {
             if ($roles && $rules = $roles->getRules()):
                 $role = json_decode($rules, true);
             endif;
-            $allowApproveOrEdit = (bool) ($role['home/posts/approve'] ?? 0) || (bool) ($role['home/posts/edit'] ?? 0);
+            $allowApproveOrEdit = (bool) ($role['home/videos/approve'] ?? 0) || (bool) ($role['home/videos/edit'] ?? 0);
             if (!$allowApproveOrEdit):
                 $uid = $user->getId();
                 $qb->andWhere('a.createdBy = ' . $uid);
@@ -99,9 +99,9 @@ class PostVideoController extends AbstractApplicationController {
         if ($status !== ''):
             $qb->andWhere('a.status=' . $status);
         endif;
-        if ($language !== ''):
-            $qb->andWhere("a.language='$language'");
-        endif;
+//        if ($language !== ''):
+//            $qb->andWhere("a.language='$language'");
+//        endif;
         if (($limit > -1) && (int) $limit):
             $qb->setMaxResults($limit);
         endif;

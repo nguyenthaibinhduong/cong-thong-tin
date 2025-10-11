@@ -130,7 +130,11 @@
                                     ?>
 
                                     <?php foreach ($images as $image) : ?>
-                                        <div class="thumbnail-inner"><a class="close" onclick="removeItemGallery(this)"><i class="fa fa-times"></i></a><img class="img-responsive" alt="" src="/<?php echo $image ?>">
+                                        <div class="thumbnail-inner">
+                                                                    <?php if (!$disabled):?>
+                                            <a class="close" onclick="removeItemGallery(this)"><i class="fa fa-times"></i></a>
+                                                                    <?php endif?>
+                                            <img class="img-responsive" alt="" src="/<?php echo $image ?>" />
                                         </div>
                                     <?php endforeach; ?>
 

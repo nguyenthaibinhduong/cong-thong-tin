@@ -80,21 +80,30 @@ class PhotoApprove extends AbstractForm {
                 "{$viewtype}-label" => 'Publish'
             ]
         ])
-                ->addElement([
-                    'name' => 'youtubeUrl',
-                    'options' => ['label' => 'Youtube Url'],
+               ->addElement([
+                    'name' => 'name',
+                    'options' => ['label' => 'Title'],
+                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll,
+                        $viewtype => 'video',
+                        "{$viewtype}-label" => 'Nội dung']
+                ]) ->addElement([
+                    'name' => 'images',
+                    'type' => 'File',
+                    'options' => [
+                        'label' => 'Gallery',
+                    ],
                     'attributes' => [
-                        'data-class' => 'col-xs-12 col-sm-12',
-                        'placeholder' => 'https://www.youtube.com/watch?v=',
-                        'required' => true,
+                        'multiple' => true,
+                        'data-class' => 'col-sm-12 sort-gallery',
                         'disabled' => $isDisabledAll,
                         $viewtype => 'video',
                         "{$viewtype}-label" => 'Nội dung'
                     ]
                 ])->addElement([
-                    'name' => 'name',
-                    'options' => ['label' => 'Title'],
-                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll,
+                    'name' => 'excerpt',
+                    'type' => 'Textarea',
+                    'options' => ['label' => 'Excerption'],
+                    'attributes' => ['data-desc' => 'Excerption will be displayed on list page', 'disabled' => $isDisabledAll,
                         $viewtype => 'video',
                         "{$viewtype}-label" => 'Nội dung']
                 ])->addElement([
@@ -105,6 +114,12 @@ class PhotoApprove extends AbstractForm {
                         $viewtype => 'video',
                         "{$viewtype}-label" => 'Nội dung']
                 ])
+                         ->addElement([
+                        'name' => 'featuredImage',
+                        'type' => 'File',
+                        'options' => ['label' => 'Feature Image'],
+                        'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
+                    ])
                 ->addElement([
                     'name' => 'created',
                     'options' => ['label' => 'Created'],

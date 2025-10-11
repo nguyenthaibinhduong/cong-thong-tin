@@ -2149,13 +2149,18 @@ function submitForm(form) {
 }
 
 function sortListGallaries() {
+   
     var el = jQuery(".thumbnailmultiple");
     var _el = null;
     el.each((key, element) => {
         _el = element;
     });
+     if(el.parents('.form-group').hasClass('disabled')){
+        return false
+     }
     var sortable = new Sortable(_el ?? el, {
         onChange: function (evt) {
+           
             var imageUrls = [];
             $(".thumbnailmultiple")
                     .find("img")
