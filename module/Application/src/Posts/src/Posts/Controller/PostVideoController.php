@@ -193,12 +193,18 @@ class PostVideoController extends AbstractApplicationController {
 
                 else:
                     $item = new $this->mainEntity();
-//                    $data['createdBy'] = $loginUser;
+                    $data['createdBy'] = $loginUser;
                 endif;
                 if (isset($data['youtubeUrl']) && $data['youtubeUrl']):
                     $youtubeInfo = $this->getYoutubeId($data['youtubeUrl']);
+                    
                     if(!$youtubeInfo):
                         $this->flashMessenger()->addErrorMessage('Liên kết video không đúng, vui lòng kiểm tra lại');
+                         return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $data['id']]);
+                    endif;
+                    $isExist = $this->em->getRepository($this->mainEntity)->findOneBy(['youtubeId'=>$youtubeInfo['youtubeId']]);
+                    if($isExist):
+                        $this->flashMessenger()->addErrorMessage('Video này đã được đăng, hãy xem lại bài "'.$isExist->name.'"');
                          return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $data['id']]);
                     endif;
                     $data = array_merge( $youtubeInfo,$data);
@@ -354,7 +360,7 @@ class PostVideoController extends AbstractApplicationController {
                 if ($router['action'] == 'edit-own'):
                     $item = $this->em->getRepository($this->mainEntity)->findOneBy(['id' => $id, 'createdBy' => $uid]);
                 else:
-                    $item = $this->em->getRepository($this->mainEntity)->findOneBy(['id' => $id,]);
+                    $item = $this->em->getRepository($this->mainEntity)->findOneBy(['id' => $id]);
                 endif;
                 if (!$item):
                     $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Item do not exist')));
