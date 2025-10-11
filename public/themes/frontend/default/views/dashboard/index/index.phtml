@@ -83,25 +83,32 @@ $featuredCategories = $this->Content()->getFeaturedCategories();
         <div class="tab-container">
             <div class="flex justify-between px-3 sm:flex-col ">
                 <h2 class="text-lg font-bold text-<?php echo $mainColor ?>-800 uppercase py-2">Multimedia</h2>
-                <nav class="flex text-sm text-gray-600" >
-                    <ol class="flex items-center space-x-2 tab-tailwind-panel" data-active-class='<?php echo "text-{$mainColor}-700" ?>'>
+                <nav class="flex text-sm sm:text-xs text-gray-600" >
+                    <ol class="flex sm:flex-wrap sm:gap-3 items-center tab-tailwind-panel" data-active-class='<?php echo "text-{$mainColor}-700" ?>'>
                         <li class="flex items-center gap-x-3" data-target="#panel-video"  >
-                            <i class="fab fa-youtube <?php echo "text-{$mainColor}-800" ?>"></i>
+                            <i class="fab fa-youtube <?php echo "text-{$mainColor}-800" ?> sm:hidden"></i>
                             <span  class="hover:underline uppercase cursor-pointer <?php echo "text-{$mainColor}-700" ?>" >Video</span>
                         </li>
                         <li class="sm:hidden">
                             <span class="mx-1">/</span>
                         </li>
                         <li class="flex items-center gap-x-3" data-click="App.initSlideAfter()" data-target="#panel-image">
-                            <i class="far fa-images <?php echo "text-{$mainColor}-800" ?>"></i>
+                            <i class="far fa-images <?php echo "text-{$mainColor}-800" ?> sm:hidden"></i>
                             <span class="hover:underline uppercase cursor-pointer opacity-50" >Hình Ảnh</span>
                         </li>
                         <li class="sm:hidden">
                             <span class="mx-1">/</span>
                         </li>
                         <li class="flex items-center gap-x-3" data-target="#panel-infographic">
-                            <i class="far fa-file-image <?php echo "text-{$mainColor}-700" ?>"></i>
+                            <i class="far fa-file-image <?php echo "text-{$mainColor}-700" ?> sm:hidden"></i>
                             <span class="hover:underline cursor-pointer uppercase opacity-50" >Infographic</span>
+                        </li>
+                        <li class="sm:hidden">
+                            <span class="mx-1">/</span>
+                        </li>
+                        <li class="flex items-center gap-x-3" data-target="#panel-magazine">
+                            <i class="far fa-newspaper <?php echo "text-{$mainColor}-700" ?> sm:hidden"></i>
+                            <span class="hover:underline cursor-pointer uppercase opacity-50" >E-Magazine</span>
                         </li>
                     </ol>
                 </nav>

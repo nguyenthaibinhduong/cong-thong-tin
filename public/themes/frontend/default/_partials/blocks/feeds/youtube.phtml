@@ -1,9 +1,9 @@
 <?php if ($counter = count($feeds)): ?>
-    <div class="bg-gradient-to-b from-sky-200 to-gray-100 overflow-hidden px-3 py-5 rounded-xl youtube-list">
-        <h2 class="px-3 mb-5 text-xl font-bold line-clamp-3">
+    <div class="bg-gradient-to-b from-sky-200 to-gray-100 overflow-hidden px-3 sm:px-0 py-5 sm:py-3 rounded-xl youtube-list my-5">
+        <h2 class="px-3 mb-5 sm:mb-3 text-xl font-bold line-clamp-3">
             <?php echo $category->name ?>
         </h2>
-        <div class=" grid <?php echo $counter > 1 ? 'grid-cols-12' : 'grid-cols-1' ?> sm:grid-cols-1 gap-2">
+        <div class=" grid <?php echo $counter > 1 ? 'grid-cols-12' : 'grid-cols-1' ?> sm:grid-cols-1 gap-2 sm:gap-y-4">
             <!-- Cột trái: Video chính -->
             <div class="space-y-4 col-span-7">
 
@@ -24,13 +24,13 @@
             if ($feeds):
                 ?>
                 <!-- Cột phải: Danh sách 7 video -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4  col-span-5">
+                <div class="grid grid-cols-1 gap-4  col-span-5">
                     <?php foreach ($feeds as $i=>$feed): ?>
-                        <div class="space-y-2 grid grid-cols-12 cursor-pointer youtube-item"
+                        <div class="grid grid-cols-12 cursor-pointer youtube-item sm:-mx-3"
                              data-id="<?php echo $feed['ytId'] ?>" 
                              data-title="<?php echo htmlspecialchars($feed['title'], ENT_QUOTES) ?>"
                              >
-                            <div class="col-span-4" >
+                            <div class="col-span-4 " >
                                 <div class="aspect-video rounded-lg overflow-hidden shadow relative">
                                     <img 
                                         src="https://img.youtube.com/vi/<?php echo $feed['ytId'] ?>/hqdefault.jpg" 
@@ -38,7 +38,7 @@
                                         class="w-full h-full object-cover group-hover:scale-105 transition"
                                         />
                                     <div class="absolute inset-0 bg-black/30 flex items-center justify-center transition <?php echo (!$i)?'playing':''?> play-button">
-                                        <i class="fab fa-youtube fa-2x text-red-600 pause"></i>
+                                        <i class="fab fa-youtube fa-2x sm:text-xl text-red-600 pause"></i>
                                         <svg
                                             xmlns="http://www.w3.org/2000/svg"
                                             viewBox="0 0 36 36"
@@ -53,8 +53,8 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-span-8">
-                                <p class="text-sm font-semibold text-gray-700 line-clamp-3 mb-3"><?php echo $feed['title'] ?></p>
+                            <div class="col-span-8 -mx-3">
+                                <p class="text-sm font-semibold text-gray-700 line-clamp-3 sm:line-clamp-2 mb-3 sm:mb-2"><?php echo $feed['title'] ?></p>
                                 <div class="text-gray-500 text-xs"><?php echo ($feed['published']) ? $this->Utils()->dateFormat($feed['published'], 'dd MMMM, Y') : '' ?></div>
                             </div>
                         </div>
