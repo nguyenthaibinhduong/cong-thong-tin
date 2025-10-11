@@ -533,7 +533,6 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
 
     private function getMenus($resources, $routers, $menu = 'left') {
         $routerEmbeded = $this->embedRouter($routers);
-
         $menus = [];
         if ($menu == 'all'):
             foreach ($resources as $resource):
@@ -604,6 +603,7 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
 
                     $embeded[$parentkey . $key] = $r['options']['defaults'];
                     $embeded[$parentkey . $key]['label'] = (isset($r['label'])) ? $r['label'] : '';
+                    $embeded[$parentkey . $key]['grouplabel'] = ($r['grouplabel']??'');
                     $embeded[$parentkey . $key]['menu'] = (isset($r['menu'])) ? (array) $r['menu'] : [];
                     $embeded[$parentkey . $key]['position'] = (isset($r['position'])) ? $r['position'] : 0;
                     $embeded[$parentkey . $key]['level'] = (isset($r['level'])) ? $r['level'] : $level;

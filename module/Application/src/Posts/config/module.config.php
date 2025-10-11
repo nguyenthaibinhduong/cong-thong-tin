@@ -10,6 +10,7 @@ use Application\Posts\Controller\CategoriesController;
 use Application\Posts\Controller\RssCategoriesController;
 use Application\Posts\Controller\YoutubeRssCategoriesController;
 use Application\Posts\Controller\PostVideoController;
+use Application\Posts\Controller\PostPhotoController;
 
 //use Application\Posts\Controller\FaqsController;
 
@@ -618,6 +619,7 @@ return [
                         'type' => Segment::class,
                         'label' => 'Videos',
                         'group' => 'Videos',
+                        'grouplabel' => 'Multimedia',
                         'menu' => ['left'],
                         'icon' => 'fa fa-video-camera',
                         'parent' => '',
@@ -636,7 +638,7 @@ return [
                             'add' => [
                                 'type' => Segment::class,
                                 'label' => 'Add',
-                                'group' => 'Videos',
+                                'group' => 'Videos',    
                                 'options' => [
                                     'route' => '/add',
                                     'constraints' => [
@@ -704,6 +706,102 @@ return [
                                     ],
                                     'defaults' => array(
                                         'controller' => PostVideoController::class,
+                                        'action' => 'delete',
+                                    ),
+                                ],
+                            ],
+                        ]
+                    ],
+                    'photos' => [
+                        'type' => Segment::class,
+                        'label' => 'Photos',
+                        'group' => 'Photos',
+                        'menu' => ['left'],
+                        'icon' => 'fa fa-video-camera',
+                        'parent' => 'home/videos',
+                        'level' => 1,
+                        'position' => 2,
+                        'options' => [
+                            'route' => '/photos',
+                            'label' => 'Thư viện ảnh',
+                            'defaults' => array(
+                                'controller' => PostPhotoController::class,
+                                'action' => 'list',
+                            ),
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'add' => [
+                                'type' => Segment::class,
+                                'label' => 'Add',
+                                'group' => 'Videos',    
+                                'options' => [
+                                    'route' => '/add',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostPhotoController::class,
+                                        'action' => 'add',
+                                    ),
+                                ],
+                            ],
+                            'edit' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit',
+                                'group' => 'Videos',
+                                'options' => [
+                                    'route' => '/edit[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostPhotoController::class,
+                                        'action' => 'edit',
+                                    ),
+                                ],
+                            ],
+                            'edit-own' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit post if is the author',
+                                'group' => 'Videos',
+                                'options' => [
+                                    'route' => '/edit-own[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostPhotoController::class,
+                                        'action' => 'edit-own',
+                                    ),
+                                ],
+                            ],
+                            'approve' => [
+                                'type' => Segment::class,
+                                'label' => 'Review & approval',
+                                'group' => 'Videos',
+                                'options' => [
+                                    'route' => '/approve[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostPhotoController::class,
+                                        'action' => 'approve',
+                                    ),
+                                ],
+                            ],
+                            'delete' => [
+                                'type' => Segment::class,
+                                'label' => 'Delete',
+                                'group' => 'Videos',
+                                'options' => [
+                                    'route' => '/delete[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostPhotoController::class,
                                         'action' => 'delete',
                                     ),
                                 ],

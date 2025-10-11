@@ -141,7 +141,19 @@ class AppPostImage extends AbstractEntityModel{
      * @ORM\Column(name="images", type="text",  precision=0, scale=0, nullable=true, unique=false)
      */
     protected $images;
-   
+    /**
+     * @var text
+     *
+     * @ORM\Column(name="excerpt", type="text", nullable=true)
+     */
+    protected $excerpt;
+
+    /**
+     * @var text
+     *
+     * @ORM\Column(name="content", type="text", nullable=true)
+     */
+    protected $content;
     
 
     /**
@@ -536,5 +548,53 @@ class AppPostImage extends AbstractEntityModel{
     public function getModifiedBy()
     {
         return $this->modifiedBy;
+    }
+
+    /**
+     * Set excerpt.
+     *
+     * @param string|null $excerpt
+     *
+     * @return AppPostImage
+     */
+    public function setExcerpt($excerpt = null)
+    {
+        $this->excerpt = $excerpt;
+
+        return $this;
+    }
+
+    /**
+     * Get excerpt.
+     *
+     * @return string|null
+     */
+    public function getExcerpt()
+    {
+        return $this->excerpt;
+    }
+
+    /**
+     * Set content.
+     *
+     * @param string|null $content
+     *
+     * @return AppPostImage
+     */
+    public function setContent($content = null)
+    {
+        $this->content = $content;
+
+        return $this;
+    }
+
+    /**
+     * Get content.
+     *
+     * @return string|null
+     */
+    public function getContent()
+    {
+        return $this->content;
     }
 }

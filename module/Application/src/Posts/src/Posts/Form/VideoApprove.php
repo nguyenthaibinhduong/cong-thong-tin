@@ -101,7 +101,7 @@ class VideoApprove extends AbstractForm {
                     'name' => 'content',
                     'type' => 'textarea',
                     'options' => ['label' => 'Content'],
-                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'rows' => 10,
+                    'attributes' => ['class' => 'form-control editor','data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'rows' => 10,
                         $viewtype => 'video',
                         "{$viewtype}-label" => 'Nội dung']
                 ])

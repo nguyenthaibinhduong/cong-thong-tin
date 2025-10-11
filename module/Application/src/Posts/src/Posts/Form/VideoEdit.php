@@ -28,34 +28,35 @@ class VideoEdit extends AbstractForm {
                     'options' => ['label' => 'Youtube Url'],
                     'attributes' => [
                         'data-class' => 'col-xs-12 col-sm-12',
-                        'placeholder'=>'https://www.youtube.com/watch?v=',
-                        'required'=>true,
-                        'disabled'=>$isDisabledAll
-                        ]
-        ])->addElement([
+                        'placeholder' => 'https://www.youtube.com/watch?v=',
+                        'required' => true,
+                        'disabled' => $isDisabledAll
+                    ]
+                ])->addElement([
                     'name' => 'name',
                     'options' => ['label' => 'Title'],
-                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12','disabled'=>$isDisabledAll]
-        ])->addElement([
+                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
+                ])->addElement([
                     'name' => 'content',
-            'type'=>'textarea',
+                    'type' => 'textarea',
                     'options' => ['label' => 'Content'],
-                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12','disabled'=>$isDisabledAll,'rows'=>10]
-        ])
-                    ->addElement([
-                        'name' => 'created',
-                        'options' => ['label' => 'Created'],
-                        'attributes' => [
-                            'class' => 'form-control datepickertime',
-                            'data-changemonth' => '1',
-                            'data-changeyear' => '1',
-                            'placeholder' => 'dd-mm-yyyy h:i',
-                            'disabled' => '1',
+                    'attributes' => ['class' => 'form-control editor', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'rows' => 10]
+                ])
+                
+                ->addElement([
+                    'name' => 'created',
+                    'options' => ['label' => 'Created'],
+                    'attributes' => [
+                        'class' => 'form-control datepickertime',
+                        'data-changemonth' => '1',
+                        'data-changeyear' => '1',
+                        'placeholder' => 'dd-mm-yyyy h:i',
+                        'disabled' => '1',
 //                        'data-desc' => 'Chọn ngày đăng, để trống sẽ lấy thời gian hiện tại',
-                            'data-col' => 'right'
-                        ]
-            ]);
-       
+                        'data-col' => 'right'
+                    ]
+        ]);
+
         if ($item && $status == 0):
             $this->addElement(array(
                 'name' => 'sendtoreview',
