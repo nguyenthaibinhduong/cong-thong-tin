@@ -57,10 +57,19 @@ class PostsController extends AbstractApplicationController {
         $qb = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a', 'a.id');
         $qb->where('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM);
         $ordering = isset($datas['ordering']) ? $datas['ordering'] : 'a.id DESC';
-//        if (!$user->getIsAdmin()):
-//            $uid = $user->getId();
-//            $qb->andWhere('a.createdBy = ' . $uid);
-//        endif;
+        if (!$user->getIsAdmin()):
+            $roles = $user->getRoles();
+            $role = [];
+            if ($roles && $rules = $roles->getRules()):
+                $role = json_decode($rules, true);
+            endif;
+            $allowApproveOrEdit = (bool) ($role['home/posts/approve'] ?? 0) || (bool) ($role['home/posts/edit'] ?? 0);
+            if (!$allowApproveOrEdit):
+                $uid = $user->getId();
+                $qb->andWhere('a.createdBy = ' . $uid);
+            endif;
+
+        endif;
         list($order, $typeOrder) = explode(' ', $ordering, 2);
         $search = (isset($datas['search']) && trim($datas['search'])) ? trim($datas['search']) : '';
 //        $qb->leftJoin('a.user', 'u');
@@ -300,7 +309,7 @@ class PostsController extends AbstractApplicationController {
                     endif;
 
                     if (in_array($router['action'], ['add'])):
-                        if ($data['created']??false):
+                        if ($data['created'] ?? false):
                             $data['created'] = new \DateTime($data['created']);
                         else:
                             $data['created'] = new \DateTime();
@@ -409,8 +418,8 @@ class PostsController extends AbstractApplicationController {
                     $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
                 endif;
                 $fieldTypes = [
-                    'manytoonefields' => ['category', 'createdBy','modifiedBy','approvedBy'],
-                    'datetimefields' => ['created','publishedFrom','publishedTo'],
+                    'manytoonefields' => ['category', 'createdBy', 'modifiedBy', 'approvedBy'],
+                    'datetimefields' => ['created', 'publishedFrom', 'publishedTo'],
                     'tagsFields' => ['tags']
                 ];
                 $form->bindForm($item, $fieldTypes);

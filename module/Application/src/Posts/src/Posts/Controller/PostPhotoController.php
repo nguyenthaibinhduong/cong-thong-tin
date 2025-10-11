@@ -56,10 +56,19 @@ class PostPhotoController extends AbstractApplicationController {
 
         $qb = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a', 'a.id');
         $ordering = isset($datas['ordering']) ? $datas['ordering'] : 'a.id DESC';
-//        if (!$user->getIsAdmin()):
-//            $uid = $user->getId();
-//            $qb->andWhere('a.createdBy = ' . $uid);
-//        endif;
+        if (!$user->getIsAdmin()):
+            $roles = $user->getRoles();
+            $role = [];
+            if ($roles && $rules = $roles->getRules()):
+                $role = json_decode($rules, true);
+            endif;
+            $allowApproveOrEdit = (bool) ($role['home/posts/approve'] ?? 0) || (bool) ($role['home/posts/edit'] ?? 0);
+            if (!$allowApproveOrEdit):
+                $uid = $user->getId();
+                $qb->andWhere('a.createdBy = ' . $uid);
+            endif;
+
+        endif;
         list($order, $typeOrder) = explode(' ', $ordering, 2);
         $search = (isset($datas['search']) && trim($datas['search'])) ? trim($datas['search']) : '';
 //        $qb->leftJoin('a.user', 'u');
