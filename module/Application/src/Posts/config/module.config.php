@@ -734,7 +734,7 @@ return [
                             'add' => [
                                 'type' => Segment::class,
                                 'label' => 'Add',
-                                'group' => 'Videos',    
+                                'group' => 'Photos',    
                                 'options' => [
                                     'route' => '/add',
                                     'constraints' => [
@@ -749,7 +749,7 @@ return [
                             'edit' => [
                                 'type' => Segment::class,
                                 'label' => 'Edit',
-                                'group' => 'Videos',
+                                'group' => 'Photos',
                                 'options' => [
                                     'route' => '/edit[/:id]',
                                     'constraints' => [
@@ -764,7 +764,7 @@ return [
                             'edit-own' => [
                                 'type' => Segment::class,
                                 'label' => 'Edit post if is the author',
-                                'group' => 'Videos',
+                                'group' => 'Photos',
                                 'options' => [
                                     'route' => '/edit-own[/:id]',
                                     'constraints' => [
@@ -779,7 +779,7 @@ return [
                             'approve' => [
                                 'type' => Segment::class,
                                 'label' => 'Review & approval',
-                                'group' => 'Videos',
+                                'group' => 'Photos',
                                 'options' => [
                                     'route' => '/approve[/:id]',
                                     'constraints' => [
@@ -794,7 +794,7 @@ return [
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
-                                'group' => 'Videos',
+                                'group' => 'Photos',
                                 'options' => [
                                     'route' => '/delete[/:id]',
                                     'constraints' => [
