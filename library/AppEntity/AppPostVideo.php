@@ -159,7 +159,19 @@ class AppPostVideo extends AbstractEntityModel{
      * @ORM\Column(name="note", type="text",nullable=true)
      */
     protected $note;
-   
+    /**
+     * @var text
+     *
+     * @ORM\Column(name="excerpt", type="text", nullable=true)
+     */
+    protected $excerpt;
+
+    /**
+     * @var text
+     *
+     * @ORM\Column(name="content", type="text", nullable=true)
+     */
+    protected $content;
     
 
     /**
@@ -602,5 +614,53 @@ class AppPostVideo extends AbstractEntityModel{
     public function getModifiedBy()
     {
         return $this->modifiedBy;
+    }
+
+    /**
+     * Set excerpt.
+     *
+     * @param string|null $excerpt
+     *
+     * @return AppPostVideo
+     */
+    public function setExcerpt($excerpt = null)
+    {
+        $this->excerpt = $excerpt;
+
+        return $this;
+    }
+
+    /**
+     * Get excerpt.
+     *
+     * @return string|null
+     */
+    public function getExcerpt()
+    {
+        return $this->excerpt;
+    }
+
+    /**
+     * Set content.
+     *
+     * @param string|null $content
+     *
+     * @return AppPostVideo
+     */
+    public function setContent($content = null)
+    {
+        $this->content = $content;
+
+        return $this;
+    }
+
+    /**
+     * Get content.
+     *
+     * @return string|null
+     */
+    public function getContent()
+    {
+        return $this->content;
     }
 }

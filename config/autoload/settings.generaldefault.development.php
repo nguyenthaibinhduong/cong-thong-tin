@@ -21,7 +21,7 @@ return array(
             'contactaddressen' => '182 Tran Binh Trong, Ward 3, District 5, HCMC',
             'hotline' => '0838296196',
             'facebook' => 'https://www.facebook.com/',
-            'gmapkey' => 'AIzaSyB6QD0bdHEY5R9qoQ58VuFzdwm0YDLeSzA',
+            'gmapkey' => 'AIzaSyCFf7gHA22H3Rgx-uwzyb1eNjwipKHeUe8',
             'metadesc' => 'Minara là công ty chuyên sâu tư vấn về truyền thông thương hiệu, và hoạch định chiến lược. Chúng tôi cung cấp giải pháp toàn diện giúp doanh nghiệp nâng cao năng lực cạnh tranh thông qua việc xây dựng thương hiệu mạnh trên kênh online.',
             'metakey' => '',
             'api_key' => 'gMpsvU5rB35DGvFS',

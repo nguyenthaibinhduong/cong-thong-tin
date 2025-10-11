@@ -3,14 +3,15 @@
 declare(strict_types=1);
 
 use Laminas\Router\Http\Segment;
-
 use Application\Posts\Controller\PostsController;
 use Application\Posts\Controller\CategoriesController;
-use Application\Posts\Controller\CommentsController;
-use Application\Posts\Controller\TestimonialsController;
+//use Application\Posts\Controller\CommentsController;
+//use Application\Posts\Controller\TestimonialsController;
 use Application\Posts\Controller\RssCategoriesController;
 use Application\Posts\Controller\YoutubeRssCategoriesController;
-use Application\Posts\Controller\FaqsController;
+use Application\Posts\Controller\PostVideoController;
+
+//use Application\Posts\Controller\FaqsController;
 
 return [
     // The following section is new and should be added to your file
@@ -29,9 +30,8 @@ return [
                         'position' => 2,
                         'options' => [
                             'route' => '/posts',
-                            'label'=>'Danh sách tất cả tin tức',
+                            'label' => 'Danh sách tất cả tin tức',
                             'defaults' => array(
-                                
                                 'controller' => PostsController::class,
                                 'action' => 'list',
                             ),
@@ -340,157 +340,156 @@ return [
                             ],
                         ]
                     ],
-                    'faqs' => [
-                        'type' => 'Segment',
-                        'label' => 'Câu hỏi thường gặp',
-                        'group' => 'Câu hỏi thường gặp',
-                        'menu' => ['left'],
-                        'parent' => 'home/posts',
-                        'icon' => 'fa fa-question',
-                        'level' => 1,
-                        'position' => 3,
-                        'options' => [
-                            'route' => '/faqs',
-                            'defaults' => array(
-                                'controller' => FaqsController::class,
-                                'action' => 'list',
-                            ),
-                        ],
-                        'may_terminate' => true,
-                        'child_routes' => [
-                            'add' => [
-                                'type' => 'Segment',
-                                'label' => 'Add',
-                                'group' => 'Câu hỏi thường gặp',
-                                'options' => [
-                                    'route' => '/add',
-                                    'defaults' => array(
-                                        'controller' => FaqsController::class,
-                                        'action' => 'add',
-                                    ),
-                                ],
-                            ],
-                            'translate' => [
-                                'type' => 'Segment',
-                                'label' => 'Translate',
-                                'public' => 'user',
-                                'group' => 'Câu hỏi thường gặp',
-                                'options' => [
-                                    'route' => '/translate/:id/:lang',
-                                    'defaults' => array(
-                                        'controller' => FaqsController::class,
-                                        'action' => 'translate',
-                                    ),
-                                ],
-                            ],
-                            'edit' => [
-                                'type' => 'Segment',
-                                'label' => 'Edit',
-                                'group' => 'Câu hỏi thường gặp',
-                                'options' => [
-                                    'route' => '/edit[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => FaqsController::class,
-                                        'action' => 'edit',
-                                    ),
-                                ],
-                            ],
-                            'delete' => [
-                                'type' => 'Segment',
-                                'label' => 'Delete',
-                                'group' => 'Câu hỏi thường gặp',
-                                'options' => [
-                                    'route' => '/delete[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => FaqsController::class,
-                                        'action' => 'delete',
-                                    ),
-                                ],
-                            ],
-                        ]
-                    ],
-                   
-                    'testimonials' => [
-                        'type' => 'Segment',
-                        'label' => 'Ý kiến khách hàng',
-                        'group' => 'Ý kiến khách hàng',
-                        'menu' => ['left'],
-                        'parent' => 'home/posts',
-                        'icon' => 'fa fa-question',
-                        'level' => 1,
-                        'position' => 5,
-                        'options' => [
-                            'route' => '/testimonials',
-                            'defaults' => array(
-                                'controller' => TestimonialsController::class,
-                                'action' => 'list',
-                            ),
-                        ],
-                        'may_terminate' => true,
-                        'child_routes' => [
-                            'add' => [
-                                'type' => 'Segment',
-                                'label' => 'Add',
-                                'group' => 'Ý kiến khách hàng',
-                                'options' => [
-                                    'route' => '/add',
-                                    'defaults' => array(
-                                        'controller' => TestimonialsController::class,
-                                        'action' => 'add',
-                                    ),
-                                ],
-                            ],
-                            'translate' => [
-                                'type' => 'Segment',
-                                'label' => 'Translate',
-                                'public' => 'user',
-                                'group' => 'Ý kiến khách hàng',
-                                'options' => [
-                                    'route' => '/translate/:id/:lang',
-                                    'defaults' => array(
-                                        'controller' => TestimonialsController::class,
-                                        'action' => 'translate',
-                                    ),
-                                ],
-                            ],
-                            'edit' => [
-                                'type' => 'Segment',
-                                'label' => 'Edit',
-                                'group' => 'Ý kiến khách hàng',
-                                'options' => [
-                                    'route' => '/edit[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => TestimonialsController::class,
-                                        'action' => 'edit',
-                                    ),
-                                ],
-                            ],
-                            'delete' => [
-                                'type' => 'Segment',
-                                'label' => 'Delete',
-                                'group' => 'Ý kiến khách hàng',
-                                'options' => [
-                                    'route' => '/delete[/:id]',
-                                    'constraints' => [
-                                        'id' => '[0-9]*'
-                                    ],
-                                    'defaults' => array(
-                                        'controller' => TestimonialsController::class,
-                                        'action' => 'delete',
-                                    ),
-                                ],
-                            ],
-                        ]
-                    ],
+//                    'faqs' => [
+//                        'type' => 'Segment',
+//                        'label' => 'Câu hỏi thường gặp',
+//                        'group' => 'Câu hỏi thường gặp',
+//                        'menu' => ['left'],
+//                        'parent' => 'home/posts',
+//                        'icon' => 'fa fa-question',
+//                        'level' => 1,
+//                        'position' => 3,
+//                        'options' => [
+//                            'route' => '/faqs',
+//                            'defaults' => array(
+//                                'controller' => FaqsController::class,
+//                                'action' => 'list',
+//                            ),
+//                        ],
+//                        'may_terminate' => true,
+//                        'child_routes' => [
+//                            'add' => [
+//                                'type' => 'Segment',
+//                                'label' => 'Add',
+//                                'group' => 'Câu hỏi thường gặp',
+//                                'options' => [
+//                                    'route' => '/add',
+//                                    'defaults' => array(
+//                                        'controller' => FaqsController::class,
+//                                        'action' => 'add',
+//                                    ),
+//                                ],
+//                            ],
+//                            'translate' => [
+//                                'type' => 'Segment',
+//                                'label' => 'Translate',
+//                                'public' => 'user',
+//                                'group' => 'Câu hỏi thường gặp',
+//                                'options' => [
+//                                    'route' => '/translate/:id/:lang',
+//                                    'defaults' => array(
+//                                        'controller' => FaqsController::class,
+//                                        'action' => 'translate',
+//                                    ),
+//                                ],
+//                            ],
+//                            'edit' => [
+//                                'type' => 'Segment',
+//                                'label' => 'Edit',
+//                                'group' => 'Câu hỏi thường gặp',
+//                                'options' => [
+//                                    'route' => '/edit[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => FaqsController::class,
+//                                        'action' => 'edit',
+//                                    ),
+//                                ],
+//                            ],
+//                            'delete' => [
+//                                'type' => 'Segment',
+//                                'label' => 'Delete',
+//                                'group' => 'Câu hỏi thường gặp',
+//                                'options' => [
+//                                    'route' => '/delete[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => FaqsController::class,
+//                                        'action' => 'delete',
+//                                    ),
+//                                ],
+//                            ],
+//                        ]
+//                    ],
+//                    'testimonials' => [
+//                        'type' => 'Segment',
+//                        'label' => 'Ý kiến khách hàng',
+//                        'group' => 'Ý kiến khách hàng',
+//                        'menu' => ['left'],
+//                        'parent' => 'home/posts',
+//                        'icon' => 'fa fa-question',
+//                        'level' => 1,
+//                        'position' => 5,
+//                        'options' => [
+//                            'route' => '/testimonials',
+//                            'defaults' => array(
+//                                'controller' => TestimonialsController::class,
+//                                'action' => 'list',
+//                            ),
+//                        ],
+//                        'may_terminate' => true,
+//                        'child_routes' => [
+//                            'add' => [
+//                                'type' => 'Segment',
+//                                'label' => 'Add',
+//                                'group' => 'Ý kiến khách hàng',
+//                                'options' => [
+//                                    'route' => '/add',
+//                                    'defaults' => array(
+//                                        'controller' => TestimonialsController::class,
+//                                        'action' => 'add',
+//                                    ),
+//                                ],
+//                            ],
+//                            'translate' => [
+//                                'type' => 'Segment',
+//                                'label' => 'Translate',
+//                                'public' => 'user',
+//                                'group' => 'Ý kiến khách hàng',
+//                                'options' => [
+//                                    'route' => '/translate/:id/:lang',
+//                                    'defaults' => array(
+//                                        'controller' => TestimonialsController::class,
+//                                        'action' => 'translate',
+//                                    ),
+//                                ],
+//                            ],
+//                            'edit' => [
+//                                'type' => 'Segment',
+//                                'label' => 'Edit',
+//                                'group' => 'Ý kiến khách hàng',
+//                                'options' => [
+//                                    'route' => '/edit[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => TestimonialsController::class,
+//                                        'action' => 'edit',
+//                                    ),
+//                                ],
+//                            ],
+//                            'delete' => [
+//                                'type' => 'Segment',
+//                                'label' => 'Delete',
+//                                'group' => 'Ý kiến khách hàng',
+//                                'options' => [
+//                                    'route' => '/delete[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => TestimonialsController::class,
+//                                        'action' => 'delete',
+//                                    ),
+//                                ],
+//                            ],
+//                        ]
+//                    ],
 //                    'partners' => [
 //                        'type' => 'Segment',
 //                        'label' => 'Đối tác kinh doanh',
@@ -553,19 +552,82 @@ return [
 //                            ],
 //                        ]
 //                    ],
-                    'comments' => [
+//                    'comments' => [
+//                        'type' => Segment::class,
+//                        'label' => 'Reviews & Comments',
+//                        'group' => 'Reviews & Comments',
+//                        'menu' => ['left'],
+//                        'parent' => 'home',
+//                        'icon' => 'fa fa-comments',
+//                        'level' => 0,
+//                        'position' => 10,
+//                        'options' => [
+//                            'route' => '/comments',
+//                            'defaults' => array(
+//                                'controller' => CommentsController::class,
+//                                'action' => 'list',
+//                            ),
+//                        ],
+//                        'may_terminate' => true,
+//                        'child_routes' => [
+//                            'add' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Add',
+//                                'group' => 'Reviews & Comments',
+//                                'options' => [
+//                                    'route' => '/add',
+//                                    'defaults' => array(
+//                                        'controller' => CommentsController::class,
+//                                        'action' => 'add',
+//                                    ),
+//                                ],
+//                            ],
+//                            'edit' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Edit',
+//                                'group' => 'Reviews & Comments',
+//                                'options' => [
+//                                    'route' => '/edit[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => CommentsController::class,
+//                                        'action' => 'edit',
+//                                    ),
+//                                ],
+//                            ],
+//                            'delete' => [
+//                                'type' => Segment::class,
+//                                'label' => 'Delete',
+//                                'group' => 'Reviews & Comments',
+//                                'options' => [
+//                                    'route' => '/delete[/:id]',
+//                                    'constraints' => [
+//                                        'id' => '[0-9]*'
+//                                    ],
+//                                    'defaults' => array(
+//                                        'controller' => CommentsController::class,
+//                                        'action' => 'delete',
+//                                    ),
+//                                ],
+//                            ],
+//                        ]
+//                    ],
+                    'videos' => [
                         'type' => Segment::class,
-                        'label' => 'Reviews & Comments',
-                        'group' => 'Reviews & Comments',
+                        'label' => 'Videos',
+                        'group' => 'Videos',
                         'menu' => ['left'],
-                        'parent' => 'home',
-                        'icon' => 'fa fa-comments',
+                        'icon' => 'fa fa-video-camera',
+                        'parent' => '',
                         'level' => 0,
-                        'position' => 10,
+                        'position' => 3,
                         'options' => [
-                            'route' => '/comments',
+                            'route' => '/videos',
+                            'label' => 'Danh sách tin video',
                             'defaults' => array(
-                                'controller' => CommentsController::class,
+                                'controller' => PostVideoController::class,
                                 'action' => 'list',
                             ),
                         ],
@@ -574,11 +636,14 @@ return [
                             'add' => [
                                 'type' => Segment::class,
                                 'label' => 'Add',
-                                'group' => 'Reviews & Comments',
+                                'group' => 'Videos',
                                 'options' => [
                                     'route' => '/add',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
                                     'defaults' => array(
-                                        'controller' => CommentsController::class,
+                                        'controller' => PostVideoController::class,
                                         'action' => 'add',
                                     ),
                                 ],
@@ -586,35 +651,65 @@ return [
                             'edit' => [
                                 'type' => Segment::class,
                                 'label' => 'Edit',
-                                'group' => 'Reviews & Comments',
+                                'group' => 'Videos',
                                 'options' => [
                                     'route' => '/edit[/:id]',
                                     'constraints' => [
                                         'id' => '[0-9]*'
                                     ],
                                     'defaults' => array(
-                                        'controller' => CommentsController::class,
+                                        'controller' => PostVideoController::class,
                                         'action' => 'edit',
+                                    ),
+                                ],
+                            ],
+                            'edit-own' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit post if is the author',
+                                'group' => 'Videos',
+                                'options' => [
+                                    'route' => '/edit-own[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostVideoController::class,
+                                        'action' => 'edit-own',
+                                    ),
+                                ],
+                            ],
+                            'approve' => [
+                                'type' => Segment::class,
+                                'label' => 'Review & approval',
+                                'group' => 'Videos',
+                                'options' => [
+                                    'route' => '/approve[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostVideoController::class,
+                                        'action' => 'approve',
                                     ),
                                 ],
                             ],
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
-                                'group' => 'Reviews & Comments',
+                                'group' => 'Videos',
                                 'options' => [
                                     'route' => '/delete[/:id]',
                                     'constraints' => [
                                         'id' => '[0-9]*'
                                     ],
                                     'defaults' => array(
-                                        'controller' => CommentsController::class,
+                                        'controller' => PostVideoController::class,
                                         'action' => 'delete',
                                     ),
                                 ],
                             ],
                         ]
-                    ],
+                    ]
                 ],
             ],
         ],

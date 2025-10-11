@@ -125,6 +125,7 @@ return [
             2 => 'Featured News',
         ],
         'bool-statuses' => [1 => 'boolYes', 0 => 'boolNo'],
+        'video-features' => [ 0 => 'boolNo',1 => 'boolYes'],
         'contact-statuses' => [0 => 'Pending', 1 => 'Completed', -1 => 'Spam'],
         'customer-levels' => [
             -2 => 'Bị khoá hồ sơ bán hàng',
@@ -180,10 +181,6 @@ return [
             '3.0' => '3 Sao',
             '4.0' => '4 Sao',
             '5.0' => '5 Sao',
-        ],
-        'widget-type' => [
-            '0' => 'Mặc định',
-            '1' => 'Danh sách thanh toán'
         ],
         'colors' => [
             'A' => '#FF5733',

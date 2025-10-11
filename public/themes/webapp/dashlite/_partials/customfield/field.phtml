@@ -79,7 +79,12 @@ if (method_exists($item, $function)):
             elseif ($isUseNumberformat):
                 echo $this->Utils()->numberFormat($nestData);
             elseif (($value['showtype'] ?? '') == 'image'):
-                echo '<div class="user-avatar xs bg-success mr-1"><span><img height="26" alt="" src="/' . $nestData . '" /></span></div>';
+                if(($value['isFullUrl'] ?? false)):
+                    echo '<div class="user-avatar xs bg-success mr-1"><span><img height="26" alt="" src="' . $nestData . '" /></span></div>';
+                    else:
+                    echo '<div class="user-avatar xs bg-success mr-1"><span><img height="26" alt="" src="/' . $nestData . '" /></span></div>';
+                endif;
+                
             else:
                 echo ($value['withLevel'] ?? false) ? str_repeat('⟼', (int)$item->level) : '';
                 

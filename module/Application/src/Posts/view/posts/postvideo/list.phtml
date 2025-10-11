@@ -1,0 +1,53 @@
+<?php
+$currentRouter = $this->Utils()->getCurrentRouter();
+
+$allows = $this->User()->getRolesInlist($user,$currentRouter);
+
+$_languages = [];
+//foreach ($languages as $key => $language):
+//    $_languages[$key] = '<img src="' . $language['flag'] . '" width="20" />';
+//endforeach;
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <?php echo $this->partial('blocks/head-list', ['title' => $title, 'total' => $total, 'currentRouter' => $currentRouter, 'allows' => $allows]) ?>
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+                            <?php echo $this->partial('blocks/filter', ['currentQuery' => $currentQuery, 'allows' => $allows,'currentRouter' => $currentRouter,'limit'=>$limit,'ordering'=>$ordering]) ?>
+
+
+                            <?php
+                            echo $this->partial('list-items', [
+                                'currentRouter' => $currentRouter,
+                                'page' => $page,
+                                'total' => $total,
+                                'limit' => $limit,
+                                'status' => $status,
+                                'items' => $items,
+                                'fields' => [
+                                    'youtubeThumbnail' =>['title'=> $this->translate('Title'),'className'=>'d-flex gx-2 max-w-80','showtype'=>'image','isFullUrl'=>true,'subfieldInline'=>true,'subfields'=>['name'=>[],'category'=>[]]],
+                                    'featured' => ['title'=>$this->translate('Featured'),'text'=>[0=>'<i class="fa fa-times text-danger"></i>',1=>'<i class="fa fa-check text-success"></i>']],
+                                    'createdBy' => ['title' => $this->translate('Trách nhiệm'),'label'=>'<b>'.$this->translate('Author').'</b>','subfieldInline'=>true,'subfields'=>['modifiedBy'=>['label'=>'<b>'.$this->translate('Last modified by').'</b>'],'approvedBy'=>['label'=>'<b>'.$this->translate('Approved By').'</b>']]],
+                                    'status' => ['title' => $this->translate('Status'), 'text' => $settings['post-statuses']],
+                                    'ordering' => ['title' => $this->translate('Ordering')],
+                                    
+                                ],
+                                'currentQuery' => $currentQuery,
+                                'rules' => [
+                                    'isAllowEdit' => $allows['edit'],
+                                    'isAllowEditOwn' => $allows['editown'],
+                                    'isAllowApprove' => $allows['approve']??false,
+                                    'isAllowDelete' => $allows['delete']
+                                ]
+                            ])
+                            ?>
+                        </div>
+                    </div><!-- .card-inner-group -->
+                </div><!-- .card -->
+            </div><!-- .nk-block -->
+        </div>
+    </div>
+</form>
