@@ -64,7 +64,7 @@ endif;
 
             </div>
             <div class="col-span-4 md:col-span-12 relative">
-                <div class="sticky top-28 flex gap-y-10 flex-col">
+                <div class="sticky top-28 flex-col sm:mt-6">
                     <div class="">
                         <?php echo $post->content?>
                     </div>
@@ -73,7 +73,7 @@ endif;
                             Hình ảnh khác
                         </span>
                     </h3>
-                    <div class="grid grid-cols-1 gap-6">
+                    <div class="grid grid-cols-1 gap-6 pt-4 -mx-3">
                         <!-- Một bản tin nhỏ -->
 
 
@@ -147,10 +147,10 @@ endif;
         </div>
     </div>
     <div id="lightbox" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[120]">
-        <button  class="absolute top-6 right-6 text-white text-3xl closeBtn">&times;</button>
-        <button  class="absolute left-6 text-white text-3xl prevBtn">&#10094;</button>
+        <button  class="absolute top-6 right-6 text-white text-3xl closeBtn z-10">&times;</button>
+        <button  class="absolute left-6 text-white text-3xl prevBtn  z-10">&#10094;</button>
         <img  src="" alt="" class="max-h-[90%] max-w-[90%] object-contain rounded-lg shadow-lg lightboxImg" />
-        <button  class="absolute right-6 text-white text-3xl nextBtn">&#10095;</button>
+        <button  class="absolute right-6 text-white text-3xl nextBtn  z-10">&#10095;</button>
     </div>
 
 </section>

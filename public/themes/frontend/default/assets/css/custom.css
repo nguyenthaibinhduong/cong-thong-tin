@@ -496,6 +496,9 @@ button.dl-trigger.bg-gray-500{
     .main .wraper {
         overflow: hidden;
     }
+    header .header-m{
+        background-size:cover;
+    }
 }
 @media (min-width: 576px) {
 
