@@ -138,6 +138,10 @@ class AppPostInfogaphic extends AbstractEntityModel{
      */
     protected $image;
     /**
+     * @ORM\Column(name="images", type="text",  precision=0, scale=0, nullable=true, unique=false)
+     */
+    protected $images;
+    /**
      * @var text
      *
      * @ORM\Column(name="excerpt", type="text", nullable=true)
@@ -569,5 +573,29 @@ class AppPostInfogaphic extends AbstractEntityModel{
     public function getContent()
     {
         return $this->content;
+    }
+
+    /**
+     * Set images.
+     *
+     * @param string|null $images
+     *
+     * @return AppPostInfogaphic
+     */
+    public function setImages($images = null)
+    {
+        $this->images = $images;
+
+        return $this;
+    }
+
+    /**
+     * Get images.
+     *
+     * @return string|null
+     */
+    public function getImages()
+    {
+        return $this->images;
     }
 }

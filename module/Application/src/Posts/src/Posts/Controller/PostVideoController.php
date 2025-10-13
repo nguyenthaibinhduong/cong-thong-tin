@@ -211,7 +211,8 @@ class PostVideoController extends AbstractApplicationController {
                         $this->flashMessenger()->addErrorMessage('Liên kết video không đúng, vui lòng kiểm tra lại');
                          return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $data['id']]);
                     endif;
-                    $isExist = $this->em->getRepository($this->mainEntity)->findOneBy(['youtubeId'=>$youtubeInfo['youtubeId']]);
+                    $isExist = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a')->where('a.youtubeId=:youtubeId and a.id!='.(int)$data['id'])->setParameter('youtubeId',$youtubeInfo['youtubeId'])
+                            ->setMaxResults(1)->getQuery()->getOneOrNullResult();
                     if($isExist):
                         $this->flashMessenger()->addErrorMessage('Video này đã được đăng, hãy xem lại bài "'.$isExist->name.'"');
                          return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $data['id']]);

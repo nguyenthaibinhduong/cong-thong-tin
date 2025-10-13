@@ -242,7 +242,7 @@ class PostPhotoController extends AbstractApplicationController {
 
                 $preview = (isset($data['preview']));
                 if ($preview && (int) ($data['id'] ?? 0)):
-                    $link = '/videos/';
+                    $link = '/photos/';
                     $cate = $item->getCategory();
                     if ($cate):
                         $link .= $cate->getAlias() . '/';

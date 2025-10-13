@@ -764,6 +764,68 @@ var App = {
 //                }
             });
         }
+    },
+    lightBox: function () {
+        if (jQuery('.postphotosingle').length) {
+            const $lightbox = jQuery('.postphotosingle #lightbox');
+            const $lightboxImg = jQuery('.postphotosingle .lightboxImg');
+            const $thumbnails = jQuery('.postphotosingle .thumbnail-active img');
+            let currentIndex = 0;
+
+            const images = $thumbnails.map(function () {
+                return jQuery(this).attr('src');
+            }).get();
+            // Mở lightbox
+            $thumbnails.on('click', function () {
+                currentIndex = $thumbnails.index(this);
+                $lightboxImg.attr('src', images[currentIndex]);
+                 $lightbox.removeClass('hidden hide').addClass('show');  
+                setTimeout(() => {
+                    jQuery('body').css({'overflow':'hidden'});
+                   $lightboxImg.removeClass('hide').addClass('show');
+                }, 100);
+            });
+
+            // Nút đóng
+            $lightbox.find('.closeBtn').on('click', function () {
+                jQuery('body').css({'overflow':'auto'});
+               $lightboxImg.removeClass('show').addClass('hide');
+                $lightbox.removeClass('show').addClass('hide');
+                setTimeout(() => $lightbox.addClass('hidden'), 300);
+            });
+
+            // Nút prev / next
+            $lightbox.find('.prevBtn').on('click', function () {
+                currentIndex = (currentIndex - 1 + images.length) % images.length;
+                $lightboxImg.removeClass('show').addClass('hide');
+                $lightboxImg.attr('src', images[currentIndex]);
+                $lightboxImg.removeClass('hide').addClass('show');
+            });
+
+            $lightbox.find('.nextBtn').on('click', function () {
+                currentIndex = (currentIndex + 1) % images.length;
+                $lightboxImg.removeClass('show').addClass('hide');
+                $lightboxImg.attr('src', images[currentIndex]);
+                $lightboxImg.removeClass('hide').addClass('show');
+            });
+
+            // ESC / mũi tên
+            jQuery(document).on('keydown', function (e) {
+                if (e.key === 'Escape')
+                    $lightbox.find('.closeBtn').click();
+                if (e.key === 'ArrowLeft')
+                    $lightbox.find('.prevBtn').click();
+                if (e.key === 'ArrowRight')
+                    $lightbox.find('.nextBtn').click();
+            });
+
+            // Click ra ngoài ảnh để đóng
+            $lightbox.on('click', function (e) {
+                if (e.target.id === 'lightbox') {
+                    $lightbox.find('.closeBtn').click();
+                }
+            });
+        }
     }
 
 };
@@ -778,6 +840,7 @@ jQuery(document).ready(function (e) {
     App.updateClock();
     App.initTab();
     App.playYoutube();
+    App.lightBox();
     setInterval(App.updateClock, 1000);
     setInterval(function () {
         App.initStatistic();

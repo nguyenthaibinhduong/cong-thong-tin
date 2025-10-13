@@ -23,8 +23,6 @@ class InfographicEdit extends AbstractForm {
         $status = $item?->getStatus() ?? null;
         $isDisabledAll = ($item && $item->getId() && ($status == 1));
         $this->addElement(['name' => 'id', 'type' => 'hidden'])
-             
-               
                 ->addElement([
                     'name' => 'name',
                     'options' => ['label' => 'Title'],
@@ -41,11 +39,21 @@ class InfographicEdit extends AbstractForm {
                     'attributes' => ['class' => 'form-control editor', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'rows' => 10]
                 ])
                 ->addElement([
-                        'name' => 'image',
-                        'type' => 'File',
-                        'options' => ['label' => 'Image'],
-                        'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
-                    ])
+                    'name' => 'image',
+                    'type' => 'File',
+                    'options' => ['label' => 'Feature Image'],
+                    'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll,'data-desc'=>'Ảnh xem trước ở trang list, sẽ không hiển thị ở trang chi tiết, nên sử dụng kích thước có tỉ lệ 4x3 ví dụ 600x450']
+                ])->addElement([
+                    'name' => 'images',
+                    'type' => 'File',
+                    'options' => [
+                        'label' => 'Gallery',
+                    ],
+                    'attributes' => [
+                        'multiple' => true,
+                        'data-class' => 'col-sm-12 sort-gallery',
+                    ]
+                ])
                 ->addElement([
                     'name' => 'created',
                     'options' => ['label' => 'Created'],

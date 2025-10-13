@@ -1,0 +1,69 @@
+<?php
+$logo = '/' . $settings['media']['mediapath'] . '/' . $settings['media']['logo'];
+$current_url = $this->serverUrl(true);
+$_path = parse_url($current_url)['path'];
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'en'])) ? $_COOKIE['flang'] : 'vi';
+$menus = $this->Entity()->getMenus('mainmenu', $locale);
+$search = (isset($_REQUEST['search']) && trim($_REQUEST['search'])) ? trim($_REQUEST['search']) : '';
+$assetPath = $this->basePath('/assets');
+$translatorConfig = $this->Config()->getConfigs('translator');
+$languages = $translatorConfig['languages'] ?? [];
+$mainColor = MAINCOLOR;
+$gradientColor =  ($mainColor == 'blue') ? 'from-sky-600 via-blue-500 to-sky-600' : 'from-gray-300 to-gray-400';
+$breakingPosts = $this->Content()->getBreakingPosts();
+?>
+
+<header class="sticky z-[111] -top-[160px] sm:top-0">
+    <div class="relative z-10 sm:hidden">
+        <div class="bg-gradient-to-r <?php echo $gradientColor ?> min-h-8">
+            <div class="wraper">
+                <div class='flex justify-between items-center py-2'>
+                    <ul class='flex gap-x-3'>
+                        <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
+                        <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
+                        <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
+
+<!--                            <li><a href='/?color=red' title='' class='text-white inline-block w-6 h-6 bg-red-600 rounded-full <?php // echo $mainColor=='red'?'border border-white':''  ?>'></a></li>
+
+     <li><a href='/?color=blue' title='' class='text-white  inline-block w-6 h-6 bg-sky-600 rounded-full <?php // echo $mainColor=='blue'?'border border-white':''  ?>'></a></li>
+
+     <li><a href='/?color=gray' title='' class='text-white inline-block w-6 h-6 bg-gray-300 rounded-full <?php // echo $mainColor=='gray'?'border border-white':''  ?>'></a></li>-->
+                    </ul>
+                    <?php if ($languages): ?>
+                        <ul class='flex gap-x-2'>
+                            <?php foreach ($languages as $k => $language): ?>
+                                <li>
+                                    <a href='#' title='' class='text-white inline-block border hover:border-white <?php echo $locale == $k ? 'border-white' : 'border-gray-400' ?>'>
+                                        <img src="<?php echo $language['flag'] ?>" alt="<?php echo $language['title'] ?>" class="w-6" />
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    <?php endif; ?>
+                </div>
+            </div>
+        </div>
+        <div class=" py-3 header-m <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-800' : 'bg-gray-400') ?>"
+             style="background-image:url('<?php echo ($mainColor == 'red') ? $assetPath . '/images/bg-TrongDong-dbnd.png' : ($mainColor == 'blue' ? $assetPath . '/images/6.png' : $assetPath . '/images/6-gray.png') ?>')"
+             >
+            <div class="wraper">
+                <div class="grid grid-cols-12 gap-4 items-center">
+                    <div class="col-span-2 lg:col-span-2  md:hidden">
+                        <a href="/">
+                            <img src="<?php echo $logo ?>" alt="" class="max-h-20 withfilter" />
+                        </a>
+                    </div>
+                    <div class="col-span-8 md:col-span-12">
+                        <div class="flex flex-col justify-end sm:justify-start">
+                            <h3 class="text-2xl sm:text-lg page-t-title <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-3">TIN ĐỒ HOẠ</h3>
+                            <h1 class="text-3xl sm:text-2xl font-bold page-title <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
+                        </div>
+                    </div>
+                    <div class="col-span-2 lg:col-span-2  md:hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+</header>

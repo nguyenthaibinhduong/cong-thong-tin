@@ -463,18 +463,42 @@ button.dl-trigger.bg-gray-500{
 .swiper-button.style-1{
     width:30px;
 }
-.swiper-button.style-1.swiper-button-next{right:0;border-right: 0;border-radius: 15px 0 0 15px;}
-.swiper-button.style-1.swiper-button-prev{left:0;border-left: 0;border-radius: 0 15px 15px 0;}
+.swiper-button.style-1.swiper-button-next{
+    right:0;
+    border-right: 0;
+    border-radius: 15px 0 0 15px;
+}
+.swiper-button.style-1.swiper-button-prev{
+    left:0;
+    border-left: 0;
+    border-radius: 0 15px 15px 0;
+}
 .page-wrapper{
     overflow:visible;
 }
+#lightbox.show {
+    opacity: 1;
+}
+#lightbox.hide {
+    opacity: 0;
+    pointer-events: none;
+}
+.lightboxImg.show {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.lightboxImg.hide {
+    opacity: 0;
+    transform: scale(0.95);
+}
 @media (max-width: 767px) {
-.main .wraper {
+    .main .wraper {
         overflow: hidden;
     }
 }
 @media (min-width: 576px) {
-    
+
     .col-sm-1 {
         flex: 0 0 auto;
         width: 8.333333%;

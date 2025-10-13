@@ -12,6 +12,7 @@ use Application\Posts\Controller\YoutubeRssCategoriesController;
 use Application\Posts\Controller\PostVideoController;
 use Application\Posts\Controller\PostPhotoController;
 use Application\Posts\Controller\PostInfographicController;
+use Application\Posts\Controller\PostEMagazineController;
 
 //use Application\Posts\Controller\FaqsController;
 
@@ -815,9 +816,9 @@ return [
                         'group' => 'Infographic',
                         'menu' => ['left'],
                         'icon' => 'fa fa-video-camera',
-                        'parent' => 'home/infographic',
+                        'parent' => 'home/videos',
                         'level' => 1,
-                        'position' => 2,
+                        'position' => 3,
                         'options' => [
                             'route' => '/infographics',
                             'label' => 'Infographic',
@@ -899,6 +900,102 @@ return [
                                     ],
                                     'defaults' => array(
                                         'controller' => PostInfographicController::class,
+                                        'action' => 'delete',
+                                    ),
+                                ],
+                            ],
+                        ]
+                    ],
+                    'emagazines' => [
+                        'type' => Segment::class,
+                        'label' => 'Emagazines',
+                        'group' => 'Emagazines',
+                        'menu' => ['left'],
+                        'icon' => 'fa fa-video-camera',
+                        'parent' => 'home/videos',
+                        'level' => 1,
+                        'position' => 4,
+                        'options' => [
+                            'route' => '/emagazines',
+                            'label' => 'Emagazines',
+                            'defaults' => array(
+                                'controller' => PostEMagazineController::class,
+                                'action' => 'list',
+                            ),
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'add' => [
+                                'type' => Segment::class,
+                                'label' => 'Add',
+                                'group' => 'Emagazines',    
+                                'options' => [
+                                    'route' => '/add',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostEMagazineController::class,
+                                        'action' => 'add',
+                                    ),
+                                ],
+                            ],
+                            'edit' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit',
+                                'group' => 'Emagazines',
+                                'options' => [
+                                    'route' => '/edit[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostEMagazineController::class,
+                                        'action' => 'edit',
+                                    ),
+                                ],
+                            ],
+                            'edit-own' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit post if is the author',
+                                'group' => 'Emagazines',
+                                'options' => [
+                                    'route' => '/edit-own[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostEMagazineController::class,
+                                        'action' => 'edit-own',
+                                    ),
+                                ],
+                            ],
+                            'approve' => [
+                                'type' => Segment::class,
+                                'label' => 'Review & approval',
+                                'group' => 'Emagazines',
+                                'options' => [
+                                    'route' => '/approve[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostEMagazineController::class,
+                                        'action' => 'approve',
+                                    ),
+                                ],
+                            ],
+                            'delete' => [
+                                'type' => Segment::class,
+                                'label' => 'Delete',
+                                'group' => 'Emagazines',
+                                'options' => [
+                                    'route' => '/delete[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => PostEMagazineController::class,
                                         'action' => 'delete',
                                     ),
                                 ],

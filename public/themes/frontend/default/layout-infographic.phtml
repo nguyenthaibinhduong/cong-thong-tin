@@ -1,12 +1,19 @@
-<?php echo $this->doctype(); ?>
-<html lang="vi" amp>
+<?php
+echo $this->doctype();
+$locale = (isset($_COOKIE['flang'])) ? $_COOKIE['flang'] : 'vi';
+$lang = 'vi_VN';
+if ($locale != 'vi'):
+    $lang = 'en_US';
+endif;
+?>
+<html lang="<?php echo $locale ?>">
     <?php
     $settings = $this->Config()->getSettings('all');
-    echo $this->partial('header', ['settings' => $settings, 'withouthotjar' => 1]);
+    echo $this->partial('header', ['settings' => $settings]);
     $flash = $this->flashMessenger();
     ?>
     <body class="loaded">
-        <?php echo $this->partial('blocks/headerpage-seller', ['settings' => $settings]); ?>
+        <?php echo $this->partial('blocks/headerpage-infographic', ['settings' => $settings]); ?>
         <main class="main">
             <?php echo $this->content ?>
         </main>

@@ -93,11 +93,24 @@ class InfographicApprove extends AbstractForm {
                     'attributes' => ['data-desc' => 'Excerption will be displayed on list page', 'disabled' => $isDisabledAll,
                         $viewtype => 'video',
                         "{$viewtype}-label" => 'Nội dung']
+                        
+                ])->addElement([
+                    'name' => 'images',
+                    'type' => 'File',
+                    'options' => [
+                        'label' => 'Gallery',
+                    ],
+                    'attributes' => [
+                        'multiple' => true,
+                        'data-class' => 'col-sm-12 sort-gallery', 'disabled' => $isDisabledAll,
+                        $viewtype => 'video',
+                        "{$viewtype}-label" => 'Nội dung'
+                    ]
                 ])->addElement([
                         'name' => 'image',
                         'type' => 'File',
-                        'options' => ['label' => 'Image'],
-                        'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
+                        'options' => ['label' => 'Feature Image'],
+                        'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll,'data-desc'=>'Ảnh xem trước ở trang list, sẽ không hiển thị ở trang chi tiết, nên sử dụng kích thước có tỉ lệ 4x3 ví dụ 600x450']
                     ])->addElement([
                     'name' => 'content',
                     'type' => 'textarea',
