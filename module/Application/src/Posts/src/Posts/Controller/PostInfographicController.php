@@ -242,7 +242,7 @@ class PostInfographicController extends AbstractApplicationController {
 
                 $preview = (isset($data['preview']));
                 if ($preview && (int) ($data['id'] ?? 0)):
-                    $link = '/videos/';
+                    $link = '/infographics/';
                     $cate = $item->getCategory();
                     if ($cate):
                         $link .= $cate->getAlias() . '/';
