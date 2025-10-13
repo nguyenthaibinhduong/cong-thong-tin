@@ -1,0 +1,58 @@
+<?php
+echo $this->doctype();
+$locale = (isset($_COOKIE['flang'])) ? $_COOKIE['flang'] : 'vi';
+$lang = 'vi_VN';
+if ($locale != 'vi'):
+    $lang = 'en_US';
+endif;
+?>
+<html lang="<?php echo $locale ?>">
+    <?php
+    $settings = $this->Config()->getSettings('all');
+    echo $this->partial('header', ['settings' => $settings]);
+    $flash = $this->flashMessenger();
+    ?>
+    <body class="loaded">
+        <?php echo $this->partial('blocks/headerpage-emagazine', ['settings' => $settings]); ?>
+        <main class="main">
+            <?php echo $this->content ?>
+        </main>
+        <?php echo html_entity_decode($this->inlineScript()); ?>
+        <?php if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMessages() || $flash->hasInfoMessages()): ?>
+            ?>
+            <div 
+                class="fixed top-0 left-0 z-[111]  w-full h-full overflow-x-hidden overflow-y-auto bg-[rgba(0,0,0,0.4)] modal">
+                <div class="max-w-[500px] my-[200px] mx-auto md:max-w-[500px]">
+                    <div
+                        class="relative flex flex-col w-full pointer-events-auto bg-white rounded-[10px] overflow-hidden duration-150 ease-in-out">
+                        <button class="absolute top-0 right-0 w-10 h-10  bg-[#ececec] text-center z-10" onclick="App.hideModal(this)">
+                            <i class="ti-close text-[24px] leading-10 text-[#b3b3b3]"></i>
+                        </button>
+                        <div class="p-3">
+                            <div class="grid grid-cols-12 items-center">
+                                <div class="col-span-12 md:col-span-12">
+                                    <div class="md:p-[30px_0] ml-4 pt-5">
+                                        <!--<h5 class="font-bold text-[34px] mb-5 col:text-xl col:mb-0 text-center"><?php // echo $this->translate('Notification')      ?></h5>-->
+                                        <h6 class="font-bold text-[28px] mb-[20px] col:text-xl text-center"><?php echo $this->translate('Notification') ?></h6>
+
+                                        <div class="text-[#676767] text-[16px] text-center">
+                                            <?php
+                                             echo $flash->setAutoEscape(false)->render('error', array('alert alert-danger text-red-800', 'list-unstyled'));
+                                            echo $flash->setAutoEscape(false)->render('info', array('alert alert-info text-cyan-800', 'list-unstyled'));
+                                            echo $flash->setAutoEscape(false)->render('warning', array('alert alert-warning text-yellow-800', 'list-unstyled'));
+                                            echo $flash->setAutoEscape(false)->render('success', array('alert alert-success text-green-800', 'list-unstyled'));
+                                            ?>
+                                            <button class="mt-4 focus:outline-none text-white bg-green-700 hover:bg-green-800 focus:ring-4 focus:ring-green-300 font-medium rounded-lg text-sm px-5 py-2.5 me-2 mb-2 dark:bg-green-600 dark:hover:bg-green-700 dark:focus:ring-green-800" onclick="App.hideModal(this)">
+                                        <?php echo $this->translate('Close'); ?>
+                                    </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
+    </body>
+</html>
