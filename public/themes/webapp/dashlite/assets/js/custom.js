@@ -2000,6 +2000,7 @@ function setData(data) {
             jQuery(".thumbnail.thumbnailmultiple img").each(function () {
                 allimage.push(jQuery(this).attr("src"));
             });
+
             fileManagerObj
                     .parents(".form-group")
                     .find(".mediafilename")
@@ -2046,6 +2047,7 @@ function setData(data) {
                             viewfile.append('<div class="downloadfile">' + $a + "</div>");
                         }
                     }
+                    console.log(viewfile.find(".mediafilename"));
                     viewfile.find(".mediafilename").val($file.url);
                 } else {
                     if (filetype == "image") {
@@ -2149,35 +2151,38 @@ function submitForm(form) {
 }
 
 function sortListGallaries() {
-   
+
     var el = jQuery(".thumbnailmultiple");
     var _el = null;
     el.each((key, element) => {
         _el = element;
     });
-     if(el.parents('.form-group').hasClass('disabled')){
+    if (el.parents('.form-group').hasClass('disabled')) {
         return false
-     }
-    var sortable = new Sortable(_el ?? el, {
-        onChange: function (evt) {
-           
-            var imageUrls = [];
-            $(".thumbnailmultiple")
-                    .find("img")
-                    .each(function () {
-                        var src = $(this).attr("src");
-                        imageUrls.push(src);
-                    });
-            var cleanedUrls = imageUrls.map(function (url) {
-                return url.replace(/^\//, "");
-            });
-            var jsonValue = JSON.stringify(cleanedUrls);
+    }
+    var elem = _el ?? el;
+    if (elem.length) {
+        var sortable = new Sortable(_el ?? el, {
+            onChange: function (evt) {
 
-            var $input = $(".sort-gallery .mediafilename");
+                var imageUrls = [];
+                jQuery(".thumbnailmultiple")
+                        .find("img")
+                        .each(function () {
+                            var src = jQuery(this).attr("src");
+                            imageUrls.push(src);
+                        });
+                var cleanedUrls = imageUrls.map(function (url) {
+                    return url.replace(/^\//, "");
+                });
+                var jsonValue = JSON.stringify(cleanedUrls);
 
-            $input.val(jsonValue);
-        },
-    });
+                var $input = $(".sort-gallery .mediafilename");
+
+                $input.val(jsonValue);
+            },
+        });
+    }
 }
 
 function removeField(button) {

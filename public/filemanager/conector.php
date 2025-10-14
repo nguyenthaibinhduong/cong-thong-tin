@@ -59,7 +59,7 @@ $extra = array(
     // so that the files and show well http://php-filemanager.rhcloud.com/userfiles/imagen.jpg
     // o http://php-filemanager.rhcloud.com/filemanager/userfiles/imagen.jpg
     "url" => $_SERVER['HTTP_ORIGIN'] . '/',
-    "debug" => true,
+    "debug" => false,
     "upload" => array(
         "number" => 100,
         "overwrite" => false,

@@ -31,11 +31,17 @@ class AppPostMagazineSection  extends AbstractEntityModel{
      */
     protected $post;
      /**
-     * @var smallint
+     * @var string
      *
-     * @ORM\Column(name="type", type="smallint", nullable=true,options={"comment":"0:text,1:image,2:video","default":"0"})
+     * @ORM\Column(name="type", type="string",length=20, nullable=true,options={"comment":"","default":"text"})
      */
     protected $type;
+     /**
+     * @var string
+     *
+     * @ORM\Column(name="position", type="text", nullable=true,options={"comment":"Vị trí, có thể sử dụng key hoặc mở rộng viết style thêm"})
+     */
+    protected $position;
      /**
      * @var smallint
      *
@@ -48,6 +54,14 @@ class AppPostMagazineSection  extends AbstractEntityModel{
      * @ORM\Column(name="content", type="text", nullable=true)
      */
     protected $content;
+    /**
+     * @var text
+     *
+     * @ORM\Column(name="data", type="text", nullable=true)
+     */
+    protected $data;
+
+   
 
     /**
      * Get id.
@@ -62,7 +76,7 @@ class AppPostMagazineSection  extends AbstractEntityModel{
     /**
      * Set type.
      *
-     * @param int|null $type
+     * @param string|null $type
      *
      * @return AppPostMagazineSection
      */
@@ -76,11 +90,35 @@ class AppPostMagazineSection  extends AbstractEntityModel{
     /**
      * Get type.
      *
-     * @return int|null
+     * @return string|null
      */
     public function getType()
     {
         return $this->type;
+    }
+
+    /**
+     * Set position.
+     *
+     * @param string|null $position
+     *
+     * @return AppPostMagazineSection
+     */
+    public function setPosition($position = null)
+    {
+        $this->position = $position;
+
+        return $this;
+    }
+
+    /**
+     * Get position.
+     *
+     * @return string|null
+     */
+    public function getPosition()
+    {
+        return $this->position;
     }
 
     /**
@@ -129,6 +167,30 @@ class AppPostMagazineSection  extends AbstractEntityModel{
     public function getContent()
     {
         return $this->content;
+    }
+
+    /**
+     * Set data.
+     *
+     * @param string|null $data
+     *
+     * @return AppPostMagazineSection
+     */
+    public function setData($data = null)
+    {
+        $this->data = $data;
+
+        return $this;
+    }
+
+    /**
+     * Get data.
+     *
+     * @return string|null
+     */
+    public function getData()
+    {
+        return $this->data;
     }
 
     /**

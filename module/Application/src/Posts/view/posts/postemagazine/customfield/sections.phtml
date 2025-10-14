@@ -1,0 +1,212 @@
+<?php
+$values = $element->getValue();
+$attrs = $element->getAttributes();
+if ($values):
+    if (is_string($values)):
+        $values = [$values];
+    endif;
+else:
+    $values = [];
+endif;
+$sections = $item?->sections ?: null;
+?>
+<div class="col-12">
+    <div class="card card-repeater">
+        <div class="card-header d-flex align-items-center flex-row pb-2 bg-info-light">
+            <label class="pr-2 mb-0"><?php echo $this->translate($element->getLabel()); ?></label>
+            <div class="row flex-grow-1">
+                <div class="col">
+                    <select class="selectpicker section-type form-control">
+                        <option value=''>Vui lòng chọn</option>
+                        <option value="text">Nội dung</option>
+                        <option value="image">Ảnh</option>
+                        <option value="video">Video</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <a href="javascript:;" class="btn btn-primary" onclick="AddField(this)"><i class="fa fa-plus mr-0"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+
+            <div class="session-list">
+                <?php
+                if ($sections):
+                    $index=0;
+                    foreach ($sections as $section):
+                        $type = $section->type;
+                        $position = $section->position;
+                        $content = $section->content;
+                        $id = $section->id;
+                        if ($type == 'content'):
+                            ?>
+                            <div class="session-item row mt-3">
+                                <div class="col-sm-8"><input type="hidden" name="sections[type][<?php echo $index ?>]" value="content" />
+                                    <input type="hidden" name="sections[id][<?php echo $index ?>]" value="<?php echo $id ?>" />
+                                    <textarea name="sections[content][<?php echo $index ?>]" class="form-control editor" id="editor-<?php echo $index ?>"><?php echo $content ?></textarea>
+                                </div>
+                                <div class="col-sm-4">
+                                    <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
+                                        <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
+                                        <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
+                                        <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
+                                    </select>
+                                    <div class="flex gap-x-3 mt-3">
+                                        <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
+                                        <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
+                                        <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php elseif ($type == 'image'): ?>
+                            <div class="session-item row mt-3">
+                                <div class="col-sm-8 form-group">
+                                    <input type="hidden" name="sections[type][<?php echo $index ?>]"  value="image" />
+                                    <input type="hidden" name="sections[id][<?php echo $index ?>]" value="<?php echo $id ?>" />
+                                    <div>
+                                        <a onclick="App.BrowseServer(this)" data-file-type="image" data-accept="png,jpg,gif,jpeg,svg,webp" class="btn btn-info" data-is-multiple="0">Chọn file</a>
+                                    </div>
+                                    <div class="thumbnail "><img class="img-responsive" src="<?php echo $content ?>" alt="" ></div>
+                                    <input value="<?php echo $content ?>" name="sections[content][<?php echo $index ?>]" class="mediafilename" type="hidden"/>
+                                </div>
+
+                                <div class="col-sm-4">
+                                    <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
+                                        <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
+                                        <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
+                                        <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
+                                    </select>
+                                    <div class="flex gap-x-3 mt-3">
+                                        <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
+                                        <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
+                                        <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        <?php elseif ($type == 'video'): ?>
+                            <div class="session-item row mt-3">
+                                <div class="col-sm-8 form-group"><input type="hidden" name="sections[type][<?php echo $index ?>]"  value="video"  />
+                                    <input type="hidden" name="sections[id][<?php echo $index ?>]" value="<?php echo $id ?>" />
+                                    <input name="sections[content][<?php echo $index ?>]" class="form-control" required value="<?php echo $content ?>" placeholder="https://www.youtube.com/watch?v=" />
+                                </div>
+                                <div class="col-sm-4">
+                                    <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
+                                        <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
+                                        <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
+                                        <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
+                                    </select>
+                                    <div class="flex gap-x-3 mt-3">
+                                        <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
+                                        <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
+                                        <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <?php
+                        endif;
+                        $index++;
+                    endforeach;
+                endif;
+                ?>
+            </div>
+        </div>
+        <div class="card-header d-flex align-items-center flex-row pb-2 bg-info-light">
+            <label class="pr-2 mb-0"><?php echo $this->translate($element->getLabel()); ?></label>
+            <div class="row flex-grow-1">
+                <div class="col">
+                    <select class="selectpicker section-type form-control">
+                        <option value=''>Vui lòng chọn</option>
+                        <option value="text">Nội dung</option>
+                        <option value="image">Ảnh</option>
+                        <option value="video">Video</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <a href="javascript:;" class="btn btn-primary" onclick="AddField(this)"><i class="fa fa-plus mr-0"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .gap-x-3{
+        column-gap:12px
+    }
+    .session-item ~ .session-item{
+        border-top:1px dashed #daeaff;
+        padding-top:12px
+    }
+</style>
+<script>
+    function removeContent(element){
+        var $this = jQuery(element);
+        $this.closest('.session-item').remove();
+    }
+    function moveTo(element, type) {
+        var $this = jQuery(element);
+        const item = $this.closest('.session-item');
+        const id = item.find('.editor').attr('id');
+       
+        if (type == 'prev') {
+            const prev = item.prev('.session-item');
+            if (prev.length) {
+                item.insertBefore(prev);
+            }
+        } else if (type == 'next') {
+            const next = item.next('.session-item');
+            if (next.length) {
+                item.insertAfter(next);
+            }
+        }
+         if (tinymce.get(id)){
+             tinymce.get(id).remove(); 
+             App.initEditorTinymce(); //add on  
+         }
+         
+    }
+    function AddField(element) {
+        var $this = jQuery(element);
+        var $select = $this.closest('.row').find('select.section-type');
+        var $body = jQuery('.card-body .session-list');
+        var type = $select.val();
+        if (!type) {
+            var $option = {
+                type: 'error',
+                title: 'Chưa chọn loại nội dung',
+                html: 'Vui lòng chọn loại nội dung'
+            };
+            swal($option);
+            return false;
+        } else {
+            $select.val('').selectpicker('refresh');
+        }
+        var html = '';
+        var counter = $body.find('.session-item').length;
+        switch (type) {
+            case 'text':
+            default:
+                html = '<div class="session-item row mt-3"><div class="col-sm-8"><input type="hidden" name="sections[type][' + counter + ']" value="content" /><input type="hidden" name="sections[id][' + counter + ']" value="" /><textarea name="sections[content][' + counter + ']" class="form-control editor" id="editor-' + counter + '"></textarea></div>';
+                html += '<div class="col-sm-4"><select class="selectpicker form-control" name="sections[position][' + counter + ']"><option value="full">Rộng toàn màn hình</option><option value="box">Hộp nội dung và ở canh đều 2 bên</option><option value="smallcenter">Hộp nội dung 50% và ở canh đều 2 bên</option></select>';
+                html += '<div class="flex gap-x-3 mt-3"><a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a><a href="javascript:;" class="btn btn-primary" onclick="moveTo(this,\'prev\')"><i class="fa fa-angle-up mr-0"></i></a><a href="javascript:;" class="btn btn-info" onclick="moveTo(this,\'next\')"><i class="fa fa-angle-down mr-0"></i></a></div></div></div>';
+                break;
+            case 'image':
+                html = '<div class="session-item row mt-3"><div class="col-sm-8 form-group"><input type="hidden" name="sections[type][' + counter + ']"  value="image" /><input type="hidden" name="sections[id][' + counter + ']" value="" /><div><a onclick="App.BrowseServer(this)" data-file-type="image" data-accept="png,jpg,gif,jpeg,svg,webp" class="btn btn-info" data-is-multiple="0">Chọn file</a></div><div class="thumbnail "><img class="img-responsive" alt="" ></div><input value="" name="sections[content][' + counter + ']" class="mediafilename" type="hidden"/></div>';
+                html += '<div class="col-sm-4"><select class="selectpicker form-control" name="sections[position][' + counter + ']"><option value="full">Rộng toàn màn hình</option><option value="box">Hộp nội dung và ở canh đều 2 bên</option><option value="smallcenter">Hộp nội dung 50% và ở canh đều 2 bên</option></select>';
+                html += '<div class="flex gap-x-3 mt-3"><a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a><a href="javascript:;" class="btn btn-primary" onclick="moveTo(this,\'prev\')"><i class="fa fa-angle-up mr-0"></i></a><a href="javascript:;" class="btn btn-info" onclick="moveTo(this,\'next\')"><i class="fa fa-angle-down mr-0"></i></a></div></div></div>';
+                break;
+            case 'video':
+                html = '<div class="session-item row mt-3"><div class="col-sm-8 form-group"><input type="hidden" name="sections[type][' + counter + ']"  value="video"  /><input type="hidden" name="sections[id][' + counter + ']" value="" /><input name="sections[content][' + counter + ']" class="form-control" required placeholder="https://www.youtube.com/watch?v=" /></div>';
+                html += '<div class="col-sm-4"><select class="selectpicker form-control" name="sections[position][' + counter + ']"><option value="full">Rộng toàn màn hình</option><option value="box">Hộp nội dung và ở canh đều 2 bên</option><option value="smallcenter">Hộp nội dung 50% và ở canh đều 2 bên</option></select>';
+                html += '<div class="flex gap-x-3 mt-3"><a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a><a href="javascript:;" class="btn btn-primary" onclick="moveTo(this,\'prev\')"><i class="fa fa-angle-up mr-0"></i></a><a href="javascript:;" class="btn btn-info" onclick="moveTo(this,\'next\')"><i class="fa fa-angle-down mr-0"></i></a></div></div></div>';
+                break;
+        }
+        $body.append(html);
+        App.initEditorTinymce(); //add on  
+        $body.find('.selectpicker').selectpicker();
+    }
+    function removeRow(element) {
+        var $this = jQuery(element);
+        $this.parents('.field-container').remove();
+    }
+</script>

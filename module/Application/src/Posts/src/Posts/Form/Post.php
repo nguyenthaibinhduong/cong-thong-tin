@@ -111,7 +111,7 @@ class Post extends AbstractForm {
                     'options' => ['label' => 'Snippet Preview'],
                     'attributes' => ['data-seo-type' => 'blogs', 'data-partial' => "customfield/seopreview"]
         ]);
-        if ($item && $status == 0):
+        if ($item && ($status == 0) && !$allowApprove):
             $this->addElement(array(
                 'name' => 'sendtoreview',
                 'type' => 'Submit',

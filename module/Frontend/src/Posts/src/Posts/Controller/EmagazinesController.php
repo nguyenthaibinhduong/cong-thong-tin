@@ -179,7 +179,7 @@ class EmagazinesController extends AbstractApplicationController {
    
 
     public function detailAction() {
-//         $variables = ['post' => $this->em->getRepository(\AppEntity\AppPostEMagazine::class)->find(1)];
+         $variables = ['post' => $this->em->getRepository(\AppEntity\AppPostEMagazine::class)->find(3)];
 //        $layout = $this->params()->fromRoute('layout', '');
         $variables['layout'] = "layout/layout-emagazine";
         return $this->display($variables);

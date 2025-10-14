@@ -34,10 +34,10 @@ class MagazineEdit extends AbstractForm {
                     'options' => ['label' => 'Excerption'],
                     'attributes' => ['data-desc' => 'Excerption will be displayed on list page', 'disabled' => $isDisabledAll]
                 ])->addElement([
-                    'name' => 'content',
+                    'name' => 'sections',
                     'type' => 'textarea',
                     'options' => ['label' => 'Content'],
-                    'attributes' => ['class' => 'form-control editor', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'rows' => 10]
+                    'attributes' => ['class' => 'form-control', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'data-partial'=>'customfield/sections']
                 ])
                 ->addElement([
                     'name' => 'image',
@@ -60,7 +60,7 @@ class MagazineEdit extends AbstractForm {
                     ]
         ]);
 
-        if ($item && $status == 0):
+        if ($item && ($status == 0) && !$allowApprove):
             $this->addElement(array(
                 'name' => 'sendtoreview',
                 'type' => 'Submit',

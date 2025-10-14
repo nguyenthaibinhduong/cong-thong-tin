@@ -3,6 +3,7 @@
 namespace AppEntity;
 
 use Doctrine\ORM\Mapping as ORM;
+use AppKernel\Models\AbstractEntityModel;
 
 /**
  * AppPostEMagazine
@@ -10,7 +11,7 @@ use Doctrine\ORM\Mapping as ORM;
  * @ORM\Table(name="app_post_e_magazine")
  * @ORM\Entity
  */
-class AppPostEMagazine
+class AppPostEMagazine extends AbstractEntityModel
 {
     /**
      * @var int
@@ -19,98 +20,91 @@ class AppPostEMagazine
      * @ORM\Id
      * @ORM\GeneratedValue(strategy="IDENTITY")
      */
-    private $id;
+    protected $id;
 
     /**
      * @var string|null
      *
      * @ORM\Column(name="name", type="string", length=255, nullable=true, unique=false)
      */
-    private $name;
+    protected $name;
 
     /**
      * @var string|null
      *
      * @ORM\Column(name="alias", type="string", length=255, nullable=true, unique=false)
      */
-    private $alias;
+    protected $alias;
 
     /**
      * @var \DateTime|null
      *
      * @ORM\Column(name="created", type="datetime", nullable=true, options={"comment"="thời gian gui"}, unique=false)
      */
-    private $created;
+    protected $created;
 
     /**
      * @var \DateTime|null
      *
      * @ORM\Column(name="approved", type="datetime", nullable=true, options={"comment"="thời gian duyệt hoặc từ chối"}, unique=false)
      */
-    private $approved;
+    protected $approved;
 
     /**
      * @var \DateTime|null
      *
      * @ORM\Column(name="published_from", type="datetime", nullable=true, options={"comment"="thời gian bắt đầu publish"}, unique=false)
      */
-    private $publishedFrom;
+    protected $publishedFrom;
 
     /**
      * @var \DateTime|null
      *
      * @ORM\Column(name="published_to", type="datetime", nullable=true, options={"comment"="thời gian kết thúc publish"}, unique=false)
      */
-    private $publishedTo;
+    protected $publishedTo;
 
     /**
      * @var int|null
      *
      * @ORM\Column(name="featured", type="smallint", nullable=true, unique=false)
      */
-    private $featured;
+    protected $featured;
 
     /**
      * @var int|null
      *
      * @ORM\Column(name="ordering", type="integer", nullable=true, unique=false)
      */
-    private $ordering;
+    protected $ordering;
 
     /**
      * @var int|null
      *
      * @ORM\Column(name="status", type="smallint", nullable=true, unique=false)
      */
-    private $status;
+    protected $status;
 
     /**
      * @var string|null
      *
      * @ORM\Column(name="note", type="text", nullable=true, unique=false)
      */
-    private $note;
+    protected $note;
 
     /**
      * @var string|null
      *
-     * @ORM\Column(name="featured_image", type="string", length=1024, precision=0, scale=0, nullable=true, unique=false)
+     * @ORM\Column(name="image", type="string", length=1024, precision=0, scale=0, nullable=true, unique=false)
      */
-    private $featuredImage;
-
-    /**
-     * @var string|null
-     *
-     * @ORM\Column(name="images", type="text", precision=0, scale=0, nullable=true, unique=false)
-     */
-    private $images;
+    protected $image;
 
     /**
      * @var string|null
      *
      * @ORM\Column(name="excerpt", type="text", nullable=true, unique=false)
      */
-    private $excerpt;
+    protected $excerpt;
 
     /**
      * @var \AppEntity\AppCategories
@@ -120,7 +114,7 @@ class AppPostEMagazine
      *   @ORM\JoinColumn(name="category", referencedColumnName="id", nullable=true, onDelete="SET NULL")
      * })
      */
-    private $category;
+    protected $category;
 
     /**
      * @var \AppEntity\AppAdminUsers
@@ -130,7 +124,7 @@ class AppPostEMagazine
      *   @ORM\JoinColumn(name="created_by", referencedColumnName="id", nullable=true, onDelete="SET NULL")
      * })
      */
-    private $createdBy;
+    protected $createdBy;
 
     /**
      * @var \AppEntity\AppAdminUsers
@@ -140,7 +134,7 @@ class AppPostEMagazine
      *   @ORM\JoinColumn(name="approved_by", referencedColumnName="id", nullable=true, onDelete="SET NULL")
      * })
      */
-    private $approvedBy;
+    protected $approvedBy;
 
     /**
      * @var \AppEntity\AppAdminUsers
@@ -150,17 +144,17 @@ class AppPostEMagazine
      *   @ORM\JoinColumn(name="modified_by", referencedColumnName="id", nullable=true, onDelete="SET NULL")
      * })
      */
-    private $modifiedBy;
+    protected $modifiedBy;
 
     /**
      * @var \Doctrine\Common\Collections\Collection
      *
-     * @ORM\OneToMany(targetEntity="AppEntity\AppPostMagazineSection", mappedBy="post")
+     * @ORM\OneToMany(targetEntity="AppEntity\AppPostMagazineSection", mappedBy="post",indexBy="id")
      * @ORM\OrderBy({
      *     "ordering"="ASC"
      * })
      */
-    private $sections;
+    protected $sections;
 
     /**
      * Constructor
@@ -421,51 +415,27 @@ class AppPostEMagazine
     }
 
     /**
-     * Set featuredImage.
+     * Set image.
      *
-     * @param string|null $featuredImage
+     * @param string|null $image
      *
      * @return AppPostEMagazine
      */
-    public function setFeaturedImage($featuredImage = null)
+    public function setImage($image = null)
     {
-        $this->featuredImage = $featuredImage;
+        $this->image = $image;
 
         return $this;
     }
 
     /**
-     * Get featuredImage.
+     * Get image.
      *
      * @return string|null
      */
-    public function getFeaturedImage()
+    public function getImage()
     {
-        return $this->featuredImage;
-    }
-
-    /**
-     * Set images.
-     *
-     * @param string|null $images
-     *
-     * @return AppPostEMagazine
-     */
-    public function setImages($images = null)
-    {
-        $this->images = $images;
-
-        return $this;
-    }
-
-    /**
-     * Get images.
-     *
-     * @return string|null
-     */
-    public function getImages()
-    {
-        return $this->images;
+        return $this->image;
     }
 
     /**

@@ -68,7 +68,7 @@ class InfographicEdit extends AbstractForm {
                     ]
         ]);
 
-        if ($item && $status == 0):
+        if ($item && ($status == 0) && !$allowApprove):
             $this->addElement(array(
                 'name' => 'sendtoreview',
                 'type' => 'Submit',

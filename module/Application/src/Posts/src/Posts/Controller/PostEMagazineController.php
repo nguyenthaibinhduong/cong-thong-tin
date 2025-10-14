@@ -173,7 +173,7 @@ class PostEMagazineController extends AbstractApplicationController {
         $item = ($id) ? $this->em->getRepository($this->mainEntity)->find($id) : null;
         if (in_array($router['action'], ['add'])):
             $form = new \Application\Posts\Form\Magazine($this->em, $item, $this->config, $allowApprove);
-        elseif (in_array($router['action'], ['edit','edit-own'])):
+        elseif (in_array($router['action'], ['edit', 'edit-own'])):
             $form = new \Application\Posts\Form\MagazineEdit($this->em, $item, $this->config, $allowApprove);
         elseif (in_array($router['action'], ['approve'])):
             $form = new \Application\Posts\Form\MagazineApprove($this->em, $item, $this->config);
@@ -217,6 +217,45 @@ class PostEMagazineController extends AbstractApplicationController {
                 if (in_array($router['action'], ['add', 'edit-own', 'edit'])):
                     $data['modifiedBy'] = $loginUser;
                 endif;
+                if (in_array($router['action'], ['add', 'edit', 'edit-own'])):
+                    $oldFieldIds = $item->getSections()->getKeys();
+                    $updateKeys = [];
+                    $newordering = 0;
+                    if ($data['sections'] ?? false):
+                        foreach ($data['sections']['id'] as $index => $sectionId):
+                            if ($sectionId && !in_array($sectionId, $updateKeys)):
+                                $updateKeys[] = $sectionId;
+                            endif;
+                            $session = ($sectionId) ? $this->em->getRepository(\AppEntity\AppPostMagazineSection::class)->find($sectionId) : new \AppEntity\AppPostMagazineSection();
+                            $type = $data['sections']['type'][$index];
+                            $content = preg_replace('/[\s]+$/u', '', $data['sections']['content'][$index]);
+                            $session->setType($type);
+                            if ($type == 'video'):
+                                $youtubeInfo = $this->getYoutubeId($content);
+                               
+                                if (!$youtubeInfo):
+                                    $this->flashMessenger()->addErrorMessage('Liên kết video không đúng, vui lòng kiểm tra lại');
+                                    return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $data['id']]);
+                                endif;
+
+                                $youtubeInfo['youtubeUrl'] = $content= "https://www.youtube.com/watch?v={$youtubeInfo['youtubeId']}";
+                                $session->setData(json_encode($youtubeInfo));
+                            endif;
+                         
+                            $session->setContent($content);
+                            $session->setOrdering($newordering);
+                            $session->setPosition($data['sections']['position'][$index]);
+                            $session->setPost($item);
+                            $this->em->persist($session);
+                            $newordering++;
+                        endforeach;
+                    endif;
+
+                    $deleteItem = array_diff($oldFieldIds, $updateKeys);
+                    if ($deleteItem):
+                        $this->em->createQueryBuilder()->delete(\AppEntity\AppPostMagazineSection::class, 'au')->where('au.id IN (' . implode(',', $deleteItem) . ') ')->getQuery()->execute();
+                    endif;
+                endif;
                 if ($isApproved || in_array($router['action'], ['approve'])):
                     $data['status'] = 3;
                     $data['approvedBy'] = $loginUser;
@@ -242,7 +281,7 @@ class PostEMagazineController extends AbstractApplicationController {
 
                 $preview = (isset($data['preview']));
                 if ($preview && (int) ($data['id'] ?? 0)):
-                    $link = '/videos/';
+                    $link = '/emagazines/';
                     $cate = $item->getCategory();
                     if ($cate):
                         $link .= $cate->getAlias() . '/';
@@ -257,7 +296,7 @@ class PostEMagazineController extends AbstractApplicationController {
                 if ($cancelreview && (int) ($data['id'] ?? 0)):
                     $item->setStatus(0);
                     $this->em->persist($item);
-                    $this->flush(['app-post-video']);
+                    $this->flush(['app_post_e_magazine']);
                     $id = $item->id;
                     return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
@@ -295,7 +334,7 @@ class PostEMagazineController extends AbstractApplicationController {
                     endif;
                 endforeach;
                 $this->em->persist($item);
-                $this->flush(['app-post-infographic']);
+                $this->flush(['app_post_e_magazine']);
                 $id = $item->id;
                 $this->saveImage($item, $data);
                 $this->saveImages($item, $data);

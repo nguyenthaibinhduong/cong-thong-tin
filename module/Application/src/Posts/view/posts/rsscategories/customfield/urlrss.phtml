@@ -9,11 +9,10 @@ else:
     $values = [];
 endif;
 ?>
-<div class="rating-form col-12">
-    <label for="rating"><?php echo $this->translate('Your rating'); ?> <span class="required">*</span></label>
+<div class="col-12">
     <div class="card card-repeater">
         <div class="card-header d-flex flex-row justify-content-between pb-2 bg-info-light">
-            <span><?php echo $element->getLabel() ?></span>
+            <span><?php echo $this->translate($element->getLabel()); ?></span>
             <span>
                 <button type="button" onclick="cloneSub(this)" class="btn btn-success btn-xs btn-add"><i class="fa fa-plus-circle mr-0"></i></button>
             </span>
