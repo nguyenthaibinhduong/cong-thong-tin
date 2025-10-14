@@ -24,7 +24,7 @@ endif;
 $sections = $post->getSections() ?: null;
 ?>
 <article  role="article" class="editor-styles-wrapper" itemprop="articleBody">
-    <div class="flex gap-6 flex-col">
+    <div class="flex gap-6 flex-col mb-4">
         <?php
         foreach ($sections as $section):
             $type = $section->type;
@@ -38,7 +38,7 @@ $sections = $post->getSections() ?: null;
             elseif($position=='box'):
                 $openSection = '<div class="wraper">';
             elseif($position=='smallcenter'):
-                $openSection = '<div class="wraper"><div class="mx-auto w-1/2">';
+                $openSection = '<div class="wraper"><div class="mx-auto w-1/2 sm:w-full">';
                 $closeSection = '</div></div>';
             endif;
             if($type=='content'):
