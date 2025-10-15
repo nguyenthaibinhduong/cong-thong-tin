@@ -99,9 +99,7 @@ body,.font-base-font{
 .playing .running{
     display:block;
 }
-.dl-menuwrapper .dl-menu.dl-menuopen{
-    width: calc(100vw - 20px);
-}
+
 .block-content-default .default-mask {
     -webkit-mask-image: url(../images/mask.png);
     mask-image: url(../images/mask.png);
@@ -370,7 +368,7 @@ header .header-m{
     background-repeat: no-repeat;
     background-position: center center;
     /*    background-color:#febe5eff;*/
-    background-size: 102%;
+    background-size: 102% 102%;
 }
 .main-blue header .header-m{
     background-image:url('../images/6.png')
@@ -492,6 +490,13 @@ button.dl-trigger.bg-gray-500{
     opacity: 0;
     transform: scale(0.95);
 }
+.dl-menuwrapper .dl-menu.dl-menuopen{
+        width: calc(100vw - 100px);
+        min-width:360px;
+    }
+    .dl-menuwrapper button.dl-active, .dl-menuwrapper ul{
+        background-color:#0284c7
+    }
 @media (max-width: 767px) {
     .main .wraper {
         overflow: hidden;
@@ -499,6 +504,7 @@ button.dl-trigger.bg-gray-500{
     header .header-m{
         background-size:cover;
     }
+    
 }
 @media (min-width: 576px) {
 

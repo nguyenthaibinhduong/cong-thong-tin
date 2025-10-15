@@ -22,12 +22,6 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                         <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
                         <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
                         <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
-
-<!--                            <li><a href='/?color=red' title='' class='text-white inline-block w-6 h-6 bg-red-600 rounded-full <?php // echo $mainColor=='red'?'border border-white':''  ?>'></a></li>
-
-     <li><a href='/?color=blue' title='' class='text-white  inline-block w-6 h-6 bg-sky-600 rounded-full <?php // echo $mainColor=='blue'?'border border-white':''  ?>'></a></li>
-
-     <li><a href='/?color=gray' title='' class='text-white inline-block w-6 h-6 bg-gray-300 rounded-full <?php // echo $mainColor=='gray'?'border border-white':''  ?>'></a></li>-->
                     </ul>
                     <?php if ($languages): ?>
                         <ul class='flex gap-x-2'>
@@ -55,8 +49,8 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                     </div>
                     <div class="col-span-8 md:col-span-12">
                         <div class="flex flex-col justify-end sm:justify-start">
-                            <h3 class="text-2xl sm:text-lg page-t-title <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-3">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
-                            <h1 class="text-3xl sm:text-2xl font-bold page-title <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
+                            <h3 class="text-xl sm:text-lg page-t-title <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-3">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
+                            <h1 class="text-2xl font-bold page-title <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
                         </div>
                     </div>
                     <div class="col-span-2 lg:col-span-2  md:hidden"></div>
@@ -75,14 +69,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                         <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
                         <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
                         <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
-                        <li class="p-4"> <ul class="flex gap-x-2 mb-2">
-                                <li><a href='/?color=red' title='' class='p-0 inline-block w-6 h-6 bg-red-600 rounded-full <?php echo $mainColor == 'red' ? 'border border-white' : '' ?>'></a></li>
-
-                                <li><a href='/?color=blue' title='' class='p-0 inline-block w-6 h-6 bg-sky-600 rounded-full <?php echo $mainColor == 'blue' ? 'border border-white' : '' ?>'></a></li>
-
-                                <li><a href='/?color=gray' title='' class='p-0 inline-block w-6 h-6 bg-gray-300 rounded-full <?php echo $mainColor == 'gray' ? 'border border-white' : '' ?>'></a></li>
-                            </ul>
-                        </li>
+                        
                     </ul>
 
                 </div>
@@ -120,7 +107,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                                     <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
                                            border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
                                            placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
-                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-800' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                                 </form>
                             </div>
                         </div>
@@ -161,7 +148,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                             <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
                                    border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
                                    placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
-                            <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-800' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                            <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                         </form>
                     </div>
                 </div>

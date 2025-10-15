@@ -20,14 +20,13 @@
                     <?php echo (isset($menu['icon']) && $menu['icon']) ? '<i class="' . $menu['icon'] . '"></i>' : '' ?> <?php echo (isset($menu['text' . $lang]) && $menu['text' . $lang]) ? $menu['text' . $lang] : $menu['text'] ?>
                 </span>
                 <?php if ($menu['children'] ?? false): ?>
-                <i class="fa fa-angle-down sm:hidden"></i>
+                <i class="fa fa-angle-down md:hidden"></i>
                         <?php endif;?>
             </a>
             <?php if ($menu['children'] ?? false): 
                 $ulClass = ($level)?"left-full top-0 group{$level}-hover:opacity-100  group{$level}-hover:visible" :'left-0 top-full group-hover:opacity-100  group-hover:visible';
                 ?>
-                <ul class="<?php echo $ulClass?> absolute min-w-[240px] z-[111]  bg-[#fff] shadow-[0px_2px_20px_0px_rgba(62,65,159,0.09);] border  transition-all-all  opacity-0 invisible
-                     dl-submenu sm:opacity-100 sm:visible">
+                <ul class="<?php echo $ulClass?> absolute min-w-[240px] z-[111]  bg-[#fff] shadow-[0px_2px_20px_0px_rgba(62,65,159,0.09);] border  transition-all-all opacity-0 invisible dl-submenu md:opacity-100 md:visible">
                         <?php echo $this->partial('blocks/menuitems', ['menus' => $menu['children'], 'liClass' => 'relative pt-2 group'.($level+1), 'aClass' => 'inline-block whitespace-nowrap px-3 
                                text-gray-800 relative overflow-hidden font-bold transition-all-all
                                after:absolute after:left-[15px] after:bottom-0 after:w-0 after:h-[2px]
