@@ -30,6 +30,7 @@ class MagazineEdit extends AbstractForm {
                 ])
                 ->addElement([
                     'name' => 'customstyle',
+                     'type' => 'Textarea',
                     'options' => ['label' => 'Custom style'],
                     'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
                 ])

@@ -92,3 +92,6 @@ $sections = $post->getSections() ?: null;
         </div>
     <?php endif; ?>
 </article>
+<?php if($customstyle = $post->customstyle):?>
+<style><?php echo $customstyle?></style>
+<?php endif; ?>
