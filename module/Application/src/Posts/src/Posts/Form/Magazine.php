@@ -29,6 +29,11 @@ class Magazine extends AbstractForm {
                     'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
                 ])
                 ->addElement([
+                    'name' => 'customstyle',
+                    'options' => ['label' => 'Custom style'],
+                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
+                ])
+                ->addElement([
                     'name' => 'excerpt',
                     'type' => 'Textarea',
                     'options' => ['label' => 'Excerption'],

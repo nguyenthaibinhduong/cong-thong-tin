@@ -105,6 +105,12 @@ class AppPostEMagazine extends AbstractEntityModel
      * @ORM\Column(name="excerpt", type="text", nullable=true, unique=false)
      */
     protected $excerpt;
+    /**
+     * @var string|null
+     *
+     * @ORM\Column(name="customstyle", type="text", nullable=true, unique=false)
+     */
+    protected $customstyle;
 
     /**
      * @var \AppEntity\AppCategories
@@ -592,5 +598,29 @@ class AppPostEMagazine extends AbstractEntityModel
     public function getSections()
     {
         return $this->sections;
+    }
+
+    /**
+     * Set customstyle.
+     *
+     * @param string|null $customstyle
+     *
+     * @return AppPostEMagazine
+     */
+    public function setCustomstyle($customstyle = null)
+    {
+        $this->customstyle = $customstyle;
+
+        return $this;
+    }
+
+    /**
+     * Get customstyle.
+     *
+     * @return string|null
+     */
+    public function getCustomstyle()
+    {
+        return $this->customstyle;
     }
 }
