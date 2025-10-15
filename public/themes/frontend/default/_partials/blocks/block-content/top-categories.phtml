@@ -1,54 +1,12 @@
 <?php
-$blocktitle = $block->name;
-$blocksubtitle = $block->subname;
-$blockContent = $block->getContent();
-$htmlPath = $this->basePath('html');
-if ($categories):
+$featuredCategories = $this->Content()->getFeaturedCategories();
+if ($featuredCategories):
     ?>
-    <div class="pt-[120px] md:pt-[90px] sm:pt-[80px] pb-[90px] md:pb-[60px] sm:pb-[50px]">
-        <div class="wraper">
-            <div class="grid justify-center">
-                <div class="col-span-6">
-                    <div class="text-center mb-16 md:mb-12 col:mb-10">
-                        <?php if ($blocktitle): ?>
-                            <span
-                                class="capitalize text-xl text-[#6e6e6e] font-normal underline  mb-2 inline-block">“<span
-                                    class="text-[#F78914]"><?php echo $blocktitle; ?></span>”</span>
-                            <?php endif ?>
-                            <?php if ($blocksubtitle): ?>
-                            <h2
-                                class="text-6xl font-heading-font font-medium uppercase mt-5 col:mt-2 text-[#232323] sm:text-3xl col:text">
-                                <?php echo $blocksubtitle ?></h2>
-                        <?php endif; ?>
-                        <?php if ($blockContent): ?>
-                            <div class="mb-5"><?php echo $blockContent ?></div>
-                        <?php endif; ?>
-                    </div>
-                </div>
-            </div>
-            <div class="flex flex-wrap">
-                <?php foreach ($categories as $category): ?>
-                    <div class="w-1/5 sm:w-1/2 p-2">
-                        <div class="p-7 sm:p-2 bg-white rounded-[350px] shadow-[4px_8px_20px_#eaeced] text-center mb-7 group">
-                            <div class="overflow-hidden rounded-full">
-                                <img src="<?php echo $category['featuredImage'] ?>" alt="<?php echo $category['name'] ?>"
-                                     class="w-full rounded-full transform-all scale-100 transition group-hover:scale-110">
-                            </div>
-                            <div>
-                                <div class="w-[120px] h-[120px] sm:w-16 sm:h-16 leading-[120px] flex items-center justify-center bg-white shadow-[4px_8px_20px_rgba(35,35,35,0.1)]
-                                     rounded-full mx-auto relative mt-[-60px] sm:-mt-8 mb-[20px] text-center">
-                                    <img src="/<?php echo $category['image'] ?>" alt="<?php echo $category['name'] ?>" class="max-w-[55px]">
-                                </div>
-                                <h4 class="font-normal text-xl text-center mb-5 sm:text-lg font-heading-font"><?php echo $category['name'] ?></h4>
-                                <a href="<?php echo $this->url('home/products',[],['query'=>['category'=>$category['alias']]]) ?>" class="block w-16 h-16 leading-[64px] border border-[#F78914] bg-transparent
-                                   mx-auto mt-2 rounded-[50%] transition-all hover:bg-[#F78914] hover:text-white">
-                                    <i class="ti-arrow-right"></i>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
+    <div class="grid grid-cols-4  md:grid-cols-2 gap-6 py-2 sm:grid-cols-1 sm:gap-0 sm:gap-y-4">
+        <?php
+        foreach ($featuredCategories as $featuredCategory):
+            echo $this->partial('posts/posts/partial/top-category', ['category' => $featuredCategory]);
+        endforeach;
+        ?>
     </div>
 <?php endif; ?>

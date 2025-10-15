@@ -226,7 +226,7 @@ class PostsController extends AbstractApplicationController {
         $post = $qb->getQuery()
                 ->useQueryCache(true)
                 ->setMaxResults(1)
-                ->useResultCache($this->cacheEnable, $this->cacheTime, 'post-' . $alias)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, $cacheKey)
                 ->getOneOrNullResult();
         if (!$post):
             $variables['template'] = 'posts/error';

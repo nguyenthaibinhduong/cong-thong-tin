@@ -732,4 +732,100 @@ class ContentHelper extends AbstractHelper {
                         ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-breaking-5')
                         ->getResult();
     }
+
+    public function getMultiMediaCategories() {
+        $now = new \DateTime();
+        $datas = [
+            'videos'=>[
+                'title' => 'Video',
+                'iconClass'=>'fab fa-youtube sm:hidden',
+                'items' => []
+            ],
+            'photos'=>[
+                'title' => 'Photos',
+                'iconClass'=>'far fa-images sm:hidden',
+                'items' => []
+            ],
+            'infographics'=>[
+                'title' => 'Infographics',
+                'iconClass'=>'far fa-file-image sm:hidden',
+                'items' => []
+            ],
+            'emagazines'=>[
+                'title' => 'Emagazines',
+                'iconClass'=>'far fa-newspaper sm:hidden',
+                'items' => []
+            ],
+        ];
+        $datas['videos']['items'] = $this->em->getRepository(\AppEntity\AppPostVideo::class)->createQueryBuilder('a')
+                ->select('a.id,a.name,a.alias,a.youtubeUrl,a.youtubeId,a.youtubeThumbnail image,c.id category,a.excerpt')
+                ->leftJoin('a.category', 'c')
+                ->where("a.status=3") //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->setMaxResults(7)
+                ->orderBy('a.featured', 'desc')
+                ->addOrderBy('a.ordering', 'asc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.id', 'desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-post-video-7')
+                ->getResult();
+        $datas['photos']['items'] = $this->em->getRepository(\AppEntity\AppPostImage::class)->createQueryBuilder('a')
+                ->select('a.id,a.name,a.alias,a.featuredImage image,a.images,c.id category,a.excerpt')
+                ->leftJoin('a.category', 'c')
+                ->where("a.status=3") //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->setMaxResults(9)
+                ->orderBy('a.featured', 'desc')
+                ->addOrderBy('a.ordering', 'asc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.id', 'desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-post-video-7')
+                ->getResult();
+        $datas['infographics']['items'] = $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->createQueryBuilder('a')
+                ->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt')
+                ->leftJoin('a.category', 'c')
+                ->where("a.status=3") //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->setMaxResults(5)
+                ->orderBy('a.featured', 'desc')
+                ->addOrderBy('a.ordering', 'asc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.id', 'desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-post-video-7')
+                ->getResult();
+        $datas['emagazines']['items'] = $this->em->getRepository(\AppEntity\AppPostEMagazine::class)->createQueryBuilder('a')
+                ->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt')
+                ->leftJoin('a.category', 'c')
+                ->where("a.status=3") //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->setMaxResults(5)
+                ->orderBy('a.featured', 'desc')
+                ->addOrderBy('a.ordering', 'asc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.id', 'desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-post-video-7')
+                ->getResult();
+        if(count($datas['videos']['items']) + count($datas['photos']['items'])+count($datas['infographics']['items'])+count($datas['infographics']['items'])):
+            return $datas;
+        else:
+            return [];
+        endif;
+        
+    }
 }

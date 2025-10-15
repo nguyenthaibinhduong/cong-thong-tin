@@ -33,64 +33,62 @@ $sections = $post->getSections() ?: null;
             $id = $section->id;
             $openSection = '';
             $closeSection = '</div>';
-            if($position=='full'):
+            if ($position == 'full'):
                 $openSection = '<div class="w-full">';
-            elseif($position=='box'):
+            elseif ($position == 'box'):
                 $openSection = '<div class="wraper">';
-            elseif($position=='smallcenter'):
+            elseif ($position == 'smallcenter'):
                 $openSection = '<div class="wraper"><div class="mx-auto w-1/2 sm:w-full">';
                 $closeSection = '</div></div>';
             endif;
-            if($type=='content'):
-                echo $openSection.$content.$closeSection;
-            elseif($type=='image'):
-                echo $openSection.'<img src="'.$content.'" alt="" class="w-full withfilter" />'.$closeSection;
-            elseif($type=='video'):
+            if ($type == 'content'):
+                echo $openSection . $content . $closeSection;
+            elseif ($type == 'image'):
+                echo $openSection . '<img src="' . $content . '" alt="" class="w-full withfilter" />' . $closeSection;
+            elseif ($type == 'video'):
                 $data = $section->data;
-                $_data = json_decode($data,true);
-                echo $openSection.'<div class="aspect-video overflow-hidden "><iframe 
+                $_data = json_decode($data, true);
+                echo $openSection . '<div class="aspect-video overflow-hidden "><iframe 
                             class="w-full h-full main-iframe"
-                            src="https://www.youtube.com/embed/'.$_data['youtubeId'].'" 
+                            src="https://www.youtube.com/embed/' . $_data['youtubeId'] . '" 
                             frameborder="0" 
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                             allowfullscreen>
-                        </iframe></div>'.$closeSection;
+                        </iframe></div>' . $closeSection;
             endif;
             ?>
-<?php endforeach; ?>
-       
+        <?php endforeach; ?>
+
     </div>
-    
+
+
+    <?php if ($releated): ?>
+    <hr class="my-4"/>
+        <div class="wraper">
+            <h3 class="flex justify-between mt-10">
+                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                   E-MAGAZINE khác
+                </span>
+            </h3>
+            <div class="grid -mx-3 sm:mx-0 grid-cols-3 sm:grid-cols-2 gap-6 sm:gap-0 py-4">
+                <?php
+                foreach ($releated as $_item):
+                    $postName = htmlspecialchars($_item['name'], ENT_QUOTES);
+                    ?>
+                    <div class="flex flex-col gap-3 col-span-1">
+                        <div class="w-full">
+                            <div class="rounded-md overflow-hidden relative aspect-[16/9]">
+                                <img src="/<?php echo $_item['image'] ?>" alt="<?php echo $postName ?>" class="w-full h-full object-cover withfilter" />
+                            </div>
+                        </div>
+                        <div class="w-full">
+                            <h3 >
+                                <a href="<?php echo $this->url('home/emagazines/emagazine', ['alias' => $_item['alias']]) ?>" class="font-normal line-clamp-3  <?php echo $aClass ?>"><?php echo $postName ?></a>
+                            </h3>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
 </article>
-<style>
-/*    .editor-styles-wrapper .content > :not(.alignwide):not(.alignfull):not(.alignleft):not(.alignright):not(.is-style-wide),.alignwide {
-        max-width: 980px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .box-width-small {
-        max-width: 660px !important;
-        width: 660px;
-    }
-    .wp-block-image .aligncenter, .wp-block-image .alignleft, .wp-block-image .alignright, .wp-block-image.is-resized {
-        display: table;
-        margin-left: 0;
-        margin-right: 0;
-    }
-    .wp-block-image .aligncenter {
-        margin-left: auto;
-        margin-right: auto;
-    }
-    .wp-block-image img {
-        max-width: 100%;
-    }*/
-    @media (max-width: 767px) {
-        .editor-styles-wrapper .content > :not(.alignwide):not(.alignfull):not(.alignleft):not(.alignright):not(.is-style-wide),.alignwide {
-            padding: 15px;
-        }
-        .box-width-small {
-            max-width: 100% !important;
-            width: 660px;
-        }
-    }
-</style>

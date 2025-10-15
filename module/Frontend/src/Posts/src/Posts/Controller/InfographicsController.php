@@ -177,11 +177,54 @@ class InfographicsController extends AbstractApplicationController {
     }
 
     public function detailAction() {
-        $variables = ['post' => $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->find(1)];
+        $alias = (($_alias = trim($this->params()->fromRoute('alias', ''))) ) ? $_alias : '';
+        $now = new \DateTime();
+        if (!$alias):
+            $variables['template'] = 'posts/error';
+            return $this->display($variables);
+        endif;
+        $qb = $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->createQueryBuilder('a');
+        $qb->where('a.alias = :alias')->setParameter('alias', $alias);
+        $cacheKey = 'infographic-' . $alias;
+        $isPreview = ($_REQUEST['preview'] ?? '');
+        if (!$isPreview):
+            $qb->andWhere("a.status=3"); //public
+            $qb->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
+        else:
+            $cacheKey .= '-preview';
+        endif;
+        $post = $qb->getQuery()
+                ->useQueryCache(true)
+                ->setMaxResults(1)
+                ->useResultCache($this->cacheEnable, $this->cacheTime,$cacheKey)
+                ->getOneOrNullResult();
+        if (!$post):
+            $variables['template'] = 'posts/error';
+            return $this->display($variables);
+        endif;
+        $variables = ['post' => $post];
         $layout = $this->params()->fromRoute('layout', '');
         if ($layout == 'infographic'):
             $variables['layout'] = "layout/layout-{$layout}";
         endif;
+         $variables['releated'] = $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->createQueryBuilder('a')
+                ->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt')
+                ->leftJoin('a.category', 'c')
+                ->where("a.status=3 and a.id!=".$post->id) //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->setMaxResults(5)
+                ->orderBy('a.featured', 'desc')
+                ->addOrderBy('a.ordering', 'asc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.id', 'desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-post-video-7')
+                ->getResult();
         return $this->display($variables);
     }
 }

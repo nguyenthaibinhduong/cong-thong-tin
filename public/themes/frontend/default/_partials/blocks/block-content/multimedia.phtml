@@ -1,0 +1,61 @@
+<?php
+if (MAINCOLOR == 'blue'):
+    $aClass = 'text-blue-600 hover:text-blue-400 visited:text-blue-900';
+
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'text-gray-800 hover:text-blue-600 visited:text-gray-400';
+
+endif;
+$mainColor = MAINCOLOR;
+$assetPath = $this->basePath('assets');
+$multiMediaCategories = $this->Content()->getMultiMediaCategories();
+if ($multiMediaCategories):
+    ?>
+
+    <div class="my-4 <?php echo (MAINCOLOR == 'blue' ? 'bg-sky-50' : 'bg-gray-50') ?> rounded-lg border <?php echo ($mainColor == 'blue' ? 'border-sky-300' : 'border-gray-300') ?>">
+        <div class="tab-container">
+            <div class="flex justify-between px-3 sm:flex-col ">
+                <h2 class="text-lg font-bold <?php echo "text-{$mainColor}-800" ?> uppercase py-2"><?php echo $this->translate('Multimedia'); ?></h2>
+                <nav class="flex text-sm sm:text-xs text-gray-600" >
+                    <ol class="flex sm:flex-wrap sm:gap-3 items-center tab-tailwind-panel" data-active-class='<?php echo "text-{$mainColor}-700" ?>'>
+                        <?php
+                        $i = 0;
+                        foreach ($multiMediaCategories as $key => $mediaCategories):
+                            ?>
+                            <?php if ($i): ?>
+                                <li class="sm:hidden">
+                                    <span class="mx-1">/</span>
+                                </li>
+                            <?php endif; ?>
+                            <li class="flex items-center gap-x-3" data-target="#panel-<?php echo $key ?>" <?php echo ($key == 'photos') ? 'data-click="App.initSlideAfter()"' : '' ?>  >
+                                <i class="<?php echo "{$mediaCategories['iconClass']} text-{$mainColor}-800" ?>"></i>
+                                <span  class="hover:underline uppercase cursor-pointer <?php echo $i ? 'opacity-50' : "text-{$mainColor}-700" ?> " ><?php echo $this->translate($mediaCategories['title']); ?></span>
+                            </li>
+                            <?php
+                            $i++;
+                        endforeach;
+                        ?>
+
+                    </ol>
+                </nav>
+            </div>
+            <div class="tab-panel-container">
+                <div class="panel">
+                    <?php
+                    $j = 0;
+                    foreach ($multiMediaCategories as $key => $mediaCategories):
+                        echo "<div class='tab-pabel-content " . ($j ? 'hidden' : '') . "' id='panel-{$key}'>" . $this->partial('posts/posts/multimedia/' . $key, ['items' => $mediaCategories['items']]) . '</div>';
+                        $j++;
+                    endforeach;
+                    ?>
+
+
+
+                    <div class="tab-pabel-content hidden" id="panel-magazine">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+<?php endif; ?>

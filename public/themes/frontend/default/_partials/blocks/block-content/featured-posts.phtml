@@ -1,0 +1,4 @@
+<?php 
+$featuredPosts = $this->Content()->getSpotLight();
+echo $this->partial('posts/posts/partial/spotlight-style-2', ['featuredPosts' => $featuredPosts]);
+?>
