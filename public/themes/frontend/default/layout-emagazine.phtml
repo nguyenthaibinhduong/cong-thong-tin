@@ -12,7 +12,7 @@ endif;
     echo $this->partial('header', ['settings' => $settings]);
     $flash = $this->flashMessenger();
     ?>
-    <body class="loaded">
+    <body class="loaded main-<?php echo MAINCOLOR ?>">
         <?php echo $this->partial('blocks/headerpage-emagazine', ['settings' => $settings]); ?>
         <main class="main">
             <?php echo $this->content ?>
