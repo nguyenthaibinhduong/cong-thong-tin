@@ -9,31 +9,34 @@ else:
     $values = [];
 endif;
 $sections = $item?->sections ?: null;
+$isDisabled = !!$attrs['disabled'];
 ?>
 <div class="col-12">
     <div class="card card-repeater">
         <div class="card-header d-flex align-items-center flex-row pb-2 bg-info-light">
             <label class="pr-2 mb-0"><?php echo $this->translate($element->getLabel()); ?></label>
-            <div class="row flex-grow-1">
-                <div class="col">
-                    <select class="selectpicker section-type form-control">
-                        <option value=''>Vui lòng chọn</option>
-                        <option value="text">Nội dung</option>
-                        <option value="image">Ảnh</option>
-                        <option value="video">Video</option>
-                    </select>
+            <?php if (!$isDisabled): ?>
+                <div class="row flex-grow-1">
+                    <div class="col">
+                        <select class="selectpicker section-type form-control">
+                            <option value=''>Vui lòng chọn</option>
+                            <option value="text">Nội dung</option>
+                            <option value="image">Ảnh</option>
+                            <option value="video">Video</option>
+                        </select>
+                    </div>
+                    <div class="col-auto">
+                        <a href="javascript:;" class="btn btn-primary" onclick="AddField(this)"><i class="fa fa-plus mr-0"></i></a>
+                    </div>
                 </div>
-                <div class="col-auto">
-                    <a href="javascript:;" class="btn btn-primary" onclick="AddField(this)"><i class="fa fa-plus mr-0"></i></a>
-                </div>
-            </div>
+            <?php endif; ?>
         </div>
         <div class="card-body">
 
             <div class="session-list">
                 <?php
                 if ($sections):
-                    $index=0;
+                    $index = 0;
                     foreach ($sections as $section):
                         $type = $section->type;
                         $position = $section->position;
@@ -42,66 +45,80 @@ $sections = $item?->sections ?: null;
                         if ($type == 'content'):
                             ?>
                             <div class="session-item row mt-3">
-                                <div class="col-sm-8"><input type="hidden" name="sections[type][<?php echo $index ?>]" value="content" />
+                                <div class="col-sm-<?php echo $isDisabled ? '12' : "8" ?>"><input type="hidden" name="sections[type][<?php echo $index ?>]" value="content" />
                                     <input type="hidden" name="sections[id][<?php echo $index ?>]" value="<?php echo $id ?>" />
-                                    <textarea name="sections[content][<?php echo $index ?>]" class="form-control editor" id="editor-<?php echo $index ?>"><?php echo $content ?></textarea>
+                                    <textarea name="sections[content][<?php echo $index ?>]" class="form-control editor" <?php echo $isDisabled ? 'disabled' : "" ?>  id="editor-<?php echo $index ?>"><?php echo $content ?></textarea>
                                 </div>
-                                <div class="col-sm-4">
-                                    <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
-                                        <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
-                                        <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
-                                        <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
-                                    </select>
-                                    <div class="flex gap-x-3 mt-3">
-                                        <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
-                                        <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
-                                        <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                <?php if (!$isDisabled): ?>
+                                    <div class="col-sm-4">
+                                        <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
+                                            <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
+                                            <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
+                                            <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
+                                        </select>
+
+                                        <div class="flex gap-x-3 mt-3">
+                                            <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
+                                            <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
+                                            <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                        </div>
+
                                     </div>
-                                </div>
+                                <?php endif ?>
                             </div>
                         <?php elseif ($type == 'image'): ?>
                             <div class="session-item row mt-3">
-                                <div class="col-sm-8 form-group">
+                                <div class="col-sm-<?php echo $isDisabled ? '12' : "8" ?> form-group">
                                     <input type="hidden" name="sections[type][<?php echo $index ?>]"  value="image" />
                                     <input type="hidden" name="sections[id][<?php echo $index ?>]" value="<?php echo $id ?>" />
-                                    <div>
-                                        <a onclick="App.BrowseServer(this)" data-file-type="image" data-accept="png,jpg,gif,jpeg,svg,webp" class="btn btn-info" data-is-multiple="0">Chọn file</a>
-                                    </div>
+                                    <?php if (!$isDisabled): ?>
+                                        <div>
+                                            <a onclick="App.BrowseServer(this)" data-file-type="image" data-accept="png,jpg,gif,jpeg,svg,webp" class="btn btn-info" data-is-multiple="0">Chọn file</a>
+                                        </div>
+                                    <?php endif; ?>
                                     <div class="thumbnail "><img class="img-responsive" src="<?php echo $content ?>" alt="" ></div>
                                     <input value="<?php echo $content ?>" name="sections[content][<?php echo $index ?>]" class="mediafilename" type="hidden"/>
                                 </div>
 
-                                <div class="col-sm-4">
-                                    <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
-                                        <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
-                                        <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
-                                        <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
-                                    </select>
-                                    <div class="flex gap-x-3 mt-3">
-                                        <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
-                                        <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
-                                        <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                <?php if (!$isDisabled): ?>
+                                    <div class="col-sm-4">
+                                        <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
+                                            <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
+                                            <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
+                                            <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
+                                        </select>
+
+                                        <div class="flex gap-x-3 mt-3">
+                                            <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
+                                            <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
+                                            <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                        </div>
+
                                     </div>
-                                </div>
+                                <?php endif ?>
                             </div>
                         <?php elseif ($type == 'video'): ?>
                             <div class="session-item row mt-3">
-                                <div class="col-sm-8 form-group"><input type="hidden" name="sections[type][<?php echo $index ?>]"  value="video"  />
+                                <div class="col-sm-<?php echo $isDisabled ? '12' : "8" ?> form-group"><input type="hidden" name="sections[type][<?php echo $index ?>]"  value="video"  />
                                     <input type="hidden" name="sections[id][<?php echo $index ?>]" value="<?php echo $id ?>" />
                                     <input name="sections[content][<?php echo $index ?>]" class="form-control" required value="<?php echo $content ?>" placeholder="https://www.youtube.com/watch?v=" />
                                 </div>
-                                <div class="col-sm-4">
-                                    <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
-                                        <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
-                                        <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
-                                        <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
-                                    </select>
-                                    <div class="flex gap-x-3 mt-3">
-                                        <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
-                                        <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
-                                        <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                <?php if (!$isDisabled): ?>
+                                    <div class="col-sm-4">
+                                        <select class="selectpicker form-control" name="sections[position][<?php echo $index ?>]">
+                                            <option value="full" <?php echo $position == 'full' ? 'selected' : '' ?>>Rộng toàn màn hình</option>
+                                            <option value="box" <?php echo $position == 'box' ? 'selected' : '' ?>>Hộp nội dung và ở canh đều 2 bên</option>
+                                            <option value="smallcenter" <?php echo $position == 'smallcenter' ? 'selected' : '' ?>>Hộp nội dung 50% và ở canh đều 2 bên</option>
+                                        </select>
+
+                                        <div class="flex gap-x-3 mt-3">
+                                            <a href="javascript:;" class="btn btn-danger" onclick="removeContent(this)"><i class="fa fa-times mr-0"></i></a>
+                                            <a href="javascript:;" class="btn btn-primary" onclick="moveTo(this, 'prev')"><i class="fa fa-angle-up mr-0"></i></a>
+                                            <a href="javascript:;" class="btn btn-info" onclick="moveTo(this, 'next')"><i class="fa fa-angle-down mr-0"></i></a>
+                                        </div>
+
                                     </div>
-                                </div>
+                                <?php endif ?>
                             </div>
                             <?php
                         endif;
@@ -111,6 +128,7 @@ $sections = $item?->sections ?: null;
                 ?>
             </div>
         </div>
+        <?php if (!$isDisabled): ?>
         <div class="card-header d-flex align-items-center flex-row pb-2 bg-info-light">
             <label class="pr-2 mb-0"><?php echo $this->translate($element->getLabel()); ?></label>
             <div class="row flex-grow-1">
@@ -127,6 +145,7 @@ $sections = $item?->sections ?: null;
                 </div>
             </div>
         </div>
+        <?php endif?>
     </div>
 </div>
 <style>
@@ -139,7 +158,7 @@ $sections = $item?->sections ?: null;
     }
 </style>
 <script>
-    function removeContent(element){
+    function removeContent(element) {
         var $this = jQuery(element);
         $this.closest('.session-item').remove();
     }
@@ -147,7 +166,7 @@ $sections = $item?->sections ?: null;
         var $this = jQuery(element);
         const item = $this.closest('.session-item');
         const id = item.find('.editor').attr('id');
-       
+
         if (type == 'prev') {
             const prev = item.prev('.session-item');
             if (prev.length) {
@@ -159,11 +178,11 @@ $sections = $item?->sections ?: null;
                 item.insertAfter(next);
             }
         }
-         if (tinymce.get(id)){
-             tinymce.get(id).remove(); 
-             App.initEditorTinymce(); //add on  
-         }
-         
+        if (tinymce.get(id)) {
+            tinymce.get(id).remove();
+            App.initEditorTinymce(); //add on  
+        }
+
     }
     function AddField(element) {
         var $this = jQuery(element);

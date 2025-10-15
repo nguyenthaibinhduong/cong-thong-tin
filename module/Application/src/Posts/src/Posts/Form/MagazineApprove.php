@@ -21,31 +21,93 @@ class MagazineApprove extends AbstractForm {
             endforeach;
         endif;
         $status = $item?->getStatus() ?? null;
-        $isDisabledAll = ($item && $item->getId() && ($status == 1));
+        $isDisabledAll = ($item && $item->getId() && ($status >= 1));
+        $viewtype = (($_REQUEST['view'] ?? '') == 'card') ? 'data-card' : 'data-tab';
         $this->addElement(['name' => 'id', 'type' => 'hidden'])
+                ->addElement([
+                    'name' => 'featured',
+                    'type' => 'Select',
+                    'options' => ['label' => 'Featured', 'value_options' => $settings['video-features']],
+                    'attributes' => ['data-desc' => 'Articles will be prioritized for display',
+                        'data-class' => 'col-xs-12 col-sm-6',
+                        $viewtype => 'publish',
+                        "{$viewtype}-label" => 'Publish',
+                        'value' => '0'
+                    ]
+                ])->addElement([
+                    'name' => 'ordering',
+                    'type' => 'number',
+                    'options' => ['label' => 'Ordering'],
+                    'attributes' => ['data-desc' => 'Articles will be prioritized for display or displayed in special positions.',
+                        'data-class' => 'col-xs-12 col-sm-6',
+                        $viewtype => 'publish',
+                        "{$viewtype}-label" => 'Publish'
+                    ]
+                ])
+                ->addElement([
+                    'name' => 'publishedFrom',
+                    'options' => ['label' => 'Published From'],
+                    'attributes' => [
+                        'class' => 'form-control datepickertime daterange datefrom',
+                        'data-changemonth' => '1',
+                        'data-changeyear' => '1',
+                        'placeholder' => 'dd-mm-yyyy h:i',
+                        'data-class' => 'col-xs-12 col-sm-6',
+                        'data-desc' => 'Schedule your article or publish now',
+                        $viewtype => 'publish',
+                        "{$viewtype}-label" => 'Publish'
+                    ],
+                ])
+                ->addElement([
+                    'name' => 'publishedTo',
+                    'options' => ['label' => 'Published To'],
+                    'attributes' => [
+                        'class' => 'form-control datepickertime daterange dateto',
+                        'data-changemonth' => '1',
+                        'data-changeyear' => '1',
+                        'placeholder' => 'dd-mm-yyyy h:i',
+                        'data-class' => 'col-xs-12 col-sm-6',
+                        $viewtype => 'publish',
+                        "{$viewtype}-label" => 'Publish'
+                    ],
+                ])->addElement([
+                    'name' => 'note',
+                    'type' => 'Textarea',
+                    'options' => ['label' => 'Note'],
+                    'attributes' => [
+                        'data-desc' => 'Notes, reasons for approval, rejection...',
+                        $viewtype => 'publish',
+                        "{$viewtype}-label" => 'Publish'
+                    ]
+                ])
                 ->addElement([
                     'name' => 'name',
                     'options' => ['label' => 'Title'],
-                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
+                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll,
+                        $viewtype => 'video',
+                        "{$viewtype}-label" => 'Nội dung']
                 ])
                 ->addElement([
                     'name' => 'excerpt',
                     'type' => 'Textarea',
                     'options' => ['label' => 'Excerption'],
-                    'attributes' => ['data-desc' => 'Excerption will be displayed on list page', 'disabled' => $isDisabledAll]
+                    'attributes' => ['data-desc' => 'Excerption will be displayed on list page', 'disabled' => $isDisabledAll,
+                        $viewtype => 'video',
+                        "{$viewtype}-label" => 'Nội dung']
                 ])->addElement([
-                    'name' => 'content',
+                    'name' => 'sections',
                     'type' => 'textarea',
                     'options' => ['label' => 'Content'],
-                    'attributes' => ['class' => 'form-control editor', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'rows' => 10]
+                    'attributes' => ['class' => 'form-control', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'data-partial' => 'customfield/sections',
+                        $viewtype => 'video',
+                        "{$viewtype}-label" => 'Nội dung']
                 ])
                 ->addElement([
                     'name' => 'image',
                     'type' => 'File',
                     'options' => ['label' => 'Image'],
-                    'attributes' => ['data-col'=>'right', 'disabled' => $isDisabledAll]
+                    'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
                 ])
-                 
                 ->addElement([
                     'name' => 'created',
                     'options' => ['label' => 'Created'],
