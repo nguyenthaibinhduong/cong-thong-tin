@@ -32,9 +32,9 @@ class VideoApprove extends AbstractForm {
                         'data-class' => 'col-xs-12 col-sm-6',
                         $viewtype => 'publish',
                         "{$viewtype}-label" => 'Publish',
-                        'value'=>'0'
+                        'value' => '0'
                     ]
-               ])->addElement([
+                ])->addElement([
                     'name' => 'ordering',
                     'type' => 'number',
                     'options' => ['label' => 'Ordering'],
@@ -70,16 +70,17 @@ class VideoApprove extends AbstractForm {
                         $viewtype => 'publish',
                         "{$viewtype}-label" => 'Publish'
                     ],
-                ])->addElement([
-            'name' => 'note',
-            'type' => 'Textarea',
-            'options' => ['label' => 'Note'],
-            'attributes' => [
-                'data-desc' => 'Notes, reasons for approval, rejection...',
-                $viewtype => 'publish',
-                "{$viewtype}-label" => 'Publish'
-            ]
-        ])
+                ])
+                ->addElement([
+                    'name' => 'note',
+                    'type' => 'Textarea',
+                    'options' => ['label' => 'Note'],
+                    'attributes' => [
+                        'data-desc' => 'Notes, reasons for approval, rejection...',
+                        $viewtype => 'publish',
+                        "{$viewtype}-label" => 'Publish'
+                    ]
+                ])
                 ->addElement([
                     'name' => 'youtubeUrl',
                     'options' => ['label' => 'Youtube Url'],
@@ -101,7 +102,7 @@ class VideoApprove extends AbstractForm {
                     'name' => 'content',
                     'type' => 'textarea',
                     'options' => ['label' => 'Content'],
-                    'attributes' => ['class' => 'form-control editor','data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'rows' => 10,
+                    'attributes' => ['class' => 'form-control editor', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'rows' => 10,
                         $viewtype => 'video',
                         "{$viewtype}-label" => 'Nội dung']
                 ])
@@ -119,7 +120,6 @@ class VideoApprove extends AbstractForm {
                     ]
         ]);
 
-        
         if ($item):
             $this->addElement(array(
                 'name' => 'preview',
@@ -132,57 +132,5 @@ class VideoApprove extends AbstractForm {
                 ),
             ));
         endif;
-//        if ($allowApprove):
-//            $this->addElement(array(
-//                'name' => 'changetoapprove',
-//                'type' => 'Submit',
-//                'attributes' => array(
-//                    'value' => 'Tiến hành xuất bản',
-//                    'class' => 'btn-success btn text-capitalize',
-//                    'data-col' => 'right',
-//                    'data-class' => '',
-//                ),
-//            ));
-//        endif;
-//
-//        if ($status == 1):
-//            $this->addElement(array(
-//                'name' => 'cancelreview',
-//                'type' => 'Submit',
-//                'attributes' => array(
-//                    'value' => 'Cancel Review',
-//                    'class' => 'btn-danger btn text-capitalize',
-//                    'data-col' => 'right',
-//                    'data-class' => '',
-//                ),
-//            ));
-//        endif;
-
-//                    ))->add(array(
-//                    'name' => 'Readability',
-//                    'type' => 'Textarea',
-//                    'options' => array(
-//                        'label' => 'Readability',
-//                    ),
-//                    'attributes' => array(
-//                        'class' => 'form-control',
-//                        'data-class' => 'col-xs-12 col-sm-12',
-//                        'data-seo-type' => 'blogs',
-//                        'data-partial' => "customfield/readability",
-//                        'data-col' => 'left'
-//                    )
-//        ]);
-//        if (!$item):
-//             $this->addElement(['name' => 'lang', 'type' => 'hidden','attributes' => ['value' => 'vi']]);
-//        else:
-//            if (count($languages) > 1):
-//                $this->addElement([
-//                        'name' => 'lang',
-//                        'type' => 'Select',
-//                        'options' => ['label' => 'Language', 'value_options' => $languages],
-//                        'attributes' => ['data-col' => 'right','disabled' => true]
-//                    ]);
-//            endif;
-//        endif;
     }
 }

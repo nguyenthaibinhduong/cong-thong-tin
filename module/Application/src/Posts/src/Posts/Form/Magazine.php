@@ -29,12 +29,6 @@ class Magazine extends AbstractForm {
                     'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
                 ])
                 ->addElement([
-                    'name' => 'customstyle',
-                     'type' => 'Textarea',
-                    'options' => ['label' => 'Custom style'],
-                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
-                ])
-                ->addElement([
                     'name' => 'excerpt',
                     'type' => 'Textarea',
                     'options' => ['label' => 'Excerption'],
@@ -43,15 +37,14 @@ class Magazine extends AbstractForm {
                     'name' => 'sections',
                     'type' => 'textarea',
                     'options' => ['label' => 'Content'],
-                    'attributes' => ['class' => 'form-control', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'data-partial'=>'customfield/sections']
+                    'attributes' => ['class' => 'form-control', 'data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll, 'data-partial' => 'customfield/sections']
                 ])
                 ->addElement([
                     'name' => 'image',
                     'type' => 'File',
                     'options' => ['label' => 'Image'],
-                    'attributes' => ['data-col'=>'right', 'disabled' => $isDisabledAll]
+                    'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
                 ])
-                 
                 ->addElement([
                     'name' => 'created',
                     'options' => ['label' => 'Created'],
@@ -64,6 +57,12 @@ class Magazine extends AbstractForm {
 //                        'data-desc' => 'Chọn ngày đăng, để trống sẽ lấy thời gian hiện tại',
                         'data-col' => 'right'
                     ]
+                ])
+                ->addElement([
+                    'name' => 'customstyle',
+                    'type' => 'Textarea',
+                    'options' => ['label' => 'Custom style'],
+                    'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
         ]);
 
         if ($item && ($status == 0) && !$allowApprove):

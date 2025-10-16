@@ -28,12 +28,7 @@ class MagazineEdit extends AbstractForm {
                     'options' => ['label' => 'Title'],
                     'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
                 ])
-                ->addElement([
-                    'name' => 'customstyle',
-                     'type' => 'Textarea',
-                    'options' => ['label' => 'Custom style'],
-                    'attributes' => ['data-class' => 'col-xs-12 col-sm-12', 'disabled' => $isDisabledAll]
-                ])
+                
                 ->addElement([
                     'name' => 'excerpt',
                     'type' => 'Textarea',
@@ -64,7 +59,12 @@ class MagazineEdit extends AbstractForm {
 //                        'data-desc' => 'Chọn ngày đăng, để trống sẽ lấy thời gian hiện tại',
                         'data-col' => 'right'
                     ]
-        ]);
+        ])->addElement([
+                    'name' => 'customstyle',
+                     'type' => 'Textarea',
+                    'options' => ['label' => 'Custom style'],
+                    'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
+                ]);
 
         if ($item && ($status == 0) && !$allowApprove):
             $this->addElement(array(

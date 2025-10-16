@@ -122,18 +122,6 @@ class MagazineApprove extends AbstractForm {
                     ]
         ]);
 
-        if ($item && $status == 0):
-            $this->addElement(array(
-                'name' => 'sendtoreview',
-                'type' => 'Submit',
-                'attributes' => array(
-                    'value' => 'Send to review',
-                    'class' => 'btn-warning btn text-capitalize',
-                    'data-class' => '',
-                    'data-col' => 'right'
-                ),
-            ));
-        endif;
         if ($item):
             $this->addElement(array(
                 'name' => 'preview',

@@ -34,7 +34,7 @@ class PostApprove extends AbstractForm {
                         $viewtype => 'publish',
                         "{$viewtype}-label" => 'Publish'
                     ]
-                        ]) ->addElement([
+                ])->addElement([
                     'name' => 'type',
                     'type' => 'Select',
                     'options' => ['label' => 'Post group', 'value_options' => $settings['post-types']],
@@ -79,15 +79,16 @@ class PostApprove extends AbstractForm {
                         $viewtype => 'publish',
                         "{$viewtype}-label" => 'Publish'
                     ],
-                ])->addElement([
-            'name' => 'note',
-            'type' => 'Textarea',
-            'options' => ['label' => 'Note'],
-            'attributes' => [
-                'data-desc' => 'Notes, reasons for approval, rejection...',
-                $viewtype => 'publish',
-                "{$viewtype}-label" => 'Publish'
-            ]
+                ])
+                ->addElement([
+                    'name' => 'note',
+                    'type' => 'Textarea',
+                    'options' => ['label' => 'Note'],
+                    'attributes' => [
+                        'data-desc' => 'Notes, reasons for approval, rejection...',
+                        $viewtype => 'publish',
+                        "{$viewtype}-label" => 'Publish'
+                    ]
         ]);
         $this->addElement([
                     'name' => 'views',

@@ -57,7 +57,7 @@ class VideoEdit extends AbstractForm {
                     ]
         ]);
 
-        if ($item && $status == 0):
+        if ($item && ($status == 0) && !$allowApprove):
             $this->addElement(array(
                 'name' => 'sendtoreview',
                 'type' => 'Submit',
@@ -107,31 +107,5 @@ class VideoEdit extends AbstractForm {
             ));
         endif;
 
-//                    ))->add(array(
-//                    'name' => 'Readability',
-//                    'type' => 'Textarea',
-//                    'options' => array(
-//                        'label' => 'Readability',
-//                    ),
-//                    'attributes' => array(
-//                        'class' => 'form-control',
-//                        'data-class' => 'col-xs-12 col-sm-12',
-//                        'data-seo-type' => 'blogs',
-//                        'data-partial' => "customfield/readability",
-//                        'data-col' => 'left'
-//                    )
-//        ]);
-//        if (!$item):
-//             $this->addElement(['name' => 'lang', 'type' => 'hidden','attributes' => ['value' => 'vi']]);
-//        else:
-//            if (count($languages) > 1):
-//                $this->addElement([
-//                        'name' => 'lang',
-//                        'type' => 'Select',
-//                        'options' => ['label' => 'Language', 'value_options' => $languages],
-//                        'attributes' => ['data-col' => 'right','disabled' => true]
-//                    ]);
-//            endif;
-//        endif;
     }
 }

@@ -147,57 +147,6 @@ class PhotoApprove extends AbstractForm {
                 ),
             ));
         endif;
-//        if ($allowApprove):
-//            $this->addElement(array(
-//                'name' => 'changetoapprove',
-//                'type' => 'Submit',
-//                'attributes' => array(
-//                    'value' => 'Tiến hành xuất bản',
-//                    'class' => 'btn-success btn text-capitalize',
-//                    'data-col' => 'right',
-//                    'data-class' => '',
-//                ),
-//            ));
-//        endif;
-//
-//        if ($status == 1):
-//            $this->addElement(array(
-//                'name' => 'cancelreview',
-//                'type' => 'Submit',
-//                'attributes' => array(
-//                    'value' => 'Cancel Review',
-//                    'class' => 'btn-danger btn text-capitalize',
-//                    'data-col' => 'right',
-//                    'data-class' => '',
-//                ),
-//            ));
-//        endif;
 
-//                    ))->add(array(
-//                    'name' => 'Readability',
-//                    'type' => 'Textarea',
-//                    'options' => array(
-//                        'label' => 'Readability',
-//                    ),
-//                    'attributes' => array(
-//                        'class' => 'form-control',
-//                        'data-class' => 'col-xs-12 col-sm-12',
-//                        'data-seo-type' => 'blogs',
-//                        'data-partial' => "customfield/readability",
-//                        'data-col' => 'left'
-//                    )
-//        ]);
-//        if (!$item):
-//             $this->addElement(['name' => 'lang', 'type' => 'hidden','attributes' => ['value' => 'vi']]);
-//        else:
-//            if (count($languages) > 1):
-//                $this->addElement([
-//                        'name' => 'lang',
-//                        'type' => 'Select',
-//                        'options' => ['label' => 'Language', 'value_options' => $languages],
-//                        'attributes' => ['data-col' => 'right','disabled' => true]
-//                    ]);
-//            endif;
-//        endif;
     }
 }
