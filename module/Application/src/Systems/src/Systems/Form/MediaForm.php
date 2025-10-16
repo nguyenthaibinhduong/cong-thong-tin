@@ -65,15 +65,15 @@ class MediaForm extends Form {
             , 'attributes' => array(
 //                'class' => 'form-control',
             )
-        ))->add(array(
-            'name' => 'shopimage',
-            'type' => 'File',
-            'options' => array(
-                'label' => 'Ảnh banner shop (1130 x 260)',
-            )
-            , 'attributes' => array(
-//                'class' => 'form-control',
-            )
+//        ))->add(array(
+//            'name' => 'shopimage',
+//            'type' => 'File',
+//            'options' => array(
+//                'label' => 'Ảnh banner shop (1130 x 260)',
+//            )
+//            , 'attributes' => array(
+////                'class' => 'form-control',
+//            )
         ))->add(array(
             'name' => 'favicon',
             'type' => 'File',

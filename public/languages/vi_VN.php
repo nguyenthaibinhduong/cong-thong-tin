@@ -730,6 +730,7 @@ return [
     'Scroll Top' => 'Về đầu trang',
     'Schedule your article or publish now'=>'Lên lịch xuất bản bản tin hoặc xuất bản ngay',
     'Search' => 'Tìm kiếm',
+    'Security Configuration'=>'Cấu hình bảo mật',
     'Sell' => 'Bán',
     'Send' => 'Gửi',
     'Send Email Enabled' => 'Bật chức năng gửi email',
@@ -739,7 +740,7 @@ return [
     'Send to me' => 'Bạn gửi hàng cho tôi',
     'Send to review'=>'Gửi bài chờ duyệt',
     'Sent for review, please wait'=>'Đã gửi bài, vui lòng đợi duyệt',
-    'Snippet Preview'=>'Xem trước đoạn trích',
+   
     'September' => 'Tháng 9',
     'Service Management Forum' => 'Dịch vụ Quản lý Forum',
     'Service: Facebook ads & Google Adwords' => 'Dịch vụ: Quảng cáo Facebook và Google',
@@ -750,7 +751,7 @@ return [
     'Session has been clear. Please submit again' => 'Bạn nhập quá lâu, phiên của bạn đã bị xoá, vui lòng nhập lại',
     'Set is homepage'=>'Đặt là trang chủ',
     'Settled' => 'Đã thanh lý',
-    
+    'Snippet Preview'=>'Xem trước đoạn trích',
     'Share' => 'Chia sẻ',
     'Shares' => 'Lượt chia sẻ',
     'Ship to a different address'=>'Giao tới địa chỉ khác',
@@ -879,6 +880,7 @@ return [
     'Update Cart' => 'Cập nhật giỏ hàng',
     'Update and continue' => 'Cập nhật và sửa tiếp',
     'Update bank account' => 'Cập nhật tài khoản ngân hàng',
+    'Update profile'=>'Cập nhật tài khoản',
     'Use this to generate URL to this product, use [a-z], symbols (-) and (.), auto generated if empty' => 'Trường này để tạo URL cho sản phẩm, sử dụng ký tự [a-z], ký hiệu (-) và (.), được tạo tự động nếu trống',
     'Use your wallet'=>'Sử dụng ví của bạn',
     'Used / Max uses' => 'Đã dùng/Tối đa',

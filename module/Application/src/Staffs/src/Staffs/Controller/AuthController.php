@@ -42,7 +42,7 @@ class AuthController extends AbstractApplicationController {
             return $this->redirect()->toRoute('home');
         endif;
         $logo = '';
-        $setting = $this->getSettings('media');
+        $setting = $this->getSettings('all');
         if ($setting && isset($setting['media']['logo']) && $setting['media']['logo'] && isset($setting['media']['mediapath']) && $setting['media']['mediapath']):
             $logo = DS . $setting['media']['mediapath'] . DS . $setting['media']['logo'];
         endif;
@@ -54,7 +54,7 @@ class AuthController extends AbstractApplicationController {
         endif;
         $counter = $this->em->getRepository('AppEntity\AppAdminUsers')->createQueryBuilder('u')->select('count(u.id) counter')->where('u.isAdmin = 1 and u.state = 1')->getQuery()->getArrayResult();
 
-        $form = new Login();
+        $form = new Login($setting);
         $request = $this->getRequest();
         $errors = [];
         if ($request->isPost()) :
@@ -65,7 +65,17 @@ class AuthController extends AbstractApplicationController {
             endif;
 
             $_data = $request->getPost()->toArray();
+            $back_url = isset($_data['back_url']) ? $_data['back_url'] : ($_SERVER['HTTP_REFERER'] ?? '');
+            $enableCaptcha = !!($setting['security']['loginCaptcha'] ?? false);
+            if ($enableCaptcha):
+                $captcha = new \Laminas\Captcha\Image();
+                if (!$captcha->isValid(['id' => $_data['captcha']['id'], 'input' => $_data['captcha']['input']])) :
+                    $this->flashMessenger()->addErrorMessage('The recover code is wrong');
+                    return ($back_url) ? $this->redirect()->toUrl($back_url) : $this->redirect()->toRoute('home/login');
+                endif;
 
+                unset($_data['captcha']);
+            endif;
             $data = array_map('trim', $_data);
             if (isset($data['code'])):
                 if (!$data['code'] || !$data['verifycode'] || ($data['verifycode'] != $_COOKIE[md5('Enable2FA')])):
@@ -96,7 +106,7 @@ class AuthController extends AbstractApplicationController {
 
                 endif;
             endif;
-            $back_url = isset($_data['back_url']) ? $_data['back_url'] : '';
+
             if (isset($data['init'])):
                 if (!$data['username'] || !$data['name'] || !$data['password'] || !$data['repassword'] || !$data['email']):
                     $this->flashMessenger()->addErrorMessage($this->translator->translate('Vui lòng điền tất cả các trường bắt buộc'));
@@ -242,14 +252,14 @@ class AuthController extends AbstractApplicationController {
         $authResult = $authService->authenticate($adapter);
         if ($authResult->isValid()):
             $time = time() + (86400 * 30);
-            
+
             $identity = $authResult->getIdentity();
             $idAdmin = $identity->getId();
             setcookie('IsAuthorized', $idAdmin, $time, "/");
             // luu session trong 1 tuan
 
             $authService->getStorage()->write($identity);
-            
+
             if ($remember):
                 $sessionManager = new \Laminas\Session\SessionManager();
                 $sessionManager->rememberMe($time);

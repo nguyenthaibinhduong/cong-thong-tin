@@ -48,22 +48,22 @@ return [
                                     ],
                                 ],
                             ],
-//                            'themes' => [
-//                                'type' => Segment::class,
-//                                'label' => 'Themes Configuration',
-//                                'group' => 'Systems',
-//                                'menu' => ['top'],
-//                                'parent' => 'home/systems',
-//                                'position' => 1,
-//                                'icon' => 'fa fa-magic',
-//                                'options' => [
-//                                    'route' => '/themes',
-//                                    'defaults' => [
-//                                        'controller' => SystemsController::class,
-//                                        'action' => 'themes',
-//                                    ],
-//                                ],
-//                            ],
+                            'security' => [
+                                'type' => Segment::class,
+                                'label' => 'Security Configuration',
+                                'group' => 'Systems',
+                                'menu' => ['top'],
+                                'parent' => 'home/systems',
+                                'position' => 2,
+                                'icon' => 'fa fa-shield',
+                                'options' => [
+                                    'route' => '/security',
+                                    'defaults' => [
+                                        'controller' => SystemsController::class,
+                                        'action' => 'security',
+                                    ],
+                                ],
+                            ],
                             'languages' => [
                                 'type' => Segment::class,
                                 'label' => 'Languages Configuration',

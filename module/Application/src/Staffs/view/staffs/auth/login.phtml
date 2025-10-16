@@ -101,6 +101,13 @@ $form->prepare();
                             </a>
                         </div>
                     <?php else: ?>
+                            <?php if(($form->has('captcha'))):?>
+                     <div class="form-group">
+                        <?php echo $this->formElement($form->get('captcha'));
+                        ?>
+                        
+                    </div>
+                    <?php endif;?>
                         <div class="form-group">
                             <div class="input-group">
                                 <label for="remember"><?php echo $this->translate('Remember me'); ?>  <input value="1" id="remember" type="checkbox" name="remember"></label>

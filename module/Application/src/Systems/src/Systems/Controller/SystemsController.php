@@ -38,6 +38,16 @@ class SystemsController extends AbstractApplicationController {
         return $this->display($variables);
     }
 
+    public function securityAction() {
+
+        $variables = $this->settings('security');
+        if ($variables instanceof \Laminas\Http\PhpEnvironment\Response):
+            return $variables;
+        endif;
+        $variables['title'] = $this->translator->translate('Security Configuration');
+        return $this->display($variables);
+    }
+
     /**
      * function: indexAction
      * dung cho cau hinh cho media

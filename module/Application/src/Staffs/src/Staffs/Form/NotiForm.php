@@ -42,15 +42,16 @@ class NotiForm extends AbstractForm {
                         'placeholder' => '1'
                     ]
                 ])
-                ->addElement([
-                    'name' => 'customer',
-                    'type' => 'Text',
-                    'options' => ['label' => 'Customer code (Ví dụ 01A)'],
-                    'attributes' => [
-                        'class' => 'form-control',
-                        'data-class' => 'col-sm-12',
-                        'placeholder' => '01A'
-                    ]
-        ]);
+//                ->addElement([
+//                    'name' => 'customer',
+//                    'type' => 'Text',
+//                    'options' => ['label' => 'Customer code (Ví dụ 01A)'],
+//                    'attributes' => [
+//                        'class' => 'form-control',
+//                        'data-class' => 'col-sm-12',
+//                        'placeholder' => '01A'
+//                    ]
+//        ])
+                ;
     }
 }
