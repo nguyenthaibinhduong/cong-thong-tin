@@ -10,11 +10,11 @@ if ($totalBanner = count($banners)) :
             $titleEntity = htmlspecialchars($banner->getName(), ENT_QUOTES);
             ?>
             <div class="w-full">
-                <div class="aspect-auto">
+                <div class="h-40 md:h-24">
                     <?php if ($url): ?>
                         <a href="<?php echo $url ?>" rel="noreferrer" title="<?php echo $titleEntity ?>"  target="_blank">
                         <?php endif; ?>
-                        <img src="/<?php echo $fullImg; ?>" alt="<?php echo $titleEntity ?>" class="w-full h-full rounded-lg withfilter" />
+                        <img src="/<?php echo $fullImg; ?>" alt="<?php echo $titleEntity ?>" class="w-full h-full object-cover rounded-lg withfilter" />
                         <?php if ($url): ?>
                         </a>
                     <?php endif; ?>
