@@ -10,13 +10,13 @@ $counter = count($shortcodeContentJsonArr);
 ?>
 <div class="col-xs-12 <?php echo $class ?>" > 
     <div class='card'>
-        <div class='card-header'>Shortcode</div>
+        <div class='card-header'><?php echo $this->translate('Shortcode'); ?></div>
         <div class='card-body'>
             <div class="row">
                 <div class="form-group col-xs-12 col-sm-12">
                     <div class='row'>
                         <div class='col-12 col-sm-9'>
-                            <label>Chọn shortcode</label>
+                            <label><?php echo $this->translate('Choose shortcode'); ?></label>
                             <select class="selectpicker form-control" data-size='8' id="shortcodelist" data-live-search='1'>
                                 <?php if (isset($shortcodes['blocks']) && $shortcodes['blocks']): ?>
                                     <optgroup label="Khối nội dung" >

@@ -470,20 +470,39 @@ class ContentHelper extends AbstractHelper {
                 endif;
                 $categoryIds = ($blockconfig && isset($blockconfig['categories'])) ? $blockconfig['categories'] : [];
                 if ($categoryIds) :
-                    $data['categories'] = $this->em->getRepository(\AppEntity\AppProductCategories::class)->createQueryBuilder('a', 'a.id')
-                            ->where('a.status=1 and a.id IN (:categories)')->setParameter('categories', $categoryIds)
-                            ->select('a.id,a.name,a.image,a.featuredImage,a.alias')->setMaxResults(12)
-                            ->orderBy('a.rgt', 'desc')
-                            ->addOrderBy('a.ordering', 'desc')
-                            ->addOrderBy('a.id', 'desc')
-                            ->getQuery()
-                            ->useQueryCache(true)
-                            ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-product-categories-list-' . $_template . implode('-', $categoryIds))
-                            ->getResult();
-                    $_categoryIds = ($data['categories']) ? array_keys($data['categories']) : [];
+                    $data['featuredCategories'] = $this->getFeaturedCategories($categoryIds);
                 else :
                     return '';
                 endif;
+            elseif ($_template == 'youtube-feed') :
+
+                $_blockconfig = $block->getConfig();
+                $blockconfig = [];
+                if ($_blockconfig) :
+                    $blockconfig = json_decode($_blockconfig, true);
+                endif;
+                $categoryId = (int) ($blockconfig['youtube-categories'] ?? 0);
+                if (!$categoryId):
+                    return '';
+                endif;
+                $data['youtubeFeedCategory'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find($categoryId);
+                $data['youtubeFeeds'] = ($data['youtubeFeedCategory']) ? $this->getYoutubeFeedByCategory($data['youtubeFeedCategory'], 5) : [];
+//            elseif ($_template == 'youtube-feed') :
+//
+//                $this->getMultiMediaCategories();
+            elseif ((in_array($_template, ['cat-feeds-style-1', 'cat-feeds-style-2']))) :
+                $_blockconfig = $block->getConfig();
+                $blockconfig = [];
+                if ($_blockconfig) :
+                    $blockconfig = json_decode($_blockconfig, true);
+                endif;
+                $categoryId = (int) ($blockconfig['rss-categories'] ?? 0);
+                if (!$categoryId):
+                    return '';
+                endif;
+                $data['category'] = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['id' => $categoryId, 'contenttype' => 'feed']);
+
+                $data['feeds'] = ($data['category']) ? $this->getFeedByCategory($data['category']) : [];
 
             elseif ($_template == 'faqs'):
                 $qb = $this->em->getRepository(\AppEntity\AppFaqs::class)->createQueryBuilder('a');
@@ -498,14 +517,30 @@ class ContentHelper extends AbstractHelper {
                 if (!$faqs) :
                     return '';
                 endif;
-            elseif ($_template == 'shop'):
-                $application = $this->container->get('Application');
-
-                $routeMatch = $application->getMvcEvent()->getRouteMatch();
-                $currentRoute = $routeMatch->getMatchedRouteName();
-                $_rmParams = $routeMatch->getParams() ?: [];
-                $data['currentRoute'] = $currentRoute;
-                $data['currentRouteParams'] = $_rmParams;
+            elseif ($_template == 'documents'):
+                $qb = $this->em->getRepository(\AppEntity\AppFastLink::class)->createQueryBuilder('a');
+                $qb->where('a.status = 1')->andWhere('a.type = 1')->select('a.id,a.title,a.url,a.image,a.ordering');
+                $data['documents'] = $qb->setMaxResults(4)
+                        ->orderBy('a.ordering', 'asc')
+                        ->addOrderBy('a.id', 'desc')
+                        ->getQuery()
+                        ->useQueryCache(true)
+                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-fast-links-4')
+                        ->getResult();
+                $_blockconfig = $block->getConfig();
+                $blockconfig = [];
+                if ($_blockconfig) :
+                    $blockconfig = json_decode($_blockconfig, true);
+                endif;
+                $categoryId = (int) ($blockconfig['banner-position'] ?? 0);
+                $data['banners'] = ($categoryId)?$this->em->getRepository(\AppEntity\AppBanners::class)
+                    ->createQueryBuilder('a')->where('a.status = 1 and a.position =' . $categoryId)->setMaxResults(4)
+                    ->orderBy('a.ordering', 'asc')
+                    ->addOrderBy('a.id', 'asc')
+                    ->getQuery()
+                    ->useQueryCache(true)
+                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-banners-list-category-' . $categoryId)
+                    ->getResult():[];
             elseif ($_template == 'philanthropize'):
 
                 $application = $this->container->get('Application');
@@ -673,11 +708,14 @@ class ContentHelper extends AbstractHelper {
         ;
     }
 
-    public function getFeaturedCategories() {
+    public function getFeaturedCategories($categoryIds = []) {
+        if (!$categoryIds):
+            return [];
+        endif;
         $categories = $this->em->getRepository(\AppEntity\AppCategories::class)->createQueryBuilder('a', 'a.id')
                 ->where("a.status=1") //public
                 ->select('a.id,a.name,a.alias')
-                ->andWhere('a.id in (2,3,4,8)')// nhập id ở đây
+                ->andWhere('a.id in (:categoryIds)')->setParameter('categoryIds', $categoryIds)// nhập id ở đây
                 ->setMaxResults(8)
                 ->orderBy('a.lft', 'asc')
                 ->addOrderBy('a.ordering', 'asc')
@@ -736,24 +774,24 @@ class ContentHelper extends AbstractHelper {
     public function getMultiMediaCategories() {
         $now = new \DateTime();
         $datas = [
-            'videos'=>[
+            'videos' => [
                 'title' => 'Video',
-                'iconClass'=>'fab fa-youtube sm:hidden',
+                'iconClass' => 'fab fa-youtube sm:hidden',
                 'items' => []
             ],
-            'photos'=>[
+            'photos' => [
                 'title' => 'Photos',
-                'iconClass'=>'far fa-images sm:hidden',
+                'iconClass' => 'far fa-images sm:hidden',
                 'items' => []
             ],
-            'infographics'=>[
+            'infographics' => [
                 'title' => 'Infographics',
-                'iconClass'=>'far fa-file-image sm:hidden',
+                'iconClass' => 'far fa-file-image sm:hidden',
                 'items' => []
             ],
-            'emagazines'=>[
+            'emagazines' => [
                 'title' => 'Emagazines',
-                'iconClass'=>'far fa-newspaper sm:hidden',
+                'iconClass' => 'far fa-newspaper sm:hidden',
                 'items' => []
             ],
         ];
@@ -821,11 +859,165 @@ class ContentHelper extends AbstractHelper {
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-post-video-7')
                 ->getResult();
-        if(count($datas['videos']['items']) + count($datas['photos']['items'])+count($datas['infographics']['items'])+count($datas['infographics']['items'])):
+        if (count($datas['videos']['items']) + count($datas['photos']['items']) + count($datas['infographics']['items']) + count($datas['infographics']['items'])):
             return $datas;
         else:
             return [];
         endif;
-        
+    }
+
+    public function getYoutubeFeedByCategory(\AppEntity\AppCategories $category, $limit = 10) {
+        if (!$category):
+            return [];
+        endif;
+        $_blockconfig = $category->getAttr();
+        $blockconfig = [];
+        if ($_blockconfig):
+            $blockconfig = json_decode($_blockconfig, true);
+        endif;
+        $channelId = $blockconfig['channelId'] ?? '';
+        if (!$channelId):
+            return [];
+        endif;
+        $urlRss = 'https://www.youtube.com/feeds/videos.xml?channel_id=' . $channelId;
+        $lastUpdate = $blockconfig['lastUpdate'] ?? '';
+        if ($lastUpdate):
+            $lastTimeUpdated = new \DateTime();
+            $lastTimeUpdated->sub(new \DateInterval('PT60M')); // 15p
+            $lastUpdate = new \DateTime($lastUpdate);
+            if ($lastUpdate > $lastTimeUpdated):
+                return $this->em->getRepository(\AppEntity\AppYoutubeFeeds::class)->createQueryBuilder('a')
+                                ->select('a.id,a.title,a.url,a.ytId,a.image,a.published')->where('a.category = ' . $category->getId())
+                                ->orderBy('a.published', 'desc')
+                                ->addOrderBy('a.id', 'desc')
+                                ->setMaxResults($limit)
+                                ->getQuery()->getResult();
+            endif;
+        endif;
+        $fetcher = new \AppKernel\Plugin\Rss\RssFetcher($urlRss);
+        $items = [];
+        $articles = $fetcher->youtubeFetch();
+
+        if ($articles):
+            foreach ($articles as $article):
+                $item = $this->em->getRepository(\AppEntity\AppYoutubeFeeds::class)->findOneBy(['ytId' => $article['ytId']]);
+                if (!$item):
+                    $item = new \AppEntity\AppYoutubeFeeds();
+                endif;
+                $items[] = $article;
+                $article['category'] = $category;
+                foreach ($article as $key => $value):
+                    $field = 'set' . ucfirst($key);
+                    if (method_exists($item, $field)):
+                        $item->$field($value);
+                    endif;
+                endforeach;
+                $this->em->persist($item);
+
+            endforeach;
+        endif;
+
+        try {
+
+            $now = new \DateTime();
+            $blockconfig['lastUpdate'] = $now->format('Y-m-d H:i:s');
+            $category->setAttr(json_encode($blockconfig));
+            $this->em->persist($category);
+            $this->em->flush();
+            $limited = array_slice($items, 0, $limit);
+            return $limited;
+        } catch (Exception $ex) {
+            echo '<pre>';
+            print_r($ex);
+            echo '</pre>';
+            exit;
+        }
+        exit;
+    }
+
+    public function getFeedByCategory(\AppEntity\AppCategories $category) {
+        if (!$category):
+            return [];
+        endif;
+        $_blockconfig = $category->getAttr();
+        $blockconfig = [];
+        if ($_blockconfig):
+            $blockconfig = json_decode($_blockconfig, true);
+        endif;
+        $_urlRss = (array) ($blockconfig['urlrss'] ?? []);
+        $totalLink = count($_urlRss);
+        if (!$totalLink):
+            return [];
+        endif;
+        $modulus = 50 % $totalLink; // dư
+        $floor = floor(50 / $totalLink);
+        $lastUpdate = $blockconfig['lastUpdate'] ?? '';
+        if ($lastUpdate):
+            $lastTimeUpdated = new \DateTime();
+            $lastTimeUpdated->sub(new \DateInterval('PT60M')); // 15p
+            $lastUpdate = new \DateTime($lastUpdate);
+            if ($lastUpdate > $lastTimeUpdated):
+                return $this->em->getRepository(\AppEntity\AppFeeds::class)->createQueryBuilder('a')
+                                ->select('a.id,a.title,a.description,a.content,a.image,a.thumb,a.link,a.pubDate')
+                                ->where('a.category = ' . $category->getId())
+                                ->orderBy('a.pubDate', 'desc')
+                                ->getQuery()->getResult();
+            endif;
+        endif;
+        foreach ($_urlRss as $urlRss):
+            $fetcher = new \AppKernel\Plugin\Rss\RssFetcher($urlRss);
+
+            $articles = $fetcher->fetch();
+            if ($articles):
+                $this->em->createQueryBuilder()->delete(\AppEntity\AppFeeds::class, 'au')->where('au.category = ' . $category->getId())->getQuery()->execute();
+                foreach ($articles as $counter => $article):
+                    if ($modulus):
+                        if ($floor == ($counter - 1)):
+                            break; // mỗi url lấy đủ bài
+                        endif;
+                    else:
+                        if ($floor == ($counter)):
+                            break; // mỗi url lấy đủ bài
+                        endif;
+                    endif;
+                    $article['content'] = $article['description'];
+                    $article['description'] = html_entity_decode(strip_tags($article['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $article['pubDate'] = ($article['pubDate'] ?? false) ? new \DateTime($article['pubDate']) : null;
+                    $article['updated'] = ($article['updated'] ?? false) ? new \DateTime($article['updated']) : null;
+                    $article['category'] = $category;
+
+                    $item = new \AppEntity\AppFeeds();
+                    foreach ($article as $key => $value):
+                        $field = 'set' . ucfirst($key);
+                        if (method_exists($item, $field)):
+                            $item->$field($value);
+                        endif;
+                    endforeach;
+                    $this->em->persist($item);
+
+                endforeach;
+                if ($modulus):
+                    $modulus--;
+                endif;
+            endif;
+        endforeach;
+        try {
+
+            $now = new \DateTime();
+            $blockconfig['lastUpdate'] = $now->format('Y-m-d H:i:s');
+            $category->setAttr(json_encode($blockconfig));
+            $this->em->persist($category);
+            $this->em->flush();
+        } catch (Exception $ex) {
+            echo '<pre>';
+            print_r($ex);
+            echo '</pre>';
+            exit;
+        }
+        return $this->em->getRepository(\AppEntity\AppFeeds::class)->createQueryBuilder('a')
+                        ->select('a.id,a.title,a.description,a.content,a.image,a.thumb,a.link,a.pubDate')
+                        ->where('a.category = ' . $category->getId())
+                        ->orderBy('a.pubDate', 'desc')
+                        ->getQuery()->getResult();
     }
 }

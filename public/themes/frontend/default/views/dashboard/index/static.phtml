@@ -1,0 +1,58 @@
+<?php
+$key = $settings['general']['metakey'];
+$desc = $settings['general']['sitedesc'];
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+$content = $page->getContent();
+$excerpt = $page->getExcerpt();
+$title = $page->getName();
+if ($metaKey = $page->getMetakey()):
+    $key = $metaKey;
+endif;
+
+if ($metaDesc = $page->getMetadesc()):
+    $desc = $metaDesc;
+endif;
+if ($locale != 'vi'):
+    $desc = $settings['general']['sitedesc' . $locale];
+    $_page = $this->Entity('getTranslateEntity', $page, $locale);
+    if ($_page):
+        $content = $_page->getContent();
+        $title = $_page->getName();
+        $excerpt = $_page->getExcerpt();
+        if ($metaKey = $_page->getMetakey()):
+            $key = $metaKey;
+        endif;
+        if ($metaDesc = $_page->getMetadesc()):
+            $desc = $metaDesc;
+        endif;
+    endif;
+endif;
+$showType = $page->getShowType();
+if ($showType == 1):
+    $content = $page->getShortcodeContent();
+endif;
+$shareimg = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $settings['media']['sharingsocialimage'];
+$pageImage = '';
+if ($image = $page->getImage()):
+    $pageImage = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $image;
+    $shareimg = $pageImage;
+endif;
+$this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
+
+
+?> 
+<div class="wraper my-2">
+    <?php 
+    echo $this->partial('blocks/block-content/featured-posts');
+    echo $this->partial('blocks/banners/slide-style-1');
+    echo $this->partial('blocks/block-content/top-categories');
+    echo $this->partial('blocks/banners/banner-full');
+    echo $this->partial('blocks/feeds/youtube', ['category' => $youtubeFeedCategory, 'feeds' => $youtubeFeeds]);
+    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tnFeeds, 'limit' => 13, 'category' => $rssCateTn]);
+    echo $this->partial('blocks/block-content/multimedia');
+    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tgFeeds, 'limit' => 13, 'category' => $rssCateTg]);
+    echo $this->partial('blocks/feeds/cat-feeds-style-2', ['feeds' => $plFeeds, 'limit' => 13, 'category' => $rssCatePl]);
+    echo $this->partial('blocks/block-content/documents');
+    echo $this->partial('blocks/block-content/partners');
+    ?>
+</div>

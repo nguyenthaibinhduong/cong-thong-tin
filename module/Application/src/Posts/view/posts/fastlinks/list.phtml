@@ -1,0 +1,147 @@
+<?php
+$currentRouter = $this->Utils()->getCurrentRouter();
+$allows = $this->User()->getRolesInlist($user,$currentRouter);
+$this->headTitle($title);
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <div class="nk-block-head nk-block-head-sm">
+                    <div class="nk-block-between">
+                        <div class="nk-block-head-content">
+                            <h3 class="nk-block-title page-title"><?php echo $title ?></h3>
+                            <div class="nk-block-des text-soft">
+                                <p><?php echo sprintf($this->translate('There are %d entries.'), $total) ?></p>
+                            </div>
+                        </div><!-- .nk-block-head-content -->
+                        <div class="nk-block-head-content">
+                            <div class="toggle-wrap nk-block-tools-toggle">
+                                <a href="#" class="btn btn-icon btn-trigger toggle-expand mr-n1" data-target="pageMenu"><em class="icon ni ni-menu-alt-r"></em></a>
+                                <div class="toggle-expand-content" data-content="pageMenu">
+                                    <ul class="nk-block-tools g-3">
+                                        <!--<li><a href="javascript:;" class="btn btn-white btn-outline-light"><em class="icon ni ni-download-cloud"></em><span>Export</span></a></li>-->
+                                        <li class="nk-block-tools-opt">
+                                            <div class="drodown">
+                                                <a href="javascript:;" class="dropdown-toggle btn btn-icon btn-primary" data-toggle="dropdown"><em class="icon ni ni-plus"></em></a>
+                                                <div class="dropdown-menu dropdown-menu-right">
+                                                    <ul class="link-list-opt no-bdr">
+                                                        <li><a href="<?php echo $this->url($currentRouter . '/add') ?>"><span><?php echo $this->translate('Add new'); ?></span></a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div><!-- .toggle-wrap -->
+                        </div><!-- .nk-block-head-content -->
+                    </div><!-- .nk-block-between -->
+                </div><!-- .nk-block-head -->
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+                            <div class="card-inner position-relative card-tools-toggle">
+                                <div class="card-title-group">
+                                    <div class="card-tools">
+                                        <div class="form-inline flex-nowrap gx-3">
+                                            <div class="form-wrap w-150px">
+                                                <select class="form-select form-select-sm" data-search="off" id="bulkaction" data-placeholder="Bulk Action">
+                                                    <option value=""><?php echo $this->translate('Bulk Action'); ?></option>
+                                                    <?php if ($isAllowDeleteStaff): ?>
+                                                        <option value="<?php echo $this->url($currentRouter . '/delete') ?>"><?php echo $this->translate('Delete') ?></option>
+                                                    <?php endif ?>
+                                                </select>
+                                            </div>
+                                            <div class="btn-wrap">
+                                                <span class="d-none d-md-block"><button class="btn btn-dim btn-outline-light" onclick="return App.changeActionForm()" ><?php echo $this->translate('Apply'); ?></button></span>
+                                                <span class="d-md-none"><button class="btn btn-dim btn-outline-light btn-icon disabled" onclick="return App.changeActionForm()"><em class="icon ni ni-arrow-right"></em></button></span>
+                                            </div>
+                                        </div><!-- .form-inline -->
+                                    </div><!-- .card-tools -->
+                                    <div class="card-tools mr-n1">
+                                        <ul class="btn-toolbar gx-1">
+                                            <li>
+                                                <a href="#" class="btn btn-icon search-toggle toggle-search" data-target="search"><em class="icon ni ni-search"></em></a>
+                                            </li><!-- li -->
+                                            <li class="btn-toolbar-sep"></li><!-- li -->
+                                            <li>
+                                                <div class="toggle-wrap">
+                                                    <a href="#" class="btn btn-icon btn-trigger toggle" data-target="cardTools"><em class="icon ni ni-menu-right"></em></a>
+                                                    <div class="toggle-content" data-content="cardTools">
+                                                        <ul class="btn-toolbar gx-1">
+                                                            <li class="toggle-close">
+                                                                <a href="#" class="btn btn-icon btn-trigger toggle" data-target="cardTools"><em class="icon ni ni-arrow-left"></em></a>
+                                                            </li><!-- li -->
+
+                                                            <li>
+                                                                <div class="dropdown">
+                                                                    <a href="#" class="btn btn-trigger btn-icon dropdown-toggle" data-toggle="dropdown">
+                                                                        <em class="icon ni ni-setting"></em>
+                                                                    </a>
+                                                                    <div class="dropdown-menu dropdown-menu-xs dropdown-menu-right">
+                                                                        <ul class="link-check">
+                                                                            <li><span><?php echo $this->translate('Limit') ?></span></li>
+                                                                            <li class="<?php echo ($limit == 20) ? 'active' : '' ?>"><a><label>20 <input type="radio" value="20" name="limit" <?php echo ($limit == 20) ? 'checked' : '' ?>/></label></a></li>
+                                                                            <li class="<?php echo ($limit == 30) ? 'active' : '' ?>"><a><label>30 <input type="radio" value="30" name="limit" <?php echo ($limit == 30) ? 'checked' : '' ?> /></label></a></li>
+                                                                            <li class="<?php echo ($limit == 50) ? 'active' : '' ?>"><a><label>50 <input type="radio" value="50" name="limit" <?php echo ($limit == 50) ? 'checked' : '' ?> /></label></a></li>
+                                                                            <li class="<?php echo ($limit == 100) ? 'active' : '' ?>"><a><label>100 <input type="radio" value="100" name="limit" <?php echo ($limit == 100) ? 'checked' : '' ?> /></label></a></li>
+
+                                                                        </ul>
+                                                                        <ul class="link-check">
+                                                                            <li><span><?php echo $this->translate('Ordering') ?></span></li>
+                                                                            <li class="<?php echo ($ordering == "a.id DESC") ? 'active' : '' ?>"><a><label><?php echo $this->translate('Newest') ?> <input type="radio" value="a.id DESC" name="ordering" <?php echo ($ordering == "a.id DESC") ? 'checked' : '' ?>/></label></a></li>
+                                                                            <li class="<?php echo ($ordering == "a.id ASC") ? 'active' : '' ?>"><a><label><?php echo $this->translate('Oldest') ?> <input type="radio" value="a.id ASC" name="ordering" <?php echo ($ordering == "a.id ASC") ? 'checked' : '' ?> /></label></a></li>
+                                                                            <li class="<?php echo ($ordering == "a.name ASC") ? 'active' : '' ?>"><a><label><?php echo $this->translate('Name A to Z') ?> <input type="radio" value="a.name ASC" name="ordering" <?php echo ($ordering == "a.name ASC") ? 'checked' : '' ?> /></label></a></li>
+                                                                            <li class="<?php echo ($ordering == "a.name DESC") ? 'active' : '' ?>"><a><label><?php echo $this->translate('Name Z to A') ?> <input type="radio" value="a.name DESC" name="ordering" <?php echo ($ordering == "a.name DESC") ? 'checked' : '' ?> /></label></a></li>
+                                                                        </ul>
+                                                                    </div>
+                                                                </div><!-- .dropdown -->
+                                                            </li><!-- li -->
+                                                        </ul><!-- .btn-toolbar -->
+                                                    </div><!-- .toggle-content -->
+                                                </div><!-- .toggle-wrap -->
+                                            </li><!-- li -->
+                                        </ul><!-- .btn-toolbar -->
+                                    </div><!-- .card-tools -->
+                                </div><!-- .card-title-group -->
+                                <div class="card-search search-wrap" data-search="search">
+                                    <div class="card-body">
+                                        <div class="search-content">
+                                            <a href="#" class="search-back btn btn-icon toggle-search" data-target="search"><em class="icon ni ni-arrow-left"></em></a>
+                                            <input class="form-control border-transparent form-focus-none" autocomplete="off" type="text" value="<?php echo ($search) ?: ''; ?>" name="search"  placeholder="<?php echo $this->translate("Enter your keywords"); ?>" />
+                                            <button class="search-submit btn btn-icon" type="submit"><em class="icon ni ni-search"></em></button>
+                                        </div>
+                                    </div>
+                                </div><!-- .card-search -->
+                            </div><!-- .card-inner -->
+
+
+                            <?php
+                            $fields = [
+                                'title' => $this->translate('Name'),
+                                'ordering' => $this->translate('Thứ tự'),
+                                'type' => ['title'=>$this->translate('Type'),'text'=>[1 => 'Document',0 => 'Other']],
+                                'status' => ['title' => $this->translate('Status'), 'text' => [1 => '<i class="fa fa-check text-success"></i>', 0 => '<i class="fa fa-clock-o text-info"></i>']],
+                                    ];
+                            echo $this->partial('list-items', [
+                                'currentRouter' => $currentRouter,
+                                'page' => $page,
+                                'total' => $total,
+                                'limit' => $limit,
+                                'items' => $items,
+                                'fields' => $fields,
+                                'currentQuery' => $currentQuery,
+                                'rules' => [
+                                     'isAllowEdit' => $allows['edit'],
+                                    'isAllowEditOwn' => $allows['editown'],
+                                    'isAllowDelete' => $allows['delete']
+                                ],
+                            ])
+                            ?>
+                        </div>
+                    </div><!-- .card-inner-group -->
+                </div><!-- .card -->
+            </div><!-- .nk-block -->
+        </div>
+    </div>
+</form>

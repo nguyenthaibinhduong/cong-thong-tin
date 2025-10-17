@@ -38,33 +38,9 @@ if ($image = $page->getImage()):
     $shareimg = $pageImage;
 endif;
 $this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
-//$assetPath = $this->basePath('assets');
-//$htmlPath = $this->basePath('html');
-//$mainColor = MAINCOLOR;
-//if ($mainColor == 'red'):
-//    $aClass = 'hover:text-red-600 visited:text-gray-400';
-//    $titleClass = "bg-red-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-red-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-amber-600 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
-//elseif ($mainColor == 'blue'):
-//    $aClass = 'hover:text-blue-600 visited:text-blue-900';
-//    $titleClass = "bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
-//elseif ($mainColor == 'gray'):
-//    $aClass = 'hover:text-blue-600 visited:text-gray-400';
-//    $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
-//endif;
-
 ?> 
 <div class="wraper my-2">
-    <?php 
-    echo $this->partial('blocks/block-content/featured-posts');
-    echo $this->partial('blocks/banners/slide-style-1');
-    echo $this->partial('blocks/block-content/top-categories');
-    echo $this->partial('blocks/banners/banner-full');
-    echo $this->partial('blocks/feeds/youtube', ['category' => $youtubeFeedCategory, 'feeds' => $youtubeFeeds]);
-    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tnFeeds, 'limit' => 13, 'category' => $rssCateTn]);
-    echo $this->partial('blocks/block-content/multimedia');
-    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tgFeeds, 'limit' => 13, 'category' => $rssCateTg]);
-    echo $this->partial('blocks/feeds/cat-feeds-style-2', ['feeds' => $plFeeds, 'limit' => 13, 'category' => $rssCatePl]);
-    echo $this->partial('blocks/block-content/documents');
-    echo $this->partial('blocks/block-content/partners');
+    <?php
+    echo $this->Content()->do_shortcode($content)
     ?>
 </div>

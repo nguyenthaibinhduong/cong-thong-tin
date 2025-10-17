@@ -6,7 +6,7 @@ use Laminas\Router\Http\Segment;
 use Application\Posts\Controller\PostsController;
 use Application\Posts\Controller\CategoriesController;
 //use Application\Posts\Controller\CommentsController;
-//use Application\Posts\Controller\TestimonialsController;
+use Application\Posts\Controller\FastLinksController;
 use Application\Posts\Controller\RssCategoriesController;
 use Application\Posts\Controller\YoutubeRssCategoriesController;
 use Application\Posts\Controller\PostVideoController;
@@ -15,7 +15,6 @@ use Application\Posts\Controller\PostInfographicController;
 use Application\Posts\Controller\PostEMagazineController;
 
 //use Application\Posts\Controller\FaqsController;
-
 return [
     // The following section is new and should be added to your file
     'router' => [
@@ -343,81 +342,68 @@ return [
                             ],
                         ]
                     ],
-//                    'faqs' => [
-//                        'type' => 'Segment',
-//                        'label' => 'Câu hỏi thường gặp',
-//                        'group' => 'Câu hỏi thường gặp',
-//                        'menu' => ['left'],
-//                        'parent' => 'home/posts',
-//                        'icon' => 'fa fa-question',
-//                        'level' => 1,
-//                        'position' => 3,
-//                        'options' => [
-//                            'route' => '/faqs',
-//                            'defaults' => array(
-//                                'controller' => FaqsController::class,
-//                                'action' => 'list',
-//                            ),
-//                        ],
-//                        'may_terminate' => true,
-//                        'child_routes' => [
-//                            'add' => [
-//                                'type' => 'Segment',
-//                                'label' => 'Add',
-//                                'group' => 'Câu hỏi thường gặp',
-//                                'options' => [
-//                                    'route' => '/add',
-//                                    'defaults' => array(
-//                                        'controller' => FaqsController::class,
-//                                        'action' => 'add',
-//                                    ),
-//                                ],
-//                            ],
-//                            'translate' => [
-//                                'type' => 'Segment',
-//                                'label' => 'Translate',
-//                                'public' => 'user',
-//                                'group' => 'Câu hỏi thường gặp',
-//                                'options' => [
-//                                    'route' => '/translate/:id/:lang',
-//                                    'defaults' => array(
-//                                        'controller' => FaqsController::class,
-//                                        'action' => 'translate',
-//                                    ),
-//                                ],
-//                            ],
-//                            'edit' => [
-//                                'type' => 'Segment',
-//                                'label' => 'Edit',
-//                                'group' => 'Câu hỏi thường gặp',
-//                                'options' => [
-//                                    'route' => '/edit[/:id]',
-//                                    'constraints' => [
-//                                        'id' => '[0-9]*'
-//                                    ],
-//                                    'defaults' => array(
-//                                        'controller' => FaqsController::class,
-//                                        'action' => 'edit',
-//                                    ),
-//                                ],
-//                            ],
-//                            'delete' => [
-//                                'type' => 'Segment',
-//                                'label' => 'Delete',
-//                                'group' => 'Câu hỏi thường gặp',
-//                                'options' => [
-//                                    'route' => '/delete[/:id]',
-//                                    'constraints' => [
-//                                        'id' => '[0-9]*'
-//                                    ],
-//                                    'defaults' => array(
-//                                        'controller' => FaqsController::class,
-//                                        'action' => 'delete',
-//                                    ),
-//                                ],
-//                            ],
-//                        ]
-//                    ],
+                    'fast-links' => [
+                        'type' => Segment::class,
+                        'label' => 'Liên kết website',
+                        'group' => 'Liên kết website',
+                        'menu' => ['left'],
+                        'parent' => 'home/posts',
+                        'icon' => 'fa fa-link',
+                        'level' => 0,
+                        'position' => 4,
+                        'options' => [
+                            'route' => '/fast-links',
+                            'defaults' => array(
+                                'controller' => FastLinksController::class,
+                                'action' => 'list',
+                            ),
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'add' => [
+                                'type' => 'Segment',
+                                'label' => 'Add',
+                                'group' => 'Liên kết website',
+                                'options' => [
+                                    'route' => '/add',
+                                    'defaults' => array(
+                                        'controller' => FastLinksController::class,
+                                        'action' => 'add',
+                                    ),
+                                ],
+                            ],
+                            'edit' => [
+                                'type' => 'Segment',
+                                'label' => 'Edit',
+                                'group' =>'Liên kết website',
+                                'options' => [
+                                    'route' => '/edit[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => FastLinksController::class,
+                                        'action' => 'edit',
+                                    ),
+                                ],
+                            ],
+                            'delete' => [
+                                'type' => 'Segment',
+                                'label' => 'Delete',
+                                'group' => 'Liên kết website',
+                                'options' => [
+                                    'route' => '/delete[/:id]',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => FastLinksController::class,
+                                        'action' => 'delete',
+                                    ),
+                                ],
+                            ],
+                        ]
+                    ],
 //                    'testimonials' => [
 //                        'type' => 'Segment',
 //                        'label' => 'Ý kiến khách hàng',

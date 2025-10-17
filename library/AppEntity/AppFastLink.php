@@ -45,7 +45,26 @@ class AppFastLink extends AbstractEntityModel {
      */
     protected $image;
 
-    
+    /**
+     * @var smallint
+     *
+     * @ORM\Column(name="status", type="smallint", nullable=false)
+     */
+    protected $status;
+    /**
+     * @var smallint
+     *
+     * @ORM\Column(name="type", type="smallint", nullable=false)
+     */
+    protected $type;
+
+    /**
+     * @var integer
+     *
+     * @ORM\Column(name="ordering", type="integer", nullable=false)
+     */
+    protected $ordering;
+
 
     /**
      * Get id.
@@ -127,5 +146,77 @@ class AppFastLink extends AbstractEntityModel {
     public function getImage()
     {
         return $this->image;
+    }
+
+    /**
+     * Set status.
+     *
+     * @param int $status
+     *
+     * @return AppFastLink
+     */
+    public function setStatus($status)
+    {
+        $this->status = $status;
+
+        return $this;
+    }
+
+    /**
+     * Get status.
+     *
+     * @return int
+     */
+    public function getStatus()
+    {
+        return $this->status;
+    }
+
+    /**
+     * Set ordering.
+     *
+     * @param int $ordering
+     *
+     * @return AppFastLink
+     */
+    public function setOrdering($ordering)
+    {
+        $this->ordering = $ordering;
+
+        return $this;
+    }
+
+    /**
+     * Get ordering.
+     *
+     * @return int
+     */
+    public function getOrdering()
+    {
+        return $this->ordering;
+    }
+
+    /**
+     * Set type.
+     *
+     * @param int $type
+     *
+     * @return AppFastLink
+     */
+    public function setType($type)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
+     * Get type.
+     *
+     * @return int
+     */
+    public function getType()
+    {
+        return $this->type;
     }
 }

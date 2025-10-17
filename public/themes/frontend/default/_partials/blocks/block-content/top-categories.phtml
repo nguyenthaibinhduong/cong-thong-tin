@@ -1,6 +1,7 @@
 <?php
-$featuredCategories = $this->Content()->getFeaturedCategories();
-if ($featuredCategories):
+//$featuredCategories = $this->Content()->getFeaturedCategories();
+
+if ($featuredCategories??false):
     ?>
     <div class="grid grid-cols-4  md:grid-cols-2 gap-6 py-2 sm:grid-cols-1 sm:gap-0 sm:gap-y-4">
         <?php

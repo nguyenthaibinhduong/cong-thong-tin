@@ -19,11 +19,11 @@ class Page extends AbstractForm {
 //                $languages[$k] = $lang['title'];
 //            endforeach;
 //        endif;
-        $isRoot = true;//(!$item || !($item->getTranslateOf()));
+//        $isRoot = true;//(!$item || !($item->getTranslateOf()));
         parent::__construct($em, $item, $config);
 //        $pageTypes = $config['settings']['page-type'];
         $pageShowtypes = $config['settings']['page-showtypes'];
-        $statuses = $config['settings']['post-statuses'];
+        $statuses = $config['settings']['postcategory-statuses'];
         $boolStatuses = $config['settings']['bool-statuses'];
         $templates = $config['settings']['page-templates'];
         $this->addElement(['name' => 'id', 'type' => 'hidden'])
@@ -31,7 +31,7 @@ class Page extends AbstractForm {
 
         ;
 
-        if ($isRoot):
+//        if ($isRoot):
             $this->addElement(['name' => 'alias', 'options' => ['label' => 'Permalink'], 'attributes' => [
                             'data-class' => 'col-xs-12 col-sm-12',
                             'placeholder' => 'Permalink',
@@ -64,7 +64,7 @@ class Page extends AbstractForm {
                             'label' => 'Set is homepage',
                             'value_options' => $boolStatuses
                         ],
-                        'attributes' => ['data-col' => 'right','value'=>0]
+                        'attributes' => ['data-col' => 'right','value'=>0,'data-desc'=>'Home page is the default page when entering the website']
                     ])
 //                    ->addElement([
 //                        'name' => 'pageType',
@@ -84,7 +84,7 @@ class Page extends AbstractForm {
                             'data-col' => 'right'
                         ]
             ]);
-        endif;
+//        endif;
         $this->addElement([
             'name' => 'excerpt',
             'type' => 'Textarea',
@@ -129,8 +129,9 @@ class Page extends AbstractForm {
                 'data-tab' => 'content-info'
             ]
         ]);
-        if ($isRoot):
-            $this->addElement([
+//        if ($isRoot):
+            $this
+                    ->addElement([
                         'name' => 'views',
                         'type' => 'number',
                         'options' => ['label' => 'Views'],
@@ -148,7 +149,8 @@ class Page extends AbstractForm {
                             'data-desc' => 'Number only',
                             'data-col' => 'right'
                         ]
-                    ))->addElement([
+                    ))
+                    ->addElement([
                         'name' => 'created',
                         'type' => 'Text',
                         'options' => ['label' => 'Created'],
@@ -216,7 +218,7 @@ class Page extends AbstractForm {
                             'data-tab' => 'seo'
                         ]
             ]);
-        endif;
+//        endif;
 //        if (!$item):
 //            $this->addElement(['name' => 'lang', 'type' => 'hidden', 'attributes' => ['value' => 'vi']]);
 //        else:

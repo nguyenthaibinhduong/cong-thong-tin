@@ -539,7 +539,7 @@ class AbstractForm extends Form {
         if (!$this->em):
             return ['' => 'Chọn trang'];
         endif;
-        $qb = $this->em->getRepository('AppEntity\AppPages')
+        $qb = $this->em->getRepository(\AppEntity\AppPages::class)
                 ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
                 ->andWhere("a.status=1")
                 ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
@@ -575,46 +575,6 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getShippingmethodOptions() {
-        if (!$this->em):
-            return ['' => 'Chọn phương thức'];
-        endif;
-        $qb = $this->em->getRepository(\AppEntity\AppShippingMethod::class)
-                ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
-                ->andWhere("a.status=1")
-                ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
-                ->orderBy('a.name', 'asc')
-                ->addOrderBy('a.id', 'desc');
-        $datas = $qb->getQuery()->getResult();
-        $result = [];
-        if ($datas):
-            foreach ($datas as $data):
-                $result[$data['id']] = $data['name'];
-            endforeach;
-        endif;
-        return $result;
-    }
-
-    public function getOldToNewPageOptions() {
-//        Thu cũ đổi mới
-        if (!$this->em) :
-            return null;
-        endif;
-        $datas = $this->em->getRepository('AppEntity\AppPages')->createQueryBuilder('a', 'a.id')
-                        ->select('a.id value,a.name label')
-                        ->where('a.pageType >0 ')
-                        ->getQuery()->getResult();
-        $result = [];
-        if ($datas) :
-            foreach ($datas as $data) :
-                $result[$data['value']] = $data['label'];
-            endforeach;
-
-        endif;
-
-        return $result;
-    }
-
     public function getCitiesOptions() {
         if (!$this->em):
             return ['' => 'Choose cities'];
@@ -638,6 +598,14 @@ class AbstractForm extends Form {
     public function getPostCategoriesOptions($optionParams = []) {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('post', $excludeId);
+    }
+    public function getYoutubeCategoriesOptions($optionParams = []) {
+        $excludeId = $optionParams['cateId'] ?? 0;
+        return $this->getCategoriesOptions('youtubefeed', $excludeId);
+    }
+    public function getRssCategoriesOptions($optionParams = []) {
+        $excludeId = $optionParams['cateId'] ?? 0;
+        return $this->getCategoriesOptions('feed', $excludeId);
     }
 
     public function getBannerPositions($optionParams = []) {

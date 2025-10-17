@@ -85,19 +85,14 @@ class IndexController extends AbstractApplicationController {
             endif;
             $var['template'] = 'index/404';
         elseif ($template = $page->getPageTemplate()) :
+            
             $tempFile = realpath(__DIR__ . '/../../') . '/view/dashboard/index/' . $template . '.phtml';
             if (is_file($tempFile)) :
                 $var['template'] = 'index/' . $template;
             endif;
         endif;
-        $var['rssCateTn'] = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'tin-trong-nuoc','contenttype'=>'feed']);
-        $var['rssCateTg'] = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'tin-the-gioi','contenttype'=>'feed']);
-        $var['rssCatePl'] = $this->em->getRepository(\AppEntity\AppCategories::class)->findOneBy(['alias'=>'phap-luat','contenttype'=>'feed']);
-        $var['tgFeeds'] = ($var['rssCateTg'])?$this->getFeedByCategory($var['rssCateTg']):[];
-        $var['plFeeds'] = ($var['rssCatePl'])?$this->getFeedByCategory($var['rssCatePl']):[];
-        $var['tnFeeds'] = ($var['rssCateTn'])?$this->getFeedByCategory($var['rssCateTn']):[];
-        $var['youtubeFeedCategory'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find(9);
-        $var['youtubeFeeds'] = ($var['youtubeFeedCategory'])?$this->getYoutubeFeedByCategory($var['youtubeFeedCategory'],5):[];
+        
+       
         
         $var['page'] = $page;
         $var['settings'] = $this->settings;

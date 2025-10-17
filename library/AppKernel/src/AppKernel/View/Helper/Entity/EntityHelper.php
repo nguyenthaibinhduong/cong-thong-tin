@@ -449,17 +449,16 @@ class EntityHelper extends AbstractHelper {
 
     public function getAllShortCodes() {
         $shortCodes = [];
-//        $cacheSettings = $this->config['settings']['caches'];
         $shortCodes['positions'] = $this->em->getRepository(\AppEntity\AppCategories::class)
                 ->createQueryBuilder('a')
-                ->where('a.status = 1')
+                ->where("a.status = 1 and a.contenttype='banner'")
                 ->andWhere("a.mainSystem=:mainsystem")->setParameter('mainsystem', CURRENT_SYSTEM)
                 ->select('a.id,a.name')
                 ->getQuery()
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-list-shortcode')
                 ->getResult();
-        $shortCodes['blocks'] = $this->em->getRepository('AppEntity\AppBlocks')
+        $shortCodes['blocks'] = $this->em->getRepository(\AppEntity\AppBlocks::class)
                 ->createQueryBuilder('a')
                 ->where('a.status = 1')
                 ->andWhere("a.mainSystem=:mainsystem")->setParameter('mainsystem', CURRENT_SYSTEM)

@@ -1,0 +1,25 @@
+<?php
+if ($totalBanner = count($banners)) :
+    ?>
+    <div class="grid grid-cols-2 col-span-6 gap-6  md:col-span-4 md:gap-2 md:grid-cols-2 sm:hidden mb-4">
+
+        <?php
+        foreach ($banners as $banner) :
+            $fullImg = $banner->getFullimage();
+            $url = $banner->getUrl();
+            $titleEntity = htmlspecialchars($banner->getName(), ENT_QUOTES);
+            ?>
+            <div class="w-full">
+                <div class="aspect-auto">
+                    <?php if ($url): ?>
+                        <a href="<?php echo $url ?>" rel="noreferrer" title="<?php echo $titleEntity ?>"  target="_blank">
+                        <?php endif; ?>
+                        <img src="/<?php echo $fullImg; ?>" alt="<?php echo $titleEntity ?>" class="w-full h-full rounded-lg withfilter" />
+                        <?php if ($url): ?>
+                        </a>
+                    <?php endif; ?>
+                </div>
+            </div>
+        <?php endforeach; ?>
+    </div>
+<?php endif; ?>
