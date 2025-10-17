@@ -1818,4 +1818,89 @@ class AbstractApplicationController extends AbstractActionController {
         endif;
         return true;
     }
+    public function getFeedByCategory(\AppEntity\AppCategories $category) {
+        if (!$category):
+            return [];
+        endif;
+        $_blockconfig = $category->getAttr();
+        $blockconfig = [];
+        if ($_blockconfig):
+            $blockconfig = json_decode($_blockconfig, true);
+        endif;
+        $_urlRss = (array) ($blockconfig['urlrss'] ?? []);
+        $totalLink = count($_urlRss);
+        if (!$totalLink):
+            return [];
+        endif;
+        $modulus = 50 % $totalLink; // dư
+        $floor = floor(50 / $totalLink);
+        $lastUpdate = $blockconfig['lastUpdate'] ?? '';
+        if ($lastUpdate):
+            $lastTimeUpdated = new \DateTime();
+            $lastTimeUpdated->sub(new \DateInterval('PT60M')); // 15p
+            $lastUpdate = new \DateTime($lastUpdate);
+            if ($lastUpdate > $lastTimeUpdated):
+                return $this->em->getRepository(\AppEntity\AppFeeds::class)->createQueryBuilder('a')
+                                ->select('a.id,a.title,a.description,a.content,a.image,a.thumb,a.link,a.pubDate')
+                                ->where('a.category = ' . $category->getId())
+                                ->orderBy('a.pubDate', 'desc')
+                                ->getQuery()->getResult();
+            endif;
+        endif;
+        foreach ($_urlRss as $urlRss):
+            $fetcher = new \AppKernel\Plugin\Rss\RssFetcher($urlRss);
+
+            $articles = $fetcher->fetch();
+            if ($articles):
+                $this->em->createQueryBuilder()->delete(\AppEntity\AppFeeds::class, 'au')->where('au.category = ' . $category->getId())->getQuery()->execute();
+                foreach ($articles as $counter => $article):
+                    if ($modulus):
+                        if ($floor == ($counter - 1)):
+                            break; // mỗi url lấy đủ bài
+                        endif;
+                    else:
+                        if ($floor == ($counter)):
+                            break; // mỗi url lấy đủ bài
+                        endif;
+                    endif;
+                    $article['content'] = $article['description'];
+                    $article['description'] = html_entity_decode(strip_tags($article['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                    $article['pubDate'] = ($article['pubDate'] ?? false) ? new \DateTime($article['pubDate']) : null;
+                    $article['updated'] = ($article['updated'] ?? false) ? new \DateTime($article['updated']) : null;
+                    $article['category'] = $category;
+
+                    $item = new \AppEntity\AppFeeds();
+                    foreach ($article as $key => $value):
+                        $field = 'set' . ucfirst($key);
+                        if (method_exists($item, $field)):
+                            $item->$field($value);
+                        endif;
+                    endforeach;
+                    $this->em->persist($item);
+
+                endforeach;
+                if ($modulus):
+                    $modulus--;
+                endif;
+            endif;
+        endforeach;
+        try {
+
+            $now = new \DateTime();
+            $blockconfig['lastUpdate'] = $now->format('Y-m-d H:i:s');
+            $category->setAttr(json_encode($blockconfig));
+            $this->em->persist($category);
+            $this->em->flush();
+        } catch (Exception $ex) {
+            echo '<pre>';
+            print_r($ex);
+            echo '</pre>';
+            exit;
+        }
+        return $this->em->getRepository(\AppEntity\AppFeeds::class)->createQueryBuilder('a')
+                        ->select('a.id,a.title,a.description,a.content,a.image,a.thumb,a.link,a.pubDate')
+                        ->where('a.category = ' . $category->getId())
+                        ->orderBy('a.pubDate', 'desc')
+                        ->getQuery()->getResult();
+    }
 }
