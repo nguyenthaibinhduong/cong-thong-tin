@@ -779,17 +779,17 @@ var App = {
             $thumbnails.on('click', function () {
                 currentIndex = $thumbnails.index(this);
                 $lightboxImg.attr('src', images[currentIndex]);
-                 $lightbox.removeClass('hidden hide').addClass('show');  
+                $lightbox.removeClass('hidden hide').addClass('show');
                 setTimeout(() => {
-                    jQuery('body').css({'overflow':'hidden'});
-                   $lightboxImg.removeClass('hide').addClass('show');
+                    jQuery('body').css({'overflow': 'hidden'});
+                    $lightboxImg.removeClass('hide').addClass('show');
                 }, 100);
             });
 
             // Nút đóng
             $lightbox.find('.closeBtn').on('click', function () {
-                jQuery('body').css({'overflow':'auto'});
-               $lightboxImg.removeClass('show').addClass('hide');
+                jQuery('body').css({'overflow': 'auto'});
+                $lightboxImg.removeClass('show').addClass('hide');
                 $lightbox.removeClass('show').addClass('hide');
                 setTimeout(() => $lightbox.addClass('hidden'), 300);
             });
@@ -826,6 +826,22 @@ var App = {
                 }
             });
         }
+    },
+    initFanpage: function () {
+        if (jQuery('#fb-container').length) {
+            setTimeout(function () {
+                // Thêm thẻ SDK
+                const fbScript = document.createElement('script');
+                fbScript.async = true;
+                fbScript.defer = true;
+                fbScript.crossOrigin = "anonymous";
+                fbScript.src = "https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v23.0&appId=1136944690388135";
+                document.body.appendChild(fbScript);
+
+                var fanpage = jQuery('#fb-container').data('href');
+                jQuery('#fb-container').html(`<div class="fb-page" data-href="${fanpage}" data-tabs="timeline" data-width="405" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"></div>`);
+            }, 2000); // 1 giây
+        }
     }
 
 };
@@ -845,17 +861,6 @@ jQuery(document).ready(function (e) {
     setInterval(function () {
         App.initStatistic();
     }, 900000); // 15 phút
-    setTimeout(function () {
-        // Thêm thẻ SDK
-        const fbScript = document.createElement('script');
-        fbScript.async = true;
-        fbScript.defer = true;
-        fbScript.crossOrigin = "anonymous";
-        fbScript.src = "https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v23.0&appId=1136944690388135";
-        document.body.appendChild(fbScript);
-
-        // Thêm phần tử fb-page
-        jQuery('#fb-container').html(`<div class="fb-page" data-href="https://www.facebook.com/HDNDTPHCM/" data-tabs="timeline" data-width="405" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"><blockquote cite="https://www.facebook.com/HDNDTPHCM/" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/HDNDTPHCM/">Hội đồng nhân dân Thành phố Hồ Chí Minh</a></blockquote></div>`);
-    }, 2000); // 1 giây
+    App.initFanpage();
 });
 

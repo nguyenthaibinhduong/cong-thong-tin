@@ -176,7 +176,9 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                                             <h3 class="text-[25px] text-white capitalize relative font-heading-font font-normal
                                                 ">Fanpage</h3>
                                         </div>-->
-                    <div id='fb-container' class='flex justify-end'></div>
+                   <?php if ($settings['general']['facebook']) : ?>
+                    <div id='fb-container' class='flex justify-end' data-href="<?php echo $settings['general']['facebook']?>"></div>
+                    <?php endif;?>
                 </div>
             </div>
         </div>
