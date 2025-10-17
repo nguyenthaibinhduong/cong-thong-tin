@@ -676,7 +676,11 @@ var App = {
     updateClock: function () {
         if (typeof (moment) != 'undefined') {
             const now = moment();
-            moment.locale('vi'); // sử dụng tiếng Việt
+            var locale = jQuery('html').attr('lang');
+            if(!locale){
+                locale = 'vi';
+            }
+            moment.locale(locale); // sử dụng tiếng Việt
             // Lấy thứ theo ngôn ngữ rồi viết hoa chữ cái đầu
             const weekday = now.format('dddd'); // vd: "thứ sáu"
             const weekdayCap = weekday.charAt(0).toUpperCase() + weekday.slice(1);

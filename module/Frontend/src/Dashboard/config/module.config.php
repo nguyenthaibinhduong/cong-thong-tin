@@ -31,18 +31,7 @@ return [
                             ],
                         ],
                     ],
-                    'philanthropize' => [
-                        'type' => Segment::class,
-//                        'priority' => 2,
-                        'options' => [
-                            'route' => 'philanthropize',
-                            'defaults' => [
-                                'label'=>'Philanthropize',
-                                'controller' =>IndexController::class,
-                                'action' => 'philanthropize',
-                            ],
-                        ],
-                    ],
+                   
                     'comment' => [
                         'type' => Segment::class,
 //                        'priority' => 2,

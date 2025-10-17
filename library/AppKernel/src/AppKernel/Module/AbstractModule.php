@@ -157,13 +157,14 @@ class AbstractModule implements AutoloaderProviderInterface, ConfigProviderInter
     }
 
     public function setLocale($keyLang = '') {
+       
         $translator = $this->app->getServiceManager()->get('translator');
         $lang = ($_COOKIE[$keyLang] ?? 'vi');
-        $locale = in_array($lang, ['vi', 'ko']) ? $lang : 'vi';
+        $locale = in_array($lang, ['vi', 'en']) ? $lang : 'vi';
         if ($locale == 'vi'):
             $locale = 'vi_VN';
-        elseif ($locale == 'ko'):
-            $locale = 'ko_KR';
+        elseif ($locale == 'en'):
+            $locale = 'en_US';
         endif;
         $translator->setLocale($locale);
     }

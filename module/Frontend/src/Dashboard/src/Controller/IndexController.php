@@ -32,7 +32,6 @@ class IndexController extends AbstractApplicationController {
     }
 
     public function indexAction() {
-       
         $params = $this->params();
         $pageAlias = $this->createAlias($params->fromRoute('pagealias', ''));
         $settings = $this->settings['general'];
@@ -114,12 +113,12 @@ class IndexController extends AbstractApplicationController {
         endif;
 
         $lang = $this->params()->fromRoute('lang', 'vi');
-
+       
         setcookie('flang', $lang, time() + 365 * 24 * 3600, '/');
-        if ($locale == 'vi') :
+        if ($lang == 'vi') :
             $locale = 'vi_VN';
-        elseif ($locale == 'ko') :
-            $locale = 'ko_KR';
+        elseif ($lang == 'en') :
+            $locale = 'en_US';
         endif;
         $this->translator->setLocale($locale);
         if ($redirectRoute) :

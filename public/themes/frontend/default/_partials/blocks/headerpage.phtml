@@ -19,15 +19,15 @@ $breakingPosts = $this->Content()->getBreakingPosts();
             <div class="wraper">
                 <div class='flex justify-between items-center py-2'>
                     <ul class='flex gap-x-3'>
-                        <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
-                        <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
-                        <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
+                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Contact'); ?></a></li>
+                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Faqs'); ?></a></li>
+                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Sitemap'); ?></a></li>
                     </ul>
                     <?php if ($languages): ?>
                         <ul class='flex gap-x-2'>
                             <?php foreach ($languages as $k => $language): ?>
                                 <li>
-                                    <a href='#' title='' class='text-white inline-block border hover:border-white <?php echo $locale == $k ? 'border-white' : 'border-gray-400' ?>'>
+                                    <a href='<?php echo $this->url('home/switch-language',['lang'=>$k])?>' title='' class='text-white inline-block border hover:border-white <?php echo $locale == $k ? 'border-white' : 'border-gray-400' ?>'>
                                         <img src="<?php echo $language['flag'] ?>" alt="<?php echo $language['title'] ?>" class="w-6" />
                                     </a>
                                 </li>
@@ -91,7 +91,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                 <div class="flex items-center py-2">
                     <div class="relative header-search-form-wrapper flex gap-x-3">
                         <div class="flex flex-col text-center leading-none text-white text-sm sm:hidden">
-                            <span>Lượt truy cập</span>
+                            <span><?php echo $this->translate('Pageviews'); ?></span>
                             <div class="w-full border border-white py-1 mt-1 text-yellow-300"><?php echo $this->Utils()->numberFormat($totalVisitor) ?></div>
                         </div>
                         <div class="cart-search-contact text-center cursor-pointer hidden sm:block">
