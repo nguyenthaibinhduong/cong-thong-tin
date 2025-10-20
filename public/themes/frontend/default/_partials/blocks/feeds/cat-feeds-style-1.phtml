@@ -33,7 +33,7 @@ if ($totalFeeds = count($feeds)):
                         <h3 class="text-base font-semibold line-clamp-2">
                             <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars(($feed['title']), ENT_QUOTES) ?>"><?php echo $feed['title'] ?: '' ?></a>
                         </h3>
-                        <div class="text-gray-400 text-xs sm:hidden">
+                        <div class="text-gray-500 text-xs sm:hidden">
                             <?php echo ( $feed['pubDate']) ? $this->Utils()->dateFormat($feed['pubDate'], 'dd MMMM, Y hh:mm') : '' ?>
                         </div>
                         <p class="text-sm text-gray-600 line-clamp-3  sm:line-clamp-2">
@@ -60,7 +60,7 @@ if ($totalFeeds = count($feeds)):
                         <h4 class="mt-2 text-sm font-semibold line-clamp-2">
                             <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars(($feed['title']), ENT_QUOTES) ?>"><?php echo $feed['title'] ?: '' ?></a>
                         </h4>
-                        <div class="text-gray-400 text-xs sm:hidden">
+                        <div class="text-gray-500 text-xs sm:hidden">
                             <?php echo ( $feed['pubDate']) ? $this->Utils()->dateFormat($feed['pubDate'], 'dd MMMM, Y hh:mm') : '' ?>
                         </div>
                     </div>

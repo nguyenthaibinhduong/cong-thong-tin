@@ -165,6 +165,12 @@ class AppPosts extends AbstractEntityModel{
      * @ORM\Column(name="content", type="text", nullable=true)
      */
     protected $content;
+    /**
+     * @var text
+     *
+     * @ORM\Column(name="audio_content", type="text", nullable=true)
+     */
+    protected $audioContent;
 
     /**
      * @var integer
@@ -967,5 +973,29 @@ class AppPosts extends AbstractEntityModel{
     public function getIsEMagazine()
     {
         return $this->isEMagazine;
+    }
+
+    /**
+     * Set audioContent.
+     *
+     * @param string|null $audioContent
+     *
+     * @return AppPosts
+     */
+    public function setAudioContent($audioContent = null)
+    {
+        $this->audioContent = $audioContent;
+
+        return $this;
+    }
+
+    /**
+     * Get audioContent.
+     *
+     * @return string|null
+     */
+    public function getAudioContent()
+    {
+        return $this->audioContent;
     }
 }

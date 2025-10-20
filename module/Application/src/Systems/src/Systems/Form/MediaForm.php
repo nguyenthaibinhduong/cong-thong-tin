@@ -65,15 +65,18 @@ class MediaForm extends Form {
             , 'attributes' => array(
 //                'class' => 'form-control',
             )
-//        ))->add(array(
-//            'name' => 'shopimage',
-//            'type' => 'File',
-//            'options' => array(
-//                'label' => 'Ảnh banner shop (1130 x 260)',
-//            )
-//            , 'attributes' => array(
-////                'class' => 'form-control',
-//            )
+        ))->add(array(
+            'name' => 'towebp',
+            'type' => 'select',
+            'options' => array(
+                'label' => 'Tối ưu tốc độ tải ảnh',
+                'value_options'=>[0=>'boolNo',1=>'Chuyển ảnh và tối ưu tốc độ',2=>'Chỉ tạo ảnh thumbnail']
+            )
+            , 'attributes' => array(
+                'class' => 'form-control selectpicker',
+                'data-desc'=>'Ảnh được chuyển sang dạng webp để tối ưu tốc độ',
+                'value'=>0
+            )
         ))->add(array(
             'name' => 'favicon',
             'type' => 'File',

@@ -22,6 +22,8 @@ class IndexController extends AbstractApplicationController {
     protected $config;
     protected $container;
     protected $settings;
+    protected $cacheEnable;
+    protected $cacheTime;
 
     public function __construct($em, $translator, $config, $container) {
         $this->em = $em;
@@ -29,14 +31,15 @@ class IndexController extends AbstractApplicationController {
         $this->config = $config;
         $this->container = $container;
         $this->settings = $this->getSettings('all');
+        $this->cacheEnable = (bool) $this->settings['general']['cacheenable'];
+        $this->cacheTime = (int) $this->settings['general']['cachetime'];
     }
 
     public function indexAction() {
         $params = $this->params();
         $pageAlias = $this->createAlias($params->fromRoute('pagealias', ''));
-        $settings = $this->settings['general'];
-        $cacheEnable = (bool) $settings['cacheenable'];
-        $cacheTime = (int) $settings['cachetime'];
+//        $settings = $this->settings['general'];
+        
         //        $locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
 
         if ($pageAlias) :
@@ -47,7 +50,7 @@ class IndexController extends AbstractApplicationController {
                     ->setMaxResults(1)
                     ->getQuery()
                     ->useQueryCache(true)
-                    ->useResultCache($cacheEnable, $cacheTime, 'app-pages-detail-' . $pageAlias)
+                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-pages-detail-' . $pageAlias)
                     //                    ->setResultCacheId($queryCacheId) //Query Cache Id
                     ->getOneOrNullResult();
         else :
@@ -57,14 +60,14 @@ class IndexController extends AbstractApplicationController {
                     ->setMaxResults(1)
                     ->getQuery()
                     ->useQueryCache(true)
-                    ->useResultCache($cacheEnable, $cacheTime, 'app-pages-detail-home')
+                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-pages-detail-home')
                     ->getOneOrNullResult();
         endif;
-       
+
         $var = [];
-        
+
         if (!$page) :
-            
+
             if ($pageAlias && ($post = $this->em->getRepository(\AppEntity\AppPosts::class)
                     ->createQueryBuilder('a')
                     ->where("a.alias='$pageAlias'")
@@ -72,10 +75,10 @@ class IndexController extends AbstractApplicationController {
                     ->setMaxResults(1)
                     ->getQuery()
                     ->useQueryCache(true)
-                    ->useResultCache($cacheEnable, $cacheTime, 'app-posts-detail-' . $pageAlias)
+                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-detail-' . $pageAlias)
                     //                    ->setResultCacheId($queryCacheId) //Query Cache Id
                     ->getOneOrNullResult()
-            )) :
+                    )) :
                 if ($cate = $post->getCategory()) :
                     return $this->redirect()->toRoute('home/blogs/blog', ['alias' => $pageAlias, 'cate' => $cate->getAlias()]);
                 else :
@@ -84,17 +87,106 @@ class IndexController extends AbstractApplicationController {
             endif;
             $var['template'] = 'index/404';
         elseif ($template = $page->getPageTemplate()) :
-            
+
             $tempFile = realpath(__DIR__ . '/../../') . '/view/dashboard/index/' . $template . '.phtml';
             if (is_file($tempFile)) :
                 $var['template'] = 'index/' . $template;
             endif;
         endif;
-        
-       
-        
+
         $var['page'] = $page;
         $var['settings'] = $this->settings;
+        return $this->display($var);
+    }
+
+    public function searchAction() {
+        $currentQuery = $this->request->getQuery()->toArray();
+        $search = (isset($currentQuery['search']) && trim($currentQuery['search'])) ? trim($currentQuery['search']) : '';
+        $qb = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
+        $now = new \DateTime();
+        $cacheKey = 'app-posts-list';
+        $qb->where('a.status=3') //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
+        $qbFeeds = $this->em->getRepository(\AppEntity\AppFeeds::class)->createQueryBuilder('a', 'a.id');
+        $qbVideo = $this->em->getRepository(\AppEntity\AppPostVideo::class)->createQueryBuilder('a', 'a.id');
+        $qbAmagazine = $this->em->getRepository(\AppEntity\AppPostEMagazine::class)->createQueryBuilder('a', 'a.id');
+        $qbPhoto = $this->em->getRepository(\AppEntity\AppPostImage::class)->createQueryBuilder('a', 'a.id');
+        $qbInfo = $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->createQueryBuilder('a', 'a.id');
+
+        $qbVideo->where('a.status=3') //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
+        $qbAmagazine->where('a.status=3') //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
+        $qbPhoto->where('a.status=3') //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
+        $qbInfo->where('a.status=3') //public
+                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
+        if ($search):
+            $cacheKey = 'app-posts-list-' . md5($search);
+            $strLike = '%' . strtolower($search) . '%';
+            $qb->andWhere('a.excerpt LIKE :like or a.name LIKE :like or a.content LIKE :like')->setParameter('like', $strLike);
+            $qbFeeds->andWhere('a.description LIKE :like or a.content LIKE :like')->setParameter('like', $strLike);
+            $qbVideo->andWhere('a.name LIKE :like or a.content LIKE :like')->setParameter('like', $strLike);
+            $qbAmagazine->andWhere('a.name LIKE :like or a.excerpt LIKE :like')->setParameter('like', $strLike);
+            $qbPhoto->andWhere('a.name LIKE :like or a.content LIKE :like')->setParameter('like', $strLike);
+            $qbInfo->andWhere('a.name LIKE :like or a.content LIKE :like')->setParameter('like', $strLike);
+        endif;
+        $var = [];
+        $var['posts'] = $qb->setMaxResults(12)->setFirstResult(0)
+                ->orderBy('a.featured', 'desc')
+                ->addOrderBy('a.ordering', 'asc')
+                ->addOrderBy('a.publishedFrom', 'desc')
+                ->addOrderBy('a.id', 'desc')
+                ->getQuery()
+                ->useQueryCache(true)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, $cacheKey)
+                ->getResult();
+
+        $var['feeds'] = $qbFeeds->select('a.id,a.title,a.description,a.content,a.image,a.thumb,a.link,a.pubDate')
+                        ->setMaxResults(12)->setFirstResult(0)
+                        ->orderBy('a.pubDate', 'desc')
+                        ->getQuery()->getResult();
+        $var['videos'] = $qbVideo ->select('a.id,a.name,a.alias,a.youtubeUrl,a.youtubeId,a.youtubeThumbnail image,c.id category,a.excerpt')->setMaxResults(12)->setFirstResult(0)
+                        ->orderBy('a.featured', 'desc')
+                        ->addOrderBy('a.ordering', 'asc')
+                        ->addOrderBy('a.publishedFrom', 'desc')
+                        ->addOrderBy('a.id', 'desc')
+                        ->getQuery()->getResult();
+        $var['amazagines'] = $qbAmagazine->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt')->setMaxResults(12)->setFirstResult(0)
+                        ->orderBy('a.featured', 'desc')
+                        ->addOrderBy('a.ordering', 'asc')
+                        ->addOrderBy('a.publishedFrom', 'desc')
+                        ->addOrderBy('a.id', 'desc')
+                        ->getQuery()->getResult();
+        $var['photos'] = $qbPhoto->select('a.id,a.name,a.alias,a.featuredImage image,a.images,c.id category,a.excerpt')->setMaxResults(12)->setFirstResult(0)
+                        ->orderBy('a.featured', 'desc')
+                        ->addOrderBy('a.ordering', 'asc')
+                        ->addOrderBy('a.publishedFrom', 'desc')
+                        ->addOrderBy('a.id', 'desc')
+                        ->getQuery()->getResult();
+        $var['infographics'] = $qbInfo->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt')->setMaxResults(12)->setFirstResult(0)
+                        ->orderBy('a.featured', 'desc')
+                        ->addOrderBy('a.ordering', 'asc')
+                        ->addOrderBy('a.publishedFrom', 'desc')
+                        ->addOrderBy('a.id', 'desc')
+                        ->getQuery()->getResult();
+        $var['settings'] = $this->settings;
+        $var['search'] = $search;
         return $this->display($var);
     }
 
@@ -111,9 +203,8 @@ class IndexController extends AbstractApplicationController {
             $redirectRouteParams = (isset($backdata['params']) && $backdata['params']) ? $backdata['params'] : [];
             $redirectUrlRouteQuery = (isset($backdata['query']) && $backdata['query']) ? $backdata['query'] : [];
         endif;
-
         $lang = $this->params()->fromRoute('lang', 'vi');
-       
+
         setcookie('flang', $lang, time() + 365 * 24 * 3600, '/');
         if ($lang == 'vi') :
             $locale = 'vi_VN';
@@ -126,7 +217,7 @@ class IndexController extends AbstractApplicationController {
         elseif ($redirectUrl) :
             return $this->redirect()->toUrl($redirectUrl);
         else :
-            return $this->redirect()->toRoute('home');
+            return ($_SERVER['HTTP_REFERER'])? $this->redirect()->toUrl($_SERVER['HTTP_REFERER']):$this->redirect()->toRoute('home');
         endif;
     }
 
@@ -204,8 +295,6 @@ class IndexController extends AbstractApplicationController {
         ];
         return $this->display($variables);
     }
-
-    
 
     public function contactformAction() {
         $_formid = (int) $this->request->getQuery('formid', '1');

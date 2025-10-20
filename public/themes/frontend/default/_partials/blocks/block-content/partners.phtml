@@ -4,12 +4,12 @@ if (MAINCOLOR == 'blue'):
 
 elseif (MAINCOLOR == 'gray'):
     $aClass = 'text-gray-800 hover:text-blue-600 visited:text-gray-400';
-
 endif;
+$assetPath = $this->basePath('assets');
 ?>
 <div  class="p-3 border rounded-lg">
     <h2 class="text-lg font-bold <?php echo (MAINCOLOR == 'blue' ? 'text-blue-800' : 'text-gray-800') ?> uppercase py-2 flex items-center gap-x-3 border-b">
-        <img class="w-6 h-6 withfilter" src="https://dbndhanoi.gov.vn/images/quochuy-small.png" alt="" />
+        <img class="w-6 h-6 withfilter" src="<?php echo $assetPath?>/images/quoc-huy.png" alt="" />
         <span>Liên kết website</span>
     </h2>
     <div class="grid grid-cols-3 gap-6 mt-4 text-left sm:grid-cols-1 sm:text-left sm:border-b sm:border-dashed">

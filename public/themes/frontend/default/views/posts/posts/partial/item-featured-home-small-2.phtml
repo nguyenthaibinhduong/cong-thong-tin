@@ -17,11 +17,16 @@ if ($post):
         $_routeParams = ['alias' => $post->getAlias()];
     endif;
     $postLink = $this->url('home/blogs/blog', $_routeParams);
+    $image = $this->Media()->getThumb($post->image, ['extension' => 'webp', 'width' => 260, 'height' => 146]);
     ?>
     <div class="flex flex-col gap-3">
         <div class="w-full">
             <div class=" aspect-[16/9]">
-                <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter" />
+                <picture>
+                    <source srcset="<?php echo $image ?>" >
+                    <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter" />
+                </picture>
+
             </div>
         </div>
         <div class="w-full md:w-full">

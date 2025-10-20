@@ -38,6 +38,7 @@ return array(
                 26 => 'ms-icon-70x70.png',
             ),
             'shopimage' => 'shopimage/shopimage.jpg',
+            'towebp' => '2',
         ),
     ),
 );

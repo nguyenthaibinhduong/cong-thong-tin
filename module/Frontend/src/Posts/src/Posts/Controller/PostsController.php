@@ -147,16 +147,16 @@ class PostsController extends AbstractApplicationController {
         if ($template == 'list'):
 
             $qbMostViews = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
-        $qbMostViews->where('a.status = 3')
-                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
-                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
-                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
-        ;
-        $mostViews = $qbMostViews->setMaxResults(5)->orderBy('a.views', 'desc')
-                ->getQuery()
-                ->useQueryCache(true)
-                ->useResultCache($this->cacheEnable, $this->cacheTime,'most-views')
-                ->getResult();
+            $qbMostViews->where('a.status = 3')
+                    ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+            ;
+            $mostViews = $qbMostViews->setMaxResults(5)->orderBy('a.views', 'desc')
+                    ->getQuery()
+                    ->useQueryCache(true)
+                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'most-views')
+                    ->getResult();
 
         endif;
 
@@ -170,7 +170,7 @@ class PostsController extends AbstractApplicationController {
             'category' => $category,
             'categories' => $categories,
             'posts' => array_values($posts),
-            'mostViews' => ($mostViews??[]),
+            'mostViews' => ($mostViews ?? []),
             'template' => $template,
         ];
         return $this->display($variables);
@@ -288,7 +288,7 @@ class PostsController extends AbstractApplicationController {
         $mostViews = $qbMostViews->setMaxResults(5)->orderBy('a.views', 'desc')
                 ->getQuery()
                 ->useQueryCache(true)
-                ->useResultCache($this->cacheEnable, $this->cacheTime,'most-views')
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'most-views')
                 ->getResult();
 //        // có thể check điều kiện là cho phép comment ở đây hay không
 //        $commentForm = new \Frontend\Dashboard\Form\Comment(!!$user);

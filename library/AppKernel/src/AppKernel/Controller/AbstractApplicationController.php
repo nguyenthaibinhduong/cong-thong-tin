@@ -141,6 +141,7 @@ class AbstractApplicationController extends AbstractActionController {
         $paths = [
             PATH_DATA . '/cache',
             PATH_DATA . '/DoctrineModule/cache',
+            PATH_ROOT . '/cache'
         ];
         foreach ($paths as $path):
             if (is_dir($path)):
@@ -1818,6 +1819,7 @@ class AbstractApplicationController extends AbstractActionController {
         endif;
         return true;
     }
+
     public function getFeedByCategory(\AppEntity\AppCategories $category) {
         if (!$category):
             return [];

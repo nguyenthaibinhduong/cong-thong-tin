@@ -18,9 +18,9 @@ if (!defined('APPLICATION_ENV')):
 else:
     $env = APPLICATION_ENV;
 endif;
-if(APPLICATION_ENV=='development'):
-       $modules[] ='Laminas\DeveloperTools';
-endif;
+//if(APPLICATION_ENV=='development'):
+//       $modules[] ='Laminas\DeveloperTools';
+//endif;
 
 return [
     // Retrieve list of modules used in this application.

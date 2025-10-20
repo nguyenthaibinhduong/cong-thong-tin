@@ -46,8 +46,7 @@ class MediaHelper extends AbstractHelper {
 //        return call_user_func_array([$this, $function], $args);
     }
 
-     public function getSettings($type = 'general')
-    {
+    public function getSettings($type = 'general') {
         $settings = $this->config['settings'];
         if ($type == 'all'):
             $settings['general'] = $settings['general' . CURRENT_SYSTEM] ?? $settings['general'] ?? [];
@@ -56,19 +55,61 @@ class MediaHelper extends AbstractHelper {
             unset($settings['media' . CURRENT_SYSTEM]);
             return $settings;
         else:
-            return [$type=>$settings[$type. CURRENT_SYSTEM]??$settings[$type]??[]];
+            return [$type => $settings[$type . CURRENT_SYSTEM] ?? $settings[$type] ?? []];
         endif;
     }
 
-    public function resize($file = []) {
-        $towebp = !!($file['towebp']??false);
-        
-        $settings = $this->getSettings('media');
+    public function getThumb($filename = '', $resizeOptions = ['width' => 400, 'height' => 300, 'extension' => '','quantity'=>100]) {
+        if (!is_file(PATH_ROOT . $filename) && is_file(PATH_ROOT . DS . $filename)):
+            $filename = DS . $filename;
+        endif;
+         $settings = $this->getSettings('media');
+        if(!(bool)$settings['media']['towebp']):
+            return $filename;
+        endif;
+        $sourceInfo = pathinfo($filename);
        
+
+        $fileConfig = ["source" => $settings['media']['mediapath']];
+        $fileManager = new \GuillermoMartinez\Filemanager\Filemanager($fileConfig);
+
+        $path = $sourceInfo['basename'];
+        $_mediaFolders = explode($settings['media']['mediapath'], $sourceInfo['dirname'], 2);
+        $thumbFolder = ($_mediaFolders[1] ?? '');
+//        $thumb = $f->firstThumb($file, $path);
+        $resize = [$resizeOptions['width'] ?? 400, $resizeOptions['height'] ?? 300, true, true];
+        $image_info = $fileManager->imageSizeName($path, $path, $resize);
+        $_p = pathinfo($image_info['name']);
+        if ($resizeOptions['extension'] && ($settings['media']['towebp']==1)):
+            $extention = $resizeOptions['extension'];
+            $image_info['name'] = "{$_p['filename']}.{$resizeOptions['extension']}";
+        else:
+            $extention = $_p['extension'];
+        endif;
+        $fullpaththumb = $fileManager->getFullPath() . DS . '_thumbs' . $thumbFolder . DS;
+        if (file_exists($fullpaththumb . $image_info['name']) === false):
+            set_error_handler(function ($errno, $errstr) {
+                if (str_contains($errstr, 'Implicit conversion from float')) {
+                    return true; // bỏ qua cảnh báo float -> int
+                }
+                return false; // xử lý các lỗi khác bình thường
+            });
+            \Gregwar\Image\Image::open(PATH_ROOT . $filename)->zoomCrop((int) $image_info['width'], (int) $image_info['height'])->save($fullpaththumb . $image_info['name'], $extention, $resizeOptions['quantity']??100);
+            restore_error_handler();
+        endif;
+        $filename_new_first = $image_info['name'];
+        return ($_mediaFolders[0] ?? DS) . $settings['media']['mediapath'] . DS . '_thumbs' . $thumbFolder . DS . $filename_new_first;
+    }
+
+    public function resize($file = []) {
+        $towebp = !!($file['towebp'] ?? false);
+
+        $settings = $this->getSettings('media');
+
         if ($towebp):
             $browser = $this->getBrowser();
-            $bname = $browser['name']??'';
-            $bversion = $browser['version']??'0';
+            $bname = $browser['name'] ?? '';
+            $bversion = $browser['version'] ?? '0';
             $towebp = (array_key_exists($bname, $this->webpBrowserSupport)) && version_compare($bversion, $this->webpBrowserSupport[$bname], '>');
         endif;
         if (isset($file['source'])):

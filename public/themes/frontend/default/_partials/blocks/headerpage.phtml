@@ -27,7 +27,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                         <ul class='flex gap-x-2'>
                             <?php foreach ($languages as $k => $language): ?>
                                 <li>
-                                    <a href='<?php echo $this->url('home/switch-language',['lang'=>$k])?>' title='' class='text-white inline-block border hover:border-white <?php echo $locale == $k ? 'border-white' : 'border-gray-400' ?>'>
+                                    <a href='<?php echo $this->url('home/switch-language',['lang'=>$k])?>' title='<?php echo $this->translate('Switch language'); ?>' class='text-white inline-block border hover:border-white <?php echo $locale == $k ? 'border-white' : 'border-gray-400' ?>'>
                                         <img src="<?php echo $language['flag'] ?>" alt="<?php echo $language['title'] ?>" class="w-6" />
                                     </a>
                                 </li>
@@ -43,7 +43,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
             <div class="wraper">
                 <div class="grid grid-cols-12 gap-4 items-center">
                     <div class="col-span-2 lg:col-span-2  md:hidden">
-                        <a href="/">
+                        <a href="/" title="<?php echo $settings['general']['sitename']?>">
                             <img src="<?php echo $logo ?>" alt="" class="max-h-20 withfilter" />
                         </a>
                     </div>
@@ -75,7 +75,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                 </div>
                 <!-- /dl-menuwrapper -->
                 <div class="hidden md:flex flex flex-1 pl-12 items-center">
-                    <a class="flex items-center md:justify-center text-white mx-2" href="/">
+                    <a class="flex items-center md:justify-center text-white mx-2" href="/"  title="<?php echo $settings['general']['sitename']?>">
                         <img class="max-h-12 withfilter" src="<?php echo $logo ?>" alt="" />
                     </a>
                     <div class="flex flex-col justify-end sm:justify-start">
@@ -103,11 +103,9 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                              transform text-center transition-all opacity-0 invisible
                              shadow-[0px_2px_20px_0px_rgba(62,65,159,0.09);]">
                             <div>
-                                <form class="relative" method="get" action="/search">
-                                    <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
-                                           border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
-                                           placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
-                                    <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                                <form class="relative" method="get" action="<?php echo $this->url('home/search')?>">
+                                    <input name="search" class="bg-white w-full h-10 pl-3 pr-10 focus-visible:outline-0 border border-gray" type="text" value="<?php echo $search ?>"  placeholder="<?php echo $this->translate('Enter your keywords'); ?>" />
+                                    <button aria-label="<?php echo $this->translate('Search')?>" name="btn-search" class="absolute right-0 top-0 w-10 h-10 leading-10 <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                                 </form>
                             </div>
                         </div>
@@ -144,11 +142,9 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                         <?php endif?>
                     </div>
                     <div class="sm:hidden">
-                        <form class="relative" method="get" action="/search">
-                            <input class="bg-white w-full h-[40px] pl-[10px] pr-[40px] focus-visible:outline-0
-                                   border border-[rgba(64,59,59,0.07)] capitalize" type="text" value="<?php echo $search ?>"
-                                   placeholder="<?php echo $this->translate('Enter your keywords'); ?>">
-                            <button class="absolute right-0 top-0 w-[40px] h-[40px] leading-[40px] <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                        <form class="relative" method="get" action="<?php echo $this->url('home/search')?>">
+                            <input name="search" class="bg-white w-full h-10 pl-3 pr-10 focus-visible:outline-0 border border-gray" type="text" value="<?php echo $search ?>" placeholder="<?php echo $this->translate('Enter your keywords'); ?>" />
+                            <button aria-label="<?php echo $this->translate('Search')?>" name="btn-search" class="absolute right-0 top-0 w-10 h-10 leading-10 <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                         </form>
                     </div>
                 </div>

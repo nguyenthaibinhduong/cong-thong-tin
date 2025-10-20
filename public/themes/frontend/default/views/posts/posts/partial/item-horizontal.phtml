@@ -1,0 +1,35 @@
+<?php
+$class = $class ?? 'col-span-4 lg:col-span-6 sm:col-span-12 mb-8';
+$itemBg = $itemBg ?? 'bg-white';
+if (MAINCOLOR == 'blue'):
+    $aClass = 'hover:text-blue-600 visited:text-blue-900';
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'hover:text-blue-600 visited:text-gray-400';
+endif;
+$image = $this->Media()->getThumb($postImage, ['extension' => 'webp', 'width' => 260, 'height' => 195]);
+?>
+<article class="<?php echo $class ?>">
+    <div class="<?php echo $itemBg; ?> overflow-hidden h-full">
+        <?php if ($postImage): ?>
+            <div class="w-2/5 sm:w-full">
+                <div class="aspect-[4/3]">
+                    <picture>
+                        <source srcset="<?php echo $image ?>" >
+                        <img src="<?php echo $postImage ?>" alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full rounded-lg object-cover withfilter" />
+                    </picture>
+
+                </div>
+            </div>
+        <?php endif; ?>
+        <div class="px-3 flex-1">
+            <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
+            <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
+            <h3 class="mb-7 text-base font-semibold line-clamp-2 line-clamp-3">
+                <a href="<?php echo $postLink ?>" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"><?php echo $postName ?></a>
+            </h3>
+            <?php if ($postExcerpt): ?>
+                <div class="my-3 text-sm text-gray-600 line-clamp-3"><?php echo $postExcerpt ?></div>
+            <?php endif; ?>
+        </div>
+    </div>
+</article>

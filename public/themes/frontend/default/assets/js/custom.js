@@ -677,7 +677,7 @@ var App = {
         if (typeof (moment) != 'undefined') {
             const now = moment();
             var locale = jQuery('html').attr('lang');
-            if(!locale){
+            if (!locale) {
                 locale = 'vi';
             }
             moment.locale(locale); // sử dụng tiếng Việt
@@ -748,7 +748,7 @@ var App = {
                 $list.find('.play-button').removeClass('playing');
                 $item.find('.play-button').addClass('playing');
                 $list.find('.main-title').text(title);
-                $list.find('.main-iframe').attr('src', `https://www.youtube.com/embed/${videoId}?autoplay=1`);
+                $list.find('.main-iframe').attr('src', `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`);
             });
             jQuery(window).on('scroll resize', function () {
                 const $iframe = $list.find('.main-iframe');
@@ -846,6 +846,37 @@ var App = {
                 jQuery('#fb-container').html(`<div class="fb-page" data-href="${fanpage}" data-tabs="timeline" data-width="405" data-height="250" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true"></div>`);
             }, 2000); // 1 giây
         }
+    },
+    updateFontAndContract: function (fontPercent, bgLevel) {
+        const $article = jQuery('.article-detail');
+        if (fontPercent) {
+            $article.find('.content-wysiwyg').css('font-size', fontPercent + '%');
+            localStorage.setItem('fontPercent', fontPercent);
+        }
+        if (bgLevel) {
+            const color = `rgb(${bgLevel}, ${bgLevel}, ${bgLevel})`;
+            $article.css('background-color', color );
+            localStorage.setItem('bgLevel', bgLevel);
+        }
+
+    },
+    changeFontSize: function (type = 'decrease') {
+        var fontPercent = parseInt(localStorage.getItem('fontPercent')) || 100;
+        if (type == 'decrease') {
+            fontPercent = Math.max(fontPercent - 10, 50);
+        } else if (type == 'increase') {
+            fontPercent = Math.min(fontPercent + 10, 200);
+        }
+        App.updateFontAndContract(fontPercent,null);
+    },
+    changeContract: function (type = 'decrease') {
+        var bgLevel = parseInt(localStorage.getItem('bgLevel')) || 255;
+        if (type == 'decrease') {
+            bgLevel = Math.max(bgLevel - 15, 175);
+        } else if (type == 'increase') {
+            bgLevel = Math.min(bgLevel + 15, 255);
+        }
+        App.updateFontAndContract(null, bgLevel);
     }
 
 };
@@ -866,5 +897,8 @@ jQuery(document).ready(function (e) {
         App.initStatistic();
     }, 900000); // 15 phút
     App.initFanpage();
+    var fontPercent = parseInt(localStorage.getItem('fontPercent')) || 100;
+    var bgLevel = parseInt(localStorage.getItem('bgLevel')) || 255;
+    App.updateFontAndContract(fontPercent, bgLevel);
 });
 

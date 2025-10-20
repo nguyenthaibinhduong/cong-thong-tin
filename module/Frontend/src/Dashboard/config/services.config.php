@@ -17,6 +17,7 @@ return [
             $authService->setStorage($storage);
             return $authService;
         },
+        \AppKernel\Listeners\StaticCacheListener::class => \Laminas\ServiceManager\Factory\InvokableFactory::class,
         'Logger' => function () {
             $logger = new \Monolog\Logger('frontend');
             $stream = new \Monolog\Handler\StreamHandler(PATH_DATA . '/logs/' . date('Y-m-d') . '_frontend.log', \Monolog\Logger::DEBUG);

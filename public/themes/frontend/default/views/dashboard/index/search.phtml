@@ -1,0 +1,239 @@
+<?php
+$serverUrl = $this->serverUrl();
+if (MAINCOLOR == 'blue'):
+    $aClass = 'hover:text-blue-600 visited:text-blue-900';
+    $titleClass = "bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'hover:text-blue-600 visited:text-gray-400';
+    $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+endif;
+$key = $settings['general']['metakey'];
+$desc = $settings['general']['sitedesc'];
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+$title = 'Tìm kiếm';
+$shareimg = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $settings['media']['sharingsocialimage'];
+
+$this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
+?>
+<section class="py-10 md:py-7 sm:py-5">
+    <div class="wraper">
+
+        <div>
+            <h2 class="mb-4 text-lg"><?php echo sprintf($this->translate('Search results for keyword %s'),'<b>"'.$search.'"</b>'); ?></h2>
+            <?php if ($posts): ?>
+                <h3 class="flex justify-between mb-4 border-b">
+                    <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                        Tin tức
+                    </span>
+                </h3>
+                <div class="grid grid-cols-12 -mx-3">
+                    <?php
+                    foreach ($posts as $post):
+                        $imagesrc = '';
+                        if ($image = $post->getImage()):
+
+                            $imagesrc = '/' . $image;
+                        endif;
+                        $postName = $post->getName();
+                        $postexcerpt = $post->getExcerpt();
+
+                        $created = $post->getPublishedFrom();
+                        $createdFormated = $created->format('Y-m-d');
+
+                        if ($_category = $post->getCategory()):
+                            $cateAlias = $_category->getAlias();
+                            $_routeParams = [
+                                'cate' => $cateAlias,
+                                'alias' => $post->getAlias(),
+                            ];
+                        else:
+                            $_routeParams = ['cate' => 'c', 'alias' => $post->getAlias()];
+                        endif;
+                        $link = $this->url('home/blogs/blog', $_routeParams);
+                        $schemas[] = [
+                            '@context' => "http://schema.org",
+                            'name' => $postName,
+                            'image' => ($imagesrc) ? $serverUrl . $imagesrc : '',
+                            "@type" => "Article",
+                            "author" => [
+                                "@type" => "Person",
+                                "name" => $post->getCreatedBy()->name,
+                            ],
+                            "publisher" => [
+                                "@type" => "Organization",
+                                "name" => $settings['general']['sitename'],
+                                "logo" => [
+                                    "@type" => "ImageObject",
+                                    "url" => $serverUrl . '/filemanager/userfiles/logo/logo.png'
+                                ]
+                            ],
+                            "datePublished" => $createdFormated,
+                            "dateModified" => $createdFormated
+                        ];
+                        echo $this->partial('posts/posts/partial/item-horizontal', ['postName' => $postName, 'postImage' => $imagesrc, 'postLink' => $link, 'postExcerpt' => $postexcerpt, 'created' => $created, 'settings' => $settings, 'class' => 'col-span-6 sm:col-span-12 mb-8', 'itemBg' => 'bg-white flex']);
+                    endforeach;
+                    ?>
+
+                </div>
+            <?php endif; ?>
+            <?php if ($feeds): ?>
+                <h3 class="flex justify-between mb-4 border-b">
+                    <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                        Feeds
+                    </span>
+                </h3>
+                <div class="grid grid-cols-12 -mx-3">
+
+                    <?php
+                    foreach ($feeds as $feed):
+                        ?>
+                        <div class="col-span-6 sm:col-span-12 mb-8">
+                            <div class="flex gap-y-3">
+                                <div class="w-2/5 sm:w-full">
+                                    <div class="aspect-[4/3]">
+                                        <img src="<?php echo $feed['thumb'] ?: $feed['image'] ?>"
+                                             alt="<?php echo $feed['title'] ?: '' ?>"
+                                             class="w-full h-full object-cover rounded-md withfilter" />
+                                    </div>
+                                </div>
+                                <div class="col-span-3 flex flex-col gap-y-3 flex-1">
+                                    <h3 class="text-base font-semibold line-clamp-2">
+                                        <a href="<?php echo $feed['link'] ?: '#' ?>" target="_blank" class="<?php echo $aClass ?>" title="<?php echo $feed['title'] ?: '' ?>"><?php echo $feed['title'] ?: '' ?></a>
+                                    </h3>
+                                    <div class="text-gray-400 text-xs"><?php echo $feed['pubDate']->format('d/m/Y') ?></div>
+                                    <p class="text-sm text-gray-600 line-clamp-3">
+                                        <?php echo $feed['description'] ?: '' ?>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif ?>
+            <?php if ($videos): ?>
+                <h3 class="flex justify-between mb-4 border-b">
+                    <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                            <?php echo $this->translate('Videos'); ?>
+                    </span>
+                </h3>
+                <div class="grid grid-cols-12 -mx-3">
+
+                    <?php
+                    foreach ($videos as $_item):
+                        $postName = htmlspecialchars($_item['name'], ENT_QUOTES);
+                        ?>
+                        <div class="col-span-6 sm:col-span-12 mb-8">
+                            <div class="flex gap-x-3">
+                                <div class="w-2/5 sm:w-full">
+                                    <div class="rounded-md overflow-hidden relative aspect-[16/9]">
+                                        <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
+                                        <img src="<?php echo $_item['image'] ?>"  alt="<?php echo $postName ?>" class="w-full h-full object-cover withfilter" />
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="mb-3">
+                                        <a title="<?php echo $postName ?>" href="<?php echo $this->url('home/videos/video', ['alias' => $_item['alias']]) ?>" class="text-base font-semibold line-clamp-3 <?php echo $aClass ?>"><?php echo $postName ?> </a>
+                                    </h3>
+                                    <div class="text-sm text-gray-600 line-clamp-3 whitespace-pre-line"><?php echo $_item['excerpt'] ?: '' ?></div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif ?>
+            <?php if ($photos): ?>
+                <h3 class="flex justify-between mb-4 border-b">
+                    <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                            <?php echo $this->translate('Photos'); ?>
+                    </span>
+                </h3>
+                <div class="grid grid-cols-12 -mx-3">
+
+                    <?php
+                    foreach ($photos as $_item):
+                        $postName = htmlspecialchars($_item['name'], ENT_QUOTES);
+                        ?>
+                        <div class="col-span-6 sm:col-span-12 mb-8">
+                            <div class="flex gap-x-3">
+                                <div class="w-2/5 sm:w-full">
+                                    <div class="rounded-md overflow-hidden relative aspect-[16/9]">
+                                        <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
+                                        <img src="<?php echo $_item['image'] ?>"  alt="<?php echo $postName ?>" class="w-full h-full object-cover withfilter" />
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="mb-3">
+                                        <a title="<?php echo $postName ?>" href="<?php echo $this->url('home/videos/video', ['alias' => $_item['alias']]) ?>" class="text-base font-semibold line-clamp-3 <?php echo $aClass ?>"><?php echo $postName ?> </a>
+                                    </h3>
+                                    <div class="text-sm text-gray-600 line-clamp-3 whitespace-pre-line"><?php echo $_item['excerpt'] ?: '' ?></div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif ?>
+            <?php if ($infographics): ?>
+                <h3 class="flex justify-between mb-4 border-b">
+                    <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                            <?php echo $this->translate('Infographics'); ?>
+                    </span>
+                </h3>
+                <div class="grid grid-cols-12 -mx-3">
+
+                    <?php
+                    foreach ($infographics as $_item):
+                        $postName = htmlspecialchars($_item['name'], ENT_QUOTES);
+                        ?>
+                        <div class="col-span-6 sm:col-span-12 mb-8">
+                            <div class="flex gap-x-3">
+                                <div class="w-2/5 sm:w-full">
+                                    <div class="rounded-md overflow-hidden relative aspect-square">
+                                        <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
+                                        <img src="<?php echo $_item['image'] ?>"  alt="<?php echo $postName ?>" class="w-full h-full object-cover withfilter" />
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="mb-3">
+                                        <a title="<?php echo $postName ?>" href="<?php echo $this->url('home/infographics/infographic', ['alias' => $_item['alias']]) ?>" class="text-base font-semibold line-clamp-3 <?php echo $aClass ?>"><?php echo $postName ?> </a>
+                                    </h3>
+                                    <div class="text-sm text-gray-600 line-clamp-3 whitespace-pre-line"><?php echo $_item['excerpt'] ?: '' ?></div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif ?>
+            <?php if ($amazagines): ?>
+                <h3 class="flex justify-between mb-4 border-b">
+                    <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                            <?php echo $this->translate('Emagazines'); ?>
+                    </span>
+                </h3>
+                <div class="grid grid-cols-12 -mx-3">
+
+                    <?php
+                    foreach ($amazagines as $_item):
+                        $postName = htmlspecialchars($_item['name'], ENT_QUOTES);
+                        ?>
+                        <div class="col-span-6 sm:col-span-12 mb-8">
+                            <div class="flex gap-x-3">
+                                <div class="w-2/5 sm:w-full">
+                                    <div class="rounded-md overflow-hidden relative aspect-[4/3]">
+                                        <i class="fab fa-youtube absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-3xl text-red-500"></i>
+                                        <img src="<?php echo $_item['image'] ?>"  alt="<?php echo $postName ?>" class="w-full h-full object-cover withfilter" />
+                                    </div>
+                                </div>
+                                <div class="flex-1">
+                                    <h3 class="mb-3">
+                                        <a title="<?php echo $postName ?>" href="<?php echo $this->url('home/emagazines/emagazine', ['alias' => $_item['alias']]) ?>" class="text-base font-semibold line-clamp-3 <?php echo $aClass ?>"><?php echo $postName ?> </a>
+                                    </h3>
+                                    <div class="text-sm text-gray-600 line-clamp-3 whitespace-pre-line"><?php echo $_item['excerpt'] ?: '' ?></div>
+                                </div>
+                            </div>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif ?>
+        </div>
+    </div>
+</section>

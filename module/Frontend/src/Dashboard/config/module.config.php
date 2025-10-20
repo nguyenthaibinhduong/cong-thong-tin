@@ -43,6 +43,18 @@ return [
                             ],
                         ],
                     ],
+                   
+                    'search' => [
+                        'type' => Segment::class,
+//                        'priority' => 2,
+                        'options' => [
+                            'route' => 'search',
+                            'defaults' => [
+                                'controller' =>IndexController::class,
+                                'action' => 'search',
+                            ],
+                        ],
+                    ],
                     'send-reply' => [
                         'type' => Segment::class,
 //                        'priority' => 2,

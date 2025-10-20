@@ -14,7 +14,7 @@ $_path = parse_url($current_url)['path'];
 $user = $this->identity();
 $isLogin = $user && isset($_COOKIE[md5(AUTHENTICATION_ENV)]) && $_COOKIE[md5(AUTHENTICATION_ENV)];
 $flash = $this->flashMessenger();
-$htmlPath = $this->basePath('html');
+$assetPath = $this->basePath('assets');
 $regions = $this->Entity()->getBranches();
 $totalRegion = count($regions);
 $mainColor = MAINCOLOR;
@@ -70,55 +70,43 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                     <?php if (isset($settings['general']) && $settings['general']['sitedesc']) : ?>
                         <p class="mb-[10px] text-white text-[16px] leading-[30px] whitespace-pre-line"><?php echo $settings['general']['sitedesc'] ?></p>
                     <?php endif; ?>
-                    <img src="https://hdnd.hochiminhcity.gov.vn/Content/images/NCSC.png"/>
-                    <ul class="pt-[10px]">
+                    <a href="javascript:;" title="NCSC">
+                        <img src="<?php echo $assetPath ?>/images/NCSC.png" alt="NCSC"/>
+                    </a>
+                    <ul class="pt-3 flex gap-x-3 text-xl ">
                         <?php if ($settings['general']['facebook']) : ?>
-                            <li class="inline-block text-[22px] text-white">
-                                <a href="<?php echo $settings['general']['facebook'] ?>" class="text-white w-[36px] h-[36px] leading-[40px] bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
-                                   text-[18px] transition-all-all
-                                   hover:bg-[#F78914]" target="_blank">
+                            <li class="inline-block text-white">
+                                <a href="<?php echo $settings['general']['facebook'] ?>" title="Facebook" class="text-white w-9 h-9 leading-10 bg-[rgba(255,255,255,0.1)] block text-center rounded-full transition-all-all hover:bg-sky-400" target="_blank">
                                     <i class="ti-facebook"></i>
                                 </a>
                             </li>
                         <?php endif ?>
                         <?php if ($settings['general']['youtube']) : ?>
-                            <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
-                                <a class="text-white w-[36px] h-[36px] leading-[40px]
-                                   bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
-                                   text-[18px] transition-all-all
-                                   hover:bg-[#F78914]" href="<?php echo $settings['general']['youtube'] ?>" target="_blank">
+                            <li class="inline-block text-white">
+                                <a title="Youtube" class="text-white w-9 h-9 leading-10 bg-[rgba(255,255,255,0.1)] block text-center rounded-full transition-all-all hover:bg-sky-400" href="<?php echo $settings['general']['youtube'] ?>" target="_blank">
                                     <i class="ti-youtube"></i>
                                 </a>
                             <?php endif; ?>
                             <?php if ($settings['general']['twitter']) : ?>
-                            <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
-                                <a class="text-white w-[36px] h-[36px] leading-[40px]
-                                   bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
-                                   text-[18px] transition-all-all
-                                   hover:bg-[#F78914]" href="<?php echo $settings['general']['twitter'] ?>" target="_blank">
+                           <li class="inline-block text-white">
+                                <a title="Twitter" class="text-white w-9 h-9 leading-10 bg-[rgba(255,255,255,0.1)] block text-center rounded-full transition-all-all hover:bg-sky-400" href="<?php echo $settings['general']['twitter'] ?>" target="_blank">
                                     <i class="ti-twitter-alt"></i>
                                 </a>
                             <?php endif; ?>
 
-                        <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
-                            <a class="text-white w-[36px] h-[36px] leading-[40px]
-                               bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
-                               text-[18px] transition-all-all
-                               hover:bg-[#F78914]" href="#">
+<!--                        <li class="inline-block text-white">
+                            <a title="Instagram"  class="text-white w-9 h-9 leading-10 bg-[rgba(255,255,255,0.1)] block text-center rounded-full transition-all-all hover:bg-sky-400" href="#">
                                 <i class="ti-instagram"></i>
                             </a>
                         </li>
-                        <li class="inline-block text-[22px] text-white ml-[20px] lg:ml-[20px]">
-                            <a class="text-white w-[36px] h-[36px] leading-[40px]
-                               bg-[rgba(255,255,255,0.1)] block text-center rounded-[50%]
-                               text-[18px] transition-all-all
-                               hover:bg-[#F78914]" href="#">
+                        <li class="inline-block text-white">
+                            <a title="Google" class="text-white w-9 h-9 leading-10 bg-[rgba(255,255,255,0.1)] block text-center rounded-full transition-all-all hover:bg-sky-400" href="#">
                                 <i class="ti-google"></i>
                             </a>
-                        </li>
+                        </li>-->
                     </ul>
-                    <div class="text-white mt-4">
-                        TỔNG LƯỢT TRUY CẬP: <b><?php echo $this->Utils()->numberFormat($totalVisitor); ?></b> 
+                    <div class="text-white mt-4 uppercase">
+                        <?php echo $this->translate('Pageviews'); ?>: <b><?php echo $this->Utils()->numberFormat($totalVisitor); ?></b> 
                     </div>
                 </div>
                 <?php if ($menu1): ?>
@@ -139,8 +127,7 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                 <div class="col-span-4 lg:col-span-4 md:col-span-6 sm:col-span-6 col:col-span-12 md:mb-4">
                     <div class="px-[20px] lg:px-0 ">
                         <div class="mb-[30px]">
-                            <h3 class="text-base text-white uppercase relative font-heading-font font-normal
-                                ">HĐND TP HỒ CHÍ MINH</h3>
+                            <h3 class="text-base text-white uppercase relative font-heading-font font-normal">HĐND TP HỒ CHÍ MINH</h3>
                         </div>
                         <ul>
                             <?php if ($settings['general']['contactaddress'] ?? ''): ?>
@@ -176,9 +163,9 @@ if ($flash->hasMessages() || $flash->hasSuccessMessages() || $flash->hasErrorMes
                                             <h3 class="text-[25px] text-white capitalize relative font-heading-font font-normal
                                                 ">Fanpage</h3>
                                         </div>-->
-                   <?php if ($settings['general']['facebook']) : ?>
-                    <div id='fb-container' class='flex justify-end' data-href="<?php echo $settings['general']['facebook']?>"></div>
-                    <?php endif;?>
+                    <?php if ($settings['general']['facebook']) : ?>
+                        <div id='fb-container' class='flex justify-end' data-href="<?php echo $settings['general']['facebook'] ?>"></div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>

@@ -97,12 +97,6 @@
     <link rel='dns-prefetch' href='//fonts.googleapis.com' />
     <script type="text/javascript">
         var ssId = '<?php echo session_id(); ?>';
-        window.addEventListener('error', function (e) {
-            if (typeof e.message === 'string' && e.message.includes('fburl.com/debugjs')) {
-                e.preventDefault();
-                return false;
-            }
-        });
     </script>
     <?php if (APPLICATION_ENV == 'production') : ?>
 

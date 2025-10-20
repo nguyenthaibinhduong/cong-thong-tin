@@ -1,7 +1,7 @@
 <?php
 $key = $settings['general']['metakey'];
 $desc = $settings['general']['sitedesc'];
-$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'en'])) ? $_COOKIE['flang'] : 'vi';
 $content = $page->getContent();
 $excerpt = $page->getExcerpt();
 $title = $page->getName();
