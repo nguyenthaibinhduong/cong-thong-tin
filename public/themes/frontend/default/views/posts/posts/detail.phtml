@@ -17,6 +17,7 @@ elseif (MAINCOLOR == 'gray'):
     $aClass = 'hover:text-blue-600 visited:text-gray-400';
     $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 endif;
+$created = ($post->publishedFrom ?: $post->created)
 ?>
 
 
@@ -24,8 +25,8 @@ endif;
     <div class="wraper">
 
         <div class="grid grid-cols-12 gap-3">
-            <div class="col-span-8 md:col-span-12">
-                <h1 class="text-2xl font-bold">
+            <div class="col-span-8 md:col-span-12" itemtype="https://schema.org/Article">
+                <h1 class="text-2xl font-bold" itemprop="headline">
                     <?php echo $title ?>
                 </h1>
                 <div class="toolbar flex justify-end pb-4 gap-3 mt-4">
@@ -35,13 +36,13 @@ endif;
                     <button onclick="App.changeContract('increase')" class="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200"><i class="fas fa-sun"></i></button>
                 </div>
 
-                <article class="mb-8 article-detail" itemtype="https://schema.org/Article">
+                <article class="mb-8 article-detail" >
                     <?php if ($postExcerpt = $post->excerpt): ?>
                         <p class="text-gray-600 text-md mb-5 italic content-wysiwyg"><?php echo $postExcerpt ?></p>
                     <?php endif ?>
                     <?php if ($image): ?>
                         <div class="post-media">
-                            <img src="<?php echo $image ?>" alt="<?php echo htmlspecialchars($title, ENT_QUOTES) ?>"  class="w-full rounded-t-lg"  />
+                            <img src="<?php echo $image ?>" itemprop="image" alt="<?php echo htmlspecialchars($title, ENT_QUOTES) ?>"  class="w-full rounded-t-lg"  />
                         </div><!-- End .post-media -->
                     <?php endif ?>
                     <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
@@ -50,8 +51,11 @@ endif;
                         <ul class="flex gap-x-3 items-center">
                             <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10">
                                 <?php echo $this->translate('Views'); ?> - <?php echo $this->Utils()->numberFormat($post->views); ?> </li>
-                            <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10">
-                                <?php echo ($created = ($post->publishedFrom ?: $post->created)) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?>
+                            <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10"
+                                itemprop="datePublished" 
+                                datetime="<?php echo ($created) ? $created->dateFormat(\DateTime::ATOM) : '' ?>"
+                                >
+                                <?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?>
                             </li>
                         </ul>
                     </div>
