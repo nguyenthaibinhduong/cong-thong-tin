@@ -8,7 +8,7 @@
     <?php endif; ?>
     <div class="flex-1 pl-4">
         <h4 class="mb-2">
-            <a href="<?php $postLink ?>" itemprop="url" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="leading-tight font-medium  transition-all line-clamp-2 <?php echo $aClass?>">
+            <a href="<?php echo $postLink ?>" itemprop="url" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="leading-tight font-medium  transition-all line-clamp-2 <?php echo $aClass?>">
               <span itemprop="headline"><?php echo $postName ?></span>
             </a>
             <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>

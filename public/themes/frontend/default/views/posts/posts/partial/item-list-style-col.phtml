@@ -6,7 +6,7 @@
     <?php endif; ?>
     <div class="col-span-3 flex flex-col gap-y-3">
         <h3 class="text-base font-semibold line-clamp-2">
-            <a href="<?php $postLink ?>" itemprop="url" class="leading-tight font-medium  transition-all line-clamp-3 <?php echo $aClass ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>">
+            <a href="<?php echo $postLink ?>" itemprop="url" class="leading-tight font-medium  transition-all line-clamp-3 <?php echo $aClass ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>">
                 <span itemprop="headline"><?php echo $postName ?></span>
             </a>
             <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
