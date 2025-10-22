@@ -17,7 +17,7 @@ elseif (MAINCOLOR == 'gray'):
     $aClass = 'hover:text-blue-600 visited:text-gray-400';
     $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 endif;
-$created = ($post->publishedFrom ?: $post->created)
+$created = ($post->publishedFrom ?: $post->created);
 ?>
 
 
@@ -53,7 +53,7 @@ $created = ($post->publishedFrom ?: $post->created)
                                 <?php echo $this->translate('Views'); ?> - <?php echo $this->Utils()->numberFormat($post->views); ?> </li>
                             <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10"
                                 itemprop="datePublished" 
-                                datetime="<?php echo ($created) ? $created->dateFormat(\DateTime::ATOM) : '' ?>"
+                                datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"
                                 >
                                 <?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?>
                             </li>

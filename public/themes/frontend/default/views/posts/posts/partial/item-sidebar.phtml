@@ -14,7 +14,7 @@
             <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
             <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
         </h4>
-        <span class="text-gray-400 text-sm" itemprop="datePublished" datetime="<?php echo ($created) ? $created->dateFormat(\DateTime::ATOM) : '' ?>"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?></span>
+        <span class="text-gray-400 text-sm" itemprop="datePublished" datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?></span>
          <?php // if ($postExcerpt): ?>
                 <!--<div class="text-sm line-clamp-2"><?php // echo $postExcerpt ?></div>-->
             <?php // endif; ?>

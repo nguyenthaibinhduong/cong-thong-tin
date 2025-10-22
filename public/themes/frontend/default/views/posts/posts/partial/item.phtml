@@ -20,7 +20,7 @@ endif;
         <?php endif; ?>
         <div class="p-3">
             <ul class="flex text-xs">
-                <li class="text-gray-400 uppercase" itemprop="datePublished" datetime="<?php echo ($created) ? $created->dateFormat(\DateTime::ATOM) : '' ?>"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?></li>
+                <li class="text-gray-400 uppercase" itemprop="datePublished" datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?></li>
             </ul>
             <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
             <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
