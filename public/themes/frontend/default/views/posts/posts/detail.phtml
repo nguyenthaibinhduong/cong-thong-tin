@@ -27,7 +27,7 @@ $created = ($post->publishedFrom ?: $post->created);
 
         <div class="grid grid-cols-12 gap-3">
             <div class="col-span-8 md:col-span-12" itemtype="https://schema.org/Article">
-                <h1 class="text-2xl font-bold" itemprop="headline">
+                <h1 class="text-2xl font-bold font-robotoslab" itemprop="headline">
                     <?php echo $title ?>
                 </h1>
                 <div class="toolbar flex justify-end pb-4 gap-3 mt-4">
@@ -123,7 +123,7 @@ $created = ($post->publishedFrom ?: $post->created);
                     <div class="sm:hidden">
 
                         <h3 class="flex justify-between  border-b">
-                            <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                            <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block font-robotoslab <?php echo $titleClass ?>">
                                 <?php echo $this->translate('Search'); ?>
                             </span>
                         </h3>
@@ -144,7 +144,7 @@ $created = ($post->publishedFrom ?: $post->created);
                         <div class="sm:hidden">
 
                             <h3 class="flex justify-between">
-                                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block font-robotoslab <?php echo $titleClass ?>">
                                     <?php echo $this->translate('Post Categories'); ?>
                                 </span>
                             </h3>
@@ -163,7 +163,7 @@ $created = ($post->publishedFrom ?: $post->created);
                     <?php if ($mostViews ?? false): ?>
                         <div class="">
                             <h3 class="flex justify-between">
-                                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block font-robotoslab <?php echo $titleClass ?>">
                                     <?php echo $this->translate('Most Popular'); ?>
                                 </span>
                             </h3>
@@ -205,7 +205,7 @@ $created = ($post->publishedFrom ?: $post->created);
         </div>
         <?php if ($relatedNews): ?>
             <h3 class="flex justify-between  border-b mt-10 mb-5">
-                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?>">
+                <span class="text-lg font-bold uppercase rounded-tl-lg relative inline-block <?php echo $titleClass ?> font-robotoslab">
                     <?php echo $this->translate('Related News'); ?>
                 </span>
             </h3>
