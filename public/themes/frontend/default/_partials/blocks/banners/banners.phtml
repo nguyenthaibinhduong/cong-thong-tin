@@ -1,7 +1,7 @@
 <?php
 if ($totalBanner = count($banners)) :
     ?>
-    <div class="grid grid-cols-2 col-span-6 gap-6  md:col-span-4 md:gap-2 md:grid-cols-2 sm:hidden mb-4">
+    
 
         <?php
         foreach ($banners as $banner) :
@@ -10,7 +10,7 @@ if ($totalBanner = count($banners)) :
             $titleEntity = htmlspecialchars($banner->getName(), ENT_QUOTES);
             ?>
             <div class="w-full">
-                <div class="h-40 md:h-24">
+                <div class="h-40 md:h-28">
                     <?php if ($url): ?>
                         <a href="<?php echo $url ?>" rel="noreferrer" title="<?php echo $titleEntity ?>"  target="_blank">
                         <?php endif; ?>
@@ -21,5 +21,4 @@ if ($totalBanner = count($banners)) :
                 </div>
             </div>
         <?php endforeach; ?>
-    </div>
 <?php endif; ?>

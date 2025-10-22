@@ -15,7 +15,7 @@ if ($multiMediaCategories):
     <div class="my-4 <?php echo (MAINCOLOR == 'blue' ? 'bg-sky-50' : 'bg-gray-50') ?> rounded-lg border <?php echo ($mainColor == 'blue' ? 'border-sky-300' : 'border-gray-300') ?>">
         <div class="tab-container">
             <div class="flex justify-between px-3 sm:flex-col ">
-                <h2 class="text-lg font-bold <?php echo "text-{$mainColor}-800" ?> uppercase py-2"><?php echo $this->translate('Multimedia'); ?></h2>
+                <h2 class="text-lg font-bold <?php echo "text-{$mainColor}-800" ?> uppercase py-2 font-robotoslab"><?php echo $this->translate('Multimedia'); ?></h2>
                 <nav class="flex text-sm sm:text-xs text-gray-600" >
                     <ol class="flex sm:flex-wrap sm:gap-3 items-center tab-tailwind-panel" data-active-class='<?php echo "text-{$mainColor}-700" ?>'>
                         <?php
@@ -44,7 +44,7 @@ if ($multiMediaCategories):
                     <?php
                     $j = 0;
                     foreach ($multiMediaCategories as $key => $mediaCategories):
-                        echo "<div class='tab-pabel-content " . ($j ? 'hidden' : '') . "' id='panel-{$key}'>" . $this->partial('posts/posts/multimedia/' . $key, ['items' => $mediaCategories['items']]) . '</div>';
+                        echo "<div class='tab-pabel-content " . ($j ? 'hidden' : '') . "' id='panel-{$key}'>" . $this->partial('posts/posts/multimedia/' . $key, ['items' => $mediaCategories['items'],'isActive'=>(!$j)]) . '</div>';
                         $j++;
                     endforeach;
                     ?>

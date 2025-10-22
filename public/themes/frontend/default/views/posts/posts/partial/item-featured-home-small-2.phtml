@@ -21,7 +21,7 @@ if ($post):
     ?>
     <div class="flex flex-col gap-3">
         <div class="w-full">
-            <div class=" aspect-[16/9]">
+            <div class=" aspect-[4/3]">
                 <picture>
                     <source srcset="<?php echo $image ?>" >
                     <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter" />
@@ -30,7 +30,7 @@ if ($post):
             </div>
         </div>
         <div class="w-full md:w-full">
-            <h3 class="text-sm font-semibold line-clamp-2">
+            <h3 class="text-sm font-semibold line-clamp-3">
                 <a href="<?php echo $postLink ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="<?php echo $aClass ?>">
                     <?php echo $postName ?>
                 </a>

@@ -120,10 +120,11 @@ body,.font-base-font{
     position: relative;
 }
 .main-menu li.active > a{
-    color: rgb(253 224 71 / var(--tw-text-opacity, 1));
+    background:#fff;
+   color:#0284c7
 }
 .main-menu li.active > a:before{
-    background-color: rgb(234 124 8/var(--tw-bg-opacity,1));
+    background-color:#0284c7;
     opacity: 1;
     visibility: visible;
 }
@@ -384,7 +385,7 @@ header .page-title{
     text-shadow: rgb(255, 255, 255) 1px 0px 1px, rgb(255, 255, 255) 0px 1px 1px, rgb(255, 255, 255) -1px 0px 1px, rgb(255, 255, 255) 0px -1px 1px, rgb(255, 255, 255) 1px 1px 1px;
     text-transform: uppercase;
     line-height: 1.5;
-    letter-spacing: -1px;
+    letter-spacing: -0.5px;
 }
 .main-blue header  .page-title,
 .main-blue header .page-t-title{

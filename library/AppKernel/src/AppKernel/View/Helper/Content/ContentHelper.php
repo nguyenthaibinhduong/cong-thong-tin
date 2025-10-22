@@ -685,25 +685,25 @@ class ContentHelper extends AbstractHelper {
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top2')
                 ->getResult();
-        $top3Posts = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
-                ->where("a.status=3") //public
-                ->andWhere('a.featured=2')// tin noi bat
-                ->andWhere('(a.type is null or a.type not in (2,3))')// tin binh thuong
-                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
-                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
-                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
-                ->setMaxResults(2)
-                ->orderBy('a.ordering', 'asc')
-                ->addOrderBy('a.publishedFrom', 'desc')
-                ->addOrderBy('a.id', 'desc')
-                ->getQuery()
-                ->useQueryCache(true)
-                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top3')
-                ->getResult();
+//        $top3Posts = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
+//                ->where("a.status=3") //public
+//                ->andWhere('a.featured=2')// tin noi bat
+//                ->andWhere('(a.type is null or a.type not in (2,3))')// tin binh thuong
+//                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+//                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+//                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+//                ->setMaxResults(2)
+//                ->orderBy('a.ordering', 'asc')
+//                ->addOrderBy('a.publishedFrom', 'desc')
+//                ->addOrderBy('a.id', 'desc')
+//                ->getQuery()
+//                ->useQueryCache(true)
+//                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top3')
+//                ->getResult();
         return [
             'top1' => $top1Posts, // tin chu tich
             'top2' => $top2Posts, // tin pho chu tich
-            'top3' => $top3Posts// phong ban khac
+//            'top3' => $top3Posts// phong ban khac
         ];
         ;
     }
@@ -774,16 +774,17 @@ class ContentHelper extends AbstractHelper {
     public function getMultiMediaCategories() {
         $now = new \DateTime();
         $datas = [
-            'videos' => [
-                'title' => 'Video',
-                'iconClass' => 'fab fa-youtube sm:hidden',
-                'items' => []
-            ],
             'photos' => [
                 'title' => 'Photos',
                 'iconClass' => 'far fa-images sm:hidden',
                 'items' => []
             ],
+            'videos' => [
+                'title' => 'Video',
+                'iconClass' => 'fab fa-youtube sm:hidden',
+                'items' => []
+            ],
+            
             'infographics' => [
                 'title' => 'Infographics',
                 'iconClass' => 'far fa-file-image sm:hidden',

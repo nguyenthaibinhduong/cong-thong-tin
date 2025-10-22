@@ -12,6 +12,10 @@ module.exports = {
       spacing: {
         '5px': '5px'
       },
+      fontFamily: {
+        roboto: ['Roboto', 'sans-serif'],
+        robotoslab: ['Roboto Slab', 'sans-serif']
+      }
     },
 
     screens: {
@@ -42,14 +46,13 @@ module.exports = {
 
       'col': {
         'max': '567px'
-      },
+      }
       // => @media (max-width: 320px) { ... }
     },
     fontFamily: {
-      'base-font': ['Lexend,serif'],
-      'heading-font': ['Lexend,cursive'],
-
-    },
+      'base-font': ['Roboto,serif'],
+      'heading-font': ['Roboto Slab,cursive']
+    }
   },
 
   plugins: [require("tw-elements/dist/plugin.cjs")],

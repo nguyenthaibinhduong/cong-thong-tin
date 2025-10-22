@@ -20,14 +20,14 @@ if ($post):
     $image = $this->Media()->getThumb($post->image, ['extension' => 'webp', 'width' => 760, 'height' => 570]);
     ?>
     <div class="flex flex-col">
-        <div class="w-full aspect-[4/3]">
+        <div class="w-full aspect-[16/9]">
             <picture>
                 <source srcset="<?php echo $image ?>" >
                 <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="w-full h-full object-cover rounded-lg withfilter" />
             </picture>
         </div>
         <h2 class="mt-3 text-xl font-bold line-clamp-3">
-            <a href="<?php echo $postLink ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="<?php echo $aClass ?>">
+            <a href="<?php echo $postLink ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="<?php echo $aClass ?> font-robotoslab">
                 <?php echo $postName ?>
             </a>
         </h2>

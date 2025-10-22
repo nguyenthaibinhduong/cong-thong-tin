@@ -9,7 +9,7 @@ if ($totalFeeds = count($feeds)):
     endif;
     ?>
     <h2 class="flex justify-between my-3  border-b">
-        <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?>">
+        <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?> font-robotoslab">
             <?php echo $category->getName() ?>
         </span>
         <a href="<?php echo $this->url('home/feeds', ['cate' => $category->getAlias()]) ?>"><?php echo $this->translate('View more'); ?> <i class="fas fa-angle-double-right"></i></a>
