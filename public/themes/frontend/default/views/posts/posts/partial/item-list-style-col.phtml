@@ -9,7 +9,11 @@
             <a href="<?php echo $postLink ?>" itemprop="url" class="leading-tight font-medium  transition-all line-clamp-3 <?php echo $aClass ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>">
                 <span itemprop="headline"><?php echo $postName ?></span>
             </a>
-            <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
+           <span class="d-none hidden" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                <a href="<?php echo $settings['general']['server_url'] ?>" itemprop="url">
+                    <span itemprop="name"> <?php echo $settings['general']['sitename'] ?></span>
+                </a>
+            </span>
             <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
         </h3>
         <div class="text-gray-400 text-xs"><time itemprop="datePublished" datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?></time></div>

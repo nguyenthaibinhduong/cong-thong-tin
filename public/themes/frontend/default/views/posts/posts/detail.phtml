@@ -45,22 +45,26 @@ $created = ($post->publishedFrom ?: $post->created);
                             <img src="<?php echo $image ?>" itemprop="image" alt="<?php echo htmlspecialchars($title, ENT_QUOTES) ?>"  class="w-full rounded-t-lg"  />
                         </div><!-- End .post-media -->
                     <?php endif ?>
-                    <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
+                    <span class="d-none hidden" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                        <a href="<?php echo $settings['general']['server_url'] ?>" itemprop="url">
+                            <span itemprop="name"> <?php echo $settings['general']['sitename'] ?></span>
+                        </a>
+                    </span>
                     <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
                     <div class="overflow-hidden my-5">
                         <ul class="flex gap-x-3 items-center">
                             <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10">
                                 <?php echo $this->translate('Views'); ?> - <?php echo $this->Utils()->numberFormat($post->views); ?> </li>
                             <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10"
-                               
+
                                 >
                                 <time
-                                     itemprop="datePublished" 
-                                datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"
+                                    itemprop="datePublished" 
+                                    datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"
                                     >
-                                <?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?>
+                                        <?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?>
                                 </time>
-                                
+
                             </li>
                         </ul>
                     </div>
@@ -213,7 +217,7 @@ $created = ($post->publishedFrom ?: $post->created);
                         $imagesrc = '/' . $iimage;
                     endif;
                     $postName = $item->getName();
-                     $created = ($item->publishedFrom ?: $item->created);
+                    $created = ($item->publishedFrom ?: $item->created);
                     $postExcerpt = $item->getExcerpt();
                     $cateName = '';
                     $cateAlias = '';

@@ -24,7 +24,11 @@ endif;
                     <time itemprop="datePublished" datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?></time>
                 </li>
             </ul>
-            <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
+            <span class="d-none hidden" itemprop="author" itemscope itemtype="https://schema.org/Person">
+                <a href="<?php echo $settings['general']['server_url'] ?>" itemprop="url">
+                    <span itemprop="name"> <?php echo $settings['general']['sitename'] ?></span>
+                </a>
+            </span>
             <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
             <h3 class="mb-7 mt-2 text-base font-semibold line-clamp-2 line-clamp-3">
                 <a href="<?php echo $postLink ?>" itemprop="url" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>">
