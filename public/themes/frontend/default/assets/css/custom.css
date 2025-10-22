@@ -120,7 +120,7 @@ body,.font-base-font{
     position: relative;
 }
 .main-menu li.active > a{
-    background:#fff;
+    background:rgb(224, 242, 254);
    color:#0284c7
 }
 .main-menu li.active > a:before{
@@ -130,7 +130,7 @@ body,.font-base-font{
 }
 .content-wysiwyg{
     font-size:1rem;
-    color:rgb(35 35 35/var(--tw-text-opacity,1));
+    color:rgb(35, 35, 35);
 
 }
 .dl-menuwrapper li a.p-0{

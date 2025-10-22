@@ -63,7 +63,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
             <div
                 class="flex items-center justify-between rounded-[5px] relative z-10">
                 <div id="dl-menu" class="dl-menuwrapper hidden md:block">
-                    <button class="dl-trigger <?php echo ($mainColor == 'red') ? 'bg-amber-400' : ($mainColor == 'blue' ? 'bg-sky-400' : 'bg-gray-500') ?>">Open Menu</button>
+                    <button class="dl-trigger <?php echo  ($mainColor == 'blue' ? 'bg-sky-400' : 'bg-gray-500') ?>">Open Menu</button>
                     <ul class="dl-menu">
                         <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
                         <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
@@ -84,7 +84,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                         </div>
                 </div>
                 <ul class="md:hidden main-menu">
-                    <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'liClass' => 'relative  inline-block group', 'aClass' => 'relative py-3 px-4 text-white block uppercase font-base-font font-bold transition-all-all hover:text-sky-500 hover:bg-white', 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
+                    <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'liClass' => 'relative  inline-block group', 'aClass' => 'relative py-3 px-4 text-white block uppercase font-base-font font-bold transition-all-all hover:text-sky-500 hover:bg-sky-100', 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
 
 
                 </ul>
@@ -114,7 +114,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
             </div>
         </div>
     </div>
-    <div class="<?php echo ($mainColor == 'red') ? 'bg-amber-100' : (($mainColor == 'blue') ? 'bg-sky-100' : 'bg-gray-200') ?> min-h-8">
+    <div class="<?php echo (($mainColor == 'blue') ? 'bg-sky-100' : 'bg-gray-200') ?> min-h-8">
         <div class="wraper">
             <div class="grid grid-cols-[auto,1fr] gap-4 items-center py-1 sm:py-3 overflow-hidden">
                 <div class="sm:hidden">
@@ -144,7 +144,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                     <div class="sm:hidden">
                         <form class="relative" method="get" action="<?php echo $this->url('home/search')?>">
                             <input name="search" class="bg-white w-full h-10 pl-3 pr-10 focus-visible:outline-0 border border-gray" type="text" value="<?php echo $search ?>" placeholder="<?php echo $this->translate('Enter your keywords'); ?>" />
-                            <button aria-label="<?php echo $this->translate('Search')?>" name="btn-search" class="absolute right-0 top-0 w-10 h-10 leading-10 <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                            <button aria-label="<?php echo $this->translate('Search')?>" name="btn-search" class="absolute right-0 top-0 w-10 h-10 leading-10 <?php echo  (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                         </form>
                     </div>
                 </div>
