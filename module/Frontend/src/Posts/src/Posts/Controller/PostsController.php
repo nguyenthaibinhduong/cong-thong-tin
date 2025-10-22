@@ -280,7 +280,7 @@ class PostsController extends AbstractApplicationController {
                 ->getResult();
 //
         $qbMostViews = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
-        $qbMostViews->where('a.status = 3')
+        $qbMostViews->where('a.status = 3 and a.id !=' . $pid)
                 ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
                 ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
                 ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
