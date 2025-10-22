@@ -52,10 +52,15 @@ $created = ($post->publishedFrom ?: $post->created);
                             <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10">
                                 <?php echo $this->translate('Views'); ?> - <?php echo $this->Utils()->numberFormat($post->views); ?> </li>
                             <li class="text-sm pl-4 relative before:absolute before:left-0 before:top-[50%] before:w-[7px] before:h-[7px] before:rounded-[50%] before:content-[''] before:translate before:-translate-y-1/2 <?php echo MAINCOLOR == 'blue' ? 'before:bg-blue-700' : 'before:bg-gray-700' ?> z-10 before:-z-10"
-                                itemprop="datePublished" 
-                                datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"
+                               
                                 >
+                                <time
+                                     itemprop="datePublished" 
+                                datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"
+                                    >
                                 <?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y') : '' ?>
+                                </time>
+                                
                             </li>
                         </ul>
                     </div>
@@ -165,7 +170,7 @@ $created = ($post->publishedFrom ?: $post->created);
                                         $imagesrc = '/' . $iimage;
                                     endif;
                                     $postName = $item->getName();
-                                    $created = $item->getCreated();
+                                    $created = ($item->publishedFrom ?: $item->created);
                                     $postExcerpt = $item->getExcerpt();
                                     $cateName = '';
                                     $cateAlias = '';
@@ -208,7 +213,7 @@ $created = ($post->publishedFrom ?: $post->created);
                         $imagesrc = '/' . $iimage;
                     endif;
                     $postName = $item->getName();
-                    $created = $item->getCreated();
+                     $created = ($item->publishedFrom ?: $item->created);
                     $postExcerpt = $item->getExcerpt();
                     $cateName = '';
                     $cateAlias = '';

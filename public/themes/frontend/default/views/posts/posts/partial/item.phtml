@@ -13,19 +13,23 @@ endif;
         <?php if ($postImage): ?>
             <div class="aspect-[4/3]">
                 <picture>
-                    <!--<source srcset="<?php // echo $image ?>" >-->
+                    <!--<source srcset="<?php // echo $image  ?>" >-->
                     <img src="<?php echo $postImage ?>" itemprop="image" alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="w-full h-full object-cover rounded-lg withfilter" />
                 </picture>
             </div>
         <?php endif; ?>
         <div class="p-3">
             <ul class="flex text-xs">
-                <li class="text-gray-400 uppercase" itemprop="datePublished" datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?></li>
+                <li class="text-gray-400 uppercase">
+                    <time itemprop="datePublished" datetime="<?php echo ($created) ? $created->format(\DateTime::ATOM) : '' ?>"><?php echo ($created) ? $this->Utils()->dateFormat($created, 'dd MMMM, Y hh:mm') : '' ?></time>
+                </li>
             </ul>
             <span class="d-none hidden" itemprop="author"><?php echo $settings['general']['sitename'] ?></span>
             <span class="d-none hidden" itemprop="publisher"><?php echo $settings['general']['sitename'] ?></span>
             <h3 class="mb-7 mt-2 text-base font-semibold line-clamp-2 line-clamp-3">
-                <a href="<?php echo $postLink ?>" itemprop="headline" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"><?php echo $postName ?></a>
+                <a href="<?php echo $postLink ?>" itemprop="url" class="<?php echo $aClass ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>">
+                    <span itemprop="headline"><?php echo $postName ?></span>
+                </a>
             </h3>
             <?php if ($postExcerpt): ?>
                 <div class="my-3 text-sm text-gray-600 line-clamp-3"><?php echo $postExcerpt ?></div>
