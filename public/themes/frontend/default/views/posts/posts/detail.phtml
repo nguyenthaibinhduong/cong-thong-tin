@@ -8,6 +8,7 @@ if ($media = $post->image):
 endif;
 $pid = $post->getId();
 $link = $this->serverUrl(true);
+$home = $this->serverUrl();
 $this->partial('blocks/seo', ['title' => $title, 'desc' => $post->getMetadesc(), 'ogurl' => $link, 'keywords' => $post->getMetakey(), 'img' => ($image) ? $this->serverUrl() . $image : '']);
 $htmlPath = $this->basePath('html');
 if (MAINCOLOR == 'blue'):
@@ -42,7 +43,7 @@ $created = ($post->publishedFrom ?: $post->created);
                     <?php endif ?>
                     <?php if ($image): ?>
                         <div class="post-media">
-                            <img src="<?php echo $image ?>" itemprop="image" alt="<?php echo htmlspecialchars($title, ENT_QUOTES) ?>"  class="w-full rounded-t-lg"  />
+                            <img src="<?php echo $home.$image ?>" itemprop="image" alt="<?php echo htmlspecialchars($title, ENT_QUOTES) ?>"  class="w-full rounded-t-lg"  />
                         </div><!-- End .post-media -->
                     <?php endif ?>
                     <span class="d-none hidden" itemprop="author" itemscope itemtype="https://schema.org/Person">
@@ -171,7 +172,7 @@ $created = ($post->publishedFrom ?: $post->created);
                                 foreach ($mostViews as $item):
                                     $imagesrc = '';
                                     if ($iimage = $item->getImage()):
-                                        $imagesrc = '/' . $iimage;
+                                        $imagesrc = $home.'/' . $iimage;
                                     endif;
                                     $postName = $item->getName();
                                     $created = ($item->publishedFrom ?: $item->created);
@@ -214,7 +215,7 @@ $created = ($post->publishedFrom ?: $post->created);
                 foreach ($relatedNews as $item):
                     $imagesrc = '';
                     if ($iimage = $item->getImage()):
-                        $imagesrc = '/' . $iimage;
+                        $imagesrc = $home.'/' . $iimage;
                     endif;
                     $postName = $item->getName();
                     $created = ($item->publishedFrom ?: $item->created);
