@@ -48,6 +48,12 @@ class Post extends AbstractForm {
                         'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
                     ])
                     ->addElement([
+                        'name' => 'audioContent',
+                        'type' => 'File',
+                        'options' => ['label' => 'Audio Content'],
+                        'attributes' => [ 'disabled' => $isDisabledAll,'accept'=>'audio/*']
+                    ])
+                    ->addElement([
                         'name' => 'created',
                         'options' => ['label' => 'Created'],
                         'attributes' => [

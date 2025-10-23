@@ -19,6 +19,8 @@ elseif (MAINCOLOR == 'gray'):
     $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
 endif;
 $created = ($post->publishedFrom ?: $post->created);
+$audioContent = $post->audioContent;
+$ext = ($audioContent) ? strtolower(pathinfo(PATH_ROOT . '/' . $audioContent, PATHINFO_EXTENSION)) : '';
 ?>
 
 
@@ -31,6 +33,16 @@ $created = ($post->publishedFrom ?: $post->created);
                     <?php echo $title ?>
                 </h1>
                 <div class="toolbar flex justify-end pb-4 gap-3 mt-4">
+                    <?php if ($audioContent && (in_array($ext, ['mp3', 'wav', 'ogg', 'm4a']))): ?>
+                        <div class="relative inline-flex items-center">
+                            <audio id="audioPlayer" src="/<?php echo $audioContent ?>" preload="auto"></audio>
+
+                            <button id="playButton" onclick="App.playAudio(this)" class="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200 transition play-btn">
+                                <i class="fas fa-play-circle"></i>
+                                <i class="fas fa-pause-circle"></i>
+                            </button>
+                        </div>
+                    <?php endif; ?>
                     <button onclick="App.changeFontSize('decrease')" class="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200">A−</button>
                     <button onclick="App.changeFontSize('increase')" class="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200">A+</button>
                     <button onclick="App.changeContract('decrease')" class="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200"><i class="fas fa-moon"></i></button>
@@ -43,7 +55,7 @@ $created = ($post->publishedFrom ?: $post->created);
                     <?php endif ?>
                     <?php if ($image): ?>
                         <div class="post-media">
-                            <img src="<?php echo $home.$image ?>" itemprop="image" alt="<?php echo htmlspecialchars($title, ENT_QUOTES) ?>"  class="w-full rounded-t-lg"  />
+                            <img src="<?php echo $home . $image ?>" itemprop="image" alt="<?php echo htmlspecialchars($title, ENT_QUOTES) ?>"  class="w-full rounded-t-lg"  />
                         </div><!-- End .post-media -->
                     <?php endif ?>
                     <span class="d-none hidden" itemprop="author" itemscope itemtype="https://schema.org/Person">
@@ -172,7 +184,7 @@ $created = ($post->publishedFrom ?: $post->created);
                                 foreach ($mostViews as $item):
                                     $imagesrc = '';
                                     if ($iimage = $item->getImage()):
-                                        $imagesrc = $home.'/' . $iimage;
+                                        $imagesrc = $home . '/' . $iimage;
                                     endif;
                                     $postName = $item->getName();
                                     $created = ($item->publishedFrom ?: $item->created);
@@ -215,7 +227,7 @@ $created = ($post->publishedFrom ?: $post->created);
                 foreach ($relatedNews as $item):
                     $imagesrc = '';
                     if ($iimage = $item->getImage()):
-                        $imagesrc = $home.'/' . $iimage;
+                        $imagesrc = $home . '/' . $iimage;
                     endif;
                     $postName = $item->getName();
                     $created = ($item->publishedFrom ?: $item->created);

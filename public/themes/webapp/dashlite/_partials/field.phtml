@@ -1,234 +1,240 @@
 <?php ?>
 <div class="col-xs-12 <?php echo $class ?>">
-     <?php if (in_array($type, ['checkbox', 'radio'])): ?>
-            <div class="form-check pl-0">
-                <?php if ($type == 'radio'): ?>
-                    <div><?php echo $this->formLabel($element); ?></div>
-                <?php endif ?>
+    <?php if (in_array($type, ['checkbox', 'radio'])): ?>
+        <div class="form-check pl-0">
+            <?php if ($type == 'radio'): ?>
+                <div><?php echo $this->formLabel($element); ?></div>
+            <?php endif ?>
+            <?php echo $this->formElement($element); ?>
+            <?php if ($type != 'radio'): ?>
+                <?php echo $this->formLabel($element); ?>
+            <?php endif ?>
+
+        </div>
+    <?php else: ?>
+        <?php $disabled = (bool) ($element->getAttribute('disabled')); ?>
+        <div class="form-group <?php echo $type ?> <?php echo $disabled ? 'disabled' : '' ?>">
+            <?php
+            $options = $element->getOptions();
+            $required = (bool) ($element->getAttribute('required'));
+
+            if ($options['label'] ?? ''):
+                echo $this->formLabel($element);
+                echo ($required) ? ' <sup class="text-danger">*</sup>' : '';
+            endif;
+            ?>
+            <?php if ($type != 'file') : ?>
                 <?php echo $this->formElement($element); ?>
-                <?php if ($type != 'radio'): ?>
-                    <?php echo $this->formLabel($element); ?>
-                <?php endif ?>
+            <?php endif ?>
+            <?php echo $this->formElementErrors($element); ?>
 
-            </div>
-        <?php else: ?>
-            <?php $disabled = (bool) ($element->getAttribute('disabled'));?>
-    <div class="form-group <?php echo $type ?> <?php echo $disabled?'disabled':''?>">
-                <?php
-                $options = $element->getOptions();
-                $required = (bool) ($element->getAttribute('required'));
-                
-                if ($options['label'] ?? ''):
-                    echo $this->formLabel($element);
-                    echo ($required) ? ' <sup class="text-danger">*</sup>' : '';
+            <?php
+            if ($type == 'file') :
+                $m = $element->getAttribute('multiple', NULL);
+                $accept = $element->getAttribute('accept');
+
+                $accepts = $mediaSettings['media']['allow'];
+                $type_file = $element->getAttribute('data-file-type', 'image');
+                if (!$type_file) :
+                    $type_file = 'image';
                 endif;
-                ?>
-                <?php if ($type != 'file') : ?>
-                    <?php echo $this->formElement($element); ?>
-                <?php endif ?>
-                <?php echo $this->formElementErrors($element); ?>
+                $filename = '';
+                if ($item) :
 
-                <?php
-                if ($type == 'file') :
-                    $m = $element->getAttribute('multiple', NULL);
-                    $accept = $element->getAttribute('accept');
+                    $_getfunction = 'get' . ucfirst($name);
+                    $getfunction = preg_replace('/[^a-zA-Z0-9]/', '', $_getfunction);
 
-                    $accepts = $mediaSettings['media']['allow'];
-                    $type_file = $element->getAttribute('data-file-type', 'image');
-                    if (!$type_file) :
-                        $type_file = 'image';
-                    endif;
-                    $filename = '';
-                    if ($item) :
-
-                        $_getfunction = 'get' . ucfirst($name);
-                        $getfunction = preg_replace('/[^a-zA-Z0-9]/', '', $_getfunction);
-
-                        if ($accept) :
-                            $_accept = explode('/', $accept);
-                            if ($_accept[0] == 'image') :
-                                if ($_accept[1] == '*') :
-                                    $accepts = 'png,jpg,gif,jpeg,svg,webp';
-                                else :
-                                    $accepts = $_accept[1];
-                                endif;
+                    if ($accept) :
+                        $_accept = explode('/', $accept);
+                        if ($_accept[0] == 'image') :
+                            if ($_accept[1] == '*') :
+                                $accepts = 'png,jpg,gif,jpeg,svg,webp';
+                            else :
+                                $accepts = $_accept[1];
                             endif;
-                            $type_file = $_accept[0];
+                        elseif ($_accept[0] == 'audio'):
+                            if ($_accept[1] == '*') :
+                                $accepts = 'mp3,wav,ogg,m4a';
+                            else :
+                                $accepts = $_accept[1];
+                            endif;
                         endif;
-                        if (!$disabled):
-                            ?>
-                            <div>
-                                <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
-                            </div>
-                            <?php
-                        endif;
-                        if (($_getfunction == $getfunction) && (method_exists($item, $getfunction))) :
-                            $media = $item->$getfunction();
-                        else:
-                            $media = $element->getValue();
-                        endif;
-                        if ($m) :
-                            $_filenames = [];
-                            $images = [];
-                            if ($media && is_object($media)):
-                                if (($medias = $media->getMedias()) && $medias->count()) :
-                                    foreach ($medias as $_media) :
-                                        $media = $_media->getMedia();
-                                        $_filename = $mediaSettings['media']['mediapath'] . DS . $media;
-                                        $_filenames[] = $_filename;
+                        $type_file = $_accept[0];
+                    endif;
+                    if (!$disabled):
+                        ?>
+                        <div>
+                            <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
+                        </div>
+                        <?php
+                    endif;
+                    if (($_getfunction == $getfunction) && (method_exists($item, $getfunction))) :
+                        $media = $item->$getfunction();
+                    else:
+                        $media = $element->getValue();
+                    endif;
+                    if ($m) :
+                        $_filenames = [];
+                        $images = [];
+                        if ($media && is_object($media)):
+                            if (($medias = $media->getMedias()) && $medias->count()) :
+                                foreach ($medias as $_media) :
+                                    $media = $_media->getMedia();
+                                    $_filename = $mediaSettings['media']['mediapath'] . DS . $media;
+                                    $_filenames[] = $_filename;
 
-                                        $ext = strtolower(pathinfo(PATH_ROOT . '/' . $_filename, PATHINFO_EXTENSION));
-                                        if (in_array($ext, ['mp3', 'wav', 'ogg'])) :
-                                            ?>
-                                            <div class="row form-group">
-                                                <audio controls class="col-xs-12">
-                                                    <source src="/<?php echo $_filename ?>" type="audio/<?php echo $ext ?>">
-                                                    Your browser does not support the audio element.
-                                                </audio>
-                                            </div>
-                                            <?php
-                                        elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'svg'])) :
-                                            $images[] = $_filename;
-                                            ?>
-
-                                        <?php else :
-                                            ?>
-                                            <div class="downloadfile"><a href="/<?php echo $_filename ?>" target="_blank"><?php echo $media->getName() ?></a></div>
-                                        <?php
-                                        endif;
-                                    endforeach;
-                                endif;
-                            elseif ($media):
-                                $_filenames = json_decode($media, true);
-                                foreach ($_filenames as $_filename):
                                     $ext = strtolower(pathinfo(PATH_ROOT . '/' . $_filename, PATHINFO_EXTENSION));
-                                    if (in_array($ext, ['mp3', 'wav', 'ogg'])) :
+                                    if (in_array($ext, ['mp3', 'wav', 'ogg','m4a'])) :
                                         ?>
                                         <div class="row form-group">
                                             <audio controls class="col-xs-12">
-                                                <source src="/<?php echo $_filename ?>" type="audio/<?php echo $ext ?>">
+                                                <source src="/<?php echo $_filename ?>" type="audio/<?php echo $ext=='m4a'?'mp4':$ext ?>">
                                                 Your browser does not support the audio element.
                                             </audio>
                                         </div>
                                         <?php
-                                    elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'svg', 'webp'])) :
+                                    elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'svg'])) :
                                         $images[] = $_filename;
                                         ?>
 
                                     <?php else :
                                         ?>
-                                        <div class="downloadfile"><a href="/<?php echo $_filename ?>" target="_blank"><?php echo basename($_filename) ?></a></div>
+                                        <div class="downloadfile"><a href="/<?php echo $_filename ?>" target="_blank"><?php echo $media->getName() ?></a></div>
                                     <?php
                                     endif;
                                 endforeach;
-
                             endif;
-                            $filename = json_encode($_filenames);
-                            ?>
-                            <div class="thumbnail thumbnailmultiple"><?php
-                                if ($images) :
-                                    ?>
-
-                                    <?php foreach ($images as $image) : ?>
-                                        <div class="thumbnail-inner">
-                                                                    <?php if (!$disabled):?>
-                                            <a class="close" onclick="removeItemGallery(this)"><i class="fa fa-times"></i></a>
-                                                                    <?php endif?>
-                                            <img class="img-responsive" alt="" src="/<?php echo $image ?>" />
-                                        </div>
-                                    <?php endforeach; ?>
-
-                                <?php endif;
-                                ?>
-                            </div><?php
-                        else:
-                            if (is_object($media)):
-                                $filename = $mediaSettings['media']['mediapath'] . DS . $media;
-                            else:
-                                $filename = $media;
-                            endif;
-                            if ($filename):
-                                $ext = strtolower(pathinfo(PATH_ROOT . '/' . $filename, PATHINFO_EXTENSION));
-                                if (in_array($ext, ['mp3', 'wav', 'ogg'])) :
+                        elseif ($media):
+                            $_filenames = json_decode($media, true);
+                            foreach ($_filenames as $_filename):
+                                $ext = strtolower(pathinfo(PATH_ROOT . '/' . $_filename, PATHINFO_EXTENSION));
+                                if (in_array($ext, ['mp3', 'wav', 'ogg','m4a'])) :
                                     ?>
                                     <div class="row form-group">
                                         <audio controls class="col-xs-12">
-                                            <source src="/<?php echo $filename ?>" type="audio/<?php echo $ext ?>">
+                                            <source src="/<?php echo $_filename ?>" type="audio/<?php echo $ext=='m4a'?'mp4':$ext ?>">
                                             Your browser does not support the audio element.
                                         </audio>
                                     </div>
                                     <?php
-                                elseif (in_array($ext, ['mp4'])) :
+                                elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'svg', 'webp'])) :
+                                    $images[] = $_filename;
                                     ?>
-                                    <div class="mt-2">
-                                        <video width="240" height="200" controls>
-                                            <source src="/<?php echo $filename ?>" type="video/mp4">
-                                        </video>
-                                    </div>
-                                    <?php
-                                elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'svg'])) :
-                                    ?>
-                                    <div class="thumbnail "><img class="img-responsive" alt="" src="/<?php echo $filename ?>"></div>
+
                                 <?php else :
                                     ?>
-                                    <div class="downloadfile"><a href="/<?php echo $filename ?>" target="_blank"><?php echo basename($filename) ?></a></div>
-                                <?php endif; ?>
+                                    <div class="downloadfile"><a href="/<?php echo $_filename ?>" target="_blank"><?php echo basename($_filename) ?></a></div>
+                                <?php
+                                endif;
+                            endforeach;
+
+                        endif;
+                        $filename = json_encode($_filenames);
+                        ?>
+                        <div class="thumbnail thumbnailmultiple"><?php
+                            if ($images) :
+                                ?>
+
+                                <?php foreach ($images as $image) : ?>
+                                    <div class="thumbnail-inner">
+                                        <?php if (!$disabled): ?>
+                                            <a class="close" onclick="removeItemGallery(this)"><i class="fa fa-times"></i></a>
+                                        <?php endif ?>
+                                        <img class="img-responsive" alt="" src="/<?php echo $image ?>" />
+                                    </div>
+                                <?php endforeach; ?>
+
+                            <?php endif;
+                            ?>
+                        </div><?php
+                    else:
+                        if (is_object($media)):
+                            $filename = $mediaSettings['media']['mediapath'] . DS . $media;
+                        else:
+                            $filename = $media;
+                        endif;
+                        if ($filename):
+                            $ext = strtolower(pathinfo(PATH_ROOT . '/' . $filename, PATHINFO_EXTENSION));
+                            if (in_array($ext, ['mp3', 'wav', 'ogg','m4a'])) :
+                                ?>
+                                <div class="row form-group">
+                                    <audio controls class="col-xs-12">
+                                        <source src="/<?php echo $filename ?>" type="audio/<?php echo $ext=='m4a'?'mp4':$ext ?>">
+                                        Your browser does not support the audio element.
+                                    </audio>
+                                </div>
+                                <?php
+                            elseif (in_array($ext, ['mp4'])) :
+                                ?>
+                                <div class="mt-2">
+                                    <video width="240" height="200" controls>
+                                        <source src="/<?php echo $filename ?>" type="video/mp4">
+                                    </video>
+                                </div>
+                                <?php
+                            elseif (in_array($ext, ['jpg', 'jpeg', 'png', 'webp', 'svg'])) :
+                                ?>
+                                <div class="thumbnail "><img class="img-responsive" alt="" src="/<?php echo $filename ?>"></div>
+                            <?php else :
+                                ?>
+                                <div class="downloadfile"><a href="/<?php echo $filename ?>" target="_blank"><?php echo basename($filename) ?></a></div>
                             <?php endif; ?>
                         <?php endif; ?>
-
-
-                        <input value="<?php echo $name ?>" name="mediafilename[name][]" type="hidden" />
-                        <input value='<?php echo $filename ?>' name="mediafilename[filename][]" class="mediafilename" type="hidden" />
-
-                    <?php else : ?>
-                        <div>
-                            <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
-                        </div>
-                        <input value="<?php echo $name ?>" name="mediafilename[name][]" type="hidden" />
-                        <input value='<?php echo $filename ?>' name="mediafilename[filename][]" class="mediafilename" type="hidden" />
-                    <?php
-                    endif;
-                    if (!$disabled):
-                        ?>
-
-                        <label class="checktoremove <?php echo $filename ? 'btn-block' : 'hidden' ?>">
-                            <input value="1" name="mediafilename[remove][<?php echo $name ?>]" type="checkbox" />
-                        <?php echo $this->translate('Check to remove media') ?>
-                        </label>
                     <?php endif; ?>
-                <?php endif; ?>
+
+
+                    <input value="<?php echo $name ?>" name="mediafilename[name][]" type="hidden" />
+                    <input value='<?php echo $filename ?>' name="mediafilename[filename][]" class="mediafilename" type="hidden" />
+
+                <?php else : ?>
+                    <div>
+                        <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
+                    </div>
+                    <input value="<?php echo $name ?>" name="mediafilename[name][]" type="hidden" />
+                    <input value='<?php echo $filename ?>' name="mediafilename[filename][]" class="mediafilename" type="hidden" />
                 <?php
-                if ($name == 'lang' && $item) :
-                    $translator = $this->Config()->getSettings('translator');
-                    $languages = $translator['languages'];
-                    $lang = $item->getLang();
+                endif;
+                if (!$disabled):
                     ?>
-                    <p><?php echo $this->translate('Translate to'); ?></p>
-                    <ul class="gx-2 list-inline">
-                        <?php foreach ($languages as $k => $language) : ?>
 
-                            <?php
-                            if ($k == $lang) :
-                                continue;
-                            else :
-                                ?>
-                                <li class="list-inline-item">
-                                    <a href="<?php echo $this->url($listRoute . '/translate', ['id' => $item->getId(), 'lang' => $k]) ?>"><img src="<?php echo $language['flag'] ?>" class="thumbnail lang" width="40" alt="<?php echo $k ?>" /></a>
-                                </li>
-                            <?php endif ?>
+                    <label class="checktoremove <?php echo $filename ? 'btn-block' : 'hidden' ?>">
+                        <input value="1" name="mediafilename[remove][<?php echo $name ?>]" type="checkbox" />
+                        <?php echo $this->translate('Check to remove media') ?>
+                    </label>
+                <?php endif; ?>
+            <?php endif; ?>
+            <?php
+            if ($name == 'lang' && $item) :
+                $translator = $this->Config()->getSettings('translator');
+                $languages = $translator['languages'];
+                $lang = $item->getLang();
+                ?>
+                <p><?php echo $this->translate('Translate to'); ?></p>
+                <ul class="gx-2 list-inline">
+                    <?php foreach ($languages as $k => $language) : ?>
 
-                        <?php endforeach;
-                        ?>
-                    </ul>
-                    <?php if (($translatOf = $item->getTranslateOf()) && method_exists($translatOf, 'getName')) : ?>
-                        <p><?php echo $this->translate('Translate Of'); ?>: <?php echo $translatOf->getName() ?></p>
-                    <?php endif ?>
+                        <?php
+                        if ($k == $lang) :
+                            continue;
+                        else :
+                            ?>
+                            <li class="list-inline-item">
+                                <a href="<?php echo $this->url($listRoute . '/translate', ['id' => $item->getId(), 'lang' => $k]) ?>"><img src="<?php echo $language['flag'] ?>" class="thumbnail lang" width="40" alt="<?php echo $k ?>" /></a>
+                            </li>
+                        <?php endif ?>
+
+                    <?php endforeach;
+                    ?>
+                </ul>
+                <?php if (($translatOf = $item->getTranslateOf()) && method_exists($translatOf, 'getName')) : ?>
+                    <p><?php echo $this->translate('Translate Of'); ?>: <?php echo $translatOf->getName() ?></p>
+                <?php endif ?>
             <?php endif ?>
-            </div>
-        <?php endif ?>
+        </div>
+    <?php endif ?>
 
     <?php if ($desc) : ?>
         <div class="text-muted"><?php echo $this->translate($desc) ?></div>
-<?php endif ?>
+    <?php endif ?>
 
 </div>

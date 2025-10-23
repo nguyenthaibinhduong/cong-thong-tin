@@ -141,6 +141,13 @@ class PostApprove extends AbstractForm {
                     'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
                 ])
                 ->addElement([
+                        'name' => 'audioContent',
+                        'type' => 'File',
+                        'options' => ['label' => 'Audio Content'],
+                        'attributes' => [ 'disabled' => $isDisabledAll,'accept'=>'audio/*',  $viewtype => 'post',
+                        "{$viewtype}-label" => 'Nội dung']
+                    ])
+                ->addElement([
                     'name' => 'created',
                     'options' => ['label' => 'Created'],
                     'attributes' => [

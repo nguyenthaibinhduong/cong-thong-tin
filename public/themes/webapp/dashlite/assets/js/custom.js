@@ -1602,8 +1602,13 @@ var App = {
     fileManagerObj: null,
     BrowseServer: function (obj) {
         App.fileManagerObj = obj;
+        var accept = jQuery(obj).data('accept');
+        var url = window.location.origin + "/filemanager"
+        if (accept) {
+            url += "?ext=" + accept;
+        }
         App.OpenServerBrowser(
-                window.location.origin + "/filemanager",
+                url,
                 screen.width * 0.7,
                 screen.height * 0.7
                 );

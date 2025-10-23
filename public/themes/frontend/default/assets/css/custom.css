@@ -499,6 +499,17 @@ button.dl-trigger.bg-gray-500{
 .dl-menuwrapper button.dl-active, .dl-menuwrapper ul{
     background-color:#0284c7
 }
+.play-btn .fa-pause-circle {
+  display: none;
+}
+
+.play-btn.playing .fa-play-circle {
+  display: none;
+}
+
+.play-btn.playing .fa-pause-circle {
+  display: inline;
+}
 @media (max-width: 767px) {
     .main .wraper {
         overflow: hidden;

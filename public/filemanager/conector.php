@@ -50,6 +50,7 @@ if (!$user):
     echo 'Accesss Denied';
     exit;
 endif;
+$ext = ($_REQUEST['ext']??'jpg,jpeg,gif,png,svg,txt,pdf,odp,ods,odt,rtf,doc,docx,xls,xlsx,ppt,pptx,csv,ogv,mp4,webm,m4v,ogg,mp3,wav,zip,rar,webp');
 $extra = array(
     // path after of root folder
     // if /var/www/public_html is your document root web server
@@ -63,7 +64,8 @@ $extra = array(
     "upload" => array(
         "number" => 100,
         "overwrite" => false,
-        "size_max" => 100
+        "size_max" => 100,
+         'extensions' => ['mp3', 'wav'],
     ),
     "images" => [
         "images_ext" => array("jpg", "jpeg", "gif", "png", "webp"),
@@ -73,7 +75,7 @@ $extra = array(
             'large' => array(1024, 768, true, true),
         ]
     ],
-    'ext' => array("jpg", "jpeg", "gif", "png", "svg", "txt", "pdf", "odp", "ods", "odt", "rtf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "csv", "ogv", "mp4", "webm", "m4v", "ogg", "mp3", "wav", "zip", "rar", 'webp')
+    'ext' => explode(',', $ext)
 );
 if (isset($_POST['typeFile']) && $_POST['typeFile'] == 'images') {
     $extra['type_file'] = 'images';

@@ -855,7 +855,7 @@ var App = {
         }
         if (bgLevel) {
             const color = `rgb(${bgLevel}, ${bgLevel}, ${bgLevel})`;
-            $article.css('background-color', color );
+            $article.css('background-color', color);
             localStorage.setItem('bgLevel', bgLevel);
         }
 
@@ -867,7 +867,7 @@ var App = {
         } else if (type == 'increase') {
             fontPercent = Math.min(fontPercent + 10, 200);
         }
-        App.updateFontAndContract(fontPercent,null);
+        App.updateFontAndContract(fontPercent, null);
     },
     changeContract: function (type = 'decrease') {
         var bgLevel = parseInt(localStorage.getItem('bgLevel')) || 255;
@@ -877,6 +877,18 @@ var App = {
             bgLevel = Math.min(bgLevel + 15, 255);
         }
         App.updateFontAndContract(null, bgLevel);
+    },
+    playAudio: function (element) {
+        var $audio = jQuery('#audioPlayer');
+        var $this = jQuery(element);
+        if ($audio[0].paused) {
+            $audio[0].play();
+            $this.addClass('playing');
+        } else {
+            $audio[0].pause();
+            $this.removeClass('playing');
+        }
+
     }
 
 };
