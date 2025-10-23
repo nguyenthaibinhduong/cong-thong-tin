@@ -676,11 +676,11 @@ class ContentHelper extends AbstractHelper {
                 ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
                 ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
                 ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
-                ->setMaxResults(1)
+                ->setMaxResults(4)
                 ->getQuery()
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top1')
-                ->getOneOrNullResult();
+                ->getResult();
         $top2Posts = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a')
                 ->where("a.status=3") //public
                 ->andWhere('a.featured=2')// tin noi bat
