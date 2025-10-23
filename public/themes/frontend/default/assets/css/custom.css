@@ -121,7 +121,7 @@ body,.font-base-font{
 }
 .main-menu li.active > a{
     background:rgb(224, 242, 254);
-   color:#0284c7
+    color:#0284c7
 }
 .main-menu li.active > a:before{
     background-color:#0284c7;
@@ -350,7 +350,7 @@ body,.font-base-font{
 }
 .shop-single-slider .slider-nav .slick-slide.slick-current {
     opacity: 1;
-    border-color:rgb(247 137 20/var(--tw-text-opacity,1));
+    border-color:rgb(247, 137, 20);
 }
 .wpo-breadcumb-wrap{
     white-space: nowrap;
@@ -376,13 +376,14 @@ header .header-m{
 }
 header .page-t-title{
     text-align: center;
-    text-shadow: rgb(255, 255, 255) 1px 0px 1px, rgb(255, 255, 255) 0px 1px 1px, rgb(255, 255, 255) -1px 0px 1px, rgb(255, 255, 255) 0px -1px 1px, rgb(255, 255, 255) 1px 1px 1px;
+    /*text-shadow: rgb(255, 255, 255) 1px 0px 1px, rgb(255, 255, 255) 0px 1px 1px, rgb(255, 255, 255) -1px 0px 1px, rgb(255, 255, 255) 0px -1px 1px, rgb(255, 255, 255) 1px 1px 1px;*/
     text-transform: uppercase;
     line-height: 1.2;
+    letter-spacing: 1px;
 }
 header .page-title{
     text-align: center;
-    text-shadow: rgb(255, 255, 255) 1px 0px 1px, rgb(255, 255, 255) 0px 1px 1px, rgb(255, 255, 255) -1px 0px 1px, rgb(255, 255, 255) 0px -1px 1px, rgb(255, 255, 255) 1px 1px 1px;
+    /*text-shadow: rgb(255, 255, 255) 1px 0px 1px, rgb(255, 255, 255) 0px 1px 1px, rgb(255, 255, 255) -1px 0px 1px, rgb(255, 255, 255) 0px -1px 1px, rgb(255, 255, 255) 1px 1px 1px;*/
     text-transform: uppercase;
     line-height: 1.5;
     letter-spacing: -0.5px;
@@ -492,12 +493,12 @@ button.dl-trigger.bg-gray-500{
     transform: scale(0.95);
 }
 .dl-menuwrapper .dl-menu.dl-menuopen{
-        width: calc(100vw - 100px);
-        min-width:360px;
-    }
-    .dl-menuwrapper button.dl-active, .dl-menuwrapper ul{
-        background-color:#0284c7
-    }
+    width: calc(100vw - 100px);
+    min-width:360px;
+}
+.dl-menuwrapper button.dl-active, .dl-menuwrapper ul{
+    background-color:#0284c7
+}
 @media (max-width: 767px) {
     .main .wraper {
         overflow: hidden;
@@ -505,7 +506,15 @@ button.dl-trigger.bg-gray-500{
     header .header-m{
         background-size:cover;
     }
-    
+    header .page-t-title{
+        letter-spacing: 0px;
+    }
+    header .page-title{
+        letter-spacing: 0.5px;
+    }
+    #dl-menu .dl-trigger {
+        right: -2px;
+    }
 }
 @media (min-width: 576px) {
 

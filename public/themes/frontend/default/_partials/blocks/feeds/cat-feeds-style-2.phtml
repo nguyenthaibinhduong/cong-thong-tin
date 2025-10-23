@@ -9,11 +9,11 @@ if ($totalFeeds = count($feeds)):
         $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
     endif;
     ?>
-    <h2 class="flex justify-between my-3  border-b">
+    <h2 class="flex justify-between my-3  border-b items-center">
         <span class="text-lg font-bold uppercase relative inline-block <?php echo $titleClass ?> font-robotoslab">
             <?php echo $category->getName() ?>
         </span>
-        <a href="<?php echo $this->url('home/feeds', ['cate' => $category->getAlias()]) ?>" class="<?php echo $aClass ?>"><?php echo $this->translate('View more'); ?> <i class="fas fa-angle-double-right"></i></a>
+        <a href="<?php echo $this->url('home/feeds', ['cate' => $category->getAlias()]) ?>" class="<?php echo $aClass ?> sm:text-sm"><?php echo $this->translate('View more'); ?> <i class="fas fa-angle-double-right"></i></a>
     </h2>
     <div class="grid grid-cols-4 md:grid-cols-3 sm:grid-cols-1 gap-2 my-4 sm:grid-cols-1  gap-y-4 -mx-3">
 

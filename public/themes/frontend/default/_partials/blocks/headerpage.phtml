@@ -49,8 +49,8 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                     </div>
                     <div class="col-span-8 md:col-span-12 my-5">
                         <div class="flex flex-col justify-end sm:justify-start">
-                            <h3 class="text-2xl sm:text-lg page-t-title <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-3">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
-                            <h1 class="text-3xl font-bold page-title <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
+                            <h3 class="text-2xl sm:text-lg page-t-title font-robotoslab font-black <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-3">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
+                            <h1 class="text-3xl font-bold page-title  <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
                         </div>
                     </div>
                     <div class="col-span-2 lg:col-span-2  md:hidden"></div>
@@ -58,7 +58,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
             </div>
         </div>
     </div>
-    <div class="bg-gradient-to-r <?php echo $gradientColor ?> min-h-8">
+    <div class="bg-gradient-to-r <?php echo $gradientColor ?> min-h-8 py-2">
         <div class="wraper">
             <div
                 class="flex items-center justify-between rounded-[5px] relative z-10">
@@ -75,12 +75,12 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                 </div>
                 <!-- /dl-menuwrapper -->
                 <div class="hidden md:flex flex flex-1 pl-12 items-center">
-                    <a class="flex items-center md:justify-center text-white mx-2" href="/"  title="<?php echo $settings['general']['sitename']?>">
+                    <a class="flex items-center md:justify-center mr-2" href="/"  title="<?php echo $settings['general']['sitename']?>">
                         <img class="max-h-12 withfilter" src="<?php echo $logo ?>" alt="" />
                     </a>
-                    <div class="flex flex-col justify-end sm:justify-start">
-                            <h3 class="text-sm page-t-title <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-1">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
-                            <h1 class="text-md font-bold page-title <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">HĐND TP HỒ CHÍ MINH</h1>
+                    <div class="flex flex-col justify-end sm:justify-start flex-1">
+                            <h3 class="text-sm page-t-title font-robotoslab font-black <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-1">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
+                            <h1 class="text-base font-bold page-title <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">HĐND TP HỒ CHÍ MINH</h1>
                         </div>
                 </div>
                 <ul class="md:hidden main-menu">
@@ -116,7 +116,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
     </div>
     <div class="<?php echo (($mainColor == 'blue') ? 'bg-sky-100' : 'bg-gray-200') ?> min-h-8">
         <div class="wraper">
-            <div class="grid grid-cols-[auto,1fr] gap-4 items-center py-1 sm:py-3 overflow-hidden">
+            <div class="grid grid-cols-[auto,1fr] gap-4 sm:gap-0 items-center py-1 sm:py-0 overflow-hidden">
                 <div class="sm:hidden">
                     <div class="flex gap-x-2 text-gray-900 items-center whitespace-nowrap" id="clock-realtime">
 
@@ -124,7 +124,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
 
                 </div>
 
-                <div class="grid grid-cols-[1fr,auto] gap-4 items-center sm:py-3">
+                <div class="grid grid-cols-[1fr,auto] gap-4 sm:gap-0 items-center sm:py-3">
                     <div class="marquee">
                         <?php if($breakingPosts):
      
