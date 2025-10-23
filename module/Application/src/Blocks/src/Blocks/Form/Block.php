@@ -57,7 +57,7 @@ class Block extends AbstractForm {
             'name' => 'config[youtube-categories]',
             'type' => 'select',
             'options' => ['label' => 'Chọn danh mục','value_options'=>'getYoutubeCategoriesOptions'],
-            'attributes' => [ 'class' => 'form-control selectpicker','data-class'=>'showbyblocktype blocktype-youtube-feed','value'=>$blockconfig['youtube-categories']??0]
+            'attributes' => [ 'class' => 'form-control selectpicker','data-class'=>'showbyblocktype blocktype-youtube-feed','multiple'=>true,'value'=>$blockconfig['youtube-categories']??[]]
         ]);
         $this->addElement([
             'name' => 'config[rss-categories]',

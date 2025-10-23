@@ -481,12 +481,23 @@ class ContentHelper extends AbstractHelper {
                 if ($_blockconfig) :
                     $blockconfig = json_decode($_blockconfig, true);
                 endif;
-                $categoryId = (int) ($blockconfig['youtube-categories'] ?? 0);
-                if (!$categoryId):
+                $categoryIds = (array) ($blockconfig['youtube-categories'] ?? []);
+                if (!($totalLink = count($categoryIds))):
                     return '';
                 endif;
-                $data['youtubeFeedCategory'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find($categoryId);
-                $data['youtubeFeeds'] = ($data['youtubeFeedCategory']) ? $this->getYoutubeFeedByCategory($data['youtubeFeedCategory'], 5) : [];
+                
+                foreach ($categoryIds as $categoryId):
+                    $youtubeFeedCategory = $this->em->getRepository(\AppEntity\AppCategories::class)->find($categoryId);
+                    $this->getYoutubeFeedByCategory($youtubeFeedCategory, 10,true);
+                endforeach;
+                $youtubeFeeds = $this->em->getRepository(\AppEntity\AppYoutubeFeeds::class)->createQueryBuilder('a')
+                                ->select('a.id,a.title,a.url,a.ytId,a.image,a.published')
+                                    ->where('a.category IN (:cateIds)')->setParameter('cateIds',$categoryIds)
+                                ->orderBy('a.published', 'desc')
+                                ->addOrderBy('a.id', 'desc')
+                                ->setMaxResults(5)
+                                ->getQuery()->getResult();
+                $data['youtubeFeeds'] = $youtubeFeeds;
 //            elseif ($_template == 'youtube-feed') :
 //
 //                $this->getMultiMediaCategories();
@@ -533,14 +544,14 @@ class ContentHelper extends AbstractHelper {
                     $blockconfig = json_decode($_blockconfig, true);
                 endif;
                 $categoryId = (int) ($blockconfig['banner-position'] ?? 0);
-                $data['banners'] = ($categoryId)?$this->em->getRepository(\AppEntity\AppBanners::class)
-                    ->createQueryBuilder('a')->where('a.status = 1 and a.position =' . $categoryId)->setMaxResults(4)
-                    ->orderBy('a.ordering', 'asc')
-                    ->addOrderBy('a.id', 'asc')
-                    ->getQuery()
-                    ->useQueryCache(true)
-                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-banners-list-category-' . $categoryId)
-                    ->getResult():[];
+                $data['banners'] = ($categoryId) ? $this->em->getRepository(\AppEntity\AppBanners::class)
+                                ->createQueryBuilder('a')->where('a.status = 1 and a.position =' . $categoryId)->setMaxResults(4)
+                                ->orderBy('a.ordering', 'asc')
+                                ->addOrderBy('a.id', 'asc')
+                                ->getQuery()
+                                ->useQueryCache(true)
+                                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-banners-list-category-' . $categoryId)
+                                ->getResult() : [];
             elseif ($_template == 'philanthropize'):
 
                 $application = $this->container->get('Application');
@@ -784,7 +795,6 @@ class ContentHelper extends AbstractHelper {
                 'iconClass' => 'fab fa-youtube sm:hidden',
                 'items' => []
             ],
-            
             'infographics' => [
                 'title' => 'Infographics',
                 'iconClass' => 'far fa-file-image sm:hidden',
@@ -867,7 +877,7 @@ class ContentHelper extends AbstractHelper {
         endif;
     }
 
-    public function getYoutubeFeedByCategory(\AppEntity\AppCategories $category, $limit = 10) {
+    public function getYoutubeFeedByCategory(\AppEntity\AppCategories $category, $limit = 10, $isCheckFetch = false) {
         if (!$category):
             return [];
         endif;
@@ -887,6 +897,10 @@ class ContentHelper extends AbstractHelper {
             $lastTimeUpdated->sub(new \DateInterval('PT60M')); // 15p
             $lastUpdate = new \DateTime($lastUpdate);
             if ($lastUpdate > $lastTimeUpdated):
+                if ($isCheckFetch):
+                    return true;
+                //return để không lấy dữ liệu nếu như đã có mới nhất
+                endif;
                 return $this->em->getRepository(\AppEntity\AppYoutubeFeeds::class)->createQueryBuilder('a')
                                 ->select('a.id,a.title,a.url,a.ytId,a.image,a.published')->where('a.category = ' . $category->getId())
                                 ->orderBy('a.published', 'desc')
@@ -925,6 +939,10 @@ class ContentHelper extends AbstractHelper {
             $category->setAttr(json_encode($blockconfig));
             $this->em->persist($category);
             $this->em->flush();
+            if ($isCheckFetch):
+                return true;
+            //return để không lấy dữ liệu nếu như đã có mới nhất
+            endif;
             $limited = array_slice($items, 0, $limit);
             return $limited;
         } catch (Exception $ex) {

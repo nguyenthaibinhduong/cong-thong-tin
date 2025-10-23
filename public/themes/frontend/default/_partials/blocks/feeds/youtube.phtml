@@ -1,7 +1,7 @@
 <?php if ($counter = count($feeds)): ?>
     <div class="bg-gradient-to-b from-sky-200 to-gray-100 overflow-hidden px-3 sm:px-0 py-5 sm:py-3 rounded-xl youtube-list my-5">
         <h2 class="px-3 mb-5 sm:mb-3 text-xl font-bold font-robotoslab">
-            <?php echo $category->name ?>
+            <?php echo $block->name ?>
         </h2>
         <div class=" grid <?php echo $counter > 1 ? 'grid-cols-12' : 'grid-cols-1' ?> sm:grid-cols-1 gap-2 sm:gap-y-4">
             <!-- Cột trái: Video chính -->
@@ -33,7 +33,7 @@
                             <div class="col-span-4 " >
                                 <div class="aspect-video rounded-lg overflow-hidden shadow relative">
                                     <img 
-                                        src="https://img.youtube.com/vi/<?php echo $feed['ytId'] ?>/hqdefault.jpg" 
+                                        src="<?php echo $feed['image']?:"https://img.youtube.com/vi/{$feed['ytId']}/hqdefault.jpg" ?>" 
                                         alt="<?php echo htmlspecialchars($feed['title'], ENT_QUOTES) ?>"
                                         class="w-full h-full object-cover group-hover:scale-105 transition"
                                         />

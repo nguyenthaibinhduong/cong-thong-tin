@@ -104,6 +104,7 @@ class RssFetcher {
                     continue; // Bỏ qua short
                 endif;
                 $item['ytId'] = (string) $entry->children('yt', true)->videoId;
+                $item['image'] = "https://img.youtube.com/vi/{$item['ytId']}/hqdefault.jpg";
                 $item['title'] = (string) $entry->title;
                 $item['url'] = (string) $entry->link['href'];
                 $item['published'] = new \DateTime((string) $entry->published);
