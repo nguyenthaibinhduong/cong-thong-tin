@@ -201,6 +201,8 @@ class IndexController extends AbstractApplicationController {
 
         $everAi = new \AppKernel\Plugin\TextToSpeech\EverAi($this->settings);
         $everAi->textToSpeech('Xin chào');
+         echo 'done';
+        exit;
     }
 
     public function everCallbackAction() {
