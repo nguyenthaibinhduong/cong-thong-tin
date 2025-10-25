@@ -43,6 +43,7 @@ class EverAi {
         $_fields = [
             'input_text' => $text,
             'voice_code' => $this->voiceCode,
+            'voice_id'=>$this->voiceCode,
             'callback_url' => $callback,
         ];
         $this->logger->info(json_encode($_fields));
