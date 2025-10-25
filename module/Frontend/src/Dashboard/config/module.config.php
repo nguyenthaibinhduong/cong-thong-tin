@@ -55,6 +55,28 @@ return [
                             ],
                         ],
                     ],
+                    'ever-callback' => [
+                        'type' => Segment::class,
+//                        'priority' => 2,
+                        'options' => [
+                            'route' => 'ever-callback',
+                            'defaults' => [
+                                'controller' =>IndexController::class,
+                                'action' => 'ever-callback',
+                            ],
+                        ],
+                    ],
+                    'test' => [
+                        'type' => Segment::class,
+//                        'priority' => 2,
+                        'options' => [
+                            'route' => 'test',
+                            'defaults' => [
+                                'controller' =>IndexController::class,
+                                'action' => 'test',
+                            ],
+                        ],
+                    ],
                     'send-reply' => [
                         'type' => Segment::class,
 //                        'priority' => 2,

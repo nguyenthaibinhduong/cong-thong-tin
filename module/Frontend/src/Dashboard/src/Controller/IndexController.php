@@ -39,7 +39,6 @@ class IndexController extends AbstractApplicationController {
         $params = $this->params();
         $pageAlias = $this->createAlias($params->fromRoute('pagealias', ''));
 //        $settings = $this->settings['general'];
-        
         //        $locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
 
         if ($pageAlias) :
@@ -85,7 +84,14 @@ class IndexController extends AbstractApplicationController {
                     return $this->redirect()->toRoute('home/blogs/blog', ['alias' => $pageAlias]);
                 endif;
             endif;
-            $var['template'] = 'index/404';
+
+            $tempFile = realpath(__DIR__ . '/../../') . '/view/dashboard/index/' . $pageAlias . '.phtml';
+            if (is_file($tempFile)) :
+                $var['template'] = 'index/' . $pageAlias;
+            else:
+                $var['template'] = 'index/404';
+            endif;
+
         elseif ($template = $page->getPageTemplate()) :
 
             $tempFile = realpath(__DIR__ . '/../../') . '/view/dashboard/index/' . $template . '.phtml';
@@ -161,7 +167,7 @@ class IndexController extends AbstractApplicationController {
                         ->setMaxResults(12)->setFirstResult(0)
                         ->orderBy('a.pubDate', 'desc')
                         ->getQuery()->getResult();
-        $var['videos'] = $qbVideo ->select('a.id,a.name,a.alias,a.youtubeUrl,a.youtubeId,a.youtubeThumbnail image,c.id category,a.excerpt')->setMaxResults(12)->setFirstResult(0)
+        $var['videos'] = $qbVideo->select('a.id,a.name,a.alias,a.youtubeUrl,a.youtubeId,a.youtubeThumbnail image,c.id category,a.excerpt')->setMaxResults(12)->setFirstResult(0)
                         ->orderBy('a.featured', 'desc')
                         ->addOrderBy('a.ordering', 'asc')
                         ->addOrderBy('a.publishedFrom', 'desc')
@@ -188,6 +194,26 @@ class IndexController extends AbstractApplicationController {
         $var['settings'] = $this->settings;
         $var['search'] = $search;
         return $this->display($var);
+    }
+
+    public function testAction() {
+
+
+        $everAi = new \AppKernel\Plugin\TextToSpeech\EverAi($this->settings);
+        $everAi->textToSpeech('Xin chào');
+    }
+
+    public function everCallbackAction() {
+        $data = $this->request->isPost() ? $this->request->getPost()->toArray() : ($this->request->isGet() ? $this->request->getQuery()->toArray() : []);
+        if (!$data && ($contentData = $this->request->getContent())):
+            $data = json_decode($contentData, true);
+        endif;
+        $logger = $this->container->build('Logger', [
+            'name' => __FUNCTION__
+        ]);
+        $logger->info(json_encode($data));
+        echo 'done';
+        exit;
     }
 
     public function switchLanguageAction() {
@@ -217,7 +243,7 @@ class IndexController extends AbstractApplicationController {
         elseif ($redirectUrl) :
             return $this->redirect()->toUrl($redirectUrl);
         else :
-            return ($_SERVER['HTTP_REFERER'])? $this->redirect()->toUrl($_SERVER['HTTP_REFERER']):$this->redirect()->toRoute('home');
+            return ($_SERVER['HTTP_REFERER']) ? $this->redirect()->toUrl($_SERVER['HTTP_REFERER']) : $this->redirect()->toRoute('home');
         endif;
     }
 

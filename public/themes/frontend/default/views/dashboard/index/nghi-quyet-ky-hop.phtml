@@ -1,0 +1,106 @@
+<?php
+$key = $settings['general']['metakey'];
+$desc = $settings['general']['sitedesc'];
+$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+$content = $page?->getContent() ?: '';
+$excerpt = $page?->getExcerpt() ?: '';
+$title = $page?->getName() ?: '';
+if ($metaKey = $page?->getMetakey() ?: ''):
+    $key = $metaKey;
+endif;
+
+if ($metaDesc = $page?->getMetadesc()):
+    $desc = $metaDesc;
+endif;
+$showType = $page?->getShowType() ?: '';
+if ($showType == 1):
+    $content = $page->getShortcodeContent();
+endif;
+$shareimg = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $settings['media']['sharingsocialimage'];
+$pageImage = '';
+if ($image = $page?->getImage()):
+    $pageImage = $this->serverUrl() . '/' . $settings['media']['mediapath'] . '/' . $image;
+    $shareimg = $pageImage;
+endif;
+$this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
+?> 
+<div class="wraper my-4">
+    <form>
+        <div class="flex">
+            <div class="grid grid-cols-12 flex-1">
+                <div class="flex col-span-6 items-center gap-x-3">
+                    <label class="">Nhiệm kỳ</label>
+                    <select class="flex-1 form-control p-3 rounded-md">
+                        <option value="">Bất kỳ</option>
+                        <option value="x">X (Nhiệm kỳ 2021 - 2026)</option>
+                        <option value="ix">IX (Nhiệm kỳ 2016 - 2021)</option>
+                    </select>
+                </div>
+                <div class="flex col-span-6 items-center gap-x-3">
+                    <label>Kỳ họp</label>
+                    <select class="flex-1 form-control p-3 rounded-md selectpicker">
+                        <option value="">Bất kỳ</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                    </select>
+                </div>
+
+            </div>
+            <div class="flex items-center">
+                <button type="submit" class="bg-sky-600 py-2 px-3 rounded-md text-white h-10 hover:bg-sky-400"><i class="fa fa-search"></i> Tìm kiếm</button>
+            </div>
+        </div>
+    </form>
+    <h3 class="uppercase py-3 text-center">HỘI ĐỒNG NHÂN DÂN THÀNH PHỐ HỒ CHÍ MINH KHÓA X, kỳ họp thứ 1</h3>
+    <div class="overflow-x-auto w-full">
+        <table class="min-w-full border border-gray-200 overflow-hidden w-full">
+            <thead class="bg-blue-500 text-white font-semibold font-robotoslab">
+                <tr>
+                    <th class="w-16 px-4 py-2 text-left">STT</th>
+                    <th class="px-4 py-2 text-left">Tên nghị quyết</th>
+                    <th class="w-32 px-4 py-2 text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition">
+                    <td class="px-4 py-2 text-gray-700">1</td>
+                    <td class="px-4 py-2 text-gray-800">355 NQ - Tổ chức kỳ họp thường lệ năm 2025</td>
+                    <td class="px-4 py-2 text-center">
+                        <button class="text-blue-600 hover:text-blue-800 mr-3" title="Xem">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="text-green-600 hover:text-green-800" title="Tải xuống">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </td>
+                </tr>
+                <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition">
+                    <td class="px-4 py-2 text-gray-700">2</td>
+                    <td class="px-4 py-2 text-gray-800">356 NQ - Thành lập các Ban HĐND TP khóa X</td>
+                    <td class="px-4 py-2 text-center">
+                        <button class="text-blue-600 hover:text-blue-800 mr-3" title="Xem">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                        <button class="text-green-600 hover:text-green-800" title="Tải xuống">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+    <?php
+//    echo $this->partial('blocks/block-content/featured-posts');
+//    echo $this->partial('blocks/banners/slide-style-1');
+//    echo $this->partial('blocks/block-content/top-categories');
+//    echo $this->partial('blocks/banners/banner-full');
+//    echo $this->partial('blocks/feeds/youtube', ['category' => $youtubeFeedCategory, 'feeds' => $youtubeFeeds]);
+//    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tnFeeds, 'limit' => 13, 'category' => $rssCateTn]);
+//    echo $this->partial('blocks/block-content/multimedia');
+//    echo $this->partial('blocks/feeds/cat-feeds-style-1', ['feeds' => $tgFeeds, 'limit' => 13, 'category' => $rssCateTg]);
+//    echo $this->partial('blocks/feeds/cat-feeds-style-2', ['feeds' => $plFeeds, 'limit' => 13, 'category' => $rssCatePl]);
+//    echo $this->partial('blocks/block-content/documents');
+//    echo $this->partial('blocks/block-content/partners');
+    ?>
+</div>
