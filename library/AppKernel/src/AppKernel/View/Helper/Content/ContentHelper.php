@@ -485,7 +485,6 @@ class ContentHelper extends AbstractHelper {
                 if (!($totalLink = count($categoryIds))):
                     return '';
                 endif;
-                
                 foreach ($categoryIds as $categoryId):
                     $youtubeFeedCategory = $this->em->getRepository(\AppEntity\AppCategories::class)->find($categoryId);
                     $this->getYoutubeFeedByCategory($youtubeFeedCategory, 10,true);

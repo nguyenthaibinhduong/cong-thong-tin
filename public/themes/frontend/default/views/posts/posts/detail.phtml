@@ -29,10 +29,12 @@ $ext = ($audioContent) ? strtolower(pathinfo(PATH_ROOT . '/' . $audioContent, PA
 
         <div class="grid grid-cols-12 gap-3">
             <div class="col-span-8 md:col-span-12" itemtype="https://schema.org/Article">
-                <h1 class="text-2xl font-bold font-robotoslab" itemprop="headline">
+                <h1 class="text-2xl font-bold font-robotoslab headline" itemprop="headline">
                     <?php echo $title ?>
                 </h1>
                 <div class="toolbar flex justify-end pb-4 gap-3 mt-4">
+                    <!--                    <button onclick="responsiveVoice.speak('Chủ tịch HĐND TPHCM Võ Văn Minh: Biến cơ chế đặc thù thành động lực đặc biệt để phát triển','Vietnamese Female');" 
+                    type="button" value="Play">Play</button>-->
                     <?php if ($audioContent && (in_array($ext, ['mp3', 'wav', 'ogg', 'm4a']))): ?>
                         <div class="relative inline-flex items-center">
                             <audio id="audioPlayer" src="/<?php echo $audioContent ?>" preload="auto"></audio>
@@ -42,6 +44,11 @@ $ext = ($audioContent) ? strtolower(pathinfo(PATH_ROOT . '/' . $audioContent, PA
                                 <i class="fas fa-pause-circle"></i>
                             </button>
                         </div>
+                    <?php else: ?>
+                        <button id="playButton" onclick="App.readContent(this)" class="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200 transition play-btn">
+                            <i class="fas fa-play-circle"></i>
+                            <i class="fas fa-pause-circle"></i>
+                        </button>
                     <?php endif; ?>
                     <button onclick="App.changeFontSize('decrease')" class="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200">A−</button>
                     <button onclick="App.changeFontSize('increase')" class="px-3 py-1 border rounded-md bg-gray-100 hover:bg-gray-200">A+</button>
@@ -51,7 +58,7 @@ $ext = ($audioContent) ? strtolower(pathinfo(PATH_ROOT . '/' . $audioContent, PA
 
                 <article class="mb-8 article-detail" >
                     <?php if ($postExcerpt = $post->excerpt): ?>
-                        <p class="text-gray-600 text-md mb-5 italic content-wysiwyg"><?php echo $postExcerpt ?></p>
+                        <p class="text-gray-600 text-md mb-5 italic content-wysiwyg post-excerpt"><?php echo $postExcerpt ?></p>
                     <?php endif ?>
                     <?php if ($image): ?>
                         <div class="post-media">

@@ -889,6 +889,51 @@ var App = {
             $this.removeClass('playing');
         }
 
+    },
+    sentences: [],
+    reading: 0,
+    readContent: function (element) {
+        var $this = jQuery(element);
+        if (App.reading == 1) {
+            $this.removeClass('playing');
+            App.reading = 2;
+            responsiveVoice.pause();
+            return true;
+        }
+        if (App.reading == 2) {
+            App.reading = 1;
+            $this.addClass('playing');
+            responsiveVoice.resume();
+            return true;
+        }
+
+        var postSingle = $this.closest('.post.single');
+        var title = postSingle.find('.headline').text();
+        var excerpt = postSingle.find('.content-wysiwyg.post-excerpt').text();
+        var content = postSingle.find('.content.content-wysiwyg').text();
+        let index = 0;
+        App.sentences = [title, excerpt, content];
+
+        if (index < App.sentences.length) {
+            $this.addClass('playing');
+            App.reading = 1;
+            App.speakNext(index);
+        }
+//        responsiveVoice.speak(title, 'Vietnamese Female');
+//        responsiveVoice.speak(excerpt, 'Vietnamese Female');
+//        responsiveVoice.speak(content,'Vietnamese Female');
+    },
+    speakNext: function (index) {
+        if (typeof (App.sentences[index]) != 'undefined') {
+            responsiveVoice.speak(App.sentences[index], "Vietnamese Female", {
+                onend: () => {
+                    App.speakNext(index + 1);
+                }
+            });
+        } else {
+            $this.removeClass('playing');
+            App.reading = 0;
+        }
     }
 
 };
