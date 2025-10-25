@@ -45,6 +45,7 @@ class EverAi {
             'voice_code' => $this->voiceCode,
             'callback_url' => $callback,
         ];
+        $this->logger->info(json_encode($_fields));
         $curl = curl_init();
         curl_setopt_array($curl, array(
             CURLOPT_URL => $this->host . 'tts',
@@ -55,7 +56,7 @@ class EverAi {
             CURLOPT_FOLLOWLOCATION => true,
             CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
             CURLOPT_POST => true,
-            CURLOPT_POSTFIELDS => http_build_query($_fields),
+            CURLOPT_POSTFIELDS => json_encode($_fields),
             CURLOPT_HTTPHEADER => array(
                 'Accept: application/json',
                 'Content-Type: application/json;charset=UTF-8',
