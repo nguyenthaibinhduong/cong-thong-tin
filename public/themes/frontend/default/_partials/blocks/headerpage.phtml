@@ -84,7 +84,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                         </div>
                 </div>
                 <ul class="md:hidden main-menu">
-                    <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'liClass' => 'relative  inline-block group', 'aClass' => 'relative py-3 px-4 text-white block uppercase font-base-font font-bold transition-all-all hover:text-sky-500 hover:bg-sky-100', 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
+                    <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'liClass' => 'relative  group float-left', 'aClass' => 'relative p-3 text-white block uppercase font-base-font font-semibold transition-all-all hover:text-sky-500 hover:bg-sky-100', 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
 
 
                 </ul>
