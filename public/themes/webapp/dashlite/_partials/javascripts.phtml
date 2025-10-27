@@ -1,5 +1,5 @@
 <?php
-$locale = (isset($_COOKIE['flang']) && in_array($_COOKIE['flang'], ['vi', 'ko'])) ? $_COOKIE['flang'] : 'vi';
+$locale = (isset($_COOKIE['blang']) && in_array($_COOKIE['blang'], ['vi', 'en'])) ? $_COOKIE['blang'] : 'vi';
 //$v = time();
 echo $this->headScript()
         ->appendFile($this->basePath('/assets/js/bundle.js'))
@@ -17,7 +17,8 @@ $this->inlineScript()
         ->appendFile($this->basePath('/assets/js/scripts.js'))
         ->appendFile($this->basePath('/assets/js/charts/chart-ecommerce.js'))
         ->appendFile($this->basePath('/../../../vendor/silviomoreto/bootstrap-select/js/bootstrap-select.min.js'))
-                ->appendFile('https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js', 'text/javascript')
+                ->appendFile($this->basePath('/assets/plugins/sortablejs/Sortable.min.js'), 'text/javascript')
+                ->appendFile($this->basePath('/assets/plugins/minicolors/jquery.minicolors.min.js'), 'text/javascript')
         ->appendFile($this->basePath('/assets/js/custom.js'))
 
 ;

@@ -20,8 +20,17 @@ class Magazine extends AbstractForm {
                 $languages[$k] = $lang['title'];
             endforeach;
         endif;
+        $_customstyle = ($item) ? $item->customstyle : null;
+        $customstyle = [];
+        if ($_customstyle) :
+            $customstyle = json_decode($_customstyle, true);
+        endif;
         $status = $item?->getStatus() ?? null;
         $isDisabledAll = ($item && $item->getId() && ($status == 1));
+        $fontSizes = ['1rem'=>'Default'];
+        for($i=0;($i*2+8)<=100;$i++):
+            $fontSizes[($i*2+8).'px']=($i*2+8).'px';
+        endfor;
         $this->addElement(['name' => 'id', 'type' => 'hidden'])
                 ->addElement([
                     'name' => 'name',
@@ -59,10 +68,20 @@ class Magazine extends AbstractForm {
                     ]
                 ])
                 ->addElement([
-                    'name' => 'customstyle',
-                    'type' => 'Textarea',
-                    'options' => ['label' => 'Custom style'],
-                    'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
+                    'name' => 'customstyle[background-color]',
+                    'options' => ['label' => 'Background color'],
+                    'attributes' => ['class'=>'minicolors form-control','data-format'=>"rgb", "data-opacity"=>"1","data-swatches"=>"#ef9a9a|#90caf9|#a5d6a7|#fff59d|#ffcc80|#bcaaa4|#eeeeee|#f44336|#2196f3|#4caf50|#ffeb3b|#ff9800|#795548|#9e9e9e|#fff|rgb(35, 35, 35)|#f00|#0f0|#00f|#ff0|rgba(0,0,255,0.5)",'data-col' => 'right','value'=>$customstyle['background-color']??'#fff', 'disabled' => $isDisabledAll]
+        ])
+                ->addElement([
+                    'name' => 'customstyle[color]',
+                    'options' => ['label' => 'Text color'],
+                    'attributes' => ['class'=>'minicolors form-control','data-format'=>"rgb", "data-opacity"=>"1","data-swatches"=>"#ef9a9a|#90caf9|#a5d6a7|#fff59d|#ffcc80|#bcaaa4|#eeeeee|#f44336|#2196f3|#4caf50|#ffeb3b|#ff9800|#795548|#9e9e9e|#fff|rgb(35, 35, 35)|#f00|#0f0|#00f|#ff0|rgba(0,0,255,0.5)",'data-col' => 'right','value'=>$customstyle['color']??'rgb(35, 35, 35)', 'disabled' => $isDisabledAll]
+        ])
+                ->addElement([
+                    'name' => 'customstyle[font-size]',
+                    'type'=>'select',
+                    'options' => ['label' => 'Kích thước chữ','value_options'=>$fontSizes],
+                    'attributes' => ['class'=>'form-control selectpicker','data-col' => 'right','value'=>$customstyle['font-size']??'1rem', 'disabled' => $isDisabledAll]
         ]);
 
         if ($item && ($status == 0) && !$allowApprove):

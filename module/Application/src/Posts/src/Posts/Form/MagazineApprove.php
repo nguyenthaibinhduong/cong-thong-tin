@@ -20,6 +20,15 @@ class MagazineApprove extends AbstractForm {
                 $languages[$k] = $lang['title'];
             endforeach;
         endif;
+         $_customstyle = ($item) ? $item->customstyle : null;
+        $customstyle = [];
+        if ($_customstyle) :
+            $customstyle = json_decode($_customstyle, true);
+        endif;
+        $fontSizes = ['1rem'=>'Default'];
+        for($i=0;($i*2+8)<=100;$i++):
+            $fontSizes[($i*2+8).'px']=($i*2+8).'px';
+        endfor;
         $status = $item?->getStatus() ?? null;
         $isDisabledAll = ($item && $item->getId() && ($status >= 1));
         $viewtype = (($_REQUEST['view'] ?? '') == 'card') ? 'data-card' : 'data-tab';
@@ -107,7 +116,24 @@ class MagazineApprove extends AbstractForm {
                     'type' => 'File',
                     'options' => ['label' => 'Image'],
                     'attributes' => ['data-col' => 'right', 'disabled' => $isDisabledAll]
+                ])->addElement([
+                    'name' => 'customstyle[background-color]',
+                    'type'=>'color',
+                    'options' => ['label' => 'Background color'],
+                    'attributes' => ['class' => ' form-control', 'data-col' => 'right', 'value' => $customstyle['background-color'] ?? '#fff', 'disabled' => $isDisabledAll]
                 ])
+                ->addElement([
+                    'name' => 'customstyle[color]',
+                    'type'=>'color',
+                    'options' => ['label' => 'Text color'],
+                    'attributes' => ['class' => ' form-control', 'data-col' => 'right', 'value' => $customstyle['color'] ?? 'rgb(35, 35, 35)', 'disabled' => $isDisabledAll]
+               ])
+                ->addElement([
+                    'name' => 'customstyle[font-size]',
+                    'type'=>'select',
+                    'options' => ['label' => 'Kích thước chữ','value_options'=>$fontSizes],
+                    'attributes' => ['class'=>'form-control selectpicker','data-col' => 'right','value'=>$customstyle['font-size']??'1rem', 'disabled' => $isDisabledAll]
+        ])
                 ->addElement([
                     'name' => 'created',
                     'options' => ['label' => 'Created'],

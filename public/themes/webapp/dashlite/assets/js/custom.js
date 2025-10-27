@@ -1943,6 +1943,35 @@ var App = {
         }
         return false;
     },
+    minicolors: function () {
+        if (jQuery('input.minicolors').length) {
+            jQuery('input.minicolors').each(function () {
+                var $this = jQuery(this);
+                $this.minicolors({
+                    control: $this.attr('data-control') || 'hue',
+                    defaultValue: $this.attr('data-defaultValue') || '',
+                    format: $this.attr('data-format') || 'hex',
+                    keywords: $this.attr('data-keywords') || '',
+                    inline: $this.attr('data-inline') === 'true',
+                    letterCase: $this.attr('data-letterCase') || 'lowercase',
+                    opacity: $this.attr('data-opacity'),
+                    position: $this.attr('data-position') || 'bottom',
+                    swatches: $this.attr('data-swatches') ? $this.attr('data-swatches').split('|') : [],
+                    change: function (value, opacity) {
+                        if (!value)
+                            return;
+                        if (opacity)
+                            value += ', ' + opacity;
+                        if (typeof console === 'object') {
+                            console.log(value);
+                        }
+                    },
+                    theme: 'bootstrap'
+                });
+
+            });
+        }
+    },
 };
 function removeItemGallery($elem) {
     var $fieldset = jQuery($elem).parents(".form-group");
@@ -2236,6 +2265,7 @@ jQuery(document).ready(function () {
     //    App.initEditor(); //add on
     App.initEditorTinymce(); //add on
     App.popover(); //add on
+    App.minicolors();
     if (jQuery("[data-trigger]").length) {
         jQuery("[data-trigger]").each(function () {
             jQuery(this).trigger(jQuery(this).data("trigger"));

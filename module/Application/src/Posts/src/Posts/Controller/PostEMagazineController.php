@@ -216,6 +216,11 @@ class PostEMagazineController extends AbstractApplicationController {
                 endif;
                 if (in_array($router['action'], ['add', 'edit-own', 'edit'])):
                     $data['modifiedBy'] = $loginUser;
+                    if($data['customstyle']??false):
+                        $data['customstyle'] = json_encode ($data['customstyle']);
+                    else:
+                        $data['customstyle'] = null;
+                    endif;
                 endif;
                 if (in_array($router['action'], ['add', 'edit', 'edit-own'])):
                     $oldFieldIds = $item->getSections()->getKeys();

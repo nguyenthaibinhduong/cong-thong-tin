@@ -92,6 +92,13 @@ $sections = $post->getSections() ?: null;
         </div>
     <?php endif; ?>
 </article>
-<?php if($customstyle = $post->customstyle):?>
-<style><?php echo $customstyle?></style>
+<?php if($customstyle = $post->customstyle):
+    $_customstyles = json_decode($customstyle,true);
+    ?>
+<style>.editor-styles-wrapper{
+    <?php foreach ($_customstyles as $k=>$_customstyle):
+        echo "{$k}:{$_customstyle};";
+    endforeach;
+?>
+}</style>
 <?php endif; ?>
