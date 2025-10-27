@@ -893,6 +893,9 @@ var App = {
     sentences: [],
     reading: 0,
     readContent: function (element) {
+        if(typeof(responsiveVoice)=='undefined'){
+            return false;
+        }
         var $this = jQuery(element);
         if (App.reading == 1) {
             $this.removeClass('playing');
