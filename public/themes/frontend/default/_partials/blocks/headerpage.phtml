@@ -21,7 +21,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                     <ul class='flex gap-x-3'>
                         <li><a href='<?php echo $this->url('home/contact');?>' title='' class='text-white'><?php echo $this->translate('Contact'); ?></a></li>
                         <!--<li><a href='#' title='' class='text-white'><?php // echo $this->translate('Faqs'); ?></a></li>-->
-                        <!--<li><a href='#' title='' class='text-white'><?php // echo $this->translate('Sitemap'); ?></a></li>-->
+                        <li><a href='/so-do-trang' title='<?php echo $this->translate('Sitemap'); ?>' class='text-white'><?php echo $this->translate('Sitemap'); ?></a></li>
                     </ul>
                     <?php if ($languages): ?>
                         <ul class='flex gap-x-2'>
@@ -68,7 +68,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                         <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
                         <li><a href='<?php echo $this->url('home/contact');?>' title='' class='text-white'><?php echo $this->translate('Contact'); ?></a></li>
                         <!--<li><a href='#' title='' class='text-white'><?php // echo $this->translate('Faqs'); ?></a></li>-->
-                        <!--<li><a href='#' title='' class='text-white'><?php // echo $this->translate('Sitemap'); ?></a></li>-->
+                        <li><a href='/so-do-trang' title='<?php echo $this->translate('Sitemap'); ?>' class='text-white'><?php echo $this->translate('Sitemap'); ?></a></li>
                         
                     </ul>
 

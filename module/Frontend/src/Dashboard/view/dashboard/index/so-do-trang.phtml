@@ -1,0 +1,109 @@
+<div class="flex justify-center mt-10">
+  <div class="tree text-center">
+    <ul class="relative pl-0">
+      <li class="relative list-none">
+        <div class="inline-block bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold">
+          TRANG CHỦ
+        </div>
+
+        <!-- Cấp 2 -->
+        <ul class="mt-6 flex justify-center space-x-10 relative">
+          <li class="relative list-none">
+            <div class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg font-medium">
+              GIỚI THIỆU
+            </div>
+            <!-- Cấp 3 -->
+            <ul class="mt-4 flex justify-center space-x-6 relative">
+              <li class="relative list-none">
+                <div class="inline-block bg-blue-500 text-white px-3 py-1 rounded-lg">
+                  BỘ MÁY TỔ CHỨC
+                </div>
+              </li>
+              <li class="relative list-none">
+                <div class="inline-block bg-blue-500 text-white px-3 py-1 rounded-lg">
+                  CÁC ĐƠN VỊ TRỰC THUỘC
+                </div>
+              </li>
+            </ul>
+          </li>
+
+          <li class="relative list-none">
+            <div class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg font-medium">
+              TIN TỨC
+            </div>
+            <ul class="mt-4 flex justify-center space-x-6 relative">
+              <li class="relative list-none">
+                <div class="inline-block bg-blue-500 text-white px-3 py-1 rounded-lg">
+                  TRONG NƯỚC
+                </div>
+              </li>
+              <li class="relative list-none">
+                <div class="inline-block bg-blue-500 text-white px-3 py-1 rounded-lg">
+                  QUỐC TẾ
+                </div>
+              </li>
+            </ul>
+          </li>
+
+          <li class="relative list-none">
+            <div class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg font-medium">
+              LIÊN HỆ
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<style>
+  /* Vẽ đường nối dọc và ngang */
+  .tree ul::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    border-left: 2px solid #2563eb;
+    height: 1.5rem;
+    transform: translateX(-50%);
+  }
+
+  .tree ul > li::before,
+  .tree ul > li::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    border-top: 2px solid #2563eb;
+    width: 50%;
+    height: 1.5rem;
+  }
+
+  .tree ul > li::before {
+    left: 50%;
+    border-left: none;
+    border-top-left-radius: 4px;
+  }
+
+  .tree ul > li::after {
+    right: 50%;
+    border-right: none;
+    border-top-right-radius: 4px;
+  }
+
+  /* Ẩn đường dọc cho cấp đầu */
+  .tree > ul::before {
+    display: none;
+  }
+
+  /* Ẩn đường ngang ở các node không có nhánh */
+  .tree ul > li:only-child::before,
+  .tree ul > li:only-child::after {
+    display: none;
+  }
+
+  /* Ẩn phần trái/phải khi chỉ có 1 nhánh */
+  .tree ul > li:first-child::before,
+  .tree ul > li:last-child::after {
+    border: none;
+  }
+</style>
