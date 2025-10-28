@@ -102,7 +102,7 @@ class Contact extends Form {
         ));
 
         $captcha = new Captcha\Image();
-        $captcha->setFont(PATH_ROOT . '/themes/frontend/porto/assets/fonts/Philosopher-Regular.ttf');
+        $captcha->setFont(PATH_ROOT . '/assets/fonts/Philosopher-Regular.ttf');
         $captcha->setImgDir(PATH_ROOT . '/filemanager/userfiles/captcha');
 
         $captcha->setImgUrl('/filemanager/userfiles/captcha');

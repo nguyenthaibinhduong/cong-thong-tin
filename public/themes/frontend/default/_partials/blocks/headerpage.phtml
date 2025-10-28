@@ -19,9 +19,9 @@ $breakingPosts = $this->Content()->getBreakingPosts();
             <div class="wraper">
                 <div class='flex justify-between items-center py-2'>
                     <ul class='flex gap-x-3'>
-                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Contact'); ?></a></li>
-                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Faqs'); ?></a></li>
-                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Sitemap'); ?></a></li>
+                        <li><a href='<?php echo $this->url('home/contact');?>' title='' class='text-white'><?php echo $this->translate('Contact'); ?></a></li>
+                        <!--<li><a href='#' title='' class='text-white'><?php // echo $this->translate('Faqs'); ?></a></li>-->
+                        <!--<li><a href='#' title='' class='text-white'><?php // echo $this->translate('Sitemap'); ?></a></li>-->
                     </ul>
                     <?php if ($languages): ?>
                         <ul class='flex gap-x-2'>
@@ -66,9 +66,9 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                     <button class="dl-trigger <?php echo  ($mainColor == 'blue' ? 'bg-sky-400' : 'bg-gray-500') ?>">Open Menu</button>
                     <ul class="dl-menu">
                         <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
-                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Contact'); ?></a></li>
-                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Faqs'); ?></a></li>
-                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Sitemap'); ?></a></li>
+                        <li><a href='<?php echo $this->url('home/contact');?>' title='' class='text-white'><?php echo $this->translate('Contact'); ?></a></li>
+                        <!--<li><a href='#' title='' class='text-white'><?php // echo $this->translate('Faqs'); ?></a></li>-->
+                        <!--<li><a href='#' title='' class='text-white'><?php // echo $this->translate('Sitemap'); ?></a></li>-->
                         
                     </ul>
 
@@ -105,7 +105,8 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                             <div>
                                 <form class="relative" method="get" action="<?php echo $this->url('home/search')?>">
                                     <input name="search" class="bg-white w-full h-10 pl-3 pr-10 focus-visible:outline-0 border border-gray" type="text" value="<?php echo $search ?>"  placeholder="<?php echo $this->translate('Enter your keywords'); ?>" />
-                                    <button aria-label="<?php echo $this->translate('Search')?>" name="btn-search" class="absolute right-0 top-0 w-10 h-10 leading-10 <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
+                                    <button name="btn-mic" class="absolute left-0 top-0 w-10 h-10 leading-10 <?php echo (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="button"><i  class="fi flaticon-mic"></i></button>
+                                    <button aria-label="<?php echo $this->translate('Search')?>" name="btn-search" class="absolute right-0 top-0 w-10 h-10 leading-10 <?php echo (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                                 </form>
                             </div>
                         </div>
@@ -142,8 +143,9 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                         <?php endif?>
                     </div>
                     <div class="sm:hidden">
-                        <form class="relative" method="get" action="<?php echo $this->url('home/search')?>">
+                        <form class="relative form-search" method="get" action="<?php echo $this->url('home/search')?>">
                             <input name="search" class="bg-white w-full h-10 pl-3 pr-10 focus-visible:outline-0 border border-gray" type="text" value="<?php echo $search ?>" placeholder="<?php echo $this->translate('Enter your keywords'); ?>" />
+                            <button name="btn-mic" class="hidden absolute left-0 top-0 w-10 h-10 leading-10 <?php echo (($mainColor == 'blue') ? 'text-sky-600' : 'text-gray-400') ?>  border-0" type="button"><i class="fas fa-microphone"></i></button>
                             <button aria-label="<?php echo $this->translate('Search')?>" name="btn-search" class="absolute right-0 top-0 w-10 h-10 leading-10 <?php echo  (($mainColor == 'blue') ? 'bg-sky-600' : 'bg-gray-400') ?> text-white border-0" type="submit"><i  class="fi flaticon-loupe"></i></button>
                         </form>
                     </div>
