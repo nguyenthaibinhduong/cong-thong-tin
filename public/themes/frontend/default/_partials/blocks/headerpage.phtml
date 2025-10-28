@@ -66,9 +66,9 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                     <button class="dl-trigger <?php echo  ($mainColor == 'blue' ? 'bg-sky-400' : 'bg-gray-500') ?>">Open Menu</button>
                     <ul class="dl-menu">
                         <?php echo $this->partial('blocks/menuitems', ['menus' => $menus['menuitems'] ?? [], 'currentUrl' => $_path, 'isLogin' => false, 'level' => 0, 'ismobile' => false, 'lang' => $locale]) ?>
-                        <li><a href='#' title='' class='text-white'>Liên hệ</a></li>
-                        <li><a href='#' title='' class='text-white'>Hỏi đáp</a></li>
-                        <li><a href='#' title='' class='text-white'>Sơ đồ trang</a></li>
+                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Contact'); ?></a></li>
+                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Faqs'); ?></a></li>
+                        <li><a href='#' title='' class='text-white'><?php echo $this->translate('Sitemap'); ?></a></li>
                         
                     </ul>
 

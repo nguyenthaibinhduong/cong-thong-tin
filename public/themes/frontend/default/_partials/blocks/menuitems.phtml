@@ -15,7 +15,7 @@
         $aClass = $aClass ?? '';
         ?>
 <li class="<?php echo $liClass ?> <?php echo (isset($menu['href']) && ($menu['href'] == $currentUrl) || ($menu['href'] != '/' && ($menu['href'] && strpos($currentUrl, $menu['href']) !== false))) ? 'active' : '' ?> <?php echo ($menu['children'] ?? false)?'':''?>">
-            <a class="<?php echo $aClass ?>  whitespace-nowrap" href="<?php echo $menu['href'] ?>" target="<?php echo $menu['target']??'_self'?>" title="<?php echo (isset($menu['text' . $lang]) && $menu['text' . $lang]) ? $menu['text' . $lang] : $menu['text'] ?>" >
+    <a class="<?php echo $aClass ?>  whitespace-nowrap" href="<?php echo $menu['href'] ?>" target="<?php echo $menu['target']??'_self'?>" title="<?php echo strip_tags((isset($menu['text' . $lang]) && $menu['text' . $lang]) ? $menu['text' . $lang] : $menu['text']) ?>" >
                 <span class=" <?php echo $level ? '' : 'list-text' ?>">
                     <?php echo (isset($menu['icon']) && $menu['icon']) ? '<i class="' . $menu['icon'] . '"></i>' : '' ?> <?php echo (isset($menu['text' . $lang]) && $menu['text' . $lang]) ? $menu['text' . $lang] : $menu['text'] ?>
                 </span>
