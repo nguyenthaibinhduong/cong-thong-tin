@@ -31,7 +31,7 @@
                              data-title="<?php echo htmlspecialchars($feed['title'], ENT_QUOTES) ?>"
                              >
                             <div class="col-span-4 " >
-                                <div class="aspect-video rounded-lg overflow-hidden shadow relative">
+                                <div class="aspect-video md:aspect-[4/3] rounded-lg overflow-hidden shadow relative">
                                     <img 
                                         src="<?php echo $feed['image']?:"https://img.youtube.com/vi/{$feed['ytId']}/hqdefault.jpg" ?>" 
                                         alt="<?php echo htmlspecialchars($feed['title'], ENT_QUOTES) ?>"

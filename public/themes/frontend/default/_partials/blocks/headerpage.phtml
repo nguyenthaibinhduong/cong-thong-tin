@@ -15,7 +15,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
 
 <header class="sticky z-[111] -top-[150px] sm:top-0">
     <div class="relative z-10 sm:hidden">
-        <div class="bg-gradient-to-r <?php echo $gradientColor ?> min-h-8">
+        <div class="md:hidden bg-gradient-to-r <?php echo $gradientColor ?> min-h-8">
             <div class="wraper">
                 <div class='flex justify-between items-center py-2'>
                     <ul class='flex gap-x-3'>
@@ -37,7 +37,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                 </div>
             </div>
         </div>
-        <div class=" py-3 header-m <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-800' : 'bg-gray-400') ?>"
+        <div class="md:hidden py-3 header-m <?php echo ($mainColor == 'red') ? 'bg-amber-400' : (($mainColor == 'blue') ? 'bg-sky-800' : 'bg-gray-400') ?>"
              style="background-image:url('<?php echo ($mainColor == 'red') ? $assetPath . '/images/bg-TrongDong-dbnd.png' : ($mainColor == 'blue' ? $assetPath . '/images/6.png' : $assetPath . '/images/6-gray.png') ?>')"
              >
             <div class="wraper">
@@ -50,7 +50,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
                     <div class="col-span-8 md:col-span-12 my-5">
                         <div class="flex flex-col justify-end sm:justify-start">
                             <h3 class="text-2xl sm:text-lg page-t-title font-robotoslab font-black <?php echo ($mainColor == 'gray') ? 'text-gray-100' : "text-{$mainColor}-700" ?> mb-3">CỔNG THÔNG TIN ĐIỆN TỬ</h3>
-                            <h1 class="text-3xl font-bold page-title  <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
+                            <h1 class="text-2xl font-bold page-title <?php echo ($mainColor == 'gray') ? 'text-gray-200' : "text-{$mainColor}-800" ?>">Hội đồng nhân dân <br  class="hidden sm:block"/>thành phố Hồ Chí Minh</h1>
                         </div>
                     </div>
                     <div class="col-span-2 lg:col-span-2  md:hidden"></div>
@@ -58,7 +58,7 @@ $breakingPosts = $this->Content()->getBreakingPosts();
             </div>
         </div>
     </div>
-    <div class="bg-gradient-to-r <?php echo $gradientColor ?> min-h-8 sm:py-2">
+    <div class="bg-gradient-to-r <?php echo $gradientColor ?> min-h-10 md:py-2">
         <div class="wraper">
             <div
                 class="flex items-center justify-between rounded-[5px] relative z-10">
