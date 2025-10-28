@@ -196,12 +196,7 @@ class AbstractApplicationController extends AbstractActionController {
     public function flush($regions = [], $clearCacheKeys = []) {
         try {
             $this->em->flush();
-            if (!empty($clearCacheKeys)):
-//                $apcu = new \AppKernel\Service\Caches\Apcu();
-                foreach ($clearCacheKeys as $key):
-                    $this->deleteByKey($key);
-                endforeach;
-            endif;
+            
             $this->flushCache();
             $this->flushViewCache();
 //            if (!empty($regions) && ($cacheFactory = $this->em->getConfiguration()->getSecondLevelCacheConfiguration()->getCacheFactory())):
@@ -211,6 +206,12 @@ class AbstractApplicationController extends AbstractActionController {
 ////                    $cacheFactory->getRegion(['region' => 'app_visitor_ip', 'usage' => 1])->evictAll();
 //                endforeach;
 //            endif;
+            if (!empty($clearCacheKeys)):
+//                $apcu = new \AppKernel\Service\Caches\Apcu();
+                foreach ($clearCacheKeys as $key):
+                    $this->deleteByKey($key);
+                endforeach;
+            endif;
             return true;
         } catch (\Doctrine\Common\DataFixtures\Exception\CircularReferenceException $exc) {
             echo '<pre>';
