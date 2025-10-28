@@ -119,9 +119,12 @@ body,.font-base-font{
     background: #F78914;
     position: relative;
 }
+.main-menu > li > a{
+    font-family: 'Roboto Condensed'
+}
 .main-menu li.active > a{
     background:rgb(224, 242, 254);
-    color:#0284c7
+    color:#0284c7;
 }
 .main-menu li.active > a:before{
     background-color:#0284c7;
