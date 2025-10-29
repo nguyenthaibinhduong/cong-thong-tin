@@ -1,5 +1,316 @@
+<?php
+$sitemaps = [
+    'title' => 'Trang chủ',
+    'url' => '/',
+    'children' => [
+        [
+            'title' => 'Giới thiệu',
+            'url' => '/gioi-thieu',
+            'children' => [
+                [
+                    'title' => 'Chức năng nhiệm vụ<br/>HĐND Thành phố',
+                    'url' => '/',
+                    'children' => [
+                        [
+                            'title' => 'HĐND Thành phố',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Thường trực<br/>HĐND Thành phố',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Các Ban<br/>HĐND Thành phố',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Tổ đại biểu<br/>HĐND Thành phố',
+                            'url' => '/',
+                        ]
+                    ]
+                ],
+                [
+                    'title' => 'Bộ máy tổ chức',
+                    'url' => '/',
+                    'children' => [
+                        [
+                            'title' => 'Thường trực<br/>HĐND Thành phố',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Các Ban<br/>HĐND Thành phố',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Văn phòng<br/>HĐND Thành phố',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Danh sách đại biểu<br/>HĐND Thành phố',
+                            'url' => '/',
+                        ],
+                    ]
+                ]
+            ]
+        ],
+        [
+            'title' => 'Nghị quyết',
+            'url' => '/',
+            'children' => [
+                [
+                    'title' => 'Nghị quyết<br/>HĐND Thành phố',
+                    'url' => '/',
+                    'children' => [
+                        [
+                            'title' => 'Kỳ họp 01',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Kỳ họp 02...',
+                            'url' => '/',
+                        ],
+                    ]
+                ],
+                [
+                    'title' => 'Nghị quyết<br/>HĐND Thành phố<br/>(Trước 01/07/2025)',
+                    'url' => '/',
+                    'children' => [
+                        [
+                            'title' => 'Kỳ họp 01',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Kỳ họp 02...',
+                            'url' => '/',
+                        ],
+                    ]
+                ],
+                [
+                    'title' => 'Nghị quyết<br/>HĐND tỉnh Bình Dương<br/>(Trước 01/07/2025)',
+                    'url' => '/',
+                    'children' => [
+                        [
+                            'title' => 'Kỳ họp 01',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Kỳ họp 02...',
+                            'url' => '/',
+                        ],
+                    ]
+                ],
+                [
+                    'title' => 'Nghị quyết<br/>HĐND tỉnh Bà Rịa - Vũng Tàu<br/>(Trước 01/07/2025)',
+                    'url' => '/',
+                    'children' => [
+                        [
+                            'title' => 'Kỳ họp 01',
+                            'url' => '/',
+                        ],
+                        [
+                            'title' => 'Kỳ họp 02...',
+                            'url' => '/',
+                        ],
+                    ]
+                ],
+            ]
+        ],
+        [
+            'title' => 'Không gian văn hoá<br/>Hồ Chí Minh',
+            'url' => '/',
+        ],
+        [
+            'title' => 'Kiến nghị cử tri',
+            'url' => '/',
+        ],
+        [
+            'title' => 'Xử lý đơn thư',
+            'url' => '/',
+        ],
+        [
+            'title' => 'Lịch tiếp xúc cử tri',
+            'url' => '/',
+        ],
+        [
+            'title' => 'Tin tức',
+            'url' => '/',
+            'children' => [
+                [
+                    'title' => 'Tin nổi bật',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Chủ tịch HĐND',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Phó Chủ tịch HĐND<br/>thứ nhất',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Phó Chủ tịch HĐND<br/>thứ hai',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Phó Chủ tịch HĐND<br/>thứ ba',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Phó Chủ tịch HĐND<br/>thứ tư',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Ban KTNS',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Ban Pháp chế',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Ban VHXH',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin hoạt động<br/>Ban Đô thị',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin thời sự<br/>(Video)',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin trong nước',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin thế giới',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Tin pháp luật',
+                    'url' => '/',
+                ],
+            ]
+        ],
+        [
+            'title' => 'Văn bản mới',
+            'url' => '/',
+            'children' => [
+                [
+                    'title' => 'Văn bản luật',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Văn bản do <br/>HĐND Thành phố<br/> Ban hành',
+                    'url' => '/',
+                ],
+            ]
+        ],
+        [
+            'title' => 'Banner',
+            'url' => '/',
+            'children' => [
+                [
+                    'title' => 'Tài liệu kỳ họp',
+                    'url' => '/',
+                ],
+                [
+                    'title' => 'Lịch tiếp xúc cử tri',
+                    'url' => '/',
+                ],
+            ]
+        ],
+        [
+            'title' => 'Liên kết website',
+            'url' => '/',
+        ],
+        [
+            'title' => 'Thông tin liên hệ',
+            'url' => '/',
+        ],
+        [
+            'title' => 'Ban biên tập',
+            'url' => '/',
+        ]
+    ]
+];
+?>
+
 <section class="py-10 md:py-7 sm:py-5">
     <div class="wraper">
-        <img src="/assets/images/sitemap.jpg" alt="Sơ đồ trang" />
+        <!--<img src="/assets/images/sitemap.jpg" alt="Sơ đồ trang" />-->
+        <div class="flex justify-center">
+            <div class="tree text-center">
+                <?php if ($sitemaps): ?>
+                    <ul class="relative pl-0">
+                        <?php
+                        echo $this->partial('sitemapitem', ['item' => $sitemaps, 'level' => 0]);
+                        ?>
+
+                    </ul>
+                <?php endif; ?>
+            </div>
+        </div>
+
     </div>
 </section>
+<style>
+    /* Vẽ đường nối dọc và ngang */
+   
+    .tree ul::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0px;
+        border-left: 2px solid rgb(2, 132, 199);
+        height: 100%;
+        transform: translateX(-50%);
+    }
+
+/*    .tree ul > li::before,
+    .tree ul > li::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        border-top: 2px solid #2563eb;
+        width: 50%;
+        height: 1.5rem;
+    }*/
+    .tree ul > li~li > div::before,
+    .tree ul > li > div::after{
+         display: none
+    }
+    .tree ul > li:last-child > div::after{
+         display: block
+    }
+
+/*    .tree ul > li::before {
+        left: 50%;
+        border-left: none;
+        border-top-left-radius: 4px;
+    }
+
+    .tree ul > li::after {
+        right: 50%;
+        border-right: none;
+        border-top-right-radius: 4px;
+    }*/
+
+    /* Ẩn đường dọc cho cấp đầu */
+    .tree > ul::before {
+        display: none;
+    }
+
+/*     Ẩn đường ngang ở các node không có nhánh 
+    .tree ul > li:only-child::before,
+    .tree ul > li:only-child::after {
+        display: none;
+    }
+
+     Ẩn phần trái/phải khi chỉ có 1 nhánh 
+    .tree ul > li:first-child::before,
+    .tree ul > li:last-child::after {
+        border: none;
+    }*/
+</style>

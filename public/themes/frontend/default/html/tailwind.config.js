@@ -14,7 +14,8 @@ module.exports = {
       },
       fontFamily: {
         roboto: ['Roboto', 'sans-serif'],
-        robotoslab: ['Roboto Slab', 'sans-serif']
+        robotoslab: ['Roboto Slab', 'sans-serif'],
+        robotocondensed: ['Roboto Condensed', 'sans-serif']
       }
     },
 
