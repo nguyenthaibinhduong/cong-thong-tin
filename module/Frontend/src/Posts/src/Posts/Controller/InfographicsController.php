@@ -34,15 +34,15 @@ class InfographicsController extends AbstractApplicationController {
         $this->cacheTime = (int) ($this->settings['general']['cachetime'] ?? 0);
     }
 
-    public function listAction() {
+   public function listAction() {
 //        $locale = (isset($_COOKIE['flang'])) ? $_COOKIE['flang'] : 'vi';
-        $template = 'spotlight';
+        $template = 'list';
         $cate = ($_cate = trim($this->params()->fromRoute('cate', 'c'))) ? $_cate : 'c';
         $currentQuery = $this->request->getQuery()->toArray();
         $page = (isset($currentQuery['page']) && (int) $currentQuery['page'] >= 1) ? (int) $currentQuery['page'] : 1;
         $search = (isset($currentQuery['search']) && trim($currentQuery['search'])) ? trim($currentQuery['search']) : '';
         $tag = (isset($currentQuery['tag']) && trim($currentQuery['tag'])) ? trim($currentQuery['tag']) : '';
-        $qb = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
+        $qb = $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->createQueryBuilder('a', 'a.id');
         $now = new \DateTime();
         $qb->where('a.status=3') //public
                 ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
@@ -52,47 +52,47 @@ class InfographicsController extends AbstractApplicationController {
         $category = null;
 
         $cacheKey = '';
-        if ($cate && $cate != 'c'):
-            $template = 'list';
-            $cacheKey .= '-c-' . $cate;
-            $category = $this->em->getRepository(\AppEntity\AppCategories::class)
-                    ->createQueryBuilder('a')
+//        if ($cate && $cate != 'c'):
+//            $template = 'list';
+//            $cacheKey .= '-c-' . $cate;
+//            $category = $this->em->getRepository(\AppEntity\AppCategories::class)
+//                    ->createQueryBuilder('a')
+////                    ->select('a.name,a.alias,a.id')
+//                    ->where("a.contenttype='post' and a.alias='$cate' and a.status=1")
+//                    ->setMaxResults(1)
+//                    ->getQuery()
+//                    ->useQueryCache(true)
+//                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-detail-alias-' . $cate)
+//                    ->getOneOrNullResult();
+//            $cid = ($category) ? $category->getId() : 0;
+//
+//            if ($cid):
+//                $childIds = $this->em->getRepository(\AppEntity\AppCategories::class)
+//                        ->createQueryBuilder('a', 'a.id')
+//                        ->select('a.id')
+//                        ->where("a.contenttype='post' and a.parent=" . $cid . " and a.status=1")
+//                        ->orderBy('a.parent', 'desc')->addOrderBy('a.ordering', 'asc')
+//                        ->getQuery()
+//                        ->useQueryCache(true)
+//                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-list-parent-' . $cid)
+//                        ->getResult();
+//                if ($childIds):
+//                    $childIds = array_keys($childIds);
+//                endif;
+//                $childIds[] = $cid;
+//                $qb->andWhere('a.category in (' . implode(',', $childIds) . ')');
+//            elseif ($_tag = $this->em->getRepository(\AppEntity\AppTags::class)
+//                    ->createQueryBuilder('a')
 //                    ->select('a.name,a.alias,a.id')
-                    ->where("a.contenttype='post' and a.alias='$cate' and a.status=1")
-                    ->setMaxResults(1)
-                    ->getQuery()
-                    ->useQueryCache(true)
-                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-detail-alias-' . $cate)
-                    ->getOneOrNullResult();
-            $cid = ($category) ? $category->getId() : 0;
-
-            if ($cid):
-                $childIds = $this->em->getRepository(\AppEntity\AppCategories::class)
-                        ->createQueryBuilder('a', 'a.id')
-                        ->select('a.id')
-                        ->where("a.contenttype='post' and a.parent=" . $cid . " and a.status=1")
-                        ->orderBy('a.parent', 'desc')->addOrderBy('a.ordering', 'asc')
-                        ->getQuery()
-                        ->useQueryCache(true)
-                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-list-parent-' . $cid)
-                        ->getResult();
-                if ($childIds):
-                    $childIds = array_keys($childIds);
-                endif;
-                $childIds[] = $cid;
-                $qb->andWhere('a.category in (' . implode(',', $childIds) . ')');
-            elseif ($_tag = $this->em->getRepository(\AppEntity\AppTags::class)
-                    ->createQueryBuilder('a')
-                    ->select('a.name,a.alias,a.id')
-                    ->where("a.alias='$cate'")
-                    ->setMaxResults(1)
-                    ->getQuery()
-                    ->useQueryCache(true)
-                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-tags-detail-alias-' . $cate)
-                    ->getOneOrNullResult()):
-                $tag = $cate;
-            endif;
-        endif;
+//                    ->where("a.alias='$cate'")
+//                    ->setMaxResults(1)
+//                    ->getQuery()
+//                    ->useQueryCache(true)
+//                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-tags-detail-alias-' . $cate)
+//                    ->getOneOrNullResult()):
+//                $tag = $cate;
+//            endif;
+//        endif;
 
         if (strlen($search) > 2):
             $cacheKey .= '-s-' . $this->createAlias($search);
@@ -108,12 +108,12 @@ class InfographicsController extends AbstractApplicationController {
             $this->flush();
         endif;
 
-        if ($tag) :
-            $cacheKey .= '-t-' . $tag;
-            $qb->leftJoin('a.tags', 't')
-                    ->andWhere('t.alias=:tag')
-                    ->setParameter('tag', $tag);
-        endif;
+//        if ($tag) :
+//            $cacheKey .= '-t-' . $tag;
+//            $qb->leftJoin('a.tags', 't')
+//                    ->andWhere('t.alias=:tag')
+//                    ->setParameter('tag', $tag);
+//        endif;
         $limit = ($template == 'spotlight') ? 50 : 24;
         $offset = ($page - 1) * $limit;
         $qbtotal = clone $qb;
@@ -123,42 +123,28 @@ class InfographicsController extends AbstractApplicationController {
                         ->useQueryCache(true)
                         ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-total' . $_cacheKey)
                         ->getSingleScalarResult();
-        $posts = $qb->setMaxResults($limit)->setFirstResult($offset)->orderBy('a.created', 'desc')->getQuery()
+        $posts = $qb->setMaxResults($limit)->setFirstResult($offset)->orderBy('a.created', 'desc')
+                 ->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt,a.publishedFrom')
+                ->getQuery()
                 ->useQueryCache(true)
-                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-list' . $_cacheKey)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-infographic-list' . $_cacheKey)
                 ->getResult();
         // danh mục tin tuc
-        $qbcate = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
-        $qbcate->leftJoin('a.category', 'c')
-                ->groupBy('c.id');
-        $qbcate->select('c.name,c.alias,c.id,count(a.id) counter');
-        $qbcate->where("c.contenttype='post' and a.status=3 and c.status=1")
-                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
-                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
-                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
-
-        $categories = $qbcate->setMaxResults(10)
-                ->orderBy('c.lft', 'asc')
-                ->addOrderBy('c.ordering', 'asc')
-                ->getQuery()
-                ->useResultCache($this->cacheEnable, $this->cacheTime, 'top-categories')
-                ->getResult();
-        // Xem nhieu
-        if ($template == 'list'):
-
-            $qbMostViews = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id');
-            $qbMostViews->where('a.status = 3')
-                    ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
-                    ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
-                    ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
-            ;
-            $mostViews = $qbMostViews->setMaxResults(5)->orderBy('a.views', 'desc')
-                    ->getQuery()
-                    ->useQueryCache(true)
-                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'most-views')
-                    ->getResult();
-
-        endif;
+//        $qbcate = $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->createQueryBuilder('a', 'a.id');
+//        $qbcate->leftJoin('a.category', 'c')
+//                ->groupBy('c.id');
+//        $qbcate->select('c.name,c.alias,c.id,count(a.id) counter');
+//        $qbcate->where("c.contenttype='post' and a.status=3 and c.status=1")
+//                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+//                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+//                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
+//
+//        $categories = $qbcate->setMaxResults(10)
+//                ->orderBy('c.lft', 'asc')
+//                ->addOrderBy('c.ordering', 'asc')
+//                ->getQuery()
+//                ->useResultCache($this->cacheEnable, $this->cacheTime, 'top-categories')
+//                ->getResult();
 
         $variables = [
             'limit' => $limit,
@@ -168,10 +154,8 @@ class InfographicsController extends AbstractApplicationController {
             'currentQuery' => $currentQuery,
             'settings' => $this->settings,
             'category' => $category,
-            'categories' => $categories,
+//            'categories' => $categories,
             'posts' => array_values($posts),
-            'mostViews' => ($mostViews ?? []),
-            'template' => $template,
         ];
         return $this->display($variables);
     }

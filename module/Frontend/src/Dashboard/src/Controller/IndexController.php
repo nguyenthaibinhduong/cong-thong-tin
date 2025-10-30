@@ -85,8 +85,10 @@ class IndexController extends AbstractApplicationController {
                 endif;
             endif;
 
-            $tempFile = realpath(__DIR__ . '/../../') . '/view/dashboard/index/' . $pageAlias . '.phtml';
-            if (is_file($tempFile)) :
+            $tempFile = realpath(__DIR__ . '/../../') . '/view/dashboard/index/' . ($pageAlias ?: 'index') . '.phtml';
+            $tempFile2 = PATH_TEMPLATE . '/view/dashboard/index/' . ($pageAlias ?: 'index') . '.phtml';
+
+            if (is_file($tempFile) || is_file($tempFile2)) :
                 $var['template'] = 'index/' . $pageAlias;
             else:
                 $var['template'] = 'index/404';
@@ -95,7 +97,8 @@ class IndexController extends AbstractApplicationController {
         elseif ($template = $page->getPageTemplate()) :
 
             $tempFile = realpath(__DIR__ . '/../../') . '/view/dashboard/index/' . $template . '.phtml';
-            if (is_file($tempFile)) :
+            $tempFile2 = PATH_TEMPLATE . '/view/dashboard/index/' . $template . '.phtml';
+            if (is_file($tempFile) || is_file($tempFile2)) :
                 $var['template'] = 'index/' . $template;
             endif;
         endif;
@@ -201,7 +204,7 @@ class IndexController extends AbstractApplicationController {
 
         $everAi = new \AppKernel\Plugin\TextToSpeech\EverAi($this->settings);
         $everAi->textToSpeech('Xin chào');
-         echo 'done';
+        echo 'done';
         exit;
     }
 
@@ -456,7 +459,10 @@ class IndexController extends AbstractApplicationController {
             'posts',
             'categories',
             'tags',
-            'jobs'
+            'emagazines',
+            'infographics',
+            'photos',
+            'videos',
         ];
         $variables = [
             'settings' => $settings,
@@ -479,13 +485,13 @@ class IndexController extends AbstractApplicationController {
         $variables['page'] = $page;
         if ($type == 'pages') :
             if (!$page) :
-                $total = $this->em->getRepository('AppEntity\AppPages')->createQueryBuilder('a', 'a.id')
+                $total = $this->em->getRepository(\AppEntity\AppPages::class)->createQueryBuilder('a', 'a.id')
                                 ->where('a.status=1')->select('count(a.id) counter')
                                 ->setMaxResults(1)->getQuery()->getOneOrNullResult();
                 $variables['maxpage'] = ceil($total['counter'] / $limit);
             else :
                 $offset = ($page - 1) * $limit;
-                $items = $this->em->getRepository('AppEntity\AppPages')->createQueryBuilder('a', 'a.id')
+                $items = $this->em->getRepository(\AppEntity\AppPages::class)->createQueryBuilder('a', 'a.id')
                         ->select("a.alias,a.isHome,SUBSTRING(a.created, 1,10) created")
                         ->where('a.status=1')
                         ->setMaxResults($limit)
@@ -497,17 +503,19 @@ class IndexController extends AbstractApplicationController {
             endif;
         elseif ($type == 'posts') :
             if (!$page) :
-                $total = $this->em->getRepository('AppEntity\AppPosts')->createQueryBuilder('a', 'a.id')
+                $total = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id')
                                 ->where('a.status=1')->select('count(a.id) counter')
                                 ->setMaxResults(1)->getQuery()->getOneOrNullResult();
                 $variables['maxpage'] = ceil($total['counter'] / $limit);
             else :
                 $offset = ($page - 1) * $limit;
-                $items = $this->em->getRepository('AppEntity\AppPosts')->createQueryBuilder('a', 'a.id')
-                        ->where('a.status=1')
-                        ->leftJoin('a.image', 'm')
+                $items = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
                         ->leftJoin('a.category', 'c')
-                        ->select("a.alias,c.alias as catalias,SUBSTRING(a.created, 1,10) created,(CASE when a.image is not null then concat('{$settings['media']['mediapath']}/',m.folder,'/',m.filename) ELSE '' END) image")
+                        ->select("a.alias,c.alias as catalias,SUBSTRING(a.publishedFrom, 1,10) publishedFrom,a.image")
                         ->setMaxResults($limit)
                         ->setFirstResult($offset)
                         ->orderBy('a.created', 'desc')
@@ -515,34 +523,124 @@ class IndexController extends AbstractApplicationController {
                         ->getResult();
                 $variables['items'] = $items;
             endif;
-        elseif ($type == 'jobs') :
+        elseif ($type == 'emagazines') :
             if (!$page) :
-                //                $total = $this->em->getRepository('AppEntity\AppJobs')->createQueryBuilder('a', 'a.id')
-                //                    ->where('a.status=1')->select('count(a.id) counter')
-                //                    ->setMaxResults(1)->getQuery()->getOneOrNullResult();
-                $variables['maxpage'] = 0;
-                ceil($total['counter'] / $limit);
+                $total = $this->em->getRepository(\AppEntity\AppPostEMagazine::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->select('count(a.id)')
+                        ->setMaxResults(1)->getQuery()
+                        ->getSingleScalarResult();
+                $variables['total'] = $total;
+                $variables['maxpage'] = ceil($total / $limit);
             else :
                 $offset = ($page - 1) * $limit;
-                //                $items = $this->em->getRepository('AppEntity\AppJobs')->createQueryBuilder('a', 'a.id')
-                //                    ->select("a.alias,SUBSTRING(a.startDate, 1,10) created")
-                //                    ->where('a.status=1')
-                //                    ->setMaxResults($limit)
-                //                    ->setFirstResult($offset)
-                //                    ->orderBy('a.startDate', 'desc')
-                //                    ->getQuery()
-                //                    ->getResult();
+                $items = $this->em->getRepository(\AppEntity\AppPostEMagazine::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt')
+                         ->leftJoin('a.category', 'c')
+                        ->setMaxResults($limit)
+                        ->setFirstResult($offset)
+                        ->orderBy('a.publishedFrom', 'desc')
+                        ->getQuery()
+                        ->getResult();
+                $variables['items'] = $items;
+            endif;
+        elseif ($type == 'infographics') :
+            if (!$page) :
+                $total = $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->select('count(a.id)')
+                        ->setMaxResults(1)->getQuery()
+                        ->getSingleScalarResult();
+                $variables['maxpage'] = ceil($total / $limit);
+            else :
+                $offset = ($page - 1) * $limit;
+                $items = $this->em->getRepository(\AppEntity\AppPostInfogaphic::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt')
+                         ->leftJoin('a.category', 'c')
+                        ->setMaxResults($limit)
+                        ->setFirstResult($offset)
+                        ->orderBy('a.publishedFrom', 'desc')
+                        ->getQuery()
+                        ->getResult();
+                $variables['items'] = []; //$items;
+            endif;
+        elseif ($type == 'photos') :
+            if (!$page) :
+                $total = $this->em->getRepository(\AppEntity\AppPostImage::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->select('count(a.id)')
+                        ->setMaxResults(1)->getQuery()
+                        ->getSingleScalarResult();
+                $variables['maxpage'] = ceil($total / $limit);
+            else :
+                $offset = ($page - 1) * $limit;
+                $items = $this->em->getRepository(\AppEntity\AppPostImage::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->select('a.id,a.name,a.alias,a.featuredImage image,a.images,c.id category,a.excerpt')
+                        ->setMaxResults($limit)
+                        ->setFirstResult($offset)
+                        ->orderBy('a.publishedFrom', 'desc')
+                         ->leftJoin('a.category', 'c')
+                        ->getQuery()
+                        ->getResult();
+                $variables['items'] = []; //$items;
+            endif;
+        elseif ($type == 'videos') :
+            if (!$page) :
+                $total = $this->em->getRepository(\AppEntity\AppPostVideo::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->select('count(a.id)')
+                        ->setMaxResults(1)->getQuery()
+                        ->getSingleScalarResult();
+                $variables['maxpage'] = ceil($total / $limit);
+            else :
+                $offset = ($page - 1) * $limit;
+                $items = $this->em->getRepository(\AppEntity\AppPostVideo::class)->createQueryBuilder('a', 'a.id')
+                        ->where('a.status=3') //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
+                        ->select('a.id,a.name,a.alias,a.youtubeUrl,a.youtubeId,a.youtubeThumbnail image,c.id category,a.excerpt')
+                        ->leftJoin('a.category', 'c')
+                        ->setMaxResults($limit)
+                        ->setFirstResult($offset)
+                        ->orderBy('a.publishedFrom', 'desc')
+                        ->getQuery()
+                        ->getResult();
                 $variables['items'] = []; //$items;
             endif;
         elseif ($type == 'categories') :
             if (!$page) :
-                $total = $this->em->getRepository('AppEntity\AppCategories')->createQueryBuilder('a', 'a.id')
+                $total = $this->em->getRepository(\AppEntity\AppCategories::class)->createQueryBuilder('a', 'a.id')
                                 ->where("a.status=1 and a.contenttype='post'")->select('count(a.id) counter')
                                 ->setMaxResults(1)->getQuery()->getOneOrNullResult();
                 $variables['maxpage'] = ceil($total['counter'] / $limit);
             else :
                 $offset = ($page - 1) * $limit;
-                $items = $this->em->getRepository('AppEntity\AppCategories')->createQueryBuilder('a', 'a.id')
+                $items = $this->em->getRepository(\AppEntity\AppCategories::class)->createQueryBuilder('a', 'a.id')
                         ->where("a.status=1 and a.contenttype='post'")
                         ->select("a.alias")
                         ->setMaxResults($limit)
@@ -570,131 +668,135 @@ class IndexController extends AbstractApplicationController {
                 $variables['items'] = $items;
             endif;
         endif;
-        $this->getResponse()->getHeaders()->addHeaderLine('Content-Type', 'application/xml');
+        $response = $this->getResponse();
+        $response->getHeaders()->addHeaderLine('Content-Type', 'application/xml; charset=UTF-8');
         $viewModel = new \Laminas\View\Model\ViewModel($variables);
 
         $viewModel->setTemplate($template);
         $viewModel->setTerminal(true);
-        return $viewModel;
+        $viewrenderer = $this->container->get('ViewRenderer');
+        $xmlContent = $viewrenderer->render($viewModel);
+        $response->setContent($xmlContent);
+        return $response;
     }
 
-    public function marketingAction() {
-        $timesession = 0;
-        $form = new \Frontend\Dashboard\Form\Contact($this->config);
-        $session = new \Laminas\Session\Container('marketing');
-        $sessionData = $session->getArrayCopy();
-        $time = (time() + (60 * 60 * 24 * 3)) * 1000;
-        $timecurent = time() * 1000;
-        $timesession = $sessionData['marketing'];
-        if (!isset($sessionData['marketing'])) {
-
-            $session->offsetSet('marketing', $time);
-        } else {
-            if ($sessionData['marketing'] <= $timecurent) {
-                $session->offsetSet('marketing', $time);
-            } else {
-                $timesession = $sessionData['marketing'];
-            }
-        }
-
-
-        // $csrf->setSession($session);
-        // $formSession->offsetSet('time-session', $data);
-        $formSession = new \Laminas\Session\Container('contact');
-        if ($this->request->isPost()) :
-            $captcha = new \Laminas\Captcha\Image();
-            $csrf = new \Laminas\Validator\Csrf();
-            $data = $this->request->getPost()->toArray();
-            $session = new \Laminas\Session\Container('Laminas_Validator_Csrf_salt_contact_csrf');
-            $csrf->setSession($session);
-            $formSession->offsetSet('contact-form', $data);
-            $form->setData($data);
-            if ($form->isValid()) :
-                if (!isset($data['name']) || !trim($data['name'])) :
-                    $this->flashMessenger()->addErrorMessage('Please enter your name');
-                    return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
-                endif;
-                if (!isset($data['message']) || !trim($data['message'])) :
-                    $this->flashMessenger()->addErrorMessage('Please enter the messenge');
-                    return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
-                endif;
-                if (!isset($data['phone']) || !trim($data['phone'])) :
-                    $this->flashMessenger()->addErrorMessage('Please enter the your phone number');
-                    return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
-                endif;
-                $data['created'] = new \DateTime();
-                $data['status'] = 0;
-
-                $contact = new \AppEntity\AppContact();
-                foreach ($data as $key => $value) :
-                    $field = 'set' . ucfirst($key);
-                    if (method_exists($contact, $field)) :
-                        $contact->$field($value);
-                    endif;
-                endforeach;
-                $this->em->persist($contact);
-                if ($this->flush()) :
-                    $formSession->offsetUnset('contact-form');
-                    $adminUsers = $this->em->getRepository('AppEntity\AppAdminUsers')->createQueryBuilder('a', 'a.id')
-                                    ->where('a.state = 1')
-                                    ->getQuery()->getResult();
-                    if ($adminUsers) :
-                        $heading = 'Có khách vừa liên hệ với bạn.';
-                        $content = 'Khách hàng: ' . $data['name'] . ', Số điện thoại:' . $data['phone'] . ', Email:' . $data['email'] . ' vừa liên hệ với bạn.';
-                        $this->sendNotification($adminUsers, $heading, $content, '/admin/phong-marketing-thue-ngoai');
-                    endif;
-                    if (isset($this->config['settings']['general']['leadapi']) && $this->config['settings']['general']['leadapi']) :
-                        $_fields = [
-                            'jsonrpc' => '2.0',
-                            'params' => [
-                                'contact_name' => $data['name'],
-                                'request_type' => (isset($data['source']) && isset($this->config['settings']['source-contact'][$data['source']])) ? $this->config['settings']['source-contact'][$data['source']] : 'Yêu cầu tư vấn',
-                                'phone' => $data['phone'],
-                                'email_from' => '',
-                                'website' => (isset($data['website']) && $data['website']) ? $data['website'] : "",
-                                'description' => (!isset($data['message']) || !trim($data['message'])) ? '' : trim($data['message']),
-                            ]
-                        ];
-                        if (isset($data['projected_budget'])) :
-                            $_fields['params']['projected_budget'] = $data['projected_budget'];
-                        endif;
-                        $fields = json_encode($_fields);
-                        $curl = curl_init();
-
-                        curl_setopt_array($curl, array(
-                            CURLOPT_URL => $this->config['settings']['general']['leadapi'],
-                            CURLOPT_RETURNTRANSFER => true,
-                            CURLOPT_ENCODING => '',
-                            CURLOPT_MAXREDIRS => 10,
-                            CURLOPT_TIMEOUT => 0,
-                            CURLOPT_FOLLOWLOCATION => true,
-                            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-                            CURLOPT_CUSTOMREQUEST => 'POST',
-                            CURLOPT_POSTFIELDS => $fields,
-                            CURLOPT_HTTPHEADER => array(
-                                'Content-Type: application/json'
-                            ),
-                        ));
-
-                        $response = curl_exec($curl);
-                        curl_close($curl);
-                    endif;
-                    $this->flashMessenger()->addSuccessMessage('Thank you for your contact, we will reply you soon');
-                    return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
-                endif;
-                $this->flashMessenger()->addSuccessMessage('Thank you for your contact, we will reply you soon');
-                return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
-
-            endif;
-        endif;
-        $variables = [
-            'settings' => $this->getSettings('all'),
-            'form' => $form,
-            'timesession' => $timesession,
-            'layout' => "layout/layout-marketing"
-        ];
-        return $this->display($variables);
-    }
+//    public function marketingAction() {
+//        $timesession = 0;
+//        $form = new \Frontend\Dashboard\Form\Contact($this->config);
+//        $session = new \Laminas\Session\Container('marketing');
+//        $sessionData = $session->getArrayCopy();
+//        $time = (time() + (60 * 60 * 24 * 3)) * 1000;
+//        $timecurent = time() * 1000;
+//        $timesession = $sessionData['marketing'];
+//        if (!isset($sessionData['marketing'])) {
+//
+//            $session->offsetSet('marketing', $time);
+//        } else {
+//            if ($sessionData['marketing'] <= $timecurent) {
+//                $session->offsetSet('marketing', $time);
+//            } else {
+//                $timesession = $sessionData['marketing'];
+//            }
+//        }
+//
+//
+//        // $csrf->setSession($session);
+//        // $formSession->offsetSet('time-session', $data);
+//        $formSession = new \Laminas\Session\Container('contact');
+//        if ($this->request->isPost()) :
+//            $captcha = new \Laminas\Captcha\Image();
+//            $csrf = new \Laminas\Validator\Csrf();
+//            $data = $this->request->getPost()->toArray();
+//            $session = new \Laminas\Session\Container('Laminas_Validator_Csrf_salt_contact_csrf');
+//            $csrf->setSession($session);
+//            $formSession->offsetSet('contact-form', $data);
+//            $form->setData($data);
+//            if ($form->isValid()) :
+//                if (!isset($data['name']) || !trim($data['name'])) :
+//                    $this->flashMessenger()->addErrorMessage('Please enter your name');
+//                    return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
+//                endif;
+//                if (!isset($data['message']) || !trim($data['message'])) :
+//                    $this->flashMessenger()->addErrorMessage('Please enter the messenge');
+//                    return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
+//                endif;
+//                if (!isset($data['phone']) || !trim($data['phone'])) :
+//                    $this->flashMessenger()->addErrorMessage('Please enter the your phone number');
+//                    return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
+//                endif;
+//                $data['created'] = new \DateTime();
+//                $data['status'] = 0;
+//
+//                $contact = new \AppEntity\AppContact();
+//                foreach ($data as $key => $value) :
+//                    $field = 'set' . ucfirst($key);
+//                    if (method_exists($contact, $field)) :
+//                        $contact->$field($value);
+//                    endif;
+//                endforeach;
+//                $this->em->persist($contact);
+//                if ($this->flush()) :
+//                    $formSession->offsetUnset('contact-form');
+//                    $adminUsers = $this->em->getRepository('AppEntity\AppAdminUsers')->createQueryBuilder('a', 'a.id')
+//                                    ->where('a.state = 1')
+//                                    ->getQuery()->getResult();
+//                    if ($adminUsers) :
+//                        $heading = 'Có khách vừa liên hệ với bạn.';
+//                        $content = 'Khách hàng: ' . $data['name'] . ', Số điện thoại:' . $data['phone'] . ', Email:' . $data['email'] . ' vừa liên hệ với bạn.';
+//                        $this->sendNotification($adminUsers, $heading, $content, '/admin/phong-marketing-thue-ngoai');
+//                    endif;
+//                    if (isset($this->config['settings']['general']['leadapi']) && $this->config['settings']['general']['leadapi']) :
+//                        $_fields = [
+//                            'jsonrpc' => '2.0',
+//                            'params' => [
+//                                'contact_name' => $data['name'],
+//                                'request_type' => (isset($data['source']) && isset($this->config['settings']['source-contact'][$data['source']])) ? $this->config['settings']['source-contact'][$data['source']] : 'Yêu cầu tư vấn',
+//                                'phone' => $data['phone'],
+//                                'email_from' => '',
+//                                'website' => (isset($data['website']) && $data['website']) ? $data['website'] : "",
+//                                'description' => (!isset($data['message']) || !trim($data['message'])) ? '' : trim($data['message']),
+//                            ]
+//                        ];
+//                        if (isset($data['projected_budget'])) :
+//                            $_fields['params']['projected_budget'] = $data['projected_budget'];
+//                        endif;
+//                        $fields = json_encode($_fields);
+//                        $curl = curl_init();
+//
+//                        curl_setopt_array($curl, array(
+//                            CURLOPT_URL => $this->config['settings']['general']['leadapi'],
+//                            CURLOPT_RETURNTRANSFER => true,
+//                            CURLOPT_ENCODING => '',
+//                            CURLOPT_MAXREDIRS => 10,
+//                            CURLOPT_TIMEOUT => 0,
+//                            CURLOPT_FOLLOWLOCATION => true,
+//                            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+//                            CURLOPT_CUSTOMREQUEST => 'POST',
+//                            CURLOPT_POSTFIELDS => $fields,
+//                            CURLOPT_HTTPHEADER => array(
+//                                'Content-Type: application/json'
+//                            ),
+//                        ));
+//
+//                        $response = curl_exec($curl);
+//                        curl_close($curl);
+//                    endif;
+//                    $this->flashMessenger()->addSuccessMessage('Thank you for your contact, we will reply you soon');
+//                    return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
+//                endif;
+//                $this->flashMessenger()->addSuccessMessage('Thank you for your contact, we will reply you soon');
+//                return $this->redirect()->toRoute('home/phong-marketing-thue-ngoai');
+//
+//            endif;
+//        endif;
+//        $variables = [
+//            'settings' => $this->getSettings('all'),
+//            'form' => $form,
+//            'timesession' => $timesession,
+//            'layout' => "layout/layout-marketing"
+//        ];
+//        return $this->display($variables);
+//    }
 
     public function statisticAction() {
         if ($this->request->isPost()) :
@@ -852,12 +954,12 @@ class IndexController extends AbstractApplicationController {
         endif;
     }
 
-    public function getimagescureAction() {
-        $viewrenderer = $this->container->get('ViewRenderer');
-        $form = new \Frontend\Dashboard\Form\Contact1($this->config);
-        echo $html = $viewrenderer->render('form', ['form' => $form]);
-        exit;
-    }
+//    public function getimagescureAction() {
+//        $viewrenderer = $this->container->get('ViewRenderer');
+//        $form = new \Frontend\Dashboard\Form\Contact1($this->config);
+//        echo $html = $viewrenderer->render('form', ['form' => $form]);
+//        exit;
+//    }
 
     public function commentAction() {
         $formSession = new \Laminas\Session\Container('comment');

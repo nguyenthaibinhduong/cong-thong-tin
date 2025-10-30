@@ -27,6 +27,9 @@ body,.font-base-font{
     left:auto;
 
 }
+.form-control{
+    outline:none
+}
 .font-heading-font{
     font-family: Roboto,arial,-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     line-height:1.8;

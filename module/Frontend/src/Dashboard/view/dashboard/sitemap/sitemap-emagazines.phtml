@@ -1,11 +1,12 @@
-<?php echo '<?xml version="1.0" encoding="UTF-8"?>'; ?>
+<?php
+    echo '<?xml version="1.0" encoding="UTF-8"?>'; ?>
 <?php if (($page == 0) && $maxpage >= 1): ?>
     <sitemapindex xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/siteindex.xsd"
                   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
                       <?php for ($p = 1; $p <= $maxpage; $p++): ?>
             <sitemap>
-                <loc><?php echo $this->url('home/sitemap', array('type' => 'jobs'), ['force_canonical' => true, 'query' => ['page' => $p]]); ?></loc>
+                <loc><?php echo $this->url('home/sitemap', array('type' => 'emagazines'), ['force_canonical' => true, 'query' => ['page' => $p]]); ?></loc>
                 <lastmod><?php echo $lastmod; ?></lastmod>
             </sitemap>
         <?php endfor; ?>
@@ -26,7 +27,7 @@
                 ?>
             <url>
                 <loc><?php
-                    echo $link = $this->url('home/careers',[], ['force_canonical' => true]);
+                    echo $link = $this->url('home/emagazines',[], ['force_canonical' => true]);
                     ?>
                 </loc>
                 <image:image>
@@ -39,11 +40,12 @@
             </url>
         <?php
         endif;
+        if($items??[]):
         foreach ($items as $item):
             ?>  
             <url>
                 <loc><?php
-                    echo $link = $this->url('home/careers/career', array('alias' => $item['alias']), ['force_canonical' => true]);
+                    echo $link = $this->url('home/emagazines/emagazine', array('alias' => $item['alias']), ['force_canonical' => true]);
                     ?>
                 </loc>
                 <image:image>
@@ -55,5 +57,6 @@
                 <priority>1</priority>
             </url>
         <?php endforeach; ?>
+        <?php endif; ?>
     </urlset>
 <?php endif;

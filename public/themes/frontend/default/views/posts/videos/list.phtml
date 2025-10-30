@@ -1,0 +1,82 @@
+<?php
+$title = $this->translate('Videos');
+;
+//$postExcerpt = $post->excerpt;
+//$categoryName = ''; //$category?->getName() ?: '';
+//$image = $post->youtubeThumbnail;
+//$pid = $post->getId();
+$link = $this->serverUrl(true);
+$this->partial('blocks/seo', ['title' => $title, 'desc' => '', 'ogurl' => $link, 'keywords' => '', 'img' => '']);
+
+if (MAINCOLOR == 'blue'):
+    $aClass = 'hover:text-blue-600 visited:text-blue-900';
+    $titleClass = "bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'hover:text-blue-600 visited:text-gray-400';
+    $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+endif;
+?>
+
+
+<section class="py-10 md:py-7 sm:py-5 post single">
+    <div class="wraper">
+
+        <div class="grid grid-cols-12 gap-3">
+            <div class="<?php echo $releated ? 'col-span-8' : 'col-span-12' ?> md:col-span-12">
+                <h1 class="text-2xl font-bold mb-5 border-b pb-3">
+                    <?php echo $title ?>
+                </h1>
+
+                <article class="mb-8" itemtype="https://schema.org/Article">
+                    <?php if ($posts): ?>
+                        <div class="grid grid-cols-12 -mx-3 gap-y-3">
+                            <?php foreach ($posts as $i => $feed): ?>
+                                <div class="grid grid-cols-12 col-span-3 cursor-pointer youtube-item -mx-3"
+                                     data-id="<?php echo $feed['youtubeId'] ?>" 
+                                     data-title="<?php echo htmlspecialchars($feed['name'], ENT_QUOTES) ?>"
+                                     >
+                                    <div class="col-span-12" >
+                                        <a href="<?php echo $this->url('home/videos/video', ['alias' => $feed['alias']]) ?>" title="<?php echo htmlspecialchars($feed['name'], ENT_QUOTES) ?>">
+                                            <div class="aspect-video md:aspect-[4/3] rounded-lg overflow-hidden shadow relative">
+                                                <img 
+                                                    src="<?php echo $feed['image'] ?>" 
+                                                    alt="<?php echo htmlspecialchars($feed['name'], ENT_QUOTES) ?>"
+                                                    class="w-full h-full object-cover group-hover:scale-105 transition"
+                                                    />
+                                                <div class="absolute inset-0 bg-black/30 flex items-center justify-center transition play-button">
+                                                    <i class="fab fa-youtube text-5xl sm:text-xl text-red-600 pause"></i>
+                                                    <svg
+                                                        xmlns="http://www.w3.org/2000/svg"
+                                                        viewBox="0 0 36 36"
+                                                        width="20"
+                                                        height="20"
+                                                        class="fill-white running"
+                                                        >
+                                                        <rect class="bar" x="6"  y="10" width="4" height="16" rx="2"></rect>
+                                                        <rect class="bar" x="16" y="6"  width="4" height="24" rx="2"></rect>
+                                                        <rect class="bar" x="26" y="12" width="4" height="12" rx="2"></rect>
+                                                    </svg>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="col-span-12">
+                                        <p class="text-sm font-semibold text-gray-700 line-clamp-3 sm:line-clamp-2 mb-3 sm:mb-2">
+                                            <a class="<?php echo $aClass ?>" href="<?php echo $this->url('home/videos/video', ['alias' => $feed['alias']]) ?>" title="<?php echo htmlspecialchars($feed['name'], ENT_QUOTES) ?>">
+                                                <?php echo $feed['name'] ?>
+                                            </a>
+                                        </p>
+                                        <div class="text-gray-500 text-xs"><?php echo ($feed['publishedFrom']) ? $this->Utils()->dateFormat($feed['publishedFrom'], 'dd MMMM, Y') : '' ?></div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php else: ?>
+                        <p><?php echo $this->translate('Empty list'); ?></p>
+                    <?php endif; ?>
+                </article>
+            </div>
+
+        </div>
+    </div>
+</section>

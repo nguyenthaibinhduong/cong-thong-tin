@@ -208,6 +208,16 @@ return [
             'Z' => '#FF3366',
         ],
         'source-systems' => [
+        ],
+        'sitemap-types' => [
+            'pages',
+            'posts',
+            'categories',
+            'tags',
+            'emagazines',
+            'infographics',
+            'photos',
+            'videos',
         ]
     ]
 ];

@@ -19,9 +19,9 @@ class Contact extends Form {
                 'label' => 'Full name',
             ),
             'attributes' => array(
-                'class' => 'form-control w-full bg-transparent border-[1px] border-[#ebebeb] h-[50px] text-[#212529] transition-all pl-[25px] focus:outline-0 focus:shadow-none focus:border-[#F78914] focus:bg-transparent',
+                'class' => 'form-control w-full bg-transparent border border-gray-200 h-12 text-gray-600 transition-all pl-4 focus:shadow-none focus:border-red-600',
                 'required' => 'required',
-                'data-class' => 'col-12 col-sm-6 float-left mb-[25px] col:float-none col:w-[calc(100%-25px)]',
+                'data-class' => 'col-12 col-sm-6 float-left mb-5 col:float-none col:w-[calc(100%-25px)]',
                 'placeholder' => 'Full name',
             )
         ));
