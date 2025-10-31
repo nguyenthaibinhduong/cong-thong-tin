@@ -36,60 +36,39 @@ RewriteRule ^(.*)$ %{ENV:BASE}/index.php [L]
 <IfModule mod_headers.c>
     Header set Access-Control-Allow-Origin "*"
     Header set Access-Control-Allow-Headers "*"
-#    Header set Access-Control-Allow-Headers "Authorization, Content-Type, X-Requested-With, Host, User-Agent,Accept,Accept-Language,Accept-Encoding,Time,Content-Length,Origin,Connection,Referer,Priority,sec-ch-ua,sec-ch-ua-platform,sec-ch-ua-mobile,sec-fetch-dest,sec-fetch-mode,sec-fetch-site"
     Header set Access-Control-Allow-Methods "PUT, GET, POST, DELETE, OPTIONS"
-#    Header set X-Frame-Options SAMEORIGIN
     Header set Connection keep-alive
-    # 2 HOURS
-    #<filesMatch "*">
-        Header set Cache-Control "max-age=31536000, must-revalidate"
-    #</filesMatch>
 
-    # 1 DAY
-    <filesMatch "\.(css)$">
-        Header set Cache-Control "max-age=31536000, public, must-revalidate"
-        #Header set Cache-Control "max-age=0, public, must-revalidate"
-    </filesMatch>
-
-    # 2 DAYS
-    <filesMatch "\.(xml|txt)$">
-        Header set Cache-Control "max-age=31536000, public, must-revalidate"
-    </filesMatch>
-
-    # 2 HOURS
-    # Cache HTML files for a couple hours
-    <filesMatch "\.(html|htm)$">
-        Header set Cache-Control "max-age=31536000, private, must-revalidate"
-    </filesMatch>
-
-    # Cache specified files for 31 days
-    <filesMatch ".(ico|pdf|flv|jpg|jpeg|png|gif|css|swf|eot|woff|woff2|webp|otf|ttf|svg)$">
-        #Header append Cache-Control "public"
-        Header set Cache-Control "max-age=31536000, public"
+    # --- STATIC FILES CACHE (1 YEAR) ---
+    <FilesMatch "\.(ico|pdf|flv|jpg|jpeg|png|gif|css|js|swf|eot|woff|woff2|webp|otf|ttf|svg)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
     </FilesMatch>
-    # Cache Javascripts for 31 days
-    <filesmatch "\.(js)$">
-        Header set Cache-Control "max-age=31536000, private"
-    </filesmatch>
-    <filesMatch "\.(x?html?|php)$">
-        Header set Cache-Control "private, must-revalidate"
-    </filesMatch>
+
+    # --- XML/TXT (30 DAYS) ---
+    <FilesMatch "\.(xml|txt)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+
+    # --- HTML/PHP: Không cache ---
+    <FilesMatch "\.(x?html?|php)$">
+        Header set Cache-Control "private, no-cache, no-store, must-revalidate"
+    </FilesMatch>
 </IfModule>
 # BEGIN Expire headers
 <IfModule mod_expires.c>
     ExpiresActive On
-    ExpiresDefault "access plus 31536000 seconds"
-    ExpiresByType image/x-icon "access plus 31536000 seconds"
-    ExpiresByType image/jpeg "access plus 31536000 seconds"
-    ExpiresByType image/png "access plus 31536000 seconds"
-    ExpiresByType image/gif "access plus 31536000 seconds"
-    ExpiresByType application/x-shockwave-flash "access plus 31536000 seconds"
-    ExpiresByType text/css "access plus 31536000 seconds"
-    ExpiresByType text/javascript "access plus 31536000 seconds"
-    ExpiresByType application/javascript "access plus 31536000 seconds"
-    ExpiresByType application/x-javascript "access plus 31536000 seconds"
-    ExpiresByType text/html "access plus 31536000 seconds"
-    ExpiresByType application/xhtml+xml "access plus 31536000 seconds"
+    ExpiresDefault "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType application/x-shockwave-flash "access plus 1 year"
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType application/x-javascript "access plus 1 year"
+    ExpiresByType text/html "access plus 1 year"
+    ExpiresByType application/xhtml+xml "access plus 1 year"
     <FilesMatch \.php$>
         # Do not allow PHP scripts to be cached unless they explicitly send cache
         # headers themselves. Otherwise all scripts would have to overwrite the
