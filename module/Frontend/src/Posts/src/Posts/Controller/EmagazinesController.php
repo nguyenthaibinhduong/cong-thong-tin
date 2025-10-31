@@ -41,7 +41,7 @@ class EmagazinesController extends AbstractApplicationController {
         $currentQuery = $this->request->getQuery()->toArray();
         $page = (isset($currentQuery['page']) && (int) $currentQuery['page'] >= 1) ? (int) $currentQuery['page'] : 1;
         $search = (isset($currentQuery['search']) && trim($currentQuery['search'])) ? trim($currentQuery['search']) : '';
-        $tag = (isset($currentQuery['tag']) && trim($currentQuery['tag'])) ? trim($currentQuery['tag']) : '';
+//        $tag = (isset($currentQuery['tag']) && trim($currentQuery['tag'])) ? trim($currentQuery['tag']) : '';
         $qb = $this->em->getRepository(\AppEntity\AppPostEMagazine::class)->createQueryBuilder('a', 'a.id');
         $now = new \DateTime();
         $qb->where('a.status=3') //public
@@ -52,47 +52,47 @@ class EmagazinesController extends AbstractApplicationController {
         $category = null;
 
         $cacheKey = '';
-        if ($cate && $cate != 'c'):
-            $template = 'list';
-            $cacheKey .= '-c-' . $cate;
-            $category = $this->em->getRepository(\AppEntity\AppCategories::class)
-                    ->createQueryBuilder('a')
+//        if ($cate && $cate != 'c'):
+//            $template = 'list';
+//            $cacheKey .= '-c-' . $cate;
+//            $category = $this->em->getRepository(\AppEntity\AppCategories::class)
+//                    ->createQueryBuilder('a')
+////                    ->select('a.name,a.alias,a.id')
+//                    ->where("a.contenttype='post' and a.alias='$cate' and a.status=1")
+//                    ->setMaxResults(1)
+//                    ->getQuery()
+//                    ->useQueryCache(true)
+//                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-detail-alias-' . $cate)
+//                    ->getOneOrNullResult();
+//            $cid = ($category) ? $category->getId() : 0;
+//
+//            if ($cid):
+//                $childIds = $this->em->getRepository(\AppEntity\AppCategories::class)
+//                        ->createQueryBuilder('a', 'a.id')
+//                        ->select('a.id')
+//                        ->where("a.contenttype='post' and a.parent=" . $cid . " and a.status=1")
+//                        ->orderBy('a.parent', 'desc')->addOrderBy('a.ordering', 'asc')
+//                        ->getQuery()
+//                        ->useQueryCache(true)
+//                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-list-parent-' . $cid)
+//                        ->getResult();
+//                if ($childIds):
+//                    $childIds = array_keys($childIds);
+//                endif;
+//                $childIds[] = $cid;
+//                $qb->andWhere('a.category in (' . implode(',', $childIds) . ')');
+//            elseif ($_tag = $this->em->getRepository(\AppEntity\AppTags::class)
+//                    ->createQueryBuilder('a')
 //                    ->select('a.name,a.alias,a.id')
-                    ->where("a.contenttype='post' and a.alias='$cate' and a.status=1")
-                    ->setMaxResults(1)
-                    ->getQuery()
-                    ->useQueryCache(true)
-                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-detail-alias-' . $cate)
-                    ->getOneOrNullResult();
-            $cid = ($category) ? $category->getId() : 0;
-
-            if ($cid):
-                $childIds = $this->em->getRepository(\AppEntity\AppCategories::class)
-                        ->createQueryBuilder('a', 'a.id')
-                        ->select('a.id')
-                        ->where("a.contenttype='post' and a.parent=" . $cid . " and a.status=1")
-                        ->orderBy('a.parent', 'desc')->addOrderBy('a.ordering', 'asc')
-                        ->getQuery()
-                        ->useQueryCache(true)
-                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-categories-list-parent-' . $cid)
-                        ->getResult();
-                if ($childIds):
-                    $childIds = array_keys($childIds);
-                endif;
-                $childIds[] = $cid;
-                $qb->andWhere('a.category in (' . implode(',', $childIds) . ')');
-            elseif ($_tag = $this->em->getRepository(\AppEntity\AppTags::class)
-                    ->createQueryBuilder('a')
-                    ->select('a.name,a.alias,a.id')
-                    ->where("a.alias='$cate'")
-                    ->setMaxResults(1)
-                    ->getQuery()
-                    ->useQueryCache(true)
-                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-tags-detail-alias-' . $cate)
-                    ->getOneOrNullResult()):
-                $tag = $cate;
-            endif;
-        endif;
+//                    ->where("a.alias='$cate'")
+//                    ->setMaxResults(1)
+//                    ->getQuery()
+//                    ->useQueryCache(true)
+//                    ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-tags-detail-alias-' . $cate)
+//                    ->getOneOrNullResult()):
+//                $tag = $cate;
+//            endif;
+//        endif;
 
         if (strlen($search) > 2):
             $cacheKey .= '-s-' . $this->createAlias($search);
@@ -121,7 +121,7 @@ class EmagazinesController extends AbstractApplicationController {
 
         $total = (int) $qbtotal->select('count(a.id)')->setMaxResults(1)->getQuery()
                         ->useQueryCache(true)
-                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-total' . $_cacheKey)
+                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-emagazine-total' . $_cacheKey)
                         ->getSingleScalarResult();
         $posts = $qb->setMaxResults($limit)->setFirstResult($offset)->orderBy('a.created', 'desc')
                  ->select('a.id,a.name,a.alias,a.image image,c.id category,a.excerpt,a.publishedFrom')

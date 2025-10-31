@@ -121,7 +121,7 @@ class PhotosController extends AbstractApplicationController {
 
         $total = (int) $qbtotal->select('count(a.id)')->setMaxResults(1)->getQuery()
                         ->useQueryCache(true)
-                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-total' . $_cacheKey)
+                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-photo-total' . $_cacheKey)
                         ->getSingleScalarResult();
         $posts = $qb->setMaxResults($limit)->setFirstResult($offset)->orderBy('a.created', 'desc')
                 ->select('a.id,a.name,a.alias,a.featuredImage image,a.images,c.id category,a.excerpt,a.publishedFrom')
