@@ -67,13 +67,14 @@ endif;
 $fulldomains = [
     'congthongtin.loc' => 'default',
     'congthongtin.minasoft.vn' => 'default',
+    'hdnd.vn' => 'default',
 ];
 $currentSystem = 'default';
 if (isset($fulldomains[$currentDomain])):
     defined("FOLDER_DOMAIN") || define("FOLDER_DOMAIN", $fulldomains[$currentDomain]);
     $currentSystem = $fulldomains[$currentDomain];
 else:
-    defined("FOLDER_DOMAIN") || define("FOLDER_DOMAIN", $folderDomain);
+    defined("FOLDER_DOMAIN") || define("FOLDER_DOMAIN", 'default');
 endif;
 defined("CURRENT_DOMAIN") || define("CURRENT_DOMAIN", $currentDomain);
 defined("CURRENT_SYSTEM") || define("CURRENT_SYSTEM", $currentSystem);
