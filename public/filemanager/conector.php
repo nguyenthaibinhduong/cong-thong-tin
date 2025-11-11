@@ -21,6 +21,7 @@ endif;
 $fulldomains = [
     'congthongtin.loc' => 'default',
     'congthongtin.minasoft.vn' => 'default',
+    'hdnd.vn' => 'default',
 ];
 $currentSystem = 'default';
 if (isset($fulldomains[$currentDomain])):
@@ -46,11 +47,49 @@ $authService = $sm->get('doctrine.authenticationservice.orm_default');
 $storage = new \Laminas\Authentication\Storage\Session('AppEntity\AppAdminUsers');
 $authService->setStorage($storage);
 $user = $authService->getIdentity();
+if (($_REQUEST['action'] ?? '') && ($_REQUEST['action']!='getfolder') && class_exists('AppEntity\AppSystemLog')):
+    $now = new \DateTime();
+    $date = $now->format('d-m-Y');
+    $em = $sm->get('doctrine.entitymanager.orm_default');
+    $systemLog = $em->getRepository(\AppEntity\AppSystemLog::class)->findOneBy(['entity' => 'filemanager','entityIdentity'=>$date]);
+    $content = [];
+    $_changed_fields = $_REQUEST;
+    unset($_changed_fields['action']);
+    unset($_changed_fields['ext']);
+    unset($_changed_fields['_token']);
+    if (!$systemLog):
+        $content[] = [
+            'userId' => $user->id,
+            'time' => $now->format('H:i:s'),
+            'action' => $_REQUEST['action'],
+            'changed_fields' => $_changed_fields
+        ];
+
+        $systemLog = new \AppEntity\AppSystemLog();
+        $systemLog->setName('');
+        $systemLog->setEntityIdentity($date);
+        $systemLog->setEntity('filemanager');
+    else:
+        $_content = $systemLog->getContent();
+        if ($_content):
+            $content = json_decode($_content, true);
+        endif;
+        $content[] = [
+            'userId' => $user->id,
+            'time' => $now->format('H:i:s'),
+            'action' => $_REQUEST['action'],
+            'changed_fields' => $_changed_fields
+        ];
+    endif;
+    $systemLog->setContent(json_encode($content));
+    $em->persist($systemLog);
+    $em->flush();
+endif;
 if (!$user):
     echo 'Accesss Denied';
     exit;
 endif;
-$ext = ($_REQUEST['ext']??'jpg,jpeg,gif,png,svg,txt,pdf,odp,ods,odt,rtf,doc,docx,xls,xlsx,ppt,pptx,csv,ogv,mp4,webm,m4v,ogg,mp3,wav,zip,rar,webp');
+$ext = ($_REQUEST['ext'] ?? 'jpg,jpeg,gif,png,svg,txt,pdf,odp,ods,odt,rtf,doc,docx,xls,xlsx,ppt,pptx,csv,ogv,mp4,webm,m4v,ogg,mp3,wav,zip,rar,webp');
 $extra = array(
     // path after of root folder
     // if /var/www/public_html is your document root web server
@@ -60,12 +99,12 @@ $extra = array(
     // so that the files and show well http://php-filemanager.rhcloud.com/userfiles/imagen.jpg
     // o http://php-filemanager.rhcloud.com/filemanager/userfiles/imagen.jpg
     "url" => $_SERVER['HTTP_ORIGIN'] . '/',
-    "debug" => false,
+    "debug" => true,
     "upload" => array(
         "number" => 100,
         "overwrite" => false,
         "size_max" => 100,
-         'extensions' => ['mp3', 'wav'],
+        'extensions' => ['mp3', 'wav'],
     ),
     "images" => [
         "images_ext" => array("jpg", "jpeg", "gif", "png", "webp"),

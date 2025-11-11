@@ -12,7 +12,7 @@ $multiMediaCategories = $this->Content()->getMultiMediaCategories();
 if ($multiMediaCategories):
     ?>
 
-    <div class="my-4 <?php echo (MAINCOLOR == 'blue' ? 'bg-sky-50' : 'bg-gray-50') ?> rounded-lg border <?php echo ($mainColor == 'blue' ? 'border-sky-300' : 'border-gray-300') ?>">
+    <div class="my-4 <?php echo (MAINCOLOR == 'blue' ? 'bg-sky-50' : 'bg-gray-50') ?> rounded-lg border <?php echo (MAINCOLOR == 'blue' ? 'border-sky-300' : 'border-gray-300') ?>">
         <div class="tab-container">
             <div class="flex justify-between px-3 sm:flex-col ">
                 <h2 class="text-lg font-bold <?php echo "text-{$mainColor}-800" ?> uppercase py-2 font-robotoslab"><?php echo $this->translate('Multimedia'); ?></h2>

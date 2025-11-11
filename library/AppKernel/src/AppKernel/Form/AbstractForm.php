@@ -614,7 +614,7 @@ class AbstractForm extends Form {
     }
 
     public function getCategoriesOptions($contenttype = 'post', $excludeId = 0, $withEmpty = true) {
-        $emptyData = ($withEmpty) ? ['' => 'No parent'] : [];
+        $emptyData = ($withEmpty) ? ['' => 'Please select'] : [];
         if (!$this->em):
             return $emptyData;
         endif;

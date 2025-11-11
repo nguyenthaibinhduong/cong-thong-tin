@@ -13,7 +13,7 @@ class Widget extends AbstractForm {
     public function __construct($em = null, $item = null, $config = []) {
         // we want to ignore the name passed
 
-        $languages = [];
+//        $languages = [];
         $settings = $config['settings'];
 //        if (isset($settings['languages']) && $settings['languages']['statusFrontend']):
 //            foreach ($config['translator']['languages'] as $k => $lang):

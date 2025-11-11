@@ -71,8 +71,14 @@ endif;
             swal($option);
             return false;
         }
-        var $clone = $body.find('> .field-container:first-child').clone();
-        $clone.find('input').val('');
+        if($body.find('> .field-container:first-child').length){
+            var $clone = $body.find('> .field-container:first-child').clone();
+            $clone.find('input').val('');
+        }else{
+            var $clone = '<div class="row field-container"><div class="col-sm-9"><input name="attr[urlrss][]" value="" class="form-control" placeholder="Nhập url"></div><div class="col-sm-3"><a href="javascript:;" title="Xoá" onclick="removeRow(this)" class="btn btn-xs btn-danger"><i class="fa fa-times mr-0"></i></a></div></div>';
+        }
+        
+        
         $body.append($clone);
     }
     function removeRow(element) {

@@ -11,6 +11,7 @@
     ],
     "require": {
         "php": "~8.1.0 || ~8.2.0 || ~8.3.0",
+        "caxy/php-htmldiff": "^0.1.17",
         "doctrine/doctrine-orm-module": "^6.3",
         "endroid/qr-code": "^6.0",
         "guillermomartinez/filemanager-php": "^0.1.14",

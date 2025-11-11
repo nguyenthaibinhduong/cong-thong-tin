@@ -1,0 +1,20 @@
+<?php
+$entity = $item->entity;
+?>
+<div class="nk-tb-col <?php echo $class ?? '' ?>">
+    <a href="<?php echo $this->url('home/system-logs/view',['id'=>$item->id]); ?>" title=''>
+<?php
+switch ($entity):
+    case 'filemanager':
+        echo $this->translate('File manager');
+        break;
+    case 'AppEntity\AppPosts':
+        echo $this->translate('Posts');
+        break;
+    default;
+        echo $entity;
+        break;
+endswitch;
+?>
+        </a>
+</div>

@@ -1,0 +1,91 @@
+<?php
+//$featuredCategories = $this->Content()->getFeaturedCategories();
+
+if ($posts ?? false):
+    if (MAINCOLOR == 'blue'):
+        $aClass = 'hover:text-blue-600 visited:text-blue-900';
+    elseif (MAINCOLOR == 'gray'):
+        $aClass = 'hover:text-blue-600 visited:text-gray-400';
+    endif;
+    $totalPosts = count($posts);
+    $post = $posts[0];
+    $postName = $post->name;
+    if ($_category = $post->getCategory()):
+        $cateAlias = $_category->getAlias();
+        $_routeParams = [
+            'cate' => $cateAlias,
+            'alias' => $post->getAlias(),
+        ];
+        $cateName = $_category->getName();
+    else:
+        $_routeParams = ['alias' => $post->getAlias()];
+    endif;
+    $postLink = $this->url('home/blogs/blog', $_routeParams);
+    $image = $post->image; //$this->Media()->getThumb($post->image, ['extension' => 'webp', 'width' => 760, 'height' => 570]);
+    ?>
+    <div class="my-4 pb-4 <?php echo (MAINCOLOR == 'blue' ? 'bg-sky-50' : 'bg-gray-50') ?> rounded-lg border <?php echo (MAINCOLOR == 'blue' ? 'border-sky-300' : 'border-gray-300') ?>">
+        <h2 class="text-lg font-bold <?php echo "text-{$mainColor}-800" ?> uppercase py-3 px-6 font-robotoslab"><?php echo $block->name; ?></h2>
+        <div class="grid grid-cols-12 px-3">
+            <div class="<?php echo ($totalPosts > 1) ? 'col-span-6' : 'col-span-12' ?>">
+                <div class="flex flex-col">
+                    <div class="w-full aspect-[4/3]">
+                        <picture>
+                            <source srcset="<?php echo $image ?>" >
+                            <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>"  class="w-full h-full object-cover rounded-lg withfilter" />
+                        </picture>
+                    </div>
+                    <h2 class="mt-3 text-xl font-bold line-clamp-3">
+                        <a href="<?php echo $postLink ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="<?php echo $aClass ?> font-robotoslab">
+                            <?php echo $postName ?>
+                        </a>
+                    </h2>
+                    <div class="mt-2 text-gray-600 text-md line-clamp-4">
+                        <?php echo $post->excerpt ?>
+                    </div>
+                </div>
+            </div>
+            <?php
+            if ($totalPosts > 1):
+                unset($posts[0]);
+                ?>
+                <div class="col-span-6">
+                    <div class="flex flex-col gap-6">
+                        <?php
+                        foreach ($posts as $post):
+                            $postName = $post->name;
+                            if ($_category = $post->getCategory()):
+                                $cateAlias = $_category->getAlias();
+                                $_routeParams = [
+                                    'cate' => $cateAlias,
+                                    'alias' => $post->getAlias(),
+                                ];
+                                $cateName = $_category->getName();
+                            else:
+                                $_routeParams = ['alias' => $post->getAlias()];
+                            endif;
+                            $postLink = $this->url('home/blogs/blog', $_routeParams);
+                            ?>
+                            <div class="grid grid-cols-12">
+                                <div class="col-span-5">
+                                    <div class=" aspect-[16/9]">
+                                        <img src="/<?php echo $post->image ?>"  alt="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="w-full h-full object-cover rounded-md withfilter" />
+                                    </div>
+                                </div>
+                                <div class="col-span-7 gap-3">
+                                    <h4 class="text-base font-bold line-clamp-2">
+                                        <a href="<?php echo $postLink ?>" title="<?php echo htmlspecialchars($postName, ENT_QUOTES) ?>" class="<?php echo $aClass ?> font-robotoslab">
+                                            <?php echo $postName ?>
+                                        </a>
+                                    </h4>
+                                     <div class="mt-2 text-gray-600 text-md line-clamp-3">
+                        <?php echo $post->excerpt ?>
+                    </div>
+                                </div>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                </div>
+            <?php endif ?>
+        </div>
+    </div>
+<?php endif; ?>

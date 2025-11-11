@@ -142,6 +142,7 @@ return [
             'default' => 'Default',
             'featured-posts'=>'Top tin tức (1 tin chủ tịch, 4 tin phó chủ tịch và 2 tin khác)',
             'top-categories' => 'Danh mục tin tức',
+            'post-newest'=>'Tin tức mới nhất',
             'youtube-feed'=>'Youtube RSS',
             'cat-feeds-style-1'=>'RSS Feed (Chia 2 cột)',
             'cat-feeds-style-2'=>'RSS Feed (Chia 4 cột)',

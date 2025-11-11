@@ -196,7 +196,7 @@ class AbstractApplicationController extends AbstractActionController {
     public function flush($regions = [], $clearCacheKeys = []) {
         try {
             $this->em->flush();
-            
+
             $this->flushCache();
             $this->flushViewCache();
 //            if (!empty($regions) && ($cacheFactory = $this->em->getConfiguration()->getSecondLevelCacheConfiguration()->getCacheFactory())):
@@ -1905,5 +1905,54 @@ class AbstractApplicationController extends AbstractActionController {
                         ->where('a.category = ' . $category->getId())
                         ->orderBy('a.pubDate', 'desc')
                         ->getQuery()->getResult();
+    }
+
+    public function writeSystemLog($entityParams = [], $changed_fields = []) {
+        $entity = $entityParams['entity'] ?? '';
+        $entityId = $entityParams['entityId'] ?? 0;
+        $user = $this->identity();
+        $action = $changed_fields['action'] ?? '';
+        if (!$action):
+            $params = $this->params();
+            $router = $params->fromRoute();
+            $action = $router['action'] ?? '';
+        endif;
+        $now = new \DateTime();
+        $systemLog = $this->em->getRepository(\AppEntity\AppSystemLog::class)->findOneBy(['entity' => $entity, 'entityIdentity' => $entityId]);
+        $content = [];
+        if (!$systemLog):
+            $content[] = [
+                'userId' => $user->id,
+                'time' => $now->format('Y-m-d H:i:s'),
+                'action' => $action,
+                'changed_fields' => []
+            ];
+
+            $systemLog = new \AppEntity\AppSystemLog();
+            $systemLog->setName($entityParams['name'] ?? '');
+            $systemLog->setEntity($entity);
+            $systemLog->setEntityIdentity($entityId);
+        else:
+            $_content = $systemLog->getContent();
+            if ($_content):
+                $content = json_decode($_content, true);
+            endif;
+        endif;
+        if ($action != 'add'):
+            if (!$changed_fields):
+                return false;
+            endif;
+            unset($changed_fields['action']);
+            $content[] = [
+                'userId' => $user->id,
+                'time' => $now->format('Y-m-d H:i:s'),
+                'action' => $action,
+                'changed_fields' => $changed_fields
+            ];
+        endif;
+        $systemLog->setContent(json_encode($content));
+        $this->em->persist($systemLog);
+        $this->flush();
+        return true;
     }
 }

@@ -1,0 +1,125 @@
+<?php
+$_content = $item->content;
+$contents = ($_content) ? json_decode($_content, true) : [];
+$entity = $item->entity;
+$entityAlias = $this->Utils()->createAlias($entity);
+if ($contents):
+    ?>
+    <div class="card">
+        <div class="card-header d-flex flex-row justify-content-between pb-2">
+            <h5 class='nk-block-title'>
+                <?php echo $this->translate('Records'); ?><?php
+                if ($entity == 'filemanager'):
+                    echo ': ' . $item->entityIdentity;
+                else:
+                    echo ': ' . $item->name;
+                    ?>
+                <?php endif; ?>
+            </h5>
+        </div>
+
+        <div class="card-body" >
+            <table class="table table-bordered jambo_table" >
+                <thead>
+                    <tr class="headings">
+                        <th class="text-center" width="1%"><?php echo $this->translate('No.'); ?></th>
+                        <th class="text-left column-title"><?php echo $this->translate('Content'); ?></th>
+                        <th class="text-left column-title"><?php echo $this->translate('Account'); ?></th>
+                        <th class="text-left column-title"><?php echo $this->translate('Time'); ?></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php
+                    foreach ($contents as $i => $content):
+                        ?>
+                        <tr>
+                            <td class="text-center" width="1%"><?php echo $i + 1; ?></td>
+                            <td class="text-left column-title">
+                                <?php
+                                echo '<b>';
+
+                                switch ($content['action']):
+                                    case 'newfolder':
+                                        echo '<span class="text-danger"><i class="fa fa-trash"></i> ' . $this->translate('New folder') . '</span>';
+                                        break;
+                                    case 'renamefile':
+                                        echo '<span class="text-primary"><i class="fa fa-exchange"></i> ' . $this->translate('filemanager_renamefile') . '</span>';
+                                        break;
+                                    case 'deletefile':
+                                        echo '<span class="text-danger"><i class="fa fa-trash"></i> ' . $this->translate('filemanager_deletefile') . '</span>';
+                                        break;
+                                    case 'uploadfile':
+                                        echo '<span class="text-info"><i class="fa fa-upload"></i> ' . $this->translate('filemanager_uploadfile') . '</span>';
+                                        break;
+                                    default :
+                                        echo $this->translate($entityAlias . '_' . $content['action']);
+                                        break;
+                                endswitch;
+                                echo '</b>';
+                                if ($entity == 'filemanager'):
+                                    if ($content['changed_fields']['path'] ?? false):
+                                        echo '<div><b>' . $this->translate('Root folder') . '</b>: ' . $content['changed_fields']['path'] . '</div>';
+                                    endif;
+                                    if ($content['action'] == 'renamefile'):
+                                        if (($content['changed_fields']['name'] ?? false) && ($content['changed_fields']['nameold'] ?? false)):
+                                            echo '<div><del class="text-muted">' . $content['changed_fields']['nameold'] . '</del> => <span class="text-success">' . $content['changed_fields']['name'] . '</span></div>';
+                                        endif;
+                                    else:
+                                        if ($content['changed_fields']['name'] ?? false):
+                                            echo '<div><b>' . $this->translate('Name') . '</b>: ' . (is_string($content['changed_fields']['name']) ? $content['changed_fields']['name'] : implode(', ', $content['changed_fields']['name'])) . '</div>';
+                                        endif;
+                                    endif;
+                                elseif (($content['action'] != 'add')):
+                                    if ($content['action'] == 'reject'):
+
+                                    endif;
+                                    if ($changed_fields = $content['changed_fields']):
+                                        foreach ($changed_fields as $field => $log):
+                                            echo '<div class="my-2 pt-2 border-top"><b>' . $this->translate($entityAlias . '-field-' . $field) . '</b></div>';
+                                            if (isset($log['diffed'])):
+                                                echo $log['diffed'];
+                                            elseif (isset($log['before'])):
+                                                echo '<div class="d-flex flex-row">';
+                                                echo '<div class="col">'.$log['before'].'</div>';
+                                                echo '<div class="col-auto">=>  </div>';
+                                                echo '<div class="col">'.$log['after'].'</div>';
+                                                echo '</div>';
+                                            endif;
+//                                            echo '<pre>';
+//                                            print_r($log);
+//                                            echo '</pre>';
+                                        endforeach;
+                                    endif;
+
+                                endif;
+                                ?></td>
+                            <td class="text-left column-title"><?php echo $users[$content['userId']]['name'] ?? 'Đã xoá tài khoản' ?></td>
+                            <td class="text-left column-title"><?php
+                                if ($entity == 'filemanager'):
+                                    echo $content['time'];
+                                else:
+                                    $time = new \DateTime($content['time']);
+                                    echo $time->format('d/m/Y H:i');
+                                endif;
+                                ?></td>
+                        </tr>
+
+                        <?php
+                    endforeach;
+                    ?>
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+    <?php
+endif;
+?>
+<style>
+    .diffins{
+        color:#05b921;
+    }
+    .diffdel{
+        color:#df4110;
+    }
+</style>

@@ -318,3 +318,5 @@ span.product-label{
 .form-group.disabled .bootstrap-tagsinput{
  background:#f5f6fa   
 }
+.shortcodeshow .row{background: #fff}
+.shortcodeshow .row:hover{background-color: #ecfdf4}

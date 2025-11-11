@@ -32,8 +32,6 @@ class PostsController extends AbstractApplicationController {
     }
 
     public function listAction() {
-
-
         $user = $this->identity();
         if (!$user):
             return $this->redirect()->toRoute('home/login');
@@ -186,10 +184,12 @@ class PostsController extends AbstractApplicationController {
         endif;
         if ($request->isPost()) :
 
+
             $data = $request->getPost()->toArray();
 
             $form->setData($data);
             if ($form->isValid()):
+                $change_fields = [];
                 $sendtoreview = (isset($data['sendtoreview']));
                 $isApproved = (isset($data['approve']));
                 $changetoapprove = (isset($data['changetoapprove']));
@@ -232,6 +232,9 @@ class PostsController extends AbstractApplicationController {
                     $heading = 'Bài viết của bạn vừa bị từ chối';
                     $content = $user->getName() . ' vừa từ chối bài "' . $item->getName() . '" của bạn';
                     $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
+                    // ghi log
+                    $change_fields=['action'=>'reject'];
+                    $this->writeSystemLog(['entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
                     return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
                 if (in_array($router['action'], ['add', 'edit-own', 'edit'])):
@@ -254,6 +257,14 @@ class PostsController extends AbstractApplicationController {
                         $this->flashMessenger()->addErrorMessage('Thời gian xuất bản không hợp lệ');
                         return $this->redirect()->toRoute($this->listRoute . '/approve', ['id' => $data['id']]);
                     endif;
+                    if (($publishedFrom = $item->getPublishedFrom()) && ($publishedFrom != $data['publishedFrom'])):
+                        $change_fields['publishedFrom'] = ['before' => $publishedFrom->format('Y-m-d H:i:s'), 'after' => $data['publishedFrom']->format('Y-m-d H:i:s')];
+                    endif;
+                    $publishedTo = $item->getPublishedTo();
+                    if ($publishedTo != $data['publishedTo']):
+                        $change_fields['publishedTo'] = ['before' => $publishedTo?->format('Y-m-d H:i:s') ?: '', 'after' => $data['publishedTo']?->format('Y-m-d H:i:s') ?: ''];
+                    endif;
+                    $change_fields=['action'=>'approve'];
                 endif;
                 if ($changetoapprove):
                     $data['status'] = 2;
@@ -279,6 +290,8 @@ class PostsController extends AbstractApplicationController {
                     $this->em->persist($item);
                     $this->flush(['app-posts']);
                     $id = $item->id;
+                    $change_fields=['action'=>'cancelreview'];
+                    $this->writeSystemLog(['entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
                     return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
                 unset($data['id']);
@@ -291,10 +304,18 @@ class PostsController extends AbstractApplicationController {
                     else:
                         $data['excerpt'] = $this->normalize(strip_tags($data['excerpt']));
                     endif;
+                    $excerpt = $item?->getExcerpt() ?? '';
+                    if ($excerpt != $data['excerpt']):
+                        $change_fields['excerpt'] = ['before' => $excerpt, 'after' => $data['excerpt']];
+                    endif;
                     if (!$data['metadesc']):
                         $data['metadesc'] = $data['excerpt'];
                     else:
                         $data['metadesc'] = $this->normalize(strip_tags($data['metadesc']));
+                    endif;
+                    $metadesc = $item?->getMetadesc() ?? '';
+                    if ($metadesc != $data['metadesc']):
+                        $change_fields['metadesc'] = ['before' => $metadesc, 'after' => $data['metadesc']];
                     endif;
                     if (!$data['metakey']):
                         $topWords = $this->getTopkeywords($data['content']);
@@ -302,12 +323,20 @@ class PostsController extends AbstractApplicationController {
                     else:
                         $data['metakey'] = $this->normalize(strip_tags($data['metakey']));
                     endif;
-                    if ($data['category']):
-                        $data['category'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find($data['category']);
+                    $metakey = $item?->getMetakey() ?? '';
+                    if ($metakey != $data['metakey']):
+                        $change_fields['metakey'] = ['before' => $metakey, 'after' => $data['metakey']];
+                    endif;
+                    $_category = (int) ($data['category'] ?? 0);
+                    if ($_category):
+                        $data['category'] = $this->em->getRepository(\AppEntity\AppCategories::class)->find($_category);
                     else:
                         $data['category'] = null;
                     endif;
-
+                    $category = $item?->getCategory()?->id ?? 0;
+                    if ($category != $_category):
+                        $change_fields['category'] = ['before' => $category, 'after' => $_category, 'entity' => \AppEntity\AppCategories::class];
+                    endif;
                     if (in_array($router['action'], ['add'])):
                         if ($data['created'] ?? false):
                             $data['created'] = new \DateTime($data['created']);
@@ -330,7 +359,10 @@ class PostsController extends AbstractApplicationController {
                     if ($check && $check['counter']):
                         $data['alias'] = $data['alias'] . '_' . $this->random(5);
                     endif;
-
+                    $alias = $item?->getAlias() ?? '';
+                    if ($alias != $data['alias']):
+                        $change_fields['alias'] = ['before' => $alias, 'after' => $data['alias']];
+                    endif;
                     $tags = (isset($data['tags']) && trim($data['tags'])) ? explode(',', $data['tags']) : [];
                     if ($tags):
                         foreach ($tags as $key => $_tag):
@@ -350,19 +382,34 @@ class PostsController extends AbstractApplicationController {
                         endforeach;
                     endif;
                     $data['content'] = (isset($data['content'])) ? $this->replaceLinkFile($data['content']) : '';
+                    $content = $item?->getContent() ?? '';
+
+                    if ($content != $data['content']):
+                        $htmlDiff = new \Caxy\HtmlDiff\HtmlDiff($content, $data['content']);
+                        $_content = $htmlDiff->build();
+                        $change_fields['content'] = ['diffed' => $_content];
+                    endif;
                 else:
                     unset($data['category']);
                 endif;
 //                $data['likes'] = (int) $data['likes'];
                 foreach ($data as $key => $value):
                     $field = 'set' . ucfirst($key);
+                    $getfield = 'get' . ucfirst($key);
                     if (method_exists($item, $field)):
+                        if (($router['action'] != 'add') && in_array($key, ['name','image','featured','type','ordering','status','note'])):
+                            $old = $item?->$getfield() ?? '';
+                            if ($old != $value):
+                                $change_fields[$key] = ['before' => $old, 'after' => $value];
+                            endif;
+                        endif;
                         $item->$field($value);
                     endif;
                 endforeach;
                 $this->em->persist($item);
                 $this->flush(['app-posts']);
                 $id = $item->id;
+                 $this->writeSystemLog(['name'=>$item->name,'entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
                 $this->saveImage($item, $data);
                 if (isset($data['autosave']) && $data['autosave'] == 1):
                     echo $id;
@@ -395,7 +442,7 @@ class PostsController extends AbstractApplicationController {
                     return $this->redirect()->toRoute($this->listRoute);
                 endif;
 
-                return (isset($data['return'])) ? $this->redirect()->toRoute($this->listRoute . '/edit-own', ['id' => $id], ['query' => $currentQuery]) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);
+                return (isset($data['return'])) ? ($allowApprove?$this->redirect()->toRoute($this->listRoute . '/edit', ['id' => $id], ['query' => $currentQuery]):$this->redirect()->toRoute($this->listRoute . '/edit-own', ['id' => $id], ['query' => $currentQuery])) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);
             endif;
         else:
 

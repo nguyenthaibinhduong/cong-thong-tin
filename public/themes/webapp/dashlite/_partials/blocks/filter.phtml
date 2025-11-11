@@ -4,6 +4,7 @@ $search = $currentQuery['search'] ?? '';
 $allowDelete = (bool) ($allows['delete'] ?? false);
 $isAllowApprove = (bool) ($allows['approve'] ?? false);
 $filter = ($filter ?? []);
+$isHidesearch = ($isHidesearch ?? false);
 ?>
 <div class="card-inner position-relative card-tools-toggle">
     <div class="card-title-group">
@@ -33,10 +34,12 @@ $filter = ($filter ?? []);
        
         <div class="card-tools mr-n1">
             <ul class="btn-toolbar gx-1">
+                <?php if(!$isHidesearch):?>
                 <li>
                     <a href="#" class="btn btn-icon search-toggle toggle-search" data-target="search"><em class="icon ni ni-search"></em></a>
                 </li><!-- li -->
                 <li class="btn-toolbar-sep"></li><!-- li -->
+                <?php endif;?>
                 <li>
                     <div class="toggle-wrap">
                         <a href="#" class="btn btn-icon btn-trigger toggle" data-target="cardTools"><em class="icon ni ni-menu-right"></em></a>
@@ -159,6 +162,7 @@ $filter = ($filter ?? []);
             </ul><!-- .btn-toolbar -->
         </div><!-- .card-tools -->
     </div><!-- .card-title-group -->
+    <?php if(!$isHidesearch): ?>
     <div class="card-search search-wrap <?php echo ($search ?? '') ? 'active' : ''; ?>" data-search="search">
         <div class="card-body">
             <div class="search-content">
@@ -168,4 +172,5 @@ $filter = ($filter ?? []);
             </div>
         </div>
     </div><!-- .card-search -->
+    <?php endif;?>
 </div><!-- .card-inner -->

@@ -6,6 +6,7 @@ use Laminas\Router\Http\Segment;
 use Application\Systems\Controller\SystemsController;
 use Application\Systems\Controller\RolesController;
 use Application\Systems\Controller\LanguagesController;
+use Application\Systems\Controller\SystemLogsController;
 
 return [
     // The following section is new and should be added to your file
@@ -309,6 +310,56 @@ return [
                                 ],
                             ],
                         ]
+                    ],
+                    'system-logs' => [
+                        'type' => Segment::class,
+                        'label' => 'System logs',
+                        'group' => 'System logs',
+                        'menu' => ['top'],
+                        'parent' => 'home/systems',
+                        'position' => 1,
+                        'level' => 4,
+                        'icon' => 'fa fa-file',
+                        'options' => [
+                            'route' => '/system-logs',
+                            'defaults' => array(
+                                'controller' => SystemLogsController::class,
+                                'action' => 'list',
+                            ),
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'view' => [
+                                'type' => Segment::class,
+                                'label' => 'view',
+                                'group' => 'System logs',
+                                'options' => [
+                                    'route' => '/view/:id',
+                                    'defaults' => array(
+                                        'controller' => SystemLogsController::class,
+                                        'action' => 'view',
+                                        'id' => ''
+                                    ),
+                                ],
+                            ],
+                        ]
+                    ],
+                    'file-logs' => [
+                        'type' => Segment::class,
+                        'label' => 'File logs',
+                        'group' => 'System logs',
+                        'menu' => ['top'],
+                        'parent' => 'home/systems',
+                        'position' => 1,
+                        'level' => 5,
+                        'icon' => 'fa fa-file-text-o',
+                        'options' => [
+                            'route' => '/file-logs',
+                            'defaults' => array(
+                                'controller' => SystemLogsController::class,
+                                'action' => 'filelog',
+                            ),
+                        ],
                     ],
                 ],
             ],

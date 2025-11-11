@@ -409,7 +409,7 @@ class ContentHelper extends AbstractHelper {
     protected function block($attr = [], $content = '', $tag = '') {
         $id = (isset($attr['id']) && ((int) $attr['id'])) ? (int) $attr['id'] : 0;
         // $cacheSettings = $this->config['settings']['caches'];
-
+        $now = new \DateTime();
         if (!$id || !($block = $this->em->getRepository('AppEntity\AppBlocks')->createQueryBuilder('a')->where('a.status = 1 and a.id=' . $id)->setMaxResults(1)
                 ->getQuery()
                 ->useQueryCache(true)
@@ -431,28 +431,32 @@ class ContentHelper extends AbstractHelper {
             $view = $this->getView();
             $settings = $this->getSettings('all');
             $data = ['attr' => $attr, 'block' => $block, 'settings' => $settings, 'blockconfig' => $blockconfig];
-            if ($_template == 'newest') :
+            if ($_template == 'post-newest') :
                 $qb = $this->em->getRepository(\AppEntity\AppPosts::class)->createQueryBuilder('a');
-                $qb->where('a.status = 1')->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM);
-                $_ids = (isset($attr['postids']) && trim($attr['postids'])) ? trim($attr['postids']) : '';
-                $_catid = (isset($attr['catid']) && (int) ($attr['catid'])) ? (int) trim($attr['catid']) : 0;
-                $cateids = ($_catid) ? [$_catid] : [];
-                if ($blockconfig['newest'] ?? '') :
-                    $cateids = $blockconfig['newest'];
-                endif;
+//                $qb->where('a.status = 1')->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM);
+//                $_ids = (isset($attr['postids']) && trim($attr['postids'])) ? trim($attr['postids']) : '';
+//                $_catid = (isset($attr['catid']) && (int) ($attr['catid'])) ? (int) trim($attr['catid']) : 0;
+                $cateids = $blockconfig['categories'] ?? [];
+//                if ($blockconfig['newest'] ?? '') :
+//                    $cateids = $blockconfig['newest'];
+//                endif;
                 $cacheKey = 'block_post';
 
-                if ($_ids) :
-                    $cacheKey .= '_posts_ids_' . $_ids;
-                    $qb->andWhere('a.id IN (' . $_ids . ' )');
-                endif;
+//                if ($_ids) :
+//                    $cacheKey .= '_posts_ids_' . $_ids;
+//                    $qb->andWhere('a.id IN (' . $_ids . ' )');
+//                endif;
                 if ($cateids) :
-                    $cacheKey .= '_posts_in_cat_' . $_catid;
+                    $cacheKey .= '_posts_in_cat_' . implode('_', $cateids);
                     $qb->andWhere('a.category IN (' . implode(', ', $cateids) . ')');
                 endif;
 
-                $posts = $qb->setMaxResults(6)
-                        ->orderBy('a.id', 'desc')
+                $posts = $qb->setMaxResults(5)
+                        ->orderBy('a.publishedFrom', 'desc')
+                        ->where("a.status=3") //public
+                        ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
+                        ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
+                        ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
                         ->getQuery()
                         ->useQueryCache(true)
                         ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-list-' . $cacheKey)
@@ -487,11 +491,11 @@ class ContentHelper extends AbstractHelper {
                 endif;
                 foreach ($categoryIds as $categoryId):
                     $youtubeFeedCategory = $this->em->getRepository(\AppEntity\AppCategories::class)->find($categoryId);
-                    $this->getYoutubeFeedByCategory($youtubeFeedCategory, 10,true);
+                    $this->getYoutubeFeedByCategory($youtubeFeedCategory, 10, true);
                 endforeach;
                 $youtubeFeeds = $this->em->getRepository(\AppEntity\AppYoutubeFeeds::class)->createQueryBuilder('a')
                                 ->select('a.id,a.title,a.url,a.ytId,a.image,a.published')
-                                    ->where('a.category IN (:cateIds)')->setParameter('cateIds',$categoryIds)
+                                ->where('a.category IN (:cateIds)')->setParameter('cateIds', $categoryIds)
                                 ->orderBy('a.published', 'desc')
                                 ->addOrderBy('a.id', 'desc')
                                 ->setMaxResults(5)
@@ -514,19 +518,19 @@ class ContentHelper extends AbstractHelper {
 
                 $data['feeds'] = ($data['category']) ? $this->getFeedByCategory($data['category']) : [];
 
-            elseif ($_template == 'faqs'):
-                $qb = $this->em->getRepository(\AppEntity\AppFaqs::class)->createQueryBuilder('a');
-                $qb->where('a.status = 1')->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM);
-                $faqs = $qb->setMaxResults(40)
-                        ->orderBy('a.id', 'desc')
-                        ->getQuery()
-                        ->useQueryCache(true)
-                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-faqs-list-40')
-                        ->getResult();
-                $data['faqs'] = $faqs;
-                if (!$faqs) :
-                    return '';
-                endif;
+//            elseif ($_template == 'faqs'):
+//                $qb = $this->em->getRepository(\AppEntity\AppFaqs::class)->createQueryBuilder('a');
+//                $qb->where('a.status = 1')->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM);
+//                $faqs = $qb->setMaxResults(40)
+//                        ->orderBy('a.id', 'desc')
+//                        ->getQuery()
+//                        ->useQueryCache(true)
+//                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-faqs-list-40')
+//                        ->getResult();
+//                $data['faqs'] = $faqs;
+//                if (!$faqs) :
+//                    return '';
+//                endif;
             elseif ($_template == 'documents'):
                 $qb = $this->em->getRepository(\AppEntity\AppFastLink::class)->createQueryBuilder('a');
                 $qb->where('a.status = 1')->andWhere('a.type = 1')->select('a.id,a.title,a.url,a.image,a.ordering');
@@ -551,85 +555,84 @@ class ContentHelper extends AbstractHelper {
                                 ->useQueryCache(true)
                                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-banners-list-category-' . $categoryId)
                                 ->getResult() : [];
-            elseif ($_template == 'philanthropize'):
-
-                $application = $this->container->get('Application');
-
-                $routeMatch = $application->getMvcEvent()->getRouteMatch();
-                $currentRoute = $routeMatch->getMatchedRouteName();
-                $_rmParams = $routeMatch->getParams() ?: [];
-                $data['currentRoute'] = $currentRoute;
-                $data['currentRouteParams'] = $_rmParams;
-                $showDatas = $blockconfig['show-datas'] ?? [];
-                if (in_array('list', $showDatas)):
-                    $qb = $this->em->getRepository(\AppEntity\AppPhilanthropize::class)->createQueryBuilder('a');
-                    $qb->where('a.status >= 1')->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM);
-                    $page = (int) ($_REQUEST['page'] ?? 1);
-                    $limit = 20;
-                    if ($page < 1):
-                        $page = 1;
-                    endif;
-                    $offset = ($page - 1) * $limit;
-                    $qbTotal = clone $qb;
-                    $_total = $qbTotal->select('count(a.id)')
-                            ->getQuery()
-                            ->useQueryCache(true)
-                            ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-philanthropize-total')
-                            ->getSingleScalarResult();
-                    $items = $qb->setMaxResults($limit)
-                            ->setFirstResult($offset)
-                            ->orderBy('a.id', 'desc')
-                            ->getQuery()
-                            ->useQueryCache(true)
-                            ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-philanthropize-list-page' . $page)
-                            ->getResult();
-                    $data['items'] = $items;
-                    $data['limit'] = $limit;
-                    $data['page'] = $page;
-                    $data['total'] = $_total;
-                endif;
-                if (in_array('form', $showDatas)):
-                    $user = $this->container->get('Laminas\Authentication\AuthenticationService')->getIdentity();
-                    $data['form'] = new \Frontend\Dashboard\Form\Philanthropize($this->em, $user);
-                endif;
-
-            elseif ($_template == 'news'):
-                $application = $this->container->get('Application');
-
-                $routeMatch = $application->getMvcEvent()->getRouteMatch();
-                $currentRoute = $routeMatch->getMatchedRouteName();
-                $_rmParams = $routeMatch->getParams() ?: [];
-                $data['currentRoute'] = $currentRoute;
-                $data['currentRouteParams'] = $_rmParams;
-            elseif ($_template == 'products') :
-
-                $qb = $this->em->getRepository(\AppEntity\AppProducts::class)->createQueryBuilder('a');
-                $qb->where('a.status = 1');
-                $cacheKey = $_template;
-
-                $products = $qb->setMaxResults(24)
-                        ->orderBy('a.ordering', 'desc')
-                        ->addOrderBy('a.id', 'desc')
-                        ->getQuery()
-                        ->useQueryCache(true)
-                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-products-list-' . $cacheKey)
-                        ->getResult();
-                $data['products'] = $products;
-                if (!$products) :
-                    return '';
-                endif;
-
-            elseif ($_template == 'testimonial'):
-                $cacheKey = $_template;
-
-                $testimonials = $this->em->getRepository(\AppEntity\AppTestimonials::class)->createQueryBuilder('a')
-                        ->where('a.status = 1')->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM)
-                        ->getQuery()
-                        ->useQueryCache(true)
-                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-testimonials-list-' . $cacheKey)
-                        ->getResult();
-
-                $data['testimonials'] = $testimonials;
+//            elseif ($_template == 'philanthropize'):
+//
+//                $application = $this->container->get('Application');
+//
+//                $routeMatch = $application->getMvcEvent()->getRouteMatch();
+//                $currentRoute = $routeMatch->getMatchedRouteName();
+//                $_rmParams = $routeMatch->getParams() ?: [];
+//                $data['currentRoute'] = $currentRoute;
+//                $data['currentRouteParams'] = $_rmParams;
+//                $showDatas = $blockconfig['show-datas'] ?? [];
+//                if (in_array('list', $showDatas)):
+//                    $qb = $this->em->getRepository(\AppEntity\AppPhilanthropize::class)->createQueryBuilder('a');
+//                    $qb->where('a.status >= 1')->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM);
+//                    $page = (int) ($_REQUEST['page'] ?? 1);
+//                    $limit = 20;
+//                    if ($page < 1):
+//                        $page = 1;
+//                    endif;
+//                    $offset = ($page - 1) * $limit;
+//                    $qbTotal = clone $qb;
+//                    $_total = $qbTotal->select('count(a.id)')
+//                            ->getQuery()
+//                            ->useQueryCache(true)
+//                            ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-philanthropize-total')
+//                            ->getSingleScalarResult();
+//                    $items = $qb->setMaxResults($limit)
+//                            ->setFirstResult($offset)
+//                            ->orderBy('a.id', 'desc')
+//                            ->getQuery()
+//                            ->useQueryCache(true)
+//                            ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-philanthropize-list-page' . $page)
+//                            ->getResult();
+//                    $data['items'] = $items;
+//                    $data['limit'] = $limit;
+//                    $data['page'] = $page;
+//                    $data['total'] = $_total;
+//                endif;
+//                if (in_array('form', $showDatas)):
+//                    $user = $this->container->get('Laminas\Authentication\AuthenticationService')->getIdentity();
+//                    $data['form'] = new \Frontend\Dashboard\Form\Philanthropize($this->em, $user);
+//                endif;
+//            elseif ($_template == 'news'):
+//                $application = $this->container->get('Application');
+//
+//                $routeMatch = $application->getMvcEvent()->getRouteMatch();
+//                $currentRoute = $routeMatch->getMatchedRouteName();
+//                $_rmParams = $routeMatch->getParams() ?: [];
+//                $data['currentRoute'] = $currentRoute;
+//                $data['currentRouteParams'] = $_rmParams;
+//            elseif ($_template == 'products') :
+//
+//                $qb = $this->em->getRepository(\AppEntity\AppProducts::class)->createQueryBuilder('a');
+//                $qb->where('a.status = 1');
+//                $cacheKey = $_template;
+//
+//                $products = $qb->setMaxResults(24)
+//                        ->orderBy('a.ordering', 'desc')
+//                        ->addOrderBy('a.id', 'desc')
+//                        ->getQuery()
+//                        ->useQueryCache(true)
+//                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-products-list-' . $cacheKey)
+//                        ->getResult();
+//                $data['products'] = $products;
+//                if (!$products) :
+//                    return '';
+//                endif;
+//
+//            elseif ($_template == 'testimonial'):
+//                $cacheKey = $_template;
+//
+//                $testimonials = $this->em->getRepository(\AppEntity\AppTestimonials::class)->createQueryBuilder('a')
+//                        ->where('a.status = 1')->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM)
+//                        ->getQuery()
+//                        ->useQueryCache(true)
+//                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-testimonials-list-' . $cacheKey)
+//                        ->getResult();
+//
+//                $data['testimonials'] = $testimonials;
 
             endif;
             if ($this->globalParams) :

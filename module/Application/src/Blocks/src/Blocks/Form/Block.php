@@ -51,7 +51,7 @@ class Block extends AbstractForm {
             'name' => 'config[categories]',
             'type' => 'select',
             'options' => ['label' => 'Chọn danh mục','value_options'=>'getPostCategoriesOptions'],
-            'attributes' => [ 'class' => 'form-control selectpicker','data-class'=>'showbyblocktype blocktype-top-categories','multiple'=>true,'value'=>$blockconfig['categories']??[]]
+            'attributes' => [ 'class' => 'form-control selectpicker','data-class'=>'showbyblocktype blocktype-top-categories blocktype-post-newest','multiple'=>true,'value'=>$blockconfig['categories']??[]]
         ]);
         $this->addElement([
             'name' => 'config[youtube-categories]',

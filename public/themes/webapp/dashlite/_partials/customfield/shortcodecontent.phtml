@@ -42,7 +42,7 @@ $counter = count($shortcodeContentJsonArr);
                     <div class='shortcodecontent bg-light mt-3 px-3 py-2'>
                         <ul class="px-3 shortcodeshow">
                             <?php foreach ($shortcodeContentJsonArr as $k => $block): ?>
-                                <li class="row bg-white py-1 <?php echo $k ? 'border-top' : '' ?> data-index="<?php echo $k ?>">
+                                <li class="row py-1 <?php echo $k ? 'border-top' : '' ?>" data-index="<?php echo $k ?>">
                                     <div class="col"><?php echo $block['name'] ?></div>
                                     <div class="col-auto pr-0">
                                         <?php if (($k + 1) < $counter): ?>
