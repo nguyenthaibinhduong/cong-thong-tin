@@ -139,6 +139,136 @@ body,.font-base-font{
     color:rgb(35, 35, 35);
 
 }
+/* ====== Editor Content Style (SEO + Readability) ====== */
+.content-wysiwyg {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: #222;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    max-width: 100%;
+}
+
+/* ----- Heading Styles ----- */
+.content-wysiwyg h1,
+.content-wysiwyg h2,
+.content-wysiwyg h3,
+.content-wysiwyg h4,
+.content-wysiwyg h5,
+.content-wysiwyg h6 {
+    font-weight: 600;
+    line-height: 1.4;
+    margin: 1.6em 0 0.6em;
+    color: #111;
+}
+
+  /* ~16px */
+
+/* ----- Paragraph & Text ----- */
+.content-wysiwyg p {
+    margin: 1em 0;
+    text-align: justify;
+    color: #333;
+}
+
+.content-wysiwyg strong {
+    font-weight: 600;
+}
+
+.content-wysiwyg em {
+    font-style: italic;
+}
+
+/* ----- Links ----- */
+.content-wysiwyg a {
+    color: #0066cc;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.content-wysiwyg a:hover {
+    text-decoration: underline;
+    color: #004999;
+}
+
+/* ----- Lists ----- */
+.content-wysiwyg ul,
+.content-wysiwyg ol {
+    margin: 1em 0 1em 2em;
+    padding: 0;
+}
+.content-wysiwyg ul li,
+.content-wysiwyg ol li {
+    margin: 0.4em 0;
+}
+
+/* ----- Images ----- */
+.content-wysiwyg img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5em auto;
+    border-radius: 6px;
+}
+
+/* ----- Blockquote ----- */
+.content-wysiwyg blockquote {
+    margin: 1.5em 0;
+    padding: 1em 1.5em;
+    background: #f8f9fa;
+    border-left: 4px solid #ccc;
+    color: #555;
+    font-style: italic;
+}
+
+/* ----- Tables ----- */
+.content-wysiwyg table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5em 0;
+    font-size: 0.95rem;
+}
+.content-wysiwyg th,
+.content-wysiwyg td {
+    border: 1px solid #ddd;
+    padding: 0.6em 0.8em;
+    text-align: left;
+}
+.content-wysiwyg th {
+    background-color: #f1f3f5;
+    font-weight: 600;
+}
+
+/* ----- Code & Pre ----- */
+.content-wysiwyg pre,
+.content-wysiwyg code {
+    font-family: "Fira Code", monospace;
+    background: #f5f5f5;
+    border-radius: 4px;
+}
+.content-wysiwyg code {
+    padding: 2px 6px;
+    font-size: 0.95em;
+}
+.content-wysiwyg pre {
+    padding: 1em;
+    overflow-x: auto;
+}
+
+/* ----- Responsive images and videos ----- */
+.content-wysiwyg iframe,
+.content-wysiwyg video {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 1.5em auto;
+}
+
+/* ----- Horizontal line ----- */
+.content-wysiwyg hr {
+    border: none;
+    border-top: 1px solid #ddd;
+    margin: 2em 0;
+}
 .dl-menuwrapper li a.p-0{
     padding:0
 }
@@ -168,24 +298,24 @@ body,.font-base-font{
 .content-wysiwyg strong{
     font-weight:700
 }
-.content-wysiwyg h1{
-    font-size:2.5rem
-}
-.content-wysiwyg h2{
-    font-size:2rem
-}
-.content-wysiwyg h3{
-    font-size:1.75rem
-}
-.content-wysiwyg h4{
-    font-size:1.5rem
-}
-.content-wysiwyg h5{
-    font-size:1.25rem
-}
-.content-wysiwyg h6{
-    font-size:1rem
-}
+.content-wysiwyg h1 {
+    font-size: 2rem;
+}   /* ~32px */
+.content-wysiwyg h2 {
+    font-size: 1.75rem;
+} /* ~28px */
+.content-wysiwyg h3 {
+    font-size: 1.5rem;
+}  /* ~24px */
+.content-wysiwyg h4 {
+    font-size: 1.25rem;
+} /* ~20px */
+.content-wysiwyg h5 {
+    font-size: 1.1rem;
+}  /* ~18px */
+.content-wysiwyg h6 {
+    font-size: 1rem;
+}  
 .content-wysiwyg li{
     padding-left: 1rem;
     position: relative;
@@ -506,15 +636,15 @@ button.dl-trigger.bg-gray-500{
     background-color:#0284c7
 }
 .play-btn .fa-pause-circle {
-  display: none;
+    display: none;
 }
 
 .play-btn.playing .fa-play-circle {
-  display: none;
+    display: none;
 }
 
 .play-btn.playing .fa-pause-circle {
-  display: inline;
+    display: inline;
 }
 @media (max-width: 767px) {
     .main .wraper {
