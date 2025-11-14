@@ -12,8 +12,6 @@ class Block extends AbstractForm {
      */
     public function __construct($em = null, $item = null, $config = []) {
         // we want to ignore the name passed
-        $this->em = $em;
-//        $this->cateid = 0;
         $_blockconfig = ($item) ? $item->getConfig() : null;
         $blockconfig = [];
         if ($_blockconfig) :

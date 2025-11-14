@@ -202,22 +202,25 @@ var App = {
         //    })
 
         if (jQuery(".custom-file-input").length) {
-            var $default = jQuery(".custom-file-label").text();
+//            var $default = jQuery(".custom-file-input + .custom-file-label").text();
             jQuery(".custom-file-input").change(function () {
                 var parent = jQuery(this).parent();
                 var files = jQuery(this)[0].files;
+                var label =  parent.find(".custom-file-label");
                 if (files.length) {
                     for (var $i = 0; $i < files.length; $i++) {
                         var filetype = files[$i].type;
                         if (files[$i].size > 10 * 1024 * 1024) {
                             jQuery(this).val("");
-                            parent.find(".custom-file-label").addClass("error");
+                            label.addClass("text-red-500");
                             return false;
                         }
                     }
-                    parent.find(".custom-file-label").removeClass("error");
+                    label.removeClass("text-red-500");
                     if (files.length == 1) {
-                        parent.find(".custom-file-label").text(files[0].name);
+                        label.text(files[0].name);
+                    }else{
+                          label.text('Đã chọn '+files.length+' tệp');
                     }
                 }
             });

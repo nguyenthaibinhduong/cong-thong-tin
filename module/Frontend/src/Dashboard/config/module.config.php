@@ -32,14 +32,25 @@ return [
                         ],
                     ],
                    
-                    'comment' => [
+                    'reflect' => [
                         'type' => Segment::class,
 //                        'priority' => 2,
                         'options' => [
-                            'route' => 'gui-binh-luan',
+                            'route' => 'hoi-dap',
                             'defaults' => [
                                 'controller' =>IndexController::class,
-                                'action' => 'comment',
+                                'action' => 'reflect',
+                            ],
+                        ],
+                    ],
+                    'comments' => [
+                        'type' => Segment::class,
+//                        'priority' => 2,
+                        'options' => [
+                            'route' => 'gop-y',
+                            'defaults' => [
+                                'controller' =>IndexController::class,
+                                'action' => 'comments',
                             ],
                         ],
                     ],

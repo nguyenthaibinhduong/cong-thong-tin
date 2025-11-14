@@ -88,14 +88,14 @@ class AppReflect extends AbstractEntityModel{
     /**
      * @var string
      *
-     * @ORM\Column(name="images", type="text", nullable=true)
+     * @ORM\Column(name="documents", type="text", nullable=true)
      */
-    protected $images;
+    protected $documents;
     /**
-     * @var \AppEntity\AppContactReply
+     * @var \AppEntity\AppReflectReply
      *
-     * @ORM\OneToMany(targetEntity="AppEntity\AppContactReply", mappedBy="contact",indexBy="id")
-     * @ORM\Cache(usage="READ_WRITE", region="app_contact_reply")
+     * @ORM\OneToMany(targetEntity="AppEntity\AppReflectReply", mappedBy="reflect",indexBy="id")
+     * @ORM\Cache(usage="READ_WRITE", region="app_reflect_reply")
      * @ORM\OrderBy({"id" = "ASC"})
      */
     protected $reply;
@@ -359,37 +359,37 @@ class AppReflect extends AbstractEntityModel{
     }
 
     /**
-     * Set images.
+     * Set documents.
      *
-     * @param string|null $images
+     * @param string|null $documents
      *
      * @return AppReflect
      */
-    public function setImages($images = null)
+    public function setDocuments($documents = null)
     {
-        $this->images = $images;
+        $this->documents = $documents;
 
         return $this;
     }
 
     /**
-     * Get images.
+     * Get documents.
      *
      * @return string|null
      */
-    public function getImages()
+    public function getDocuments()
     {
-        return $this->images;
+        return $this->documents;
     }
 
     /**
      * Add reply.
      *
-     * @param \AppEntity\AppContactReply $reply
+     * @param \AppEntity\AppReflectReply $reply
      *
      * @return AppReflect
      */
-    public function addReply(\AppEntity\AppContactReply $reply)
+    public function addReply(\AppEntity\AppReflectReply $reply)
     {
         $this->reply[] = $reply;
 
@@ -399,11 +399,11 @@ class AppReflect extends AbstractEntityModel{
     /**
      * Remove reply.
      *
-     * @param \AppEntity\AppContactReply $reply
+     * @param \AppEntity\AppReflectReply $reply
      *
      * @return boolean TRUE if this collection contained the specified element, FALSE otherwise.
      */
-    public function removeReply(\AppEntity\AppContactReply $reply)
+    public function removeReply(\AppEntity\AppReflectReply $reply)
     {
         return $this->reply->removeElement($reply);
     }

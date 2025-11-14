@@ -39,7 +39,7 @@ endif;
 
 $this->partial('blocks/seo', ['title' => $title, 'desc' => $desc, 'ogurl' => $this->serverUrl(true), 'keywords' => $key, 'img' => $shareimg]);
 // $bannerList = $this->Entity("getCustomFieldGroups" , $page);
-echo '<div class="wrapper">'.$this->Content()->do_shortcode($content , false , ['page' => $page] ).'</div>';
+echo '<div class="wraper">'.$this->Content()->do_shortcode($content , false , ['page' => $page] ).'</div>';
 if($csscustom = $page->getCsscustom()):
     echo '<style>'.$csscustom.'</style>';
 endif;

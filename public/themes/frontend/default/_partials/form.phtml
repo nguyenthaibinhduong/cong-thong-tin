@@ -47,9 +47,13 @@ $config = ($config ?? null) ? $config : $this->Config()->getSettings('all');
                                 echo ($required) ? ' <sup class="text-danger">*</sup>' : '';
                             endif;
                             ?>
-                            <?php if ($type == 'file'): ?>
-                                <div class="custom-file">
-                                    <?php echo $this->formElement($element); ?>
+                            <?php if ($type == 'file'):
+                                $labelClass = $options['label_attributes']['visualinputclass']??'';
+                                ?>
+                                <div class="custom-file <?php echo $labelClass?>">
+                                    <?php echo $this->formElement($element);
+                                    
+                                    ?>
                                     <label class="custom-file-label" for="file<?php echo $name?>"><?php echo $this->translate('Choose file') ?></label>
                                 </div>
                                 <?php

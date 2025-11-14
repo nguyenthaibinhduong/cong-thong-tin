@@ -1,0 +1,23 @@
+<?php
+
+namespace Application\Reflects\Form;
+
+use AppKernel\Form\AbstractForm;
+
+class Reflect extends AbstractForm {
+
+    /**
+     *
+     * @var Doctrine\ORM\EntityManager; 
+     */
+    public function __construct($em = null, $item = null, $config = []) {
+        parent::__construct($em, $item, $config);
+//         $_bannerSettings = ($item) ? $item->settings : null;
+//        $bannerSettings = ($_bannerSettings)?json_decode($_bannerSettings, true):[];
+        $this->addElement(['name' => 'id', 'type' => 'hidden'])
+                ->addElement(['name' => 'name', 'options' => ['label' => 'Title'], 'attributes' => ['data-class' => 'col-xs-12 col-sm-12']])
+               
+        ;
+       
+    }
+}
