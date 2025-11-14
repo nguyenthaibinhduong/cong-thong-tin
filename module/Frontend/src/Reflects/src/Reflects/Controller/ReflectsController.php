@@ -1,6 +1,6 @@
 <?php
 
-namespace Frontend\Posts\Controller;
+namespace Frontend\Reflects\Controller;
 
 // zend libs
 use AppKernel\Controller\AbstractApplicationController;
@@ -43,10 +43,8 @@ class ReflectsController extends AbstractApplicationController {
         $search = (isset($currentQuery['search']) && trim($currentQuery['search'])) ? trim($currentQuery['search']) : '';
         $qb = $this->em->getRepository(\AppEntity\AppReflect::class)->createQueryBuilder('a', 'a.id');
 //        $now = new \DateTime();
-        $qb->where('a.status=3') //public
-                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
-        $category = null;
-
+        $qb->where('a.status=3'); //public
+//                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
         $cacheKey = '';
 
         if (strlen($search) > 2):
@@ -79,7 +77,6 @@ class ReflectsController extends AbstractApplicationController {
                         ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-total' . $_cacheKey)
                         ->getSingleScalarResult();
         $posts = $qb->setMaxResults($limit)->setFirstResult($offset)->orderBy('a.created', 'desc')
-                ->select('a.id,a.name,a.alias,a.youtubeUrl,a.youtubeId,a.youtubeThumbnail image,c.id category,a.excerpt,a.publishedFrom')
                 ->getQuery()
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-list' . $_cacheKey)
@@ -113,7 +110,7 @@ class ReflectsController extends AbstractApplicationController {
             'search' => $search,
             'currentQuery' => $currentQuery,
             'settings' => $this->settings,
-            'category' => $category,
+//            'category' => $category,
              'form' => $form,
 //            'categories' => $categories,
             'posts' => array_values($posts),

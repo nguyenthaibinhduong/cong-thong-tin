@@ -12,6 +12,7 @@ $modules = require __DIR__ . '/modules.config.php';
 //$modules[]='Frontend';
 $modules[]='Frontend\Dashboard';
 $modules[]='Frontend\Posts';
+$modules[]='Frontend\Reflects';
 $fileName = pathinfo(__FILE__, PATHINFO_FILENAME).'.cache';
 if (!defined('APPLICATION_ENV')):
     $env = getenv('APPLICATION_ENV') ?: 'production';

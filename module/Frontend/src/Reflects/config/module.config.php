@@ -29,8 +29,19 @@ return [
                                 'options' => [
                                     'route' => ':alias',
                                     'defaults' => array(
-                                        'controller' => PostsController::class,
+                                        'controller' => ReflectsController::class,
                                         'action' => 'detail',
+                                    ),
+                                ]
+                            ],
+                            'form' => [
+                                'type' => Segment::class,
+                                'priority' => 1,
+                                'options' => [
+                                    'route' => 'form',
+                                    'defaults' => array(
+                                        'controller' => ReflectsController::class,
+                                        'action' => 'form',
                                     ),
                                 ]
                             ],

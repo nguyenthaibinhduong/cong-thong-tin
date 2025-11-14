@@ -32,28 +32,28 @@ return [
                         ],
                     ],
                    
-                    'reflect' => [
-                        'type' => Segment::class,
-//                        'priority' => 2,
-                        'options' => [
-                            'route' => 'hoi-dap',
-                            'defaults' => [
-                                'controller' =>IndexController::class,
-                                'action' => 'reflect',
-                            ],
-                        ],
-                    ],
-                    'comments' => [
-                        'type' => Segment::class,
-//                        'priority' => 2,
-                        'options' => [
-                            'route' => 'gop-y',
-                            'defaults' => [
-                                'controller' =>IndexController::class,
-                                'action' => 'comments',
-                            ],
-                        ],
-                    ],
+//                    'reflect' => [
+//                        'type' => Segment::class,
+////                        'priority' => 2,
+//                        'options' => [
+//                            'route' => 'hoi-dap',
+//                            'defaults' => [
+//                                'controller' =>IndexController::class,
+//                                'action' => 'reflect',
+//                            ],
+//                        ],
+//                    ],
+//                    'comments' => [
+//                        'type' => Segment::class,
+////                        'priority' => 2,
+//                        'options' => [
+//                            'route' => 'gop-y',
+//                            'defaults' => [
+//                                'controller' =>IndexController::class,
+//                                'action' => 'comments',
+//                            ],
+//                        ],
+//                    ],
                    
                     'search' => [
                         'type' => Segment::class,
