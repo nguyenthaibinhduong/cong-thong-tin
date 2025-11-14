@@ -37,11 +37,11 @@ class PhotosController extends AbstractApplicationController {
     public function listAction() {
 //        $locale = (isset($_COOKIE['flang'])) ? $_COOKIE['flang'] : 'vi';
         $template = 'list';
-        $cate = ($_cate = trim($this->params()->fromRoute('cate', 'c'))) ? $_cate : 'c';
+//        $cate = ($_cate = trim($this->params()->fromRoute('cate', 'c'))) ? $_cate : 'c';
         $currentQuery = $this->request->getQuery()->toArray();
         $page = (isset($currentQuery['page']) && (int) $currentQuery['page'] >= 1) ? (int) $currentQuery['page'] : 1;
         $search = (isset($currentQuery['search']) && trim($currentQuery['search'])) ? trim($currentQuery['search']) : '';
-        $tag = (isset($currentQuery['tag']) && trim($currentQuery['tag'])) ? trim($currentQuery['tag']) : '';
+//        $tag = (isset($currentQuery['tag']) && trim($currentQuery['tag'])) ? trim($currentQuery['tag']) : '';
         $qb = $this->em->getRepository(\AppEntity\AppPostImage::class)->createQueryBuilder('a', 'a.id');
         $now = new \DateTime();
         $qb->where('a.status=3') //public
@@ -102,7 +102,7 @@ class PhotosController extends AbstractApplicationController {
             $visitorSearch = new \AppEntity\AppVisitorSearch();
             $visitorSearch->setKeyword($search);
             $visitorSearch->setAlias($_search);
-            $visitorSearch->setType('post');
+            $visitorSearch->setType('photo');
             $visitorSearch->setSearchDate(new \DateTime());
             $this->em->persist($visitorSearch);
             $this->flush();

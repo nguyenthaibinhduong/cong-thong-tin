@@ -102,7 +102,7 @@ class VideosController extends AbstractApplicationController {
             $visitorSearch = new \AppEntity\AppVisitorSearch();
             $visitorSearch->setKeyword($search);
             $visitorSearch->setAlias($_search);
-            $visitorSearch->setType('post');
+            $visitorSearch->setType('video');
             $visitorSearch->setSearchDate(new \DateTime());
             $this->em->persist($visitorSearch);
             $this->flush();

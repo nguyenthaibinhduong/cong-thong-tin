@@ -37,7 +37,7 @@ class EmagazinesController extends AbstractApplicationController {
     public function listAction() {
 //        $locale = (isset($_COOKIE['flang'])) ? $_COOKIE['flang'] : 'vi';
         $template = 'list';
-        $cate = ($_cate = trim($this->params()->fromRoute('cate', 'c'))) ? $_cate : 'c';
+//        $cate = ($_cate = trim($this->params()->fromRoute('cate', 'c'))) ? $_cate : 'c';
         $currentQuery = $this->request->getQuery()->toArray();
         $page = (isset($currentQuery['page']) && (int) $currentQuery['page'] >= 1) ? (int) $currentQuery['page'] : 1;
         $search = (isset($currentQuery['search']) && trim($currentQuery['search'])) ? trim($currentQuery['search']) : '';
@@ -102,7 +102,7 @@ class EmagazinesController extends AbstractApplicationController {
             $visitorSearch = new \AppEntity\AppVisitorSearch();
             $visitorSearch->setKeyword($search);
             $visitorSearch->setAlias($_search);
-            $visitorSearch->setType('post');
+            $visitorSearch->setType('emagazine');
             $visitorSearch->setSearchDate(new \DateTime());
             $this->em->persist($visitorSearch);
             $this->flush();
