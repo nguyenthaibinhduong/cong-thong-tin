@@ -107,7 +107,7 @@ class Reflect extends AbstractForm {
             ]
         ]);
         $this->addElement([
-            'name' => 'refect_csrf',
+            'name' => 'reflect_csrf',
             'type' => 'csrf'
         ]);
         $this->addElement([

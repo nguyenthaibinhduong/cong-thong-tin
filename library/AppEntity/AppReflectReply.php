@@ -65,7 +65,15 @@ class AppReflectReply extends AbstractEntityModel{
      * })
      */
     protected $organization;
-    
+     /**
+     * @var \AppEntity\AppAdminUsers
+     * 
+     * @ORM\ManyToOne(targetEntity="AppEntity\AppAdminUsers")
+     * @ORM\JoinColumns({
+     *   @ORM\JoinColumn(name="replied_by", referencedColumnName="id",nullable=true,onDelete="SET NULL")
+     * })
+     */
+    protected $repliedBy;
    
 
     /**
@@ -196,5 +204,29 @@ class AppReflectReply extends AbstractEntityModel{
     public function getOrganization()
     {
         return $this->organization;
+    }
+
+    /**
+     * Set repliedBy.
+     *
+     * @param \AppEntity\AppAdminUsers|null $repliedBy
+     *
+     * @return AppReflectReply
+     */
+    public function setRepliedBy(?\AppEntity\AppAdminUsers $repliedBy = null)
+    {
+        $this->repliedBy = $repliedBy;
+
+        return $this;
+    }
+
+    /**
+     * Get repliedBy.
+     *
+     * @return \AppEntity\AppAdminUsers|null
+     */
+    public function getRepliedBy()
+    {
+        return $this->repliedBy;
     }
 }

@@ -90,19 +90,16 @@ class ReflectsController extends AbstractApplicationController {
 //                ->andWhere("(a.publishedFrom <= :tocreateddate or a.publishedFrom is null)")
 //                ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
 //                ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'));
-
 //        $categories = $qbcate->setMaxResults(10)
 //                ->orderBy('c.lft', 'asc')
 //                ->addOrderBy('c.ordering', 'asc')
 //                ->getQuery()
 //                ->useResultCache($this->cacheEnable, $this->cacheTime, 'top-categories')
 //                ->getResult();
-        $form = new \Frontend\Dashboard\Form\Reflect($this->em,null,$this->config);
-//        $formSession = new \Laminas\Session\Container('reflect');
-
-        if ($this->request->isPost()) :
-            
-        endif;
+        $form = new \Frontend\Dashboard\Form\Reflect($this->em, null, $this->config);
+        $formSession = new \Laminas\Session\Container('reflect');
+        $sessionData = $formSession->getArrayCopy('reflect-form');
+        $form->setData($sessionData['reflect-form']??[]);
         $variables = [
             'limit' => $limit,
             'page' => $page,
@@ -111,7 +108,7 @@ class ReflectsController extends AbstractApplicationController {
             'currentQuery' => $currentQuery,
             'settings' => $this->settings,
 //            'category' => $category,
-             'form' => $form,
+            'form' => $form,
 //            'categories' => $categories,
             'posts' => array_values($posts),
         ];
@@ -166,13 +163,75 @@ class ReflectsController extends AbstractApplicationController {
 
         return $this->display($variables);
     }
-    public function formAction(){
-        $form = new \Frontend\Dashboard\Form\Reflect($this->em,null,$this->config);
+
+    public function formAction() {
+        $form = new \Frontend\Dashboard\Form\Reflect($this->em, null, $this->config);
         $formSession = new \Laminas\Session\Container('reflect');
 
         if ($this->request->isPost()) :
-            
+            $refer = $_SERVER['HTTP_REFERER'] ?? '';
+            $captcha = new \Laminas\Captcha\Image();
+            $csrf = new \Laminas\Validator\Csrf();
+            $data = $this->request->getPost()->toArray();
+            $session = new \Laminas\Session\Container('Laminas_Validator_Csrf_salt_reflect_csrf');
+            $csrf->setSession($session);
+            $formSession->offsetSet('reflect-form', $data);
+            $form->setData($data);
+            if ($form->isValid()) :
+                if (!$captcha->isValid(['id' => $data['captcha']['id'], 'input' => $data['captcha']['input']])) :
+                    $this->flashMessenger()->addErrorMessage('The captcha code is wrong');
+                    return ($refer) ? $this->redirect()->toUrl($refer) : $this->redirect()->toRoute('home/reflects');
+                endif;
+                if (!$csrf->isValid($data['reflect_csrf'])) :
+                    $this->flashMessenger()->addErrorMessage('Bạn nhập quá lâu. Vui lòng gửi lại yêu cầu');
+                    return ($refer) ? $this->redirect()->toUrl($refer) : $this->redirect()->toRoute('home/reflects');
+                endif;
+
+                if (!isset($data['name']) || !trim($data['name'])) :
+                    $this->flashMessenger()->addErrorMessage('Vui lòng nhập tên của bạn');
+                    return ($refer) ? $this->redirect()->toUrl($refer) : $this->redirect()->toRoute('home/reflects');
+                endif;
+                if (!isset($data['message']) || !trim($data['message'])):
+                    $this->flashMessenger()->addErrorMessage('Please enter the reflect content');
+                    return ($refer) ? $this->redirect()->toUrl($refer) : $this->redirect()->toRoute('home/reflects');
+                endif;
+                $data['phone'] = (isset($data['phone'])) ? $this->validatePhoneNumber($data['phone']) : '';
+                if (!$data['phone']) :
+                    $this->flashMessenger()->addErrorMessage('Vui lòng nhập số điện thoại của bạn');
+                    return ($refer) ? $this->redirect()->toUrl($refer) : $this->redirect()->toRoute('home/reflects');
+                endif;
+                $data['email'] = isset($data['email']) ? $this->validateEmail($data['email']) : '';
+
+                $data['created'] = new \DateTime();
+                $data['status'] = 0;
+                
+                $item = new \AppEntity\AppReflect();
+                foreach ($data as $key => $value) :
+                    $field = 'set' . ucfirst($key);
+                    if (method_exists($item, $field)) :
+                        $item->$field($value);
+                    endif;
+                endforeach;
+               
+                $this->em->persist($item);
+
+                if ($this->flush()) :
+                    $this->upload($item,'setDocuments');
+//                    $formSession->offsetUnset('reflect-form');
+                    $adminUsers = $this->em->getRepository(\AppEntity\AppAdminUsers::class)->createQueryBuilder('a', 'a.id')->where('a.state = 1')->getQuery()->getResult();
+                    if ($adminUsers) :
+                        $heading = 'Có góp ý - phản ánh mới.';
+                        $content = 'Họ và tên: ' . $data['name'] . ', Số điện thoại:' . $data['phone'] . ', Email:' . $data['email'] . ' vừa gửi nội dung phản ánh. Nhấn vào đây để kiểm tra';
+                        $this->sendNotification($adminUsers, $heading, $content, '/admin/reflects');
+                    endif;
+                endif;
+                $this->flashMessenger()->addSuccessMessage('Nội dung góp ý, phản ánh đã được ghi nhận.');
+                return ($refer) ? $this->redirect()->toUrl($refer) : $this->redirect()->toRoute('home/reflects');
+
+            endif;
+
         endif;
+        
         $variables = [
             'settings' => $this->getSettings('all'),
             'form' => $form

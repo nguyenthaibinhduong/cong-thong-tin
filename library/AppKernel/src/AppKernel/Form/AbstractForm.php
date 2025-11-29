@@ -699,6 +699,22 @@ class AbstractForm extends Form {
 
         return $result;
     }
+    public function getOrganizationsOptions() {
+        if (!$this->em || !class_exists(\AppEntity\AppOrganization::class)) :
+            return ['' => 'Please choose'];
+        endif;
+        $datas = $this->em->getRepository(\AppEntity\AppOrganization::class)->createQueryBuilder('a', 'a.id')
+                        ->select('a.id value,a.name label')
+                        ->getQuery()->getResult();
+        $result = ['' => 'Please choose'];
+        if ($datas) :
+            foreach ($datas as $data) :
+                $result[$data['value']] = $data['label'];
+            endforeach;
+        endif;
+
+        return $result;
+    }
 
     public function getWidgetOptions() {
         if (!$this->em) :

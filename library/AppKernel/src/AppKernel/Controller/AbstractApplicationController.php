@@ -626,7 +626,7 @@ class AbstractApplicationController extends AbstractActionController {
         return base64_decode(str_pad(strtr($data, '-_', '+/'), strlen($data) % 4, '=', STR_PAD_RIGHT));
     }
 
-    public function upload($item = null, $size = [], $allowed = [], $autodelete = true, $folders = [], $fileNames = [], $textwatermask = '') {
+    public function upload($item = null, $setFunction = '', $allowed = [], $autodelete = true, $folders = [], $fileNames = []) {
         if (!$item):
             return false;
         endif;
@@ -648,8 +648,9 @@ class AbstractApplicationController extends AbstractActionController {
             $itemid = $item->getId();
             $now = new \DateTime();
             $dateFolder = $now->format('Y-m-d');
+            $gallery = [];
             foreach ($_files as $key => $files):
-                $setFunction = 'set' . ucfirst($key);
+
 //                $getFunction = 'get' . ucfirst($key);
                 $context = strtolower(str_replace('AppEntity\\', '', get_class($item))) . '_' . $key;
                 $folder = (isset($folders[$key]) && $folders[$key]) ? $folders[$key] : $context . '/' . $dateFolder . '/' . $itemid;
@@ -671,42 +672,22 @@ class AbstractApplicationController extends AbstractActionController {
                         'target' => $dist . DS . $file,
                         'overwrite' => true), $files['name']
                     );
-
-                    if (isset($mediaSettings[$context])):
-                        list($width, $height) = explode('x', $mediaSettings[$context], 2);
-                        if ((int) $width <= 0):
-                            $width = 300;
-                        else:
-                            $width = (int) $width;
-                        endif;
-                        if ((int) $height <= 0):
-                            $height = 300;
-                        else:
-                            $height = (int) $height;
-                        endif;
-                    elseif (isset($size[$key])):
-                        $width = $size[$key][0];
-                        $height = $size[$key][1];
-                    endif;
-
                     if ($adapter->receive($files['name'])):
-
-//                        if (!($image = $item->$getFunction())):
-//                            $image = new \AppEntity\AppMedia();
-//                        elseif ($autodelete):
-//                            $oldFile = $path . DS . $image->getName();
-//                            if (is_file($oldFile)):
-//                                unlink($oldFile);
-//                            endif;
-//                        endif;
                         $fullFileName = $settings['media']['mediapath'] . '/' . $file;
-                        $item->$setFunction($fullFileName);
+                        $gallery[] = $fullFileName;
+                        if (!$setFunction):
+                            $_setFunction = 'set' . ucfirst($key);
+                            $item->$_setFunction($fullFileName);
+                        endif;
                     else:
                         $this->flashMessenger()->addErrorMessage('Have error when uploading. Please submit again');
                         return false;
                     endif;
                 endif;
             endforeach;
+            if ($setFunction):
+                $item->$setFunction(json_encode($gallery));
+            endif;
             $this->em->persist($item);
             $this->flush();
             return true;
@@ -1194,6 +1175,9 @@ class AbstractApplicationController extends AbstractActionController {
             foreach ($data['mediafilename']['filename'] as $_key => $_file):
                 $__files = json_decode($_file, true);
                 if (!$__files):
+                     $field = $data['mediafilename']['name'][$_key];
+                     $methodSet = 'set' . ucfirst($field);
+                     $item->$methodSet(null);
                     continue;
                 endif;
                 $_files = array_unique($__files);
@@ -1388,116 +1372,6 @@ class AbstractApplicationController extends AbstractActionController {
         return new \Laminas\View\Model\JsonModel($val);
     }
 
-    public function checkVoucher($voucherCode, $date = null) {
-        if (!$date):
-            $date = new \DateTime();
-        endif;
-        if (!$voucherCode):
-            return ['msg' => $this->translator->translate('Invalid promo code')];
-        endif;
-        $voucher = $this->em->getRepository(\AppEntity\AppVoucher::class)->createQueryBuilder('a', 'a.id')
-                        ->where("a.status=1 and a.code='$voucherCode'")
-                        ->andWhere('(a.fromDate is null or a.fromDate <= :currentDate)')
-                        ->andWhere('(a.toDate is null or a.toDate >= :currentDate)')
-                        ->andWhere('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM)
-                        ->setParameter('currentDate', $date->format('Y-m-d H:i:s'))
-                        ->setMaxResults(1)
-                        ->getQuery()->getOneOrNullResult();
-        return $voucher;
-    }
-
-    public function getDiscountAmount(\AppEntity\AppVoucher $voucher, $total = 0) {
-        $applied = (int) $voucher->getApplied();
-        $available = (int) $voucher->getAvailable();
-        $discountAmount = 0;
-        if (($applied + 1) <= $available):
-            $tmpDiscount = (float) $voucher->getDiscount();
-            $maxDiscount = (float) $voucher->getMaxDiscount();
-            $amountDiscount = $voucher->getDiscountType() ? $tmpDiscount : ($tmpDiscount * $total / 100); //1 là giảm trực tiếp 0 là giảm theo %
-            if ($maxDiscount):
-                $totalDiscount = (($amountDiscount < $maxDiscount)) ? $amountDiscount : $maxDiscount;
-            else:
-                $totalDiscount = $amountDiscount;
-            endif;
-            $discountAmount = round($totalDiscount);
-        endif;
-        return $discountAmount;
-    }
-
-    public function downloadMedia($file, $explodeString = 'cabit-content/files/') {
-        $_file = trim($file);
-//                                                    $file ='https://cuahangsamsung.vn//cabit-content/files/2022/03/samsung-galaxy-a13-4g-1-3.png';
-        $patterns = [
-            '/\/\/dev.samsungshop.vn/',
-            '/\/\/cuahangsamsung.com/',
-            '/\/\/samsung.tabletplaza.vn/',
-            '/\/\/samsungshop.vn/',
-            '/\/\/cuahangsamsung.com.vn/',
-            '/\/\/cuahangtrainghiemsamsung.net/',
-            '/\/\/samsungbinhduong.com/',
-            '/\/\/samsungbinhduong.net/',
-            '/\/\/cuahangsamsung.net/',
-            '/\/\/tragopsamsung.com/',
-            '/\/\/tragopsamsung.net/',
-            '/\/\/samplaza.com/',
-            '/\/\/samplaza.vn/',
-            '/\/\/samplaza.net/',
-            '/\/\/samplaza.com.vn/',
-            '/\/\/cuahangsamsung.com/',
-        ];
-        $domain = '//cuahangsamsung.vn';
-        $replacements = [$domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain, $domain];
-        $file = preg_replace($patterns, $replacements, $_file);
-        $exploded = explode($explodeString, $file);
-
-        if (count($exploded) < 2):
-            if (((strpos($file, 'cuahangsamsung.vn') !== false)) && (strpos($file, 'wp-content/uploads') !== false)):
-                $file = preg_replace(['/wp-content\/uploads/'], ['cabit-content/files'], $file);
-                return $this->downloadMedia($file);
-            endif;
-        else:
-            $_baseName = basename($exploded[1]);
-        endif;
-        $pathinfo = pathinfo($_baseName);
-        if (!isset($pathinfo['extension'])):
-            return [];
-        endif;
-        $ext = $pathinfo['extension'];
-
-        $filename = $this->makeSafe($pathinfo['filename']) . ".{$ext}";
-        $folder = trim(str_replace($_baseName, '', $exploded[1]), '/');
-        if (!$folder):
-            return [];
-        endif;
-        $fullFolder = PATH_ROOT . '/' . $this->config['settings']['media']['mediapath'] . '/' . $folder;
-        if (!file_exists($fullFolder)):
-            mkdir($fullFolder, 0755, true);
-        endif;
-        $fullPathFile = $fullFolder . '/' . $filename;
-        if (!is_file($fullPathFile)):
-//                                                        file_put_contents($fullPathFile, file_get_contents(urlencode($file)));
-            $ch = curl_init();
-
-            curl_setopt($ch, CURLOPT_URL, $file);
-            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-            curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 0);
-            curl_setopt($ch, CURLOPT_COOKIESESSION, true);
-
-//                                                        curl_setopt($ch, CURLOPT_COOKIEFILE, 'cookies.txt');
-//                                                        curl_setopt($ch, CURLOPT_COOKIEJAR, 'cookies.txt');
-//                                                        curl_setopt($ch, CURLOPT_HTTPHEADER, $header);
-            $result = curl_exec($ch);
-            curl_close($ch);
-            if ($result):
-                file_put_contents($fullPathFile, $result);
-            else:
-                return [];
-            endif;
-
-        endif;
-        return ['folder' => $folder, 'filename' => $filename];
-    }
-
     public function getCitiesOptions() {
         if (!$this->em):
             return [];
@@ -1545,105 +1419,6 @@ class AbstractApplicationController extends AbstractActionController {
         endif;
 
         return $result;
-    }
-
-    public function checkShippingFee($sid = 0, $cityId = 0, $districtId = 0) {
-        $shippingMethod = ($sid) ? $this->em->getRepository(\AppEntity\AppShippingMethod::class)->findOneBy([
-                    'id' => $sid,
-                    'status' => 1
-                ]) : null;
-        if (!$shippingMethod):
-            return ['status' => 201, 'msg' => $this->translator->translate('Shipping method does not exist')];
-        else:
-            $type = $shippingMethod->getType();
-            if (!$type):
-                return ['status' => 200, 'msg' => $this->translator->translate('Success'), 'price' => 0];
-            elseif ($type == 1):
-                return ['status' => 200, 'msg' => $this->translator->translate('Success'), 'price' => $shippingMethod->getPrice()];
-            else:
-
-                $details = ($_details = $shippingMethod->getDetails()) ? json_decode($_details, true) : [];
-                $defaultPrice = -1;
-                $price = -1;
-                if ($details):
-                    foreach ($details as $detail):
-                        $_cityId = (int) $detail['cityId'];
-                        if ($_cityId):
-                            if ($_cityId === $cityId):
-                                if ($detail['districts']):
-                                    if (in_array($districtId, $detail['districts'])):
-                                        $_price = (float) $detail['price'];
-                                        if ($price == -1):
-                                            $price = $_price; // nếu chưa set giá
-                                        else:
-                                            if ($_price < $price):
-                                                $price = $_price; // nếu đã set giá thì lấy giá nhỏ nhơn
-                                            endif;
-                                        endif;
-                                    endif;
-                                else:
-                                    if ($price == -1):
-                                        $price = (float) $detail['price']; // nếu chưa set giá
-                                    endif;
-                                endif;
-                            endif;
-                        else:
-                            $_price = (float) $detail['price'];
-                            if ($defaultPrice == -1):
-                                $defaultPrice = $_price; // nếu chưa set giá
-                            else:
-                                if ($_price < $defaultPrice):
-                                    $defaultPrice = $_price; // nếu đã set giá thì lấy giá nhỏ nhơn
-                                endif;
-                            endif;
-                        endif;
-                    endforeach;
-                endif;
-                if (($price == -1) && ($defaultPrice != -1)):
-                    $price = $defaultPrice;
-                endif;
-
-                if ($price == -1):
-                    return ['status' => 201, 'msg' => $this->translator->translate('Delivery is not supported at your address'), 'price' => 0];
-                else:
-                    return ['status' => 200, 'msg' => $this->translator->translate('Success'), 'price' => $price];
-                endif;
-
-            endif;
-        endif;
-    }
-
-    public function getProductsByCates($categoryIds, $limit = 12) {
-        $data = [];
-        if ($categoryIds) :
-            $data['categories'] = $this->em->getRepository('AppEntity\AppProductCategories')->createQueryBuilder('a', 'a.id')
-                    ->where('a.status=1 and a.id IN (:categories)')->setParameter('categories', $categoryIds)
-                    ->select('a.id,a.name')->setMaxResults(12)
-                    ->orderBy('a.ordering', 'desc')
-                    ->addOrderBy('a.id', 'desc')
-                    ->getQuery()
-                    ->getResult();
-            $_categoryIds = ($data['categories']) ? array_keys($data['categories']) : [];
-            $qb = $this->em->getRepository('AppEntity\AppProducts')->createQueryBuilder('a', 'a.id');
-            $qb->where('a.status = 1')->join('a.categories', 'c');
-            $products = [];
-            foreach ($_categoryIds as $cat) :
-                $newQb = clone $qb;
-                $newQb->andWhere('c.id = ' . $cat);
-                $products[$cat] = $newQb->setMaxResults($limit)
-                        ->orderBy('c.ordering', 'desc')
-                        ->addOrderBy('a.ordering', 'desc')
-                        ->addOrderBy('a.id', 'desc')
-                        ->getQuery()
-                        ->getResult();
-
-            endforeach;
-            $data['products'] = $products;
-        else :
-            return '';
-        endif;
-
-        return $data;
     }
 
     public function insertChild(\AppEntity\AppCategories $parent, \AppEntity\AppCategories $child): void {

@@ -22,6 +22,10 @@ $allows = $this->User()->getRolesInlist($user,$currentRouter);
                                 'items' => $items,
                                 'fields' => [
                                     'name' => ['title'=>$this->translate('Title')],
+                                    'phone' => ['title'=>$this->translate('Phone')],
+                                    'email' => ['title'=>$this->translate('Email')],
+                                    'created' => ['title'=>$this->translate('Time')],
+                                    'status' => ['title'=>$this->translate('Status'),'text'=>$settings['reflect-statuses']],
                                 ],
                                 'currentQuery' => $currentQuery,
                                 'rules' => [

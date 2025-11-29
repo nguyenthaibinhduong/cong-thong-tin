@@ -360,7 +360,6 @@ return [
     'filemanager_deletefile'=>'Xoá tệp tin',
     'filemanager_renamefile'=>'Đổi tên',
     'filemanager_uploadfile'=>'Tải lên tệp tin',
-    
     'Filter' => 'Lọc Tìm Kiếm',
     'Filter By Price' => 'Lọc theo giá',
     'Finance' => 'Tài chính',
@@ -615,6 +614,7 @@ return [
     'Please enter password' => 'Vui lòng nhập mật khẩu',
     'Please enter referral code' => 'Vui lòng nhập mã giới thiệu',
     'Please enter the messenge' => 'Vui lòng nhập nội dung liên hệ',
+    'Please enter the reflect content' => 'Vui lòng nhập nội dung phản ánh',
     'Please enter the username and password' => 'Tên đăng nhập và mật khẩu không được để trống',
     'Please enter the your email' => 'Vui lòng nhập email',
     'Please enter the your phone number' => 'Vui lòng nhập số điện thoại',
@@ -731,6 +731,7 @@ return [
     'Repassword' => 'Nhập lại mật khẩu',
     'Repeater' => 'Vòng lặp',
     'Reply' => 'Trả lời',
+    'Reply Content'=>'Nội dung trả lời',
     'Request change password success, the recover code has been send to your email' => 'Yêu cầu đổi mật khẩu thành công, mã đã gửi đến email của bạn',
     'Request type' => 'Chọn loại yêu cầu',
     'Research - Analysis' => 'Nghiên cứu - Phân Tích',
