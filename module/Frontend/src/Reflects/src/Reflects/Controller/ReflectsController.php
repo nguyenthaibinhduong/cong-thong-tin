@@ -43,7 +43,7 @@ class ReflectsController extends AbstractApplicationController {
         $search = (isset($currentQuery['search']) && trim($currentQuery['search'])) ? trim($currentQuery['search']) : '';
         $qb = $this->em->getRepository(\AppEntity\AppReflect::class)->createQueryBuilder('a', 'a.id');
 //        $now = new \DateTime();
-        $qb->where('a.status=3'); //public
+        $qb->where('a.status=1'); //public
 //                ->leftJoin('a.category', 'c'); // parameter thay đổi nên ko cache được
         $cacheKey = '';
 
@@ -74,12 +74,12 @@ class ReflectsController extends AbstractApplicationController {
 
         $total = (int) $qbtotal->select('count(a.id)')->setMaxResults(1)->getQuery()
                         ->useQueryCache(true)
-                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-total' . $_cacheKey)
+                        ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-reflect-total' . $_cacheKey)
                         ->getSingleScalarResult();
         $posts = $qb->setMaxResults($limit)->setFirstResult($offset)->orderBy('a.created', 'desc')
                 ->getQuery()
                 ->useQueryCache(true)
-                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-list' . $_cacheKey)
+                ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-reflect-list' . $_cacheKey)
                 ->getResult();
         // danh mục tin tuc
 //        $qbcate = $this->em->getRepository(\AppEntity\AppPostVideo::class)->createQueryBuilder('a', 'a.id');

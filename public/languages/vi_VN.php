@@ -730,6 +730,7 @@ return [
     'Rent' => 'Thuê',
     'Repassword' => 'Nhập lại mật khẩu',
     'Repeater' => 'Vòng lặp',
+    'Replied' => 'Đã trả lời',
     'Reply' => 'Trả lời',
     'Reply Content'=>'Nội dung trả lời',
     'Request change password success, the recover code has been send to your email' => 'Yêu cầu đổi mật khẩu thành công, mã đã gửi đến email của bạn',
