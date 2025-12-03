@@ -34,7 +34,7 @@ return [
                             'add' => [
                                 'type' => Segment::class,
                                 'label' => 'Add',
-                                'group' => 'Banners',
+                                'group' => 'Reflects',
                                 'options' => [
                                     'route' => '/add',
                                     'constraints' => [
@@ -49,7 +49,7 @@ return [
                             'edit' => [
                                 'type' => Segment::class,
                                 'label' => 'Edit',
-                                'group' => 'Banners',
+                                'group' => 'Reflects',
                                 'options' => [
                                     'route' => '/edit[/:id]',
                                     'constraints' => [
@@ -61,10 +61,25 @@ return [
                                     ),
                                 ],
                             ],
+                            'reply' => [
+                                'type' => Segment::class,
+                                'label' => 'Reply',
+                                'group' => 'Reflects',
+                                'options' => [
+                                    'route' => '/reply/:id',
+                                    'constraints' => [
+                                        'id' => '[0-9]*'
+                                    ],
+                                    'defaults' => array(
+                                        'controller' => ReflectsController::class,
+                                        'action' => 'reply',
+                                    ),
+                                ],
+                            ],
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
-                                'group' => 'Banners',
+                                'group' => 'Reflects',
                                 'options' => [
                                     'route' => '/delete[/:id]',
                                     'constraints' => [
@@ -78,17 +93,17 @@ return [
                             ],
                         ]
                     ],
-                    'organizations' => [
+                    'reflect-organizations' => [
                         'type' => Segment::class,
-                        'label' => 'Organizations',
-                        'group' => 'Organizations',
+                        'label' => 'Reflect Organizations',
+                        'group' => 'Reflect Organizations',
                         'menu' => ['left'],
                         'icon' => 'fa fa-hospital-o',
                         'parent' => 'home/reflects',
                         'level' => 1,
                         'position' => 1,
                         'options' => [
-                            'route' => '/organizations',
+                            'route' => '/reflect-organizations',
                             'defaults' => array(
                                 'controller' => OrganizationsController::class,
                                 'action' => 'list',
@@ -99,7 +114,7 @@ return [
                             'add' => [
                                 'type' => Segment::class,
                                 'label' => 'Add',
-                                'group' => 'Organizations',
+                                'group' => 'Reflect Organizations',
                                 'options' => [
                                     'route' => '/add',
                                     'constraints' => [
@@ -114,7 +129,7 @@ return [
                             'edit' => [
                                 'type' => Segment::class,
                                 'label' => 'Edit',
-                                'group' => 'Organizations',
+                                'group' => 'Reflect Organizations',
                                 'options' => [
                                     'route' => '/edit[/:id]',
                                     'constraints' => [
@@ -129,7 +144,7 @@ return [
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
-                                'group' => 'Organizations',
+                                'group' => 'Reflect Organizations',
                                 'options' => [
                                     'route' => '/delete[/:id]',
                                     'constraints' => [

@@ -1,0 +1,9 @@
+<div class="nk-tb-col <?php echo $class??''?>">
+    <?php 
+    $file = $item->documentFile;
+    if($file):
+    ?>
+    <div class=""><a href="/<?php echo $file?>" download><i class="fa fa-download"></i></a></div>
+    <?php endif;?>
+        
+</div>

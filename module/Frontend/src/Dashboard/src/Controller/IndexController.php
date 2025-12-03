@@ -200,19 +200,6 @@ class IndexController extends AbstractApplicationController {
     }
 
    
-    public function reflectAction(){
-        $form = new \Frontend\Dashboard\Form\Reflect($this->em,null,$this->config);
-        $formSession = new \Laminas\Session\Container('reflect');
-
-        if ($this->request->isPost()) :
-            
-        endif;
-        $variables = [
-            'settings' => $this->getSettings('all'),
-            'form' => $form
-        ];
-        return $this->display($variables);
-    }
     public function switchLanguageAction() {
         $query = $this->getRequest()->getQuery()->toArray();
         $redirectUrl = '';
@@ -260,7 +247,7 @@ class IndexController extends AbstractApplicationController {
             $form->setData($data);
             if ($form->isValid()) :
                 if (!$captcha->isValid(['id' => $data['captcha']['id'], 'input' => $data['captcha']['input']])) :
-                    $this->flashMessenger()->addErrorMessage('The recover code is wrong');
+                    $this->flashMessenger()->addErrorMessage('The captcha code is wrong');
                     return $this->redirect()->toRoute('home/contact');
                 endif;
                 if (!$csrf->isValid($data['contact_csrf'])) :

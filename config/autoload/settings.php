@@ -127,6 +127,7 @@ return [
         'bool-statuses' => [1 => 'boolYes', 0 => 'boolNo'],
         'video-features' => [ 0 => 'boolNo',1 => 'boolYes'],
         'contact-statuses' => [0 => 'Pending', 1 => 'Completed', -1 => 'Spam'],
+        'reflect-statuses' => [0 => 'Pending', 1 => 'Replied', -1 => 'Spam'],
         'customer-levels' => [
             -2 => 'Bị khoá hồ sơ bán hàng',
             -1 => 'Từ chối hồ sơ',

@@ -60,6 +60,9 @@ class MediaHelper extends AbstractHelper {
     }
 
     public function getThumb($filename = '', $resizeOptions = ['width' => 400, 'height' => 300, 'extension' => '','quantity'=>100]) {
+       if(!$filename):
+           return null;
+       endif;
         if (!is_file(PATH_ROOT . $filename) && is_file(PATH_ROOT . DS . $filename)):
             $filename = DS . $filename;
         endif;
@@ -74,7 +77,7 @@ class MediaHelper extends AbstractHelper {
         $fileManager = new \GuillermoMartinez\Filemanager\Filemanager($fileConfig);
 
         $path = $sourceInfo['basename'];
-        $_mediaFolders = explode($settings['media']['mediapath'], $sourceInfo['dirname'], 2);
+        $_mediaFolders = explode($settings['media']['mediapath'],( $sourceInfo['dirname']??''), 2);
         $thumbFolder = ($_mediaFolders[1] ?? '');
 //        $thumb = $f->firstThumb($file, $path);
         $resize = [$resizeOptions['width'] ?? 400, $resizeOptions['height'] ?? 300, true, true];
@@ -87,14 +90,22 @@ class MediaHelper extends AbstractHelper {
             $extention = $_p['extension'];
         endif;
         $fullpaththumb = $fileManager->getFullPath() . DS . '_thumbs' . $thumbFolder . DS;
-        if (file_exists($fullpaththumb . $image_info['name']) === false):
+        if ((file_exists($fullpaththumb . $image_info['name']) === false) && (is_file(PATH_ROOT . $filename))):
             set_error_handler(function ($errno, $errstr) {
                 if (str_contains($errstr, 'Implicit conversion from float')) {
                     return true; // bỏ qua cảnh báo float -> int
                 }
                 return false; // xử lý các lỗi khác bình thường
             });
-            \Gregwar\Image\Image::open(PATH_ROOT . $filename)->zoomCrop((int) $image_info['width'], (int) $image_info['height'])->save($fullpaththumb . $image_info['name'], $extention, $resizeOptions['quantity']??100);
+            try {
+                \Gregwar\Image\Image::open(PATH_ROOT . $filename)->zoomCrop((int) $image_info['width'], (int) $image_info['height'])->save($fullpaththumb . $image_info['name'], $extention, $resizeOptions['quantity']??100);
+            } catch (\Gregwar\Image\Exceptions\GenerationError $exc) {
+               echo $exc->getTraceAsString();
+            } catch (\InvalidArgumentException $exc) {
+                echo $exc->getTraceAsString();
+            }
+
+            
             restore_error_handler();
         endif;
         $filename_new_first = $image_info['name'];

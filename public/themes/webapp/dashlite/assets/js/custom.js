@@ -1603,9 +1603,17 @@ var App = {
     BrowseServer: function (obj) {
         App.fileManagerObj = obj;
         var accept = jQuery(obj).data('accept');
-        var url = window.location.origin + "/filemanager"
+        var source = jQuery(obj).data('source');
+        var url = window.location.origin + "/filemanager";
+        var query = [];
         if (accept) {
-            url += "?ext=" + accept;
+            query.push("ext=" + accept);
+        }
+        if (source) {
+             query.push("source=" + source);
+        }
+        if(query.length){
+            url+='?'+query.join('&');
         }
         App.OpenServerBrowser(
                 url,
@@ -1977,13 +1985,12 @@ function removeItemGallery($elem) {
     var $fieldset = jQuery($elem).parents(".form-group");
     jQuery($elem).parent(".thumbnail-inner").remove();
     var allimage = [];
-    jQuery(".thumbnail.thumbnailmultiple img").each(function () {
+     $fieldset.find(".thumbnail.thumbnailmultiple img").each(function () {
         allimage.push(jQuery(this).attr("src"));
     });
-    //    console.log('xxx',$fieldset.find('.mediafilename'));
     $fieldset.find(".mediafilename").val(JSON.stringify(allimage));
-    if (!jQuery(".thumbnail.thumbnailmultiple").find(".thumbnail-inner").length) {
-        jQuery(".thumbnail.thumbnailmultiple").remove();
+    if (!$fieldset.find(".thumbnail.thumbnailmultiple").find(".thumbnail-inner").length) {
+        $fieldset.find(".thumbnail.thumbnailmultiple").remove();
     }
 }
 function setData(data) {
@@ -2031,10 +2038,9 @@ function setData(data) {
                 }
             }
             var allimage = [];
-            jQuery(".thumbnail.thumbnailmultiple img").each(function () {
+            fileManagerObj.parents(".form-group").find(".thumbnail.thumbnailmultiple img").each(function () {
                 allimage.push(jQuery(this).attr("src"));
             });
-
             fileManagerObj
                     .parents(".form-group")
                     .find(".mediafilename")

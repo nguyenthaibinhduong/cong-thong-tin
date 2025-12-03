@@ -32,6 +32,7 @@
             if ($type == 'file') :
                 $m = $element->getAttribute('multiple', NULL);
                 $accept = $element->getAttribute('accept');
+                $source = $element->getAttribute('data-source');
 
                 $accepts = $mediaSettings['media']['allow'];
                 $type_file = $element->getAttribute('data-file-type', 'image');
@@ -64,7 +65,7 @@
                     if (!$disabled):
                         ?>
                         <div>
-                            <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
+                            <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" data-source="<?php echo $source?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
                         </div>
                         <?php
                     endif;
@@ -188,7 +189,7 @@
 
                 <?php else : ?>
                     <div>
-                        <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
+                        <a onclick="App.BrowseServer(this)" data-file-type="<?php echo $type_file ?>" data-accept="<?php echo $accepts ?>" data-source="<?php echo $source?>" class="btn btn-info" data-is-multiple="<?php echo (($m === NULL) || ($m === false)) ? 0 : 1 ?>"><?php echo $this->translate('Choose file'); ?></a>
                     </div>
                     <input value="<?php echo $name ?>" name="mediafilename[name][]" type="hidden" />
                     <input value='<?php echo $filename ?>' name="mediafilename[filename][]" class="mediafilename" type="hidden" />

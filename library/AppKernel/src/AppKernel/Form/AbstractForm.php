@@ -323,11 +323,11 @@ class AbstractForm extends Form {
                 ]
             ],
         ];
-        
+
         $type = mb_strtolower(($option['type'] ?? 'text'));
         $id = ($option['attributes']['id'] ?? $type . $option['name']);
         $_option = $defaultOptions[$type] ?? $defaultOptions['text'];
-        if(!$captcha):
+        if (!$captcha):
             unset($_option['captcha']);
         endif;
         if (in_array($type, ['text', 'tel', 'email', 'search', 'number', 'url', 'textarea']) && !($option['attributes']['placeholder'] ?? false) && ($option['options']['label'] ?? false)):
@@ -599,10 +599,12 @@ class AbstractForm extends Form {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('post', $excludeId);
     }
+
     public function getYoutubeCategoriesOptions($optionParams = []) {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('youtubefeed', $excludeId);
     }
+
     public function getRssCategoriesOptions($optionParams = []) {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('feed', $excludeId);
@@ -691,6 +693,25 @@ class AbstractForm extends Form {
                         ->select('a.id value,a.name label')
                         ->getQuery()->getResult();
         $result = ['' => 'Choose brand'];
+        if ($datas) :
+            foreach ($datas as $data) :
+                $result[$data['value']] = $data['label'];
+            endforeach;
+        endif;
+
+        return $result;
+    }
+
+    public function getOrganizationsOptions($type = 0) {
+        if (!$this->em || !class_exists(\AppEntity\AppOrganization::class)) :
+            return ['' => 'Please choose'];
+        endif;
+        $datas = $this->em->getRepository(\AppEntity\AppOrganization::class)->createQueryBuilder('a', 'a.id')
+                        ->select('a.id value,a.name label')
+                        ->where("a.type=$type")
+                        ->orderBy('a.name', 'asc')
+                        ->getQuery()->getResult();
+        $result = ['' => 'Please choose'];
         if ($datas) :
             foreach ($datas as $data) :
                 $result[$data['value']] = $data['label'];

@@ -81,11 +81,73 @@ class ReflectsController extends AbstractApplicationController {
             'page' => $page,
             'from' => $firstResult,
             'ordering' => $ordering,
+            'settings'=>$this->config['settings'],
             'items' => $items
         );
         return $this->display($variables);
     }
-
+    public function editAction() {
+        $id = $this->params()->fromRoute('id', '');
+        if (!$id && $this->request->isGet()):
+            $rm = $this->getEvent()->getRouteMatch();
+            $matched = $rm->getMatchedRouteName();
+            $routers = explode('/', $matched);
+            array_pop($routers);
+            $router = implode('/', $routers);
+            $this->flashMessenger()->addErrorMessage('Item do not exist');
+            return $this->redirect()->toRoute($router);
+        endif;
+        $variables = $this->form($id);
+        $reply = ($id)?$this->em->getRepository(\AppEntity\AppReflectReply::class)->findOneBy(['reflect'=>$id]):null;
+        $variables['reply']=$reply;
+        $variables['replyForm'] = $form = new \Application\Reflects\Form\ReflectReply($this->em, $reply, $this->config);
+        if ($reply):
+                $fieldTypes = ['manytoonefields'=>['organization']];
+                $form->bindForm($reply, $fieldTypes);
+        endif;
+        if ($variables instanceof \Laminas\Http\PhpEnvironment\Response):
+            return $variables;
+        endif;
+        return $this->display($variables);
+    }
+    public function replyAction() {
+        $user = $this->identity();
+        if (!$user):
+            return $this->redirect()->toRoute('home/login');
+        endif;
+        $id = $this->params()->fromRoute('id', '');
+        $request = $this->getRequest();
+        $item = $this->em->getRepository(\AppEntity\AppReflectReply::class)->findOneBy(['reflect'=>$id]);
+        
+         if ($request->isPost()) :
+             $data = $request->getPost()->toArray();
+             $data['reflect'] = $this->em->getRepository($this->mainEntity)->findOneBy(['id' => $id]);
+             $data['reflect']->setStatus(1);
+             if(!$item):
+                 $item = new \AppEntity\AppReflectReply();
+                 
+                 $data['repliedBy'] = $this->em->getRepository(\AppEntity\AppAdminUsers::class)->find($user->id);
+                 $data['created']= new \DateTime();
+             endif;
+             if(isset($data['organization'])):
+               $data['organization'] =  $this->em->getRepository(\AppEntity\AppOrganization::class)->find($data['organization']);
+             endif;
+             
+             foreach ($data as $key => $value):
+                    $field = 'set' . ucfirst($key);
+                    if (method_exists($item, $field)):
+                        $item->$field($value);
+                    endif;
+                endforeach;
+                $this->em->persist($item);
+                $this->flush(['app_reflect','app_reflect_reply']);
+                $id = $item->getId();
+                $this->saveImages($item, $data);
+                return (isset($data['return'])) ? $this->redirect()->toRoute($this->listRoute . '/reply', ['id' => $id]) : $this->redirect()->toRoute($this->listRoute, []);
+         endif;
+         $refer = $_SERVER['HTTP_REFERER'] ?? '';
+         return ($refer)?$this->redirect()->toUrl($refer):$this->redirect()->toRoute('home');
+    }
     public function form($id = 0) {
         $request = $this->getRequest();
         $currentQuery = $request->getQuery()->toArray();
@@ -93,7 +155,7 @@ class ReflectsController extends AbstractApplicationController {
         if (!$user):
             return $this->redirect()->toRoute('home/login');
         endif;
-        $item = ($id) ? $this->em->getRepository($this->mainEntity)->findOneBy(['id' => $id, 'mainSystem' => CURRENT_SYSTEM]) : null;
+        $item = ($id) ? $this->em->getRepository($this->mainEntity)->findOneBy(['id' => $id]) : null;
         $form = new \Application\Reflects\Form\Reflect($this->em, $item, $this->config);
 
         $router = $this->params()->fromRoute();
@@ -128,7 +190,7 @@ class ReflectsController extends AbstractApplicationController {
                     $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Item do not exist')));
                     return $this->redirect()->toRoute($this->listRoute);
                 endif;
-                $fieldTypes = [];
+                $fieldTypes = ['datetimefields'=>['created']];
                 $form->bindForm($item, $fieldTypes);
 
             endif;

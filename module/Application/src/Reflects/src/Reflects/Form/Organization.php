@@ -15,7 +15,8 @@ class Organization extends AbstractForm {
 //         $_bannerSettings = ($item) ? $item->settings : null;
 //        $bannerSettings = ($_bannerSettings)?json_decode($_bannerSettings, true):[];
         $this->addElement(['name' => 'id', 'type' => 'hidden'])
-                ->addElement(['name' => 'name', 'options' => ['label' => 'Title'], 'attributes' => ['data-class' => 'col-xs-12 col-sm-12']])
+                ->addElement(['name' => 'type', 'type' => 'hidden','attributes' =>['value'=>0]])
+                ->addElement(['name' => 'name', 'options' => ['label' => 'Organization Name'], 'attributes' => ['data-class' => 'col-xs-12 col-sm-12']])
                
         ;
        

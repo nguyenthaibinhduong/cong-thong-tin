@@ -90,11 +90,12 @@ if (!$user):
     exit;
 endif;
 $ext = ($_REQUEST['ext'] ?? 'jpg,jpeg,gif,png,svg,txt,pdf,odp,ods,odt,rtf,doc,docx,xls,xlsx,ppt,pptx,csv,ogv,mp4,webm,m4v,ogg,mp3,wav,zip,rar,webp');
+$source = ($_REQUEST['source']??'');
 $extra = array(
     // path after of root folder
     // if /var/www/public_html is your document root web server
     // then source= usefiles o filemanager/usefiles
-    "source" => "filemanager/userfiles",
+    "source" => "filemanager/userfiles".$source,
     // url domain
     // so that the files and show well http://php-filemanager.rhcloud.com/userfiles/imagen.jpg
     // o http://php-filemanager.rhcloud.com/filemanager/userfiles/imagen.jpg

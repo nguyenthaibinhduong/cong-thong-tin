@@ -1,7 +1,7 @@
 <?php
 $this->headTitle($this->translate($title));
 $currentRouter = $this->Utils()->getCurrentRouter();
-
+$id = $item->getId();
 $action = $this->url($currentRouter, ['id' => $item->getId()], ['query' => $currentQuery]);
 $attribute = array(
     'action' => $action,
@@ -12,9 +12,26 @@ $form->setAttributes($attribute);
 $form->prepare();
 ?><div class="card">
     <div class="card-inner">
-        <h5 class="card-title"><?php echo $title ?></h5>
+        <h5 class="card-title">Nội dung góp ý - Phản ánh</h5>
         <?php
-        echo $this->partial('form2col', ['form' => $form, 'config' => $config, 'currentRouter' => $currentRouter, 'currentQuery' => $currentQuery, 'item' => $item]);
+        echo $this->partial('form2col', ['form' => $form, 'config' => $config, 'currentRouter' => $currentRouter, 'currentQuery' => $currentQuery, 'item' => $item, 'nocontrol' => true]);
         ?>
+
+    </div>
+</div>
+<div class="card">
+    <div class="card-inner">
+        <h5 class="card-title">Nội dung trả lời</h5>
+        <?php
+        $_attribute = array(
+            'action' => $this->url('home/reflects/reply', ['id' => $id]),
+            'class' => 'form-validation',
+            'autocomplete' => 'off'
+        );
+        $replyForm->setAttributes($_attribute);
+        $replyForm->prepare();
+        echo $this->partial('form2col', ['form' => $replyForm, 'config' => $config, 'currentRouter' => $currentRouter, 'currentQuery' => $currentQuery, 'item' => $reply]);
+        ?>
+
     </div>
 </div>

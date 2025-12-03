@@ -29,6 +29,15 @@ class AppOrganization extends AbstractEntityModel {
      * @ORM\Column(name="name", type="text", nullable=true)
      */
     protected $name;
+    /**
+     * @var smallint
+     * 0: Cơ quan trả lời phản ánh
+     * 1: Cơ quan ban hành
+     * @ORM\Column(name="type", type="smallint", nullable=true)
+     */
+    protected $type;
+    
+    
 
     /**
      * Get id.
@@ -62,5 +71,29 @@ class AppOrganization extends AbstractEntityModel {
     public function getName()
     {
         return $this->name;
+    }
+
+    /**
+     * Set type.
+     *
+     * @param int|null $type
+     *
+     * @return AppOrganization
+     */
+    public function setType($type = null)
+    {
+        $this->type = $type;
+
+        return $this;
+    }
+
+    /**
+     * Get type.
+     *
+     * @return int|null
+     */
+    public function getType()
+    {
+        return $this->type;
     }
 }

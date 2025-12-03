@@ -35,8 +35,9 @@
     @apply mx-auto max-w-[1320px] xl:max-w-[1140px] lg:max-w-[960px] md:max-w-[720px] sm:max-w-[540px] col:max-w-full xl:px-[12px] lg:px-[12px] md:px-[15px] sm:px-[10px]
 }
 
-
-
+[class*="aspect-"] {
+  @apply overflow-hidden;
+}
 .clip-your-needful-style {
     -webkit-clip-path: polygon(0 0, 100% 0, 55% 100%, 0% 100%);
     clip-path: polygon(0 0, 100% 0, 55% 100%, 0% 100%);
