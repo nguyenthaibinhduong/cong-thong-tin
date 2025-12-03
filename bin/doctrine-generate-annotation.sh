@@ -8,7 +8,7 @@ elif [[ "$os" == 'msys' ]]; then
    platform='window'
 elif [[ "$os" == 'linux' ]]; then
    platform='linux'
-   PHPPATH='/usr/local/php83/bin/php'
+   PHPPATH="php"
 fi
 NORMAL="\\033[0;39m"
 VERT="\\033[1;32m"
