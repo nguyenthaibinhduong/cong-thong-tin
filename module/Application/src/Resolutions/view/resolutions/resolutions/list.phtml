@@ -25,6 +25,7 @@ $allows = $this->User()->getRolesInlist($user,$currentRouter);
                                     'shortDesc' => ['title'=>'Trích yếu'],
                                     'dateOfIssue' => ['title'=>'Ngày ban hành','format'=>'d/m/Y'],
                                     'organization' => ['title'=>'Cơ quan ban hành'],
+                                    'documentFile' => ['title'=>'Tài liệu','partial'=>'customcolumn/file'],
                                     'status' => ['title'=>'Còn hiệu lực','text'=>$settings['bool-statuses']],
                                 ],
                                 'currentQuery' => $currentQuery,

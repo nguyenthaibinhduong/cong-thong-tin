@@ -32,6 +32,8 @@ class Resolution extends AbstractForm {
                         'attributes' => [
                             'data-desc' => 'Nên sử dụng file pdf',
                             'data-col' => 'right',
+                            'data-source'=>'/resolutions',
+                            'data-file-type'=>'file'
                         ]
             ])
                

@@ -1603,9 +1603,17 @@ var App = {
     BrowseServer: function (obj) {
         App.fileManagerObj = obj;
         var accept = jQuery(obj).data('accept');
-        var url = window.location.origin + "/filemanager"
+        var source = jQuery(obj).data('source');
+        var url = window.location.origin + "/filemanager";
+        var query = [];
         if (accept) {
-            url += "?ext=" + accept;
+            query.push("ext=" + accept);
+        }
+        if (source) {
+             query.push("source=" + source);
+        }
+        if(query.length){
+            url+='?'+query.join('&');
         }
         App.OpenServerBrowser(
                 url,
