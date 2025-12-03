@@ -21,6 +21,8 @@ $AppModules[] = 'Application\CustomFields';
 $AppModules[] = 'Application\Staffs';
 $AppModules[] = 'Application\Customers';
 $AppModules[] = 'Application\Quiz';
+$AppModules[] = 'Application\Delegates';
+
 //$AppModules[] = 'Application\Medias';
 $modules = array_merge($SystemModules, $AppModules);
 $env = APPLICATION_ENV;

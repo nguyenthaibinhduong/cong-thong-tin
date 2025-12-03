@@ -14,7 +14,8 @@ use AppKernel\Controller\AbstractApplicationController,
     Laminas\Session\Container;
 use AppEntity\AppAdminUsers;
 
-class AuthController extends AbstractApplicationController {
+class AuthController extends AbstractApplicationController
+{
 
     use \AppKernel\Traits\Utils,
         \AppKernel\Traits\ViewAwareTrait;
@@ -27,7 +28,8 @@ class AuthController extends AbstractApplicationController {
     protected $mainEntity;
     protected $listRoute;
 
-    public function __construct(EntityManager $em, $translator, $config, $container) {
+    public function __construct(EntityManager $em, $translator, $config, $container)
+    {
         $this->em = $em;
         $this->translator = $translator;
         $this->config = $config;
@@ -35,7 +37,8 @@ class AuthController extends AbstractApplicationController {
         $this->authService = $container->get('Laminas\Authentication\AuthenticationService');
     }
 
-    public function loginAction() {
+    public function loginAction()
+    {
         // we should logout first.
         $user = $this->identity();
         if ($user):
@@ -133,8 +136,8 @@ class AuthController extends AbstractApplicationController {
                     return ($back_url) ? $this->redirect()->toRoute($back_url) : $this->redirect()->toRoute('home/login');
                 else:
                     $ck_user = $this->em->getRepository('AppEntity\AppAdminUsers')->createQueryBuilder('u')
-                                    ->where('u.email = :email or u.username = :email')
-                                    ->setParameter('email', trim($data['username']))->getQuery()->getOneOrNullResult();
+                        ->where('u.email = :email or u.username = :email')
+                        ->setParameter('email', trim($data['username']))->getQuery()->getOneOrNullResult();
                     if (!$ck_user):
                         $this->flashMessenger()->addErrorMessage($this->translator->translate('Tài khoản không tồn tại'));
                         return ($back_url) ? $this->redirect()->toRoute($back_url) : $this->redirect()->toRoute('home/login');
@@ -177,7 +180,8 @@ class AuthController extends AbstractApplicationController {
         return $this->display($variables);
     }
 
-    public function authAction() {
+    public function authAction()
+    {
         // we should logout first.
         $query = $this->request->getQuery()->toArray();
         if (isset($query['code'])):
@@ -190,8 +194,8 @@ class AuthController extends AbstractApplicationController {
                 if (!($current_user = $this->identity())):
                     // đăng nhập tự động
                     return $this->redirect()->toRoute('home/login', [], ['query' => ['back_url' => $url, 'pr' => $params, 'qr' => $params2]]);
-//                    $this->autoLogin($user->getUsername(), $user->getPassword(), false);
-//                    return $this->redirect()->toRoute($url, $params, $params2);
+                //                    $this->autoLogin($user->getUsername(), $user->getPassword(), false);
+                //                    return $this->redirect()->toRoute($url, $params, $params2);
                 else:
                     // neu user đang đăng nhập không phải là user được mở ra từ email
                     if ($current_user->getId() != $user->getId()):
@@ -213,7 +217,8 @@ class AuthController extends AbstractApplicationController {
      * @param type $data
      * @return bool
      */
-    private function createSuperAdmin($data = array()) {
+    private function createSuperAdmin($data = array())
+    {
         $entity = new AppAdminUsers();
         foreach ($data as $field => $value):
             $method_name = 'set' . ucfirst($field);
@@ -242,7 +247,8 @@ class AuthController extends AbstractApplicationController {
      * @param type $password
      * @return type
      */
-    public function autoLogin($username, $password, $redirect = true, $remember = false) {
+    public function autoLogin($username, $password, $redirect = true, $remember = false)
+    {
 
         $authService = $this->authService;
         $authService->clearIdentity();
@@ -272,11 +278,12 @@ class AuthController extends AbstractApplicationController {
         endif;
     }
 
-    public function logoutAction() {
+    public function logoutAction()
+    {
         $this->authService->clearIdentity();
         setcookie('IsAuthorized', 0, time(), "/");
         setcookie(md5('Enable2FA'), 0, time(), "/");
-//        setcookie(md5(AUTHENTICATION_ENV), 0, time(), "/admin");
+        //        setcookie(md5(AUTHENTICATION_ENV), 0, time(), "/admin");
         $this->flashMessenger()->addSuccessMessage('Logout success');
         return $this->redirect()->toRoute('home/login');
     }
