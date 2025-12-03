@@ -101,6 +101,7 @@ trait Utils {
         endif;
         return floatval($number);
     }
+
     public function validatePhoneNumber($_telephone, int $minDigits = 9, int $maxDigits = 12) {
         $telephone = preg_replace('/\D/', '', $_telephone);
 
@@ -183,6 +184,46 @@ END;
 
     public static function normalize($str) {
         return \Normalizer::normalize(\Normalizer::normalize(\Normalizer::normalize(\Normalizer::normalize($str, \Normalizer::NFD), \Normalizer::NFKD), \Normalizer::NFC), \Normalizer::NFKC);
+    }
+
+    public function copyDirectory($src, $dst) {
+        $dir = opendir($src);
+        if (!is_dir($dst)) {
+            mkdir($dst, 0777, true);
+        }
+
+        while (false !== ($file = readdir($dir))) {
+            if ($file == '.' || $file == '..')
+                continue;
+
+            $srcPath = $src . '/' . $file;
+            $dstPath = $dst . '/' . $file;
+
+            if (is_dir($srcPath)) {
+                // Thư mục → recursive copy
+                copyDirectory($srcPath, $dstPath);
+            } else {
+                // File → override nếu tồn tại
+                copy($srcPath, $dstPath);
+            }
+        }
+        closedir($dir);
+    }
+
+    public function rrmdir($dir) {
+        if (!is_dir($dir))
+            return;
+
+        $files = array_diff(scandir($dir), ['.', '..']);
+        foreach ($files as $file) {
+            $path = "$dir/$file";
+            if (is_dir($path)) {
+                rrmdir($path);
+            } else {
+                unlink($path);
+            }
+        }
+        rmdir($dir);
     }
 
     public static function createAlias($str, $separator = '-') {
@@ -1060,9 +1101,10 @@ END;
         $fmt = new NumberFormatter($locale, NumberFormatter::CURRENCY);
         return $fmt->formatCurrency($amount, $currency) . "<br>"; // outputs €12.345,12 
     }
-    public static function numberFormat($number,$thousandsSeparator=',') {
+
+    public static function numberFormat($number, $thousandsSeparator = ',') {
         $number = (float) ($number);
-        $decimalSeparator = ($thousandsSeparator==',')?'.':',';
+        $decimalSeparator = ($thousandsSeparator == ',') ? '.' : ',';
         if ($number) :
             $split = explode($decimalSeparator, $number);
 
@@ -1077,13 +1119,13 @@ END;
     }
 
     public static function numberOnly($string) {
-        return  preg_replace('/\D/', '', $string);
+        return preg_replace('/\D/', '', $string);
     }
 
-    public static function getBrowser($u_agent='') {
+    public static function getBrowser($u_agent = '') {
 //        $u_agent = 'Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)';
 //        $u_agent = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Zalo iOS/638 ZaloTheme/light ZaloLanguage/vn';
-        if(!$u_agent):
+        if (!$u_agent):
             $u_agent = $_SERVER['HTTP_USER_AGENT'];
         endif;
 //        
@@ -1180,11 +1222,11 @@ END;
         );
     }
 
-    public function getBaseUrl($path='') {
+    public function getBaseUrl($path = '') {
         $uri = $this->getRequest()->getUri();
         $scheme = $uri->getScheme();
         $host = $uri->getHost();
-        return sprintf('%s://%s', $scheme, $host).$path;
+        return sprintf('%s://%s', $scheme, $host) . $path;
     }
 
     public function dateClean($dateString = '') {
@@ -1247,14 +1289,14 @@ END;
     }
 
     public function getTopkeywords($text = '', $maxWordEachGram = 5) {
-        $_plainText =$this->normalize( html_entity_decode(strip_tags($text)));
-        
+        $_plainText = $this->normalize(html_entity_decode(strip_tags($text)));
+
         $plainText = $this->cleanText($_plainText);
-        
+
         $ngrams = [];
         $matches = [];
         preg_match_all('/\p{L}+/u', strtolower($plainText), $matches);
-        $words = $matches[0]??[]; // Chuyển về chữ thường và tách từ
+        $words = $matches[0] ?? []; // Chuyển về chữ thường và tách từ
         for ($i = 0; $i <= count($words) - 2; $i++):
             $ngram = implode(' ', array_slice($words, $i, 2));
             $ngrams[] = $ngram;
@@ -1269,16 +1311,18 @@ END;
 
         return array_merge($topWords, array_slice($wordCount, 0, $maxWordEachGram, true)); // Lấy 5 từ phổ biến nhất
     }
-    public function genFirstLetter(string $str='') {
+
+    public function genFirstLetter(string $str = '') {
         $_str = preg_replace("/[^A-Za-z]/", '', $str);
         return strtoupper(mb_substr($_str, 0, 1));
     }
+
     public function dateFormat(\DateTime $date, string $format = '', string $locale = '') {
-       
-        if(!$locale):
+
+        if (!$locale):
             $locale = $this->translator->getTranslator()->getLocale();
         endif;
-            
+
 //        en_US
         $formatter = new \IntlDateFormatter(
                 $locale,
@@ -1291,6 +1335,7 @@ END;
         );
         return $formatter->format($date);
     }
+
     public function embedOptionStr($str = '') {
 
         $_option = ($str) ? trim($str) : '';
@@ -1306,6 +1351,7 @@ END;
         endif;
         return $options;
     }
+
     public function convertTextareaToArray($textareaValue) {
         if (empty($textareaValue) || $textareaValue === null || ($textareaValue && !trim($textareaValue))) {
             return array();

@@ -4,7 +4,6 @@
         "jquery/jquery": "2.2.4",
         "jquery/jqueryui": "1.11.4",
         "limonte/sweetalert2": "v7.0.1",
-        "twbs/bootstrap": "v3.3.7",
         "fortawesome/font-awesome": "v4.7.x",
         "eonasdan/bootstrap-datetimepicker": "4.17.42",
         "moment/moment": "2.29.1",
@@ -47,17 +46,6 @@
                 "version": "v7.0.1",
                 "dist": {
                     "url": "https://github.com/limonte/sweetalert2/archive/v7.0.1.zip",
-                    "type": "zip"
-                }
-            }
-        },
-        {
-            "type": "package",
-            "package": {
-                "name": "twbs/bootstrap",
-                "version": "3.3.7",
-                "dist": {
-                    "url": "https://github.com/twbs/bootstrap/archive/v3.3.7.zip",
                     "type": "zip"
                 }
             }

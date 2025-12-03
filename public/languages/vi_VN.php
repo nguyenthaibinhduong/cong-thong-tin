@@ -426,6 +426,7 @@ return [
     'If you forgot password. Please enter your %s, we will send the code to your email to verify' => 'Nếu bạn quên mật khẩu hãy nhập %s của bạn. Chúng tôi sẽ gửi mã vào hòm thư của bạn sau khi xác minh',
     'If you forgot password. Please enter your email, we will send the code to your email to verify' => 'Nếu bạn quên mật khẩu hãy nhập email của bạn. Chúng tôi sẽ gửi mã vào hòm thư của bạn sau khi xác minh.',
     'Image' => 'Hình ảnh',
+    'Import'=>'Nhập dữ liệu',
     'Impression' => 'Lượt hiển thị',
     'Impressions' => 'Lượt hiển thị',
     'In Stock' => 'Còn hàng',

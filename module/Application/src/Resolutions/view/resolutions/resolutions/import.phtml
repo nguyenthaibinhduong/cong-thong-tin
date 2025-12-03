@@ -1,0 +1,101 @@
+<?php
+$this->headTitle($this->translate($title));
+$currentRouter = $this->Utils()->getCurrentRouter();
+?><div class="card">
+    <div class="card-inner">
+        <div class="d-flex">
+            <h5 class="card-title"><?php echo $title ?> </h5>
+            <a href="/assets/demo-import-nghi-quyet.zip" download title="tải file demo"> Tải file demo</a>
+        </div>
+        <form method="post" enctype="multipart/form-data">
+            <div id="import" class="accordion border mb-3">
+
+                <div class="accordion-item">
+                    <a href="#" class="accordion-head" data-toggle="collapse" data-target="#import-q1" aria-expanded="false">
+                        <h6 class="title">Xem hướng dẫn</h6>
+                        <span class="accordion-icon"></span>
+                    </a>
+                    <div class="accordion-body collapse" id="import-q1" data-parent="#import" style="">
+                        <div class="accordion-inner">
+                            <p>1. Chuẩn bị file excel đổi tên thành import.xls hoặc import.xlsx có cấu trúc như sau</p>
+                            <table class="table preview-reference">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="overline-title">Số/ ký hiệu</th>
+                                        <th class="overline-title">Trích yếu</th>
+                                        <th class="overline-title">Ngày ban hành</th>
+                                        <th class="overline-title">Cơ quan ban hành</th>
+                                        <th class="overline-title">Còn hiệu lực</th>
+                                        <th class="overline-title">Tài liệu</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>2634/QĐ-TTg</code></td>
+                                        <td>Về viêc phê duyệt Danh mục các công trình, dự án quan trọng quốc gia, trọng điểm ngành năng lượng</td>
+                                        <td>02/12/2025</td>
+                                        <td>HĐND Thành Phố Hồ Chí Minh</td>
+                                        <td>1</td>
+                                        <td>folder01/tailieu01.pdf</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>11767/VPCP-CN</code></td>
+                                        <td>V/v đầu tư các dự án giao thông do Tỉnh ủy Điện Biên đề xuất</td>
+                                        <td>01/12/2025</td>
+                                        <td>HĐND Thành Phố Hồ Chí Minh</td>
+                                        <td>1</td>
+                                        <td>folder02/tailieu02.pdf</td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>234/CĐ-TTg</code></td>
+                                        <td>V/v phát động, triển khai "Chiến dịch Quang Trung" thần tốc xây dựng lại, sửa chữa nhà ở cho các gia đình có nhà bị thiệt hại do các đợt thiên tai vừa qua tại các tỉnh miền Trung</td>
+                                        <td>30/11/2025</td>
+                                        <td>Chính phủ</td>
+                                        <td>0</td>
+                                        <td>355 NQ tổ chức kỳ họp thường lệ năm 2025.signed_30092154207.pdf</td>
+                                    </tr>
+                                    <tr>
+                                        <td colspan="6"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>2. Thư mục chứa tài liệu</p>
+                            <p>Tạo một thư mục là documents <b class="text-danger">(bắt buộc)</b></p>
+                            <p>Bên trong có thể để tệp tài liệu hoặc tạo thêm các thư mục con (xem hình)</p>
+                            <img src="/assets/images/document.png" alt="" />
+                            <p>3. Nén thành 1 file</p>
+                            <p>Chọn file excel trên và thư mục sau đó nén lại thành 1 file định dạng .zip</p>
+                            <p><a href="/assets/demo-import-nghi-quyet.zip" download title="tải file demo"> Tải file demo</a></p>
+                            <p><b class="text-danger">Lưu ý:</b></p>
+                            <p>- Không cho file import.xls (hoặc xlsx) vào trong thư mục documents</p>
+                            <p>- Số/ký hiệu là duy nhất, nếu đã tồn tại sẽ cập nhật hoặc bỏ qua</p>
+                            <p>- Định dạng ngày ban hành là ngày/tháng/năm, hãy định dạng sang kiểu văn bản (Text)</p>
+                            <p>- Cơ quan ban hành sẽ tự động tạo mới nếu chưa có</p>
+                            <p>- Tài liệu là đường dẫn của tài liệu. Nếu tệp đã có sẽ bỏ qua</p>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+            <div class="p-3 border">
+                <div class="form-group">
+                    <label>Hành động khi tìm thấy nghị quyết đã có (trùng số/ ký hiệu)</label>
+                    <select class="form-control selectpicker" required="" value="action">
+                        <option value="">Vui lòng chọn</option>
+                        <option value="override">Cập nhật nếu đã có</option>
+                        <option value="skip">Bỏ qua nếu đã có</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Chọn tệp import</label>
+                    <input type="file" required accept=".zip" name="importfile" />
+                </div>
+                 <button class="btn btn-warning" type="submit">Nhập dữ liệu</button>
+            </div>
+           
+        </form>
+
+    </div>
+</div>

@@ -155,4 +155,127 @@ class ResolutionsController extends AbstractApplicationController {
     public function deleteAction() {
         return parent::deleteEntity($this->mainEntity);
     }
+
+    public function importAction() {
+        if ($this->request->isPost()):
+            $data = $this->request->getPost()->toArray();
+            $adapter = new \Laminas\File\Transfer\Adapter\Http();
+            $_files = $adapter->getFileInfo();
+            if (!empty($_files)) :
+                $allowed = ['zip'];
+                foreach ($_files as $key => $files) :
+
+                    if ($files['error'] == 0) :
+
+                        $fileInfo = pathinfo($files["name"]);
+                        $ext = strtolower($fileInfo['extension']);
+                        $fileName = $this->makeSafe($fileInfo['filename']) . '.' . $ext;
+
+                        if (!in_array(strtolower($ext), $allowed)) :
+
+                            $this->flashMessenger()->addErrorMessage('The file is not in the correct format');
+                            return $this->redirect()->toRoute($this->listRoute . '/import');
+                        endif;
+                        $dest = realpath(PATH_DATA . '/tmp');
+                        $folder = 'import-resolutions';
+                        $path = $dest . DS . $folder;
+                        if (!file_exists($path)) :
+                            mkdir($path, 0755, true);
+                        endif;
+                        $file = sprintf('%s/%s', $folder, $fileName);
+                        $adapter->addFilter(
+                                'Rename',
+                                array(
+                                    'target' => $dest . DS . $file,
+                                    'overwrite' => true
+                                ),
+                                $files['name']
+                        );
+
+                        if (!$adapter->receive($files['name'])) :
+                            $this->flashMessenger()->addErrorMessage('Không thể tải tệp lên');
+                            return $this->redirect()->toRoute($this->listRoute . '/import');
+                        else :
+                            $zip = new \ZipArchive;
+                            if ($zip->open($dest . DS . $file) === TRUE):
+                                $extractedFiles = [];
+                                $_fileMath = '';
+                                $_ext = '';
+                                $hasDocumentsFolder = false;
+                                for ($i = 0; $i < $zip->numFiles; $i++):
+                                    $stat = $zip->statIndex($i);
+                                    $extractedFiles[] = $stat['name'];
+                                    if ($stat['name'] == 'documents/'):
+                                        $hasDocumentsFolder = true;
+                                    endif;
+                                    if (in_array($stat['name'], ['import.xlsx', 'import.xls'])):
+                                        $_fileMath = $stat['name'];
+                                        $_ext = str_replace('import.', '', $_fileMath);
+                                    endif;
+                                endfor;
+                                if (!$hasDocumentsFolder):
+                                    $this->flashMessenger()->addErrorMessage('Không tìm thấy thư mục documents');
+                                    return $this->redirect()->toRoute($this->listRoute . '/import');
+                                endif;
+                                if (!$_fileMath):
+                                    $this->flashMessenger()->addErrorMessage('Không tìm thấy tệp import.xls hoặc import.xlsx');
+                                    return $this->redirect()->toRoute($this->listRoute . '/import');
+                                endif;
+                                $zip->extractTo($dest . DS . $folder); // giải nén vào thư mục hiện tại
+                                $zip->close();
+                                unlink($dest . DS . $file);
+                                $excelFile = $dest . DS . sprintf('%s/%s', $folder, $_fileMath);
+                                $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader(ucfirst($_ext));
+                                $spreadsheet = $reader->load($excelFile)->getActiveSheet()->toArray();
+                                if ($spreadsheet) :
+                                    unset($spreadsheet[0]);
+                                endif;
+                                if ($spreadsheet):
+                                    $items = [];
+                                    $organizations = [];
+                                    foreach ($spreadsheet as $importData) :
+                                        $code = trim($importData[0]);
+                                        $organizationName = $this->normalize(trim($importData[3]));
+                                        if (!isset($organizations[$organizationName])):
+                                            $organizations[$organizationName] = $this->em->getRepository(\AppEntity\AppOrganization::class)->findOneBy(['name' => $organizationName, 'type' => 1]);
+                                            if (!$organizations[$organizationName]):
+                                                $organizations[$organizationName] = new \AppEntity\AppOrganization();
+                                                $organizations[$organizationName]->setName($organizationName);
+                                                $organizations[$organizationName]->setType(1);
+                                                $this->em->persist($organizations[$organizationName]);
+                                            endif;
+                                        endif;
+                                        $items[$code] = $this->em->getRepository($this->mainEntity)->findOneBy(['code' => $code]);
+
+                                        if (!$items[$code]):
+                                            $items[$code] = new $this->mainEntity();
+                                            $items[$code]->setCreated(new \DateTime());
+                                            $items[$code]->setShortDesc($this->normalize(trim($importData[1])));
+                                            $items[$code]->setDateOfIssue($this->dateClean($importData[2]));
+                                            $items[$code]->setOrganization($organizations[$organizationName]);
+                                            $items[$code]->setStatus((int) $importData[4]);
+                                            $items[$code]->getDocumentFile($importData[5]);
+                                            $this->em->persist($items[$code]);
+                                        endif;
+                                    endforeach;
+                                endif;
+                            else:
+                                $this->flashMessenger()->addErrorMessage('Không thể giải nén');
+                                return $this->redirect()->toRoute($this->listRoute . '/import');
+                            endif;
+                            echo '<pre>';
+                            print_r('ok');
+                            echo '</pre>';
+                            exit;
+                        endif;
+                    endif;
+                endforeach;
+            endif;
+            echo '<pre>';
+            print_r('exit');
+            echo '</pre>';
+            exit;
+        endif;
+        return $this->display(['config' => $this->config['settings']]);
+    }
 }

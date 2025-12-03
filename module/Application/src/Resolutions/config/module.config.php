@@ -61,6 +61,18 @@ return [
                                     ),
                                 ],
                             ],
+                            'import' => [
+                                'type' => Segment::class,
+                                'label' => 'Import',
+                                'group' => 'Resolutions',
+                                'options' => [
+                                    'route' => '/import',
+                                    'defaults' => array(
+                                        'controller' => ResolutionsController::class,
+                                        'action' => 'import',
+                                    ),
+                                ],
+                            ],
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
