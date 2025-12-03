@@ -32,41 +32,43 @@ class RssFetcher {
             if (!$response->isSuccess()) :
                 throw new \RuntimeException("Không fetch được RSS: " . $response->getStatusCode());
             endif;
+            $body = $response->getBody();
+             $items = [];
+            if ($body):
+                $feed = Reader::importString($response->getBody());
 
-            $feed = Reader::importString($response->getBody());
+               
+                foreach ($feed as $entry) {
+                    $xml = $entry->saveXml();
+                    $dom = new \DOMDocument();
+                    $dom->loadXML($xml);
+                    $root = $dom->documentElement; // <item>
+                    $item = [];
+                    foreach ($root->childNodes as $node):
 
-            $items = [];
-            foreach ($feed as $entry) {
-                $xml = $entry->saveXml();
-                $dom = new \DOMDocument();
-                $dom->loadXML($xml);
-                $root = $dom->documentElement; // <item>
-                $item = [];
-                foreach ($root->childNodes as $node):
+                        if ($node->nodeType === XML_ELEMENT_NODE):
+                            if (!in_array($node->nodeName, ['atom:link'])):
+                                $item[$node->nodeName] = $node->nodeValue;
+                            endif;
 
-                    if ($node->nodeType === XML_ELEMENT_NODE):
-                        if (!in_array($node->nodeName, ['atom:link'])):
-                            $item[$node->nodeName] = $node->nodeValue;
                         endif;
+                    endforeach;
+                    if (!isset($item['image']) || !$item['image']):
+                        $html = ($item['description'] ?? $item['content'] ?? '');
+                        if ($html):
+                            $doc = new \DOMDocument();
+                            @$doc->loadHTML($html);
+                            $tags = $doc->getElementsByTagName('img');
 
-                    endif;
-                endforeach;
-                if (!isset($item['image']) || !$item['image']):
-                    $html = ($item['description'] ?? $item['content'] ?? '');
-                    if ($html):
-                        $doc = new \DOMDocument();
-                        @$doc->loadHTML($html);
-                        $tags = $doc->getElementsByTagName('img');
-
-                        $src = null;
-                        if ($tags->length > 0):
-                            $src = $tags->item(0)->getAttribute('src');
+                            $src = null;
+                            if ($tags->length > 0):
+                                $src = $tags->item(0)->getAttribute('src');
+                            endif;
+                            $item['image'] = $src;
                         endif;
-                        $item['image'] = $src;
                     endif;
-                endif;
-                $items[] = $item;
-            }
+                    $items[] = $item;
+                }
 //            foreach ($feed as $entry) {
 ////                title,description,pubDate,updated,guid,atom:link,link,category,thumb,image
 //                
@@ -85,7 +87,7 @@ class RssFetcher {
 //                    'thumb' => $image?->nodeValue??'',
 //                ];
 //            }
-
+            endif;
             return $items;
         } catch (RuntimeException $e) {
             return [];
