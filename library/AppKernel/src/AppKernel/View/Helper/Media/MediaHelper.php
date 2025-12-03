@@ -60,6 +60,9 @@ class MediaHelper extends AbstractHelper {
     }
 
     public function getThumb($filename = '', $resizeOptions = ['width' => 400, 'height' => 300, 'extension' => '','quantity'=>100]) {
+       if(!$filename):
+           return null;
+       endif;
         if (!is_file(PATH_ROOT . $filename) && is_file(PATH_ROOT . DS . $filename)):
             $filename = DS . $filename;
         endif;
@@ -74,7 +77,7 @@ class MediaHelper extends AbstractHelper {
         $fileManager = new \GuillermoMartinez\Filemanager\Filemanager($fileConfig);
 
         $path = $sourceInfo['basename'];
-        $_mediaFolders = explode($settings['media']['mediapath'], $sourceInfo['dirname'], 2);
+        $_mediaFolders = explode($settings['media']['mediapath'],( $sourceInfo['dirname']??''), 2);
         $thumbFolder = ($_mediaFolders[1] ?? '');
 //        $thumb = $f->firstThumb($file, $path);
         $resize = [$resizeOptions['width'] ?? 400, $resizeOptions['height'] ?? 300, true, true];
