@@ -18,6 +18,7 @@ $AppModules[] = 'Application\Banners';
 $AppModules[] = 'Application\Contact';
 $AppModules[] = 'Application\Menus';
 $AppModules[] = 'Application\Reflects';
+$AppModules[] = 'Application\Resolutions';
 //$AppModules[] = 'Application\CustomFields';
 $AppModules[] = 'Application\Staffs';
 

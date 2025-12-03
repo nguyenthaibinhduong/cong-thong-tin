@@ -102,7 +102,7 @@ class ReflectsController extends AbstractApplicationController {
         $variables['reply']=$reply;
         $variables['replyForm'] = $form = new \Application\Reflects\Form\ReflectReply($this->em, $reply, $this->config);
         if ($reply):
-                $fieldTypes = ['manytoonefields'=>'organization'];
+                $fieldTypes = ['manytoonefields'=>['organization']];
                 $form->bindForm($reply, $fieldTypes);
         endif;
         if ($variables instanceof \Laminas\Http\PhpEnvironment\Response):
@@ -190,7 +190,7 @@ class ReflectsController extends AbstractApplicationController {
                     $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Item do not exist')));
                     return $this->redirect()->toRoute($this->listRoute);
                 endif;
-                $fieldTypes = ['datetimefields'=>'created'];
+                $fieldTypes = ['datetimefields'=>['created']];
                 $form->bindForm($item, $fieldTypes);
 
             endif;

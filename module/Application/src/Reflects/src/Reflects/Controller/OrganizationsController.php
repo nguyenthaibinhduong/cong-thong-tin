@@ -27,7 +27,7 @@ class OrganizationsController extends AbstractApplicationController {
         $this->config = $config;
         $this->container = $container;
         $this->mainEntity = \AppEntity\AppOrganization::class;
-        $this->listRoute = 'home/organizations';
+        $this->listRoute = 'home/reflect-organizations';
     }
 
     public function listAction() {
@@ -47,7 +47,7 @@ class OrganizationsController extends AbstractApplicationController {
         endif;
 
         $qb = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a', 'a.id');
-//        $qb->where('a.mainSystem = :mainsystem')->setParameter('mainsystem', CURRENT_SYSTEM);
+        $qb->where('a.type = 0');
         $ordering = isset($datas['ordering']) ? $datas['ordering'] : 'a.id DESC';
         list($order, $typeOrder) = explode(' ', $ordering, 2);
         $search = (isset($datas['search']) && trim($datas['search'])) ? trim($datas['search']) : '';
