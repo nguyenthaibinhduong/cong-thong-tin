@@ -1,21 +1,25 @@
 <?php
 $currentRouter = $this->Utils()->getCurrentRouter();
 
-$allows = $this->User()->getRolesInlist($user,$currentRouter);
+$allows = $this->User()->getRolesInlist($user, $currentRouter);
 
 $_languages = [];
 //foreach ($languages as $key => $language):
 //    $_languages[$key] = '<img src="' . $language['flag'] . '" width="20" />';
 //endforeach;
 $features = array_map(
-    fn($index, $label) => ['value' => $index, 'label' => $this->translate($label)],
-    array_keys($settings['post-features']),
-    $settings['post-features']
+        function ($index, $label) {
+            return ['value' => $index, 'label' => $this->translate($label)];
+        },
+        array_keys($settings['post-features']),
+        $settings['post-features']
 );
 $types = array_map(
-    fn($index, $label) => ['value' => $index, 'label' => $this->translate($label)],
-    array_keys($settings['post-types']),
-    $settings['post-types']
+        function ($index, $label) {
+            return ['value' => $index, 'label' => $this->translate($label)];
+        },
+        array_keys($settings['post-types']),
+        $settings['post-types']
 );
 ?>
 <form method="GET" class="adminForm" action="">
@@ -26,25 +30,26 @@ $types = array_map(
                 <div class="nk-block">
                     <div class="card card-stretch">
                         <div class="card-inner-group">
-                            <?php 
-                            $filter=[
-                                'featured'=>[
-                                    'label'=>$this->translate('Featured'),
-                                    'type'=>'checkboxes',
-                                    'options'=>$features
+                            <?php
+                            $filter = [
+                                'featured' => [
+                                    'label' => $this->translate('Featured'),
+                                    'type' => 'checkboxes',
+                                    'options' => $features
                                 ],
-                                'type'=>[
-                                    'label'=> $this->translate('Post group'),
-                                    'type'=>'checkboxes',
-                                    'options'=>$types
+                                'type' => [
+                                    'label' => $this->translate('Post group'),
+                                    'type' => 'checkboxes',
+                                    'options' => $types
                                 ],
-                                'category'=>[
-                                    'label'=> $this->translate('Category'),
-                                    'type'=>'select',
-                                    'options'=>$categories
+                                'category' => [
+                                    'label' => $this->translate('Category'),
+                                    'type' => 'select',
+                                    'options' => $categories
                                 ],
                             ];
-                            echo $this->partial('blocks/filter', ['currentQuery' => $currentQuery, 'allows' => $allows,'currentRouter' => $currentRouter,'limit'=>$limit,'ordering'=>$ordering,'filter'=>$filter]) ?>
+                            echo $this->partial('blocks/filter', ['currentQuery' => $currentQuery, 'allows' => $allows, 'currentRouter' => $currentRouter, 'limit' => $limit, 'ordering' => $ordering, 'filter' => $filter])
+                            ?>
 
 
                             <?php
@@ -56,19 +61,18 @@ $types = array_map(
                                 'status' => $status,
                                 'items' => $items,
                                 'fields' => [
-                                    'image' =>['title'=> $this->translate('Title'),'className'=>'d-flex gx-2 max-w-80','showtype'=>'image','subfieldInline'=>true,'subfields'=>['name'=>[],'category'=>[]]],
-                                    'featured' => ['title'=>$this->translate('Views'), 'text' => $settings['post-features']],
-                                    'createdBy' => ['title' => $this->translate('Trách nhiệm'),'label'=>'<b>'.$this->translate('Author').'</b>','subfieldInline'=>true,'subfields'=>['modifiedBy'=>['label'=>'<b>'.$this->translate('Last modified by').'</b>'],'approvedBy'=>['label'=>'<b>'.$this->translate('Approved By').'</b>']]],
-                                    'type' => ['title' => $this->translate('Post group'),'text' => $settings['post-types']],
+                                    'image' => ['title' => $this->translate('Title'), 'className' => 'd-flex gx-2 max-w-80', 'showtype' => 'image', 'subfieldInline' => true, 'subfields' => ['name' => [], 'category' => []]],
+                                    'featured' => ['title' => $this->translate('Views'), 'text' => $settings['post-features']],
+                                    'createdBy' => ['title' => $this->translate('Trách nhiệm'), 'label' => '<b>' . $this->translate('Author') . '</b>', 'subfieldInline' => true, 'subfields' => ['modifiedBy' => ['label' => '<b>' . $this->translate('Last modified by') . '</b>'], 'approvedBy' => ['label' => '<b>' . $this->translate('Approved By') . '</b>']]],
+                                    'type' => ['title' => $this->translate('Post group'), 'text' => $settings['post-types']],
                                     'status' => ['title' => $this->translate('Status'), 'text' => $settings['post-statuses']],
                                     'ordering' => ['title' => $this->translate('Ordering')],
-                                    
                                 ],
                                 'currentQuery' => $currentQuery,
                                 'rules' => [
                                     'isAllowEdit' => $allows['edit'],
                                     'isAllowEditOwn' => $allows['editown'],
-                                    'isAllowApprove' => $allows['approve']??false,
+                                    'isAllowApprove' => $allows['approve'] ?? false,
                                     'isAllowDelete' => $allows['delete']
                                 ]
                             ])
