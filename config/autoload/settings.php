@@ -20,8 +20,8 @@ return [
     [
         // will manage by admin module
         'onesignal' => [
-        //            'app_id' => 'a46c40a6-9a12-4b02-b3dc-0f1289101cb0',
-        //            'app_api_key' => 'MDRjMTU0NTgtMTI2Zi00MGI5LWFhNjQtMTA3ZmM4YjFjMGQx'
+            //            'app_id' => 'a46c40a6-9a12-4b02-b3dc-0f1289101cb0',
+            //            'app_api_key' => 'MDRjMTU0NTgtMTI2Zi00MGI5LWFhNjQtMTA3ZmM4YjFjMGQx'
         ],
         'email' => [
             'config' => [
@@ -84,7 +84,7 @@ return [
         'postcategory-statuses' => [
             1 => 'Publish',
             0 => 'Unpublish',
-            
+
         ],
         'shipping-types' => [
             1 => 'Nhận tại shop',
@@ -100,7 +100,7 @@ return [
             1 => 'Bank transfer',
             2 => 'Momo',
         ],
-        
+
         'page-showtypes' => [
             '0' => 'Nội dung',
             '1' => 'Nội dung shortcode'
@@ -113,11 +113,11 @@ return [
             2 => 'In Review',
             3 => 'Published',
         ],
-        'post-types'=>[
-          0=>'Không',
-          3=>'Tin chủ tịch',
-          2=> 'Tin phó chủ tịch',
-          1=>'Phòng ban khác'
+        'post-types' => [
+            0 => 'Không',
+            3 => 'Tin chủ tịch',
+            2 => 'Tin phó chủ tịch',
+            1 => 'Phòng ban khác'
         ],
         'post-features' => [
             0 => 'boolNo',
@@ -125,7 +125,7 @@ return [
             2 => 'Featured News',
         ],
         'bool-statuses' => [1 => 'boolYes', 0 => 'boolNo'],
-        'video-features' => [ 0 => 'boolNo',1 => 'boolYes'],
+        'video-features' => [0 => 'boolNo', 1 => 'boolYes'],
         'contact-statuses' => [0 => 'Pending', 1 => 'Completed', -1 => 'Spam'],
         'reflect-statuses' => [0 => 'Pending', 1 => 'Replied', -1 => 'Spam'],
         'customer-levels' => [
@@ -141,15 +141,17 @@ return [
         ],
         'block-templates' => [
             'default' => 'Default',
-            'featured-posts'=>'Top tin tức (1 tin chủ tịch, 4 tin phó chủ tịch và 2 tin khác)',
+            'featured-posts' => 'Top tin tức (1 tin chủ tịch, 4 tin phó chủ tịch và 2 tin khác)',
             'top-categories' => 'Danh mục tin tức',
-            'post-newest'=>'Tin tức mới nhất',
-            'youtube-feed'=>'Youtube RSS',
-            'cat-feeds-style-1'=>'RSS Feed (Chia 2 cột)',
-            'cat-feeds-style-2'=>'RSS Feed (Chia 4 cột)',
-            'multimedia'=>'Multimedia',
-            'documents'=>'Văn bản mới',
-            'partners'=>'Liên kết website',
+            'post-newest' => 'Tin tức mới nhất',
+            'youtube-feed' => 'Youtube RSS',
+            'cat-feeds-style-1' => 'RSS Feed (Chia 2 cột)',
+            'cat-feeds-style-2' => 'RSS Feed (Chia 4 cột)',
+            'multimedia' => 'Multimedia',
+            'documents' => 'Văn bản mới',
+            'partners' => 'Liên kết website',
+            'delegates' => 'Danh sách đại biểu',
+
         ],
         'page-templates' => [
             '' => 'Full page without header',
@@ -209,8 +211,7 @@ return [
             'Y' => '#33FFD1',
             'Z' => '#FF3366',
         ],
-        'source-systems' => [
-        ],
+        'source-systems' => [],
         'sitemap-types' => [
             'pages',
             'posts',
@@ -220,6 +221,11 @@ return [
             'infographics',
             'photos',
             'videos',
-        ]
+        ],
+        'statuses' => [
+            1 => 'Publish',
+            0 => 'Unpublish',
+
+        ],
     ]
 ];

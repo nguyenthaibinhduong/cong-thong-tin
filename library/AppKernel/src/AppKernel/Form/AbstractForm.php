@@ -6,7 +6,8 @@ use Laminas\Form\Form;
 use Laminas\Captcha;
 use Laminas\Form\Element;
 
-class AbstractForm extends Form {
+class AbstractForm extends Form
+{
 
     use \AppKernel\Traits\Utils;
 
@@ -16,7 +17,8 @@ class AbstractForm extends Form {
     public $formName;
     public $cateid = 0;
 
-    public function __construct(\Doctrine\ORM\EntityManager $em = null, $item = null, $config = []) {
+    public function __construct(\Doctrine\ORM\EntityManager $em = null, $item = null, $config = [])
+    {
         $formNames = explode('\\', get_called_class());
         $formName = mb_strtolower(end($formNames));
         $this->formName = $formName;
@@ -27,7 +29,8 @@ class AbstractForm extends Form {
         $this->setUseInputFilterDefaults(false);
     }
 
-    public function addElement($option = []) {
+    public function addElement($option = [])
+    {
         $captcha = null;
         if (extension_loaded('gd')):
 
@@ -348,7 +351,8 @@ class AbstractForm extends Form {
         return $this;
     }
 
-    public function bindForm($item, $fieldTypes = []) {
+    public function bindForm($item, $fieldTypes = [])
+    {
         if (!$item):
             return $this;
         endif;
@@ -407,15 +411,16 @@ class AbstractForm extends Form {
         return $this;
     }
 
-    public function getCustomerOptions() {
+    public function getCustomerOptions()
+    {
         if (!$this->em):
             return ['' => '-- Chọn khách hàng --'];
         endif;
         $qb = $this->em->getRepository('AppEntity\AppCustomers')
-                ->createQueryBuilder('a')
-//                ->setMaxResults(1000)
-                ->addOrderBy('a.id', 'desc')
-                ->select('a.id,a.name');
+            ->createQueryBuilder('a')
+            //                ->setMaxResults(1000)
+            ->addOrderBy('a.id', 'desc')
+            ->select('a.id,a.name');
         $datas = $qb->getQuery()->getResult();
         $result = ['' => '-- Chọn khách hàng --'];
         if ($datas):
@@ -427,34 +432,35 @@ class AbstractForm extends Form {
         return $result;
     }
 
-//    public function getCategoriesOptions() {
-//        if (!$this->em):
-//            return ['' => 'Choose category'];
-//        endif;
-//        $qb = $this->em->getRepository('AppEntity\AppCategories')
-//                ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
-//                ->andWhere("a.contenttype = 'post' and a.translateOf is null")->orderBy('a.ordering', 'asc')
-//                ->addOrderBy('a.id', 'desc');
-//        $datas = $qb->getQuery()->getResult();
-//        $result = ['' => 'Choose category'];
-//        if ($datas):
-//            foreach ($datas as $data):
-//                $result[$data['id']] = $data['name'];
-//            endforeach;
-//        endif;
-//
-//        return $result;
-//    }
+    //    public function getCategoriesOptions() {
+    //        if (!$this->em):
+    //            return ['' => 'Choose category'];
+    //        endif;
+    //        $qb = $this->em->getRepository('AppEntity\AppCategories')
+    //                ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
+    //                ->andWhere("a.contenttype = 'post' and a.translateOf is null")->orderBy('a.ordering', 'asc')
+    //                ->addOrderBy('a.id', 'desc');
+    //        $datas = $qb->getQuery()->getResult();
+    //        $result = ['' => 'Choose category'];
+    //        if ($datas):
+    //            foreach ($datas as $data):
+    //                $result[$data['id']] = $data['name'];
+    //            endforeach;
+    //        endif;
+    //
+    //        return $result;
+    //    }
 
-    public function getAuthorOptions() {
+    public function getAuthorOptions()
+    {
         if (!$this->em):
             return ['' => 'Choose a author'];
         endif;
         $qb = $this->em->getRepository('AppEntity\AppAdminUsers')
-                ->createQueryBuilder('a')
-                ->setMaxResults(100)
-                ->addOrderBy('a.id', 'desc')
-                ->select('a.id,a.name');
+            ->createQueryBuilder('a')
+            ->setMaxResults(100)
+            ->addOrderBy('a.id', 'desc')
+            ->select('a.id,a.name');
         $datas = $qb->getQuery()->getResult();
         $result = ['' => 'Chọn tác giả'];
         if ($datas):
@@ -465,31 +471,32 @@ class AbstractForm extends Form {
         return $result;
     }
 
-//    public function getThreadOptions() {
-//        if (!$this->em):
-//            return ['' => 'Choose a author'];
-//        endif;
-//        $qb = $this->em->getRepository(\AppEntity\AppThreads::class)
-//                ->createQueryBuilder('a')
-//                ->addOrderBy('a.id', 'desc')
-//                ->select('a.id,a.name');
-//        $datas = $qb->getQuery()->getResult();
-//        $result = ['' => 'Chọn chủ đề'];
-//        if ($datas):
-//            foreach ($datas as $data):
-//                $result[$data['id']] = $data['name'];
-//            endforeach;
-//        endif;
-//        return $result;
-//    }
-    public function getQuestionsOptions() {
+    //    public function getThreadOptions() {
+    //        if (!$this->em):
+    //            return ['' => 'Choose a author'];
+    //        endif;
+    //        $qb = $this->em->getRepository(\AppEntity\AppThreads::class)
+    //                ->createQueryBuilder('a')
+    //                ->addOrderBy('a.id', 'desc')
+    //                ->select('a.id,a.name');
+    //        $datas = $qb->getQuery()->getResult();
+    //        $result = ['' => 'Chọn chủ đề'];
+    //        if ($datas):
+    //            foreach ($datas as $data):
+    //                $result[$data['id']] = $data['name'];
+    //            endforeach;
+    //        endif;
+    //        return $result;
+    //    }
+    public function getQuestionsOptions()
+    {
         if (!$this->em):
             return ['' => 'Choose a question'];
         endif;
         $qb = $this->em->getRepository(\AppEntity\AppQuestions::class)
-                ->createQueryBuilder('a')
-                ->orderBy('a.ordering', 'asc')
-                ->select('a.id,a.ordering');
+            ->createQueryBuilder('a')
+            ->orderBy('a.ordering', 'asc')
+            ->select('a.id,a.ordering');
         $datas = $qb->getQuery()->getResult();
         $result = [];
         if ($datas):
@@ -500,30 +507,34 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getLevelOptions() {
+    public function getLevelOptions()
+    {
         $excludeId = 0;
         return $this->getCategoriesOptions('quiz-level', $excludeId, false);
     }
 
-    public function getQuizCategoryOptions() {
+    public function getQuizCategoryOptions()
+    {
         $excludeId = 0;
         return $this->getCategoriesOptions('quiz-cate', $excludeId, false);
     }
 
-    public function getBoardCategoriesOptions() {
+    public function getBoardCategoriesOptions()
+    {
         $excludeId = 0;
         return $this->getCategoriesOptions('board-cate', $excludeId, false);
     }
 
-    public function getProductsOptions() {
+    public function getProductsOptions()
+    {
         if (!$this->em) :
             return ['' => 'Chọn sản phẩm'];
         endif;
         $qb = $this->em->getRepository('AppEntity\AppProducts')
-                ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
-                //                ->andWhere("a.translateOf is null")
-                ->orderBy('a.ordering', 'asc')
-                ->addOrderBy('a.id', 'desc');
+            ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
+            //                ->andWhere("a.translateOf is null")
+            ->orderBy('a.ordering', 'asc')
+            ->addOrderBy('a.id', 'desc');
         $datas = $qb->getQuery()->getResult();
 
         $result = [];
@@ -535,16 +546,17 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getPageOptions() {
+    public function getPageOptions()
+    {
         if (!$this->em):
             return ['' => 'Chọn trang'];
         endif;
         $qb = $this->em->getRepository(\AppEntity\AppPages::class)
-                ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
-                ->andWhere("a.status=1")
-                ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
-                ->orderBy('a.name', 'asc')
-                ->addOrderBy('a.id', 'desc');
+            ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
+            ->andWhere("a.status=1")
+            ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
+            ->orderBy('a.name', 'asc')
+            ->addOrderBy('a.id', 'desc');
         $datas = $qb->getQuery()->getResult();
         $result = [];
         if ($datas):
@@ -555,16 +567,17 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getPaymentmethodOptions() {
+    public function getPaymentmethodOptions()
+    {
         if (!$this->em):
             return ['' => 'Chọn phương thức'];
         endif;
         $qb = $this->em->getRepository(\AppEntity\AppPaymentMethod::class)
-                ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
-                ->andWhere("a.status=1")
-                ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
-                ->orderBy('a.name', 'asc')
-                ->addOrderBy('a.id', 'desc');
+            ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
+            ->andWhere("a.status=1")
+            ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
+            ->orderBy('a.name', 'asc')
+            ->addOrderBy('a.id', 'desc');
         $datas = $qb->getQuery()->getResult();
         $result = [];
         if ($datas):
@@ -575,14 +588,15 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getCitiesOptions() {
+    public function getCitiesOptions()
+    {
         if (!$this->em):
             return ['' => 'Choose cities'];
         endif;
         $qb = $this->em->getRepository('AppEntity\AppLocationCity')
-                ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
-                ->andWhere("a.status=1")
-                ->addOrderBy('a.id', 'desc');
+            ->createQueryBuilder('a', 'a.id')->select('a.name,a.id')
+            ->andWhere("a.status=1")
+            ->addOrderBy('a.id', 'desc');
         $datas = $qb->getQuery()->getResult();
         $result = ['' => 'Choose cities'];
         if ($datas):
@@ -595,27 +609,32 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getPostCategoriesOptions($optionParams = []) {
+    public function getPostCategoriesOptions($optionParams = [])
+    {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('post', $excludeId);
     }
 
-    public function getYoutubeCategoriesOptions($optionParams = []) {
+    public function getYoutubeCategoriesOptions($optionParams = [])
+    {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('youtubefeed', $excludeId);
     }
 
-    public function getRssCategoriesOptions($optionParams = []) {
+    public function getRssCategoriesOptions($optionParams = [])
+    {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('feed', $excludeId);
     }
 
-    public function getBannerPositions($optionParams = []) {
+    public function getBannerPositions($optionParams = [])
+    {
         $excludeId = $optionParams['cateId'] ?? 0;
         return $this->getCategoriesOptions('banner', $excludeId);
     }
 
-    public function getCategoriesOptions($contenttype = 'post', $excludeId = 0, $withEmpty = true) {
+    public function getCategoriesOptions($contenttype = 'post', $excludeId = 0, $withEmpty = true)
+    {
         $emptyData = ($withEmpty) ? ['' => 'Please select'] : [];
         if (!$this->em):
             return $emptyData;
@@ -625,7 +644,8 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getCategory($parent = null, $level = -1, $data = [], $contenttype = 'post', $excludeId = 0) {
+    public function getCategory($parent = null, $level = -1, $data = [], $contenttype = 'post', $excludeId = 0)
+    {
         $qb = $this->em->getRepository('AppEntity\AppCategories')->createQueryBuilder('a', 'a.id');
 
         if ($parent):
@@ -634,10 +654,10 @@ class AbstractForm extends Form {
             $qb->where('a.parent is null');
         endif;
         $cates = $qb->andWhere("a.contenttype = '{$contenttype}'")
-                        ->andWhere("a.id != " . $excludeId)
-                        ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
-                        ->orderBy('a.parent', 'asc')->addOrderBy('a.ordering', 'asc')->addOrderBy('a.id', 'desc')
-                        ->getQuery()->getResult();
+            ->andWhere("a.id != " . $excludeId)
+            ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
+            ->orderBy('a.parent', 'asc')->addOrderBy('a.ordering', 'asc')->addOrderBy('a.id', 'desc')
+            ->getQuery()->getResult();
         if ($cates):
             $level++;
             foreach ($cates as $cate):
@@ -650,7 +670,8 @@ class AbstractForm extends Form {
         endif;
     }
 
-    public function getproductCategoriesOptions($optionParams = []) {
+    public function getproductCategoriesOptions($optionParams = [])
+    {
         $excludeId = $optionParams['cateId'] ?? 0;
         if (!$this->em) :
             return ['' => 'No parent'];
@@ -660,7 +681,8 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getProductCategory($parent = null, $level = -1, $data = [], $excludeId = 0) {
+    public function getProductCategory($parent = null, $level = -1, $data = [], $excludeId = 0)
+    {
         $qb = $this->em->getRepository('AppEntity\AppProductCategories')->createQueryBuilder('a', 'a.id');
 
         if ($parent) :
@@ -668,11 +690,11 @@ class AbstractForm extends Form {
         else :
             $qb->where('a.parent is null');
         endif;
-//        $qb->andWhere('a.translateOf is null');
+        //        $qb->andWhere('a.translateOf is null');
         $cates = $qb->andWhere("a.id != " . $excludeId)
-                        ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
-                        ->orderBy('a.parent', 'asc')->addOrderBy('a.ordering', 'asc')->addOrderBy('a.id', 'desc')
-                        ->getQuery()->getResult();
+            ->andWhere("a.mainSystem=:mainSystem")->setParameter('mainSystem', CURRENT_SYSTEM)
+            ->orderBy('a.parent', 'asc')->addOrderBy('a.ordering', 'asc')->addOrderBy('a.id', 'desc')
+            ->getQuery()->getResult();
         if ($cates) :
             $level++;
             foreach ($cates as $cate) :
@@ -685,13 +707,14 @@ class AbstractForm extends Form {
         endif;
     }
 
-    public function getBrandOptions() {
+    public function getBrandOptions()
+    {
         if (!$this->em) :
             return ['' => 'Choose brand'];
         endif;
         $datas = $this->em->getRepository('AppEntity\AppBrands')->createQueryBuilder('a', 'a.id')
-                        ->select('a.id value,a.name label')
-                        ->getQuery()->getResult();
+            ->select('a.id value,a.name label')
+            ->getQuery()->getResult();
         $result = ['' => 'Choose brand'];
         if ($datas) :
             foreach ($datas as $data) :
@@ -702,15 +725,16 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getOrganizationsOptions($type = 0) {
+    public function getOrganizationsOptions($type = 0)
+    {
         if (!$this->em || !class_exists(\AppEntity\AppOrganization::class)) :
             return ['' => 'Please choose'];
         endif;
         $datas = $this->em->getRepository(\AppEntity\AppOrganization::class)->createQueryBuilder('a', 'a.id')
-                        ->select('a.id value,a.name label')
-                        ->where("a.type=$type")
-                        ->orderBy('a.name', 'asc')
-                        ->getQuery()->getResult();
+            ->select('a.id value,a.name label')
+            ->where("a.type=$type")
+            ->orderBy('a.name', 'asc')
+            ->getQuery()->getResult();
         $result = ['' => 'Please choose'];
         if ($datas) :
             foreach ($datas as $data) :
@@ -721,13 +745,14 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getWidgetOptions() {
+    public function getWidgetOptions()
+    {
         if (!$this->em) :
             return [];
         endif;
         $datas = $this->em->getRepository('AppEntity\AppWidget')->createQueryBuilder('a', 'a.id')
-                        ->select('a.id value,a.name label')
-                        ->getQuery()->getResult();
+            ->select('a.id value,a.name label')
+            ->getQuery()->getResult();
         $result = [];
         if ($datas) :
             foreach ($datas as $data) :
@@ -738,36 +763,61 @@ class AbstractForm extends Form {
         return $result;
     }
 
-    public function getRoleOptions() {
+    public function getRoleOptions()
+    {
         $results = $this->em->getRepository('AppEntity\AppRoles')->createQueryBuilder('a INDEX BY a.id')
-                        ->select('a.id as value,a.name as label')
-                        ->addOrderBy('a.id', 'ASC')->getQuery()->getArrayResult();
+            ->select('a.id as value,a.name as label')
+            ->addOrderBy('a.id', 'ASC')->getQuery()->getArrayResult();
 
         return $results;
     }
 
-    public function getBankCodeOptions() {
+    public function getBankCodeOptions()
+    {
         $results = $this->em->getRepository(\AppEntity\AppBank::class)->createQueryBuilder('a')
-                        ->select('a.bankCode as value,a.name as label')
-                        ->orderBy('a.name', 'ASC')->getQuery()->getArrayResult();
+            ->select('a.bankCode as value,a.name as label')
+            ->orderBy('a.name', 'ASC')->getQuery()->getArrayResult();
         return $results;
     }
 
-    public function getBankOptions() {
+    public function getBankOptions()
+    {
         $results = $this->em->getRepository(\AppEntity\AppBank::class)->createQueryBuilder('a')
-                        ->select('a.id as value,a.name as label')
-                        ->orderBy('a.name', 'ASC')->getQuery()->getArrayResult();
+            ->select('a.id as value,a.name as label')
+            ->orderBy('a.name', 'ASC')->getQuery()->getArrayResult();
         return $results;
     }
 
-    public function getWalletOptions() {
+    public function getWalletOptions()
+    {
         if (class_exists(\AppEntity\AppWallet::class)):
             $results = $this->em->getRepository(\AppEntity\AppWallet::class)->createQueryBuilder('a INDEX BY a.id')
-                            ->join('a.owner', 'o')
-                            ->select("a.id as value,CONCAT(a.code,' (',o.name,' - ',o.phone,')') as label")
-                            ->addOrderBy('a.id', 'ASC')->getQuery()->getArrayResult();
+                ->join('a.owner', 'o')
+                ->select("a.id as value,CONCAT(a.code,' (',o.name,' - ',o.phone,')') as label")
+                ->addOrderBy('a.id', 'ASC')->getQuery()->getArrayResult();
             return $results;
         endif;
         return [];
+    }
+
+    public function getTermOptions()
+    {
+
+        $qb = $this->em->getRepository('AppEntity\AppTerms')->createQueryBuilder('t', 't.id');
+
+        $cates = $qb
+            ->orderBy('t.ordering', 'asc')
+            ->addOrderBy('t.id', 'desc')
+            ->getQuery()->getResult();
+
+        $data = [];
+        if ($cates) {
+            foreach ($cates as $term) {
+                $data[$term->getId()] = $term->getName();
+            }
+        }
+
+
+        return  $data;
     }
 }

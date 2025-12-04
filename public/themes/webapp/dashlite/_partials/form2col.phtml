@@ -21,7 +21,7 @@ $listRoute = str_replace(strrchr($currentRouter, '/'), '', $currentRouter);
     foreach ($form as $element):
 
         if (($type = strtolower($element->getAttribute('type'))) == 'hidden'):
-            echo $this->formElement($element);       // <-- Magic!
+            echo $this->formElement($element);      
             echo $this->formElementErrors($element);
         else:
             $attributes = $element->getAttributes();

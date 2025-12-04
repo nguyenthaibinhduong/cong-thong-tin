@@ -1,0 +1,100 @@
+<?php
+$currentRouter = $this->Utils()->getCurrentRouter();
+$allows = $this->User()->getRolesInlist($user, $currentRouter);
+
+$termOptions = ['' => $this->translate('All Terms')];
+foreach ($terms as $term):
+    $termOptions[$term->getId()] = $term->getName();
+endforeach;
+
+$statusOptions = $settings['statuses'];
+
+
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <?php echo $this->partial('blocks/head-list', ['title' => $this->translate('Delegates Management'), 'total' => $total, 'currentRouter' => $currentRouter, 'allows' => $allows]) ?>
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+
+                            <?php
+                            echo $this->partial('blocks/filter', [
+                                'currentQuery' => $currentQuery,
+                                'allows' => $allows,
+                                'currentRouter' => $currentRouter,
+                                'limit' => $limit,
+                                'ordering' => $ordering,
+                                'extraFilters' => [
+                                    'term' => ['label' => $this->translate('Term'), 'type' => 'select', 'options' => $termOptions, 'value' => $currentQuery['term'] ?? ''],
+                                    'status' => ['label' => $this->translate('Status'), 'type' => 'select', 'options' => $statusOptions, 'value' => $currentQuery['status'] ?? ''],
+                                ]
+                            ])
+                            ?>
+
+                            <?php
+                            echo $this->partial('list-items', [
+                                'currentRouter' => $currentRouter,
+                                'page' => $page,
+                                'total' => $total,
+                                'limit' => $limit,
+                                'items' => $items,
+                                'rules' => [
+                                    'isAllowEdit' => $allows['edit'],
+                                    'isAllowDelete' => $allows['delete']
+                                ],
+                                'fields' => [
+                                    'image' => [
+                                        'title' => $this->translate('Đại biểu'),
+                                        'className' => 'd-flex gx-2 max-w-80',
+                                        'showtype' => 'image',
+                                        'subfieldInline' => true,
+                                        'subfields' => [
+                                            'name' => ['label' => '<b>' . $this->translate('Họ và tên') . '</b>'],
+                                        ]
+                                    ],
+
+                                    'position' => [
+                                        'title' => $this->translate('Chức vụ'),
+                                    ],
+
+                                    'educationLevel' => [
+                                        'title' => $this->translate('Trình độ học vấn'),
+                                    ],
+
+                                    'terms' => [
+                                        'title' => $this->translate('Nhiệm kỳ'),
+                                    ],
+
+                                    'dateOfBirth' => [
+                                        'title' => $this->translate('Thông tin cá nhân'),
+                                        'label' => '<b>' . $this->translate('Ngày sinh') . '</b>',
+                                        'showtype' => 'date',
+                                        'subfieldInline' => true,
+                                        'subfields' => [
+                                            'birthPlace' => ['label' => '<b>' . $this->translate('Quê quán') . '</b>'],
+                                        ]
+                                    ],
+
+                                    'status' => [
+                                        'title' => $this->translate('Trạng thái'),
+                                        'text' => $statusOptions
+                                    ],
+
+                                    'ordering' => [
+                                        'title' => $this->translate('Ordering')
+                                    ],
+                                ],
+                                'currentQuery' => $currentQuery,
+                                'settings' => $settings
+                            ])
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
