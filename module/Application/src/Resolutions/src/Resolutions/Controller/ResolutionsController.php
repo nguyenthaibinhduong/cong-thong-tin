@@ -54,7 +54,7 @@ class ResolutionsController extends AbstractApplicationController {
 //        $qb->leftJoin('a.user', 'u');
         $firstResult = ($limit > -1) ? ($page - 1) * $limit : 0;
         if ($search) :
-            $qb->andWhere('a.name LIKE :like')
+            $qb->andWhere('a.code LIKE :like or a.shortDesc LIKE :like')
                     ->setParameter('like', '%' . $search . '%');
         endif;
         if ($status !== ''):
