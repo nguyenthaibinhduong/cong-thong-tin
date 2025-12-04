@@ -7,6 +7,16 @@ $_languages = [];
 //foreach ($languages as $key => $language):
 //    $_languages[$key] = '<img src="' . $language['flag'] . '" width="20" />';
 //endforeach;
+$features = array_map(
+    fn($index, $label) => ['value' => $index, 'label' => $this->translate($label)],
+    array_keys($settings['post-features']),
+    $settings['post-features']
+);
+$types = array_map(
+    fn($index, $label) => ['value' => $index, 'label' => $this->translate($label)],
+    array_keys($settings['post-types']),
+    $settings['post-types']
+);
 ?>
 <form method="GET" class="adminForm" action="">
     <div class="container-fluid">
@@ -16,7 +26,25 @@ $_languages = [];
                 <div class="nk-block">
                     <div class="card card-stretch">
                         <div class="card-inner-group">
-                            <?php echo $this->partial('blocks/filter', ['currentQuery' => $currentQuery, 'allows' => $allows,'currentRouter' => $currentRouter,'limit'=>$limit,'ordering'=>$ordering]) ?>
+                            <?php 
+                            $filter=[
+                                'featured'=>[
+                                    'label'=>$this->translate('Featured'),
+                                    'type'=>'checkboxes',
+                                    'options'=>$features
+                                ],
+                                'type'=>[
+                                    'label'=> $this->translate('Post group'),
+                                    'type'=>'checkboxes',
+                                    'options'=>$types
+                                ],
+                                'category'=>[
+                                    'label'=> $this->translate('Category'),
+                                    'type'=>'select',
+                                    'options'=>$categories
+                                ],
+                            ];
+                            echo $this->partial('blocks/filter', ['currentQuery' => $currentQuery, 'allows' => $allows,'currentRouter' => $currentRouter,'limit'=>$limit,'ordering'=>$ordering,'filter'=>$filter]) ?>
 
 
                             <?php

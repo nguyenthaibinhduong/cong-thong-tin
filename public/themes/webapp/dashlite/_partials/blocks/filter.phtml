@@ -8,38 +8,38 @@ $isHidesearch = ($isHidesearch ?? false);
 ?>
 <div class="card-inner position-relative card-tools-toggle">
     <div class="card-title-group">
-        
+
         <div class="card-tools">
-            <?php if($allowDelete || $isAllowApprove):?>
-            <div class="form-inline flex-nowrap gx-3">
-                <div class="form-wrap w-150px">
-                    <select class="form-select form-select-sm" data-search="off" id="bulkaction" data-placeholder="<?php echo $this->translate('Bulk Action'); ?>">
-                        <option value=""><?php echo $this->translate('Bulk Action'); ?></option>
-                        <?php if ($allowDelete): ?>
-                            <option value="<?php echo $this->url($currentRouter . '/delete') ?>"><?php echo $this->translate('Delete') ?></option>
-                        <?php endif ?>
-                        <?php if ($isAllowApprove) :
-                            ?>
-                            <option value="<?php echo $this->url($currentRouter . '/approve') ?>"><?php echo $this->translate('Moderate') ?></option>
-                        <?php endif ?>
-                    </select>
-                </div>
-                <div class="btn-wrap">
-                    <span class="d-none d-md-block"><button class="btn btn-dim btn-outline-light" type="button" onclick="return App.changeActionForm()" ><?php echo $this->translate('Apply'); ?></button></span>
-                    <span class="d-md-none"><button class="btn btn-dim btn-outline-light btn-icon disabled" type="button" onclick="return App.changeActionForm()"><em class="icon ni ni-arrow-right"></em></button></span>
-                </div>
-            </div><!-- .form-inline -->
-             <?php endif;?>
+            <?php if ($allowDelete || $isAllowApprove): ?>
+                <div class="form-inline flex-nowrap gx-3">
+                    <div class="form-wrap w-150px">
+                        <select class="form-select form-select-sm" data-search="off" id="bulkaction" data-placeholder="<?php echo $this->translate('Bulk Action'); ?>">
+                            <option value=""><?php echo $this->translate('Bulk Action'); ?></option>
+                            <?php if ($allowDelete): ?>
+                                <option value="<?php echo $this->url($currentRouter . '/delete') ?>"><?php echo $this->translate('Delete') ?></option>
+                            <?php endif ?>
+                            <?php if ($isAllowApprove) :
+                                ?>
+                                <option value="<?php echo $this->url($currentRouter . '/approve') ?>"><?php echo $this->translate('Moderate') ?></option>
+                            <?php endif ?>
+                        </select>
+                    </div>
+                    <div class="btn-wrap">
+                        <span class="d-none d-md-block"><button class="btn btn-dim btn-outline-light" type="button" onclick="return App.changeActionForm()" ><?php echo $this->translate('Apply'); ?></button></span>
+                        <span class="d-md-none"><button class="btn btn-dim btn-outline-light btn-icon disabled" type="button" onclick="return App.changeActionForm()"><em class="icon ni ni-arrow-right"></em></button></span>
+                    </div>
+                </div><!-- .form-inline -->
+            <?php endif; ?>
         </div><!-- .card-tools -->
-       
+
         <div class="card-tools mr-n1">
             <ul class="btn-toolbar gx-1">
-                <?php if(!$isHidesearch):?>
-                <li>
-                    <a href="#" class="btn btn-icon search-toggle toggle-search" data-target="search"><em class="icon ni ni-search"></em></a>
-                </li><!-- li -->
-                <li class="btn-toolbar-sep"></li><!-- li -->
-                <?php endif;?>
+                <?php if (!$isHidesearch): ?>
+                    <li>
+                        <a href="#" class="btn btn-icon search-toggle toggle-search" data-target="search"><em class="icon ni ni-search"></em></a>
+                    </li><!-- li -->
+                    <li class="btn-toolbar-sep"></li><!-- li -->
+                <?php endif; ?>
                 <li>
                     <div class="toggle-wrap">
                         <a href="#" class="btn btn-icon btn-trigger toggle" data-target="cardTools"><em class="icon ni ni-menu-right"></em></a>
@@ -88,32 +88,54 @@ $isHidesearch = ($isHidesearch ?? false);
                                                                             </label>
                                                                         </div>
                                                                     <?php endforeach; ?>
+                                                                    <?php
+                                                                endif;
+                                                            elseif ($ftype == 'select'):
+                                                                if (!empty($filterField['options'])):
+                                                                    ?>
+                                                                    <div class="col-12">
+                                                                        <select name="<?php echo $fieldName ?>" class="form-control">
+                                                                            <option value=""><?php echo  $this->translate('All');?></option>
+                                                                        <?php
+                                                                        foreach ($filterField['options'] as $option):
+                                                                            
+                                                                            $_value = $option['value'];
+                                                                            $_label = $option['label'];
+                                                                            ?>
+                                                                            <option value="<?php echo $_value?>" <?php echo (isset($currentQuery[$fieldName]) && ($_value== $currentQuery[$fieldName])) ? 'selected' : '' ?>><?php echo $_label?></option>
+                                                                            
+                                                                        <?php endforeach; ?>
+                                                                            </select>
+                                                                    </div>
+
                                                                 <?php endif; ?>
-                                                            <?php elseif ($ftype == 'daterange'): 
-                                                                $fromField = $option['rangeFields'][0]??'fromdate';
-                                                                $toField = $option['rangeFields'][1]??'todate';
+                                                                <?php
+                                                            elseif ($ftype == 'daterange'):
+                                                                $fromField = $option['rangeFields'][0] ?? 'fromdate';
+                                                                $toField = $option['rangeFields'][1] ?? 'todate';
                                                                 ?>
                                                                 <div class="col-12">
                                                                     <div class="row daterange-wrap">
                                                                         <div class="col-6">
-                                                                            <input type="text" placeholder="dd-mm-yyyy" name="<?php echo $fromField?>" class="datepicker daterange datefrom form-control" value="<?php echo ($currentQuery[$fromField] ?? '') ?>" id="<?php echo $fromField?>" />
+                                                                            <input type="text" placeholder="dd-mm-yyyy" name="<?php echo $fromField ?>" class="datepicker daterange datefrom form-control" value="<?php echo ($currentQuery[$fromField] ?? '') ?>" id="<?php echo $fromField ?>" />
                                                                         </div>
                                                                         <div class="col-6">
-                                                                            <input type="text" placeholder="dd-mm-yyyy" name="<?php echo $toField ?>" class="datepicker daterange dateto form-control" value="<?php echo ($currentQuery[$toField] ?? '') ?>" id="<?php echo $toField?>" />
+                                                                            <input type="text" placeholder="dd-mm-yyyy" name="<?php echo $toField ?>" class="datepicker daterange dateto form-control" value="<?php echo ($currentQuery[$toField] ?? '') ?>" id="<?php echo $toField ?>" />
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                                                            <?php elseif ($ftype == 'numberrange'): 
-                                                                $fromField = $option['rangeFields'][0]??'fromprice';
-                                                                $toField = $option['rangeFields'][1]??'toprice';
+                                                                <?php
+                                                            elseif ($ftype == 'numberrange'):
+                                                                $fromField = $option['rangeFields'][0] ?? 'fromprice';
+                                                                $toField = $option['rangeFields'][1] ?? 'toprice';
                                                                 ?>
                                                                 <div class="col-12">
                                                                     <div class="row daterange-wrap">
                                                                         <div class="col-6">
-                                                                            <input type="text" placeholder="Từ" name="<?php echo $fromField?>" class="form-control" value="<?php echo ($currentQuery[$fromField] ?? '') ?>" id="<?php echo $fromField?>" />
+                                                                            <input type="text" placeholder="Từ" name="<?php echo $fromField ?>" class="form-control" value="<?php echo ($currentQuery[$fromField] ?? '') ?>" id="<?php echo $fromField ?>" />
                                                                         </div>
                                                                         <div class="col-6">
-                                                                            <input type="text" placeholder="Đến" name="<?php echo $toField ?>" class="form-control" value="<?php echo ($currentQuery[$toField] ?? '') ?>" id="<?php echo $toField?>" />
+                                                                            <input type="text" placeholder="Đến" name="<?php echo $toField ?>" class="form-control" value="<?php echo ($currentQuery[$toField] ?? '') ?>" id="<?php echo $toField ?>" />
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -162,15 +184,15 @@ $isHidesearch = ($isHidesearch ?? false);
             </ul><!-- .btn-toolbar -->
         </div><!-- .card-tools -->
     </div><!-- .card-title-group -->
-    <?php if(!$isHidesearch): ?>
-    <div class="card-search search-wrap <?php echo ($search ?? '') ? 'active' : ''; ?>" data-search="search">
-        <div class="card-body">
-            <div class="search-content">
-                <a href="#" class="search-back btn btn-icon toggle-search" data-target="search"><em class="icon ni ni-arrow-left"></em></a>
-                <input class="form-control border-transparent form-focus-none" autocomplete="off" type="text" value="<?php echo ($search ?? ''); ?>" name="search"  placeholder="<?php echo $this->translate("Enter your keywords"); ?>" />
-                <button class="search-submit btn btn-icon" type="submit"><em class="icon ni ni-search"></em></button>
+    <?php if (!$isHidesearch): ?>
+        <div class="card-search search-wrap <?php echo ($search ?? '') ? 'active' : ''; ?>" data-search="search">
+            <div class="card-body">
+                <div class="search-content">
+                    <a href="#" class="search-back btn btn-icon toggle-search" data-target="search"><em class="icon ni ni-arrow-left"></em></a>
+                    <input class="form-control border-transparent form-focus-none" autocomplete="off" type="text" value="<?php echo ($search ?? ''); ?>" name="search"  placeholder="<?php echo $this->translate("Enter your keywords"); ?>" />
+                    <button class="search-submit btn btn-icon" type="submit"><em class="icon ni ni-search"></em></button>
+                </div>
             </div>
-        </div>
-    </div><!-- .card-search -->
-    <?php endif;?>
+        </div><!-- .card-search -->
+    <?php endif; ?>
 </div><!-- .card-inner -->
