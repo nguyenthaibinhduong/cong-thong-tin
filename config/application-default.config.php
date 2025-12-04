@@ -21,6 +21,7 @@ $AppModules[] = 'Application\Reflects';
 $AppModules[] = 'Application\Resolutions';
 //$AppModules[] = 'Application\CustomFields';
 $AppModules[] = 'Application\Staffs';
+$AppModules[] = 'Application\Delegates';
 
 //$AppModules[] = 'Application\Customers';
 $fileName = pathinfo(__FILE__, PATHINFO_FILENAME).'.cache';

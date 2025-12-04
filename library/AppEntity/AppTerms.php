@@ -6,7 +6,7 @@ use Doctrine\ORM\Mapping as ORM;
 use AppKernel\Models\AbstractEntityModel;
 
 /**
- * AppTerms
+ * AppTerms (Nhiệm kỳ)
  *
  * @ORM\Table(name="app_terms")
  * @ORM\Entity
@@ -32,26 +32,85 @@ class AppTerms extends AbstractEntityModel
     protected $name;
 
     /**
-     * Ngày bắt đầu nhiệm kỳ
-     * @var \DateTime
+     * Trạng thái (1: Hiện/Show, 0: Ẩn/Hide)
+     * @var integer
      *
-     * @ORM\Column(name="start_date", type="date", nullable=true)
+     * @ORM\Column(name="status", type="smallint", nullable=false)
      */
-    protected $startDate;
+    protected $status = 1;
+
+
+
+        // --- BỔ SUNG: Thứ tự sắp xếp ---
+    /**
+     * Thứ tự sắp xếp
+     * @var integer
+     *
+     * @ORM\Column(name="ordering", type="smallint", nullable=true, options={"default":1})
+     */
+    protected $ordering = 1;
+
+
+    // --- Getters ---
 
     /**
-     * Ngày kết thúc nhiệm kỳ
-     * @var \DateTime
-     *
-     * @ORM\Column(name="end_date", type="date", nullable=true)
+     * Get id
+     * @return integer
      */
-    protected $endDate;
+    public function getId()
+    {
+        return $this->id;
+    }
 
-    // ... Các getters và setters cơ bản cho các thuộc tính trên
-    
-    // Ví dụ Getter cho Name
+    /**
+     * Get name
+     * @return string
+     */
     public function getName()
     {
         return $this->name;
+    }
+
+    /**
+     * Get status
+     * @return integer
+     */
+    public function getStatus()
+    {
+        return $this->status;
+    }
+
+    // --- Setters ---
+
+    /**
+     * Set name
+     * @param string $name
+     * @return AppTerms
+     */
+    public function setName($name)
+    {
+        $this->name = $name;
+        return $this;
+    }
+
+    /**
+     * Set status
+     * @param integer $status
+     * @return AppTerms
+     */
+    public function setStatus($status)
+    {
+        $this->status = $status;
+        return $this;
+    }
+
+    public function getOrdering()
+    {
+        return $this->ordering;
+    }
+    public function setOrdering($ordering = null)
+    {
+        $this->ordering = $ordering;
+        return $this;
     }
 }

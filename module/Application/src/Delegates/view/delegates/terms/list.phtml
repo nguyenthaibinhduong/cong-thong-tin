@@ -1,0 +1,94 @@
+<?php
+$currentRouter = $this->Utils()->getCurrentRouter();
+$allows = $this->User()->getRolesInlist($user, $currentRouter);
+
+// Khởi tạo Term options với 'All Terms'
+$termOptions = ['' => $this->translate('All Terms')];
+if (!empty($terms)) {
+    foreach ($terms as $term) {
+        $termOptions[$term->getId()] = $term->getName();
+    }
+}
+
+$statusOptions = $settings['statuses'];
+
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <?php echo $this->partial('blocks/head-list', ['title' => $this->translate('Delegates Management'), 'total' => $total, 'currentRouter' => $currentRouter, 'allows' => $allows]) ?>
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+
+                            <?php
+                            // Truyền $termOptions đã được tạo vào filter
+                            echo $this->partial('blocks/filter', [
+                                'currentQuery' => $currentQuery,
+                                'allows' => $allows,
+                                'currentRouter' => $currentRouter,
+                                'limit' => $limit,
+                                'ordering' => $ordering,
+                                'extraFilters' => [
+                                    'term' => ['label' => $this->translate('Term'), 'type' => 'select', 'options' => $termOptions, 'value' => $currentQuery['term'] ?? ''],
+                                    'status' => ['label' => $this->translate('Status'), 'type' => 'select', 'options' => $statusOptions, 'value' => $currentQuery['status'] ?? ''],
+                                ]
+                            ])
+                            ?>
+
+                            <?php
+                            echo $this->partial('list-items', [
+                                'currentRouter' => $currentRouter,
+                                'page' => $page,
+                                'total' => $total,
+                                'limit' => $limit,
+                                'items' => $items,
+                                'rules' => [
+                                    'isAllowEdit' => $allows['edit'],
+                                    'isAllowDelete' => $allows['delete']
+                                ],
+                                'fields' =>  [
+                                    'name' => [
+                                        'title' => $this->translate('Delegate Name'), // Tên Đại biểu
+                                        'className' => 'font-bold max-w-sm',
+                                    ],
+                                    // Bổ sung hiển thị Nhiệm kỳ
+                                    'terms' => [
+                                        'title' => $this->translate('Terms'), 
+                                        'className' => 'w-30',
+                                        // Thêm một callback hoặc logic để hiển thị danh sách tên Term
+                                        'callback' => function($item) {
+                                            $termNames = [];
+                                            if ($item->getTerms() && $item->getTerms()->count() > 0) {
+                                                foreach ($item->getTerms() as $term) {
+                                                    $termNames[] = $term->getName();
+                                                }
+                                            }
+                                            return implode(', ', $termNames);
+                                        }
+                                    ],
+
+                                    'ordering' => [
+                                        'title' => $this->translate('Ordering Index'), // Thứ tự sắp xếp
+                                        'className' => 'text-center w-24',
+                                    ],
+
+                                    'status' => [
+                                        'title' => $this->translate('Status'), 
+                                        'text' => $statusOptions, 
+                                        'className' => 'text-center w-26',
+                                    ],
+
+                                ],
+                                'currentQuery' => $currentQuery,
+                                'settings' => $settings
+                            ])
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

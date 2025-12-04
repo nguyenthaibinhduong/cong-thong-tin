@@ -1,39 +1,43 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Application\Delegates\Controller;
 
-// zend libs
-use AppKernel\Controller\AbstractApplicationController,
-    Laminas\ServiceManager\ServiceLocatorInterface;
-use Laminas\File\Transfer\Adapter\Http; // Giữ lại adapter upload nếu cần xử lý hình ảnh đại biểu
-// doctrine
+use AppKernel\Controller\AbstractApplicationController;
 use Doctrine\ORM\EntityManager;
 
-// Entities
 use AppEntity\AppDelegates;
 use AppEntity\AppTerms;
 
-class DelegatesController extends AbstractApplicationController {
+class DelegatesController extends AbstractApplicationController
+{
 
     use \AppKernel\Traits\Utils,
+        \AppKernel\Traits\UsersAwareTrait,
         \AppKernel\Traits\ViewAwareTrait;
 
     protected $em;
     protected $translator;
     protected $config;
     protected $container;
+    protected $mainEntity;
+    protected $listRoute;
 
-    // Dependency Injection qua constructor
-    public function __construct(EntityManager $em, $translator, $config, $container) {
+    public function __construct(EntityManager $em, $translator, $config, $container)
+    {
         $this->em = $em;
         $this->translator = $translator;
         $this->config = $config;
         $this->container = $container;
+        $this->mainEntity = \AppEntity\AppDelegates::class;
+        $this->listRoute = 'home/delegates';
     }
 
-    // Phương thức hiển thị danh sách Đại biểu
-    public function listAction() {
+
+    public function listAction()
+    {
+
         $user = $this->identity();
         if (!$user):
             return $this->redirect()->toRoute('home/login');
@@ -44,149 +48,177 @@ class DelegatesController extends AbstractApplicationController {
         $datas = $request->getQuery()->toArray();
         $limit = (!isset($datas['limit']) || ((int) $datas['limit'] < 1)) ? $default_limit : (int) $datas['limit'];
         $page = (!isset($datas['page']) || ((int) $datas['page'] < 1)) ? 1 : (int) $datas['page'];
-        $status = (!isset($datas['status']) || trim($datas['status']) == '') ? '' : (int) $datas['status'];
+
+        $status = (!isset($datas['status']) || (trim($datas['status']) == '' || trim($datas['status']) == 'all')) ? '' : (int) $datas['status'];
+
+        // Lấy termId
+        $termId = (!isset($datas['term']) || ((int) $datas['term'] < 1)) ? 0 : (int) $datas['term'];
+
         if (!$page || $page < 0):
             $page = 1;
         endif;
 
-        // Bắt đầu truy vấn cho Đại biểu
-        $qb = $this->em->getRepository(AppDelegates::class)->createQueryBuilder('a', 'a.id');
-        // Thêm JOIN để có thể truy vấn hoặc hiển thị thông tin Nhiệm kỳ
-        $qb->leftJoin('a.term', 't');
+        $qb = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a', 'a.id');
+
+        $qb->leftJoin('a.terms', 't');
 
         $ordering = isset($datas['ordering']) ? $datas['ordering'] : 'a.id DESC';
         list($order, $typeOrder) = explode(' ', $ordering, 2);
         $search = (isset($datas['search']) && trim($datas['search'])) ? trim($datas['search']) : '';
-        
+
         $firstResult = ($limit > -1) ? ($page - 1) * $limit : 0;
-        
+
         if ($search) :
-            // Tìm kiếm theo tên Đại biểu hoặc có thể là tên Nhiệm kỳ (t.name) nếu cần
             $qb->andWhere('a.name LIKE :like OR t.name LIKE :like')
-                        ->setParameter('like', '%' . $search . '%');
+                ->setParameter('like', '%' . $search . '%');
         endif;
-        
+
+        if ($termId) :
+
+            $qb->andWhere(':termMember OF a.terms')
+                ->setParameter('termMember', $termId);
+        endif;
+
         if ($status !== ''):
-            $qb->andWhere('a.enabled=' . $status);
+            $qb->andWhere('a.status=' . $status);
         endif;
-        
-        // Sắp xếp
+
+        if ($termId || $search) {
+            $qb->distinct();
+        }
+
         $qb->orderBy('a.id', 'desc');
         $items = $qb->addOrderBy($order, $typeOrder)
-                    ->setMaxResults($limit)
-                    ->getQuery()
-                    ->setFirstResult($firstResult)
-                    ->getResult();
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->setFirstResult($firstResult)
+            ->getResult();
 
-        // Đếm tổng số lượng
-        $total = $this->em->getRepository(AppDelegates::class)->countBySearch($search, $status); 
-        // (Bạn nên tạo phương thức countBySearch trong Delegate Repository để tối ưu hơn)
-        
-        // Cách đếm đơn giản hơn nếu không có Repository tùy chỉnh
-        if ($search || $status !== '') {
-             $totalQb = clone $qb;
-             $total = $totalQb->select('count(a.id)')->setMaxResults(null)->setFirstResult(0)->getQuery()->getSingleScalarResult();
-        } else {
-             $total = $this->em->getRepository(AppDelegates::class)->count([]); // count tất cả nếu không search
-        }
-        
+        $totalQb = clone $qb;
+        $total = $totalQb->select('count(a.id)')->setMaxResults(null)->setFirstResult(0)->getQuery()->getSingleScalarResult();
+
+        $terms = $this->em->getRepository(AppTerms::class)->findBy(['status' => 1], ['name' => 'ASC']);
+
         $variables = array(
             'user' => $user,
             'search' => $search,
             'currentQuery' => $datas,
+            'status' => $status,
+            'termId' => $termId,
             'limit' => $limit,
             'total' => $total,
             'page' => $page,
             'from' => $firstResult,
             'ordering' => $ordering,
-            'items' => $items
+            'items' => $items,
+            'terms' => $terms,
+            'settings' => $this->config['settings'],
         );
         return $this->display($variables);
     }
 
-    // Phương thức thêm/sửa Đại biểu
-    public function form($id = 0) {
+    public function form($id = 0)
+    {
         $request = $this->getRequest();
         $currentQuery = $request->getQuery()->toArray();
         $user = $this->identity();
+
         if (!$user):
             return $this->redirect()->toRoute('home/login');
         endif;
 
-        // Khởi tạo Form Đại biểu
-        $form = new \Application\Delegates\Form\Delegate($this->em, $this->config);
-
-        $item = null;
+        $item = ($id) ? $this->em->getRepository($this->mainEntity)->find($id) : null;
         $router = $this->params()->fromRoute();
-        
+
+        // Khởi tạo Form
+        $form = new \Application\Delegates\Form\Delegate($this->em, $item, $this->config);
+
         if ($request->isPost()) :
             $data = $request->getPost()->toArray();
+
+            // Form data chứa 'term' là mảng IDs
             $form->setData($data);
-            
+
             if ($form->isValid()):
-                
-                // 1. Lấy hoặc tạo mới Entity Đại biểu
-                if ($data['id'] and $router['action'] != 'clone'):
-                    $item = $this->em->getRepository(AppDelegates::class)->find($data['id']);
-                    if (!$item):
-                        $item = new AppDelegates();
-                    endif;
+
+                if (isset($data['id']) && $data['id'] && $router['action'] != 'clone'):
+                    $item = $this->em->getRepository($this->mainEntity)->find($data['id']);
                 else:
-                    $item = new AppDelegates();
+                    $item = new $this->mainEntity();
                 endif;
 
-                unset($data['id']);
+                if (!$item) {
+                    $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Error initializing item.')));
+                    return $this->redirect()->toRoute($this->listRoute);
+                }
 
-                if ($item):
-                    // 2. Xử lý trường Nhiệm kỳ (Term)
-                    $termId = (int) ($data['term_id'] ?? 0);
-                    $term = $termId ? $this->em->getRepository(AppTerms::class)->find($termId) : null;
-                    
-                    // Gán Term Entity vào trường 'term' của Delegate Entity
-                    $item->setTerm($term); 
-                    
-                    // 3. Gán các trường dữ liệu còn lại
-                    foreach ($data as $key => $value):
-                        if ($key == 'term_id') continue; // Bỏ qua field ID đã xử lý ở trên
-                        $field = 'set' . ucfirst($key);
-                        if (method_exists($item, $field)):
-                            $item->$field($value);
+                if ($item->getTerms()->count() > 0) {
+                    foreach ($item->getTerms() as $term) {
+                        $item->removeTerm($term);
+                    }
+                }
+
+                if (isset($data['terms']) && $data['terms']) :
+                    foreach ($data['terms'] as $termId) :
+                        $term = $this->em->getRepository(AppTerms::class)->find($termId);
+            
+                        if ($term) :
+                            $item->addTerm($term);
                         endif;
                     endforeach;
-                    
-                    // 4. (Tùy chọn) Xử lý Upload Ảnh Đại biểu nếu cần (giữ lại logic từ Medias)
-                    // Logic upload ảnh/file ở đây nếu bạn muốn Đại biểu có ảnh
-                    // ... (Đoạn mã xử lý upload tương tự MediasController nếu có)
-                    
-                    // 5. Lưu Entity
-                    $this->em->persist($item);
-                    $this->flush(['app-delegates']);
-                    
-                    $id = $item->getId();
-                    $this->flashMessenger()->addSuccessMessage(sprintf($this->translator->translate('The item has been saved successfully')));
-                    
-                    // Chuyển hướng
-                    return (isset($data['return'])) ? 
-                        $this->redirect()->toRoute('home/delegates/edit', ['id' => $id], ['query' => $currentQuery]) : 
-                        $this->redirect()->toRoute('home/delegates', [], ['query' => $currentQuery]);
                 endif;
 
-            endif; // end form->isValid()
-            
-        else: // request is GET
-            if ($id):
-                if (!($item = $this->em->getRepository(AppDelegates::class)->find($id))):
-                    $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Item do not exist')));
-                    return $this->redirect()->toRoute('home/delegates');
-                endif;
-                
-                // Nếu có Entity, cần thêm trường term_id vào form để hiển thị
-                $data = $item->toArray();
-                if ($item->getTerm()) {
-                    $data['term_id'] = $item->getTerm()->getId();
+
+                // Xử lý DateOfBirth
+                if (!empty($data['dateOfBirth'])) {
+                    try {
+                        $data['dateOfBirth'] = new \DateTime($data['dateOfBirth']);
+                    } catch (\Exception $e) {
+                        // Nếu lỗi, sử dụng ngày hiện tại hoặc null, sau đó thông báo lỗi và redirect
+                        $data['dateOfBirth'] = null; // Hoặc new \DateTime() tùy theo yêu cầu nghiệp vụ
+                        // Thêm thông báo lỗi ở đây nếu muốn
+                    }
+                } else {
+                    $data['dateOfBirth'] = null; // Hoặc new \DateTime()
                 }
-                $form->setData($data); // Bind dữ liệu vào form, bao gồm cả term_id
-                
+
+
+                foreach ($data as $key => $value):
+                    $field = 'set' . ucfirst($key);
+                    if (method_exists($item, $field)):
+                        $item->$field($value);
+                    endif;
+                endforeach;
+
+                $this->em->persist($item);
+                $this->flush(['app-delegates']);
+
+                $id = $item->getId();
+
+                $this->saveImage($item, $data);
+                $this->flashMessenger()->addSuccessMessage(sprintf($this->translator->translate('The delegate has been saved successfully')));
+
+                $routeAction = ($router['action'] == 'add' || $router['action'] == 'clone') ? 'edit' : $router['action'];
+                return (isset($data['return'])) ?
+                    $this->redirect()->toRoute($this->listRoute . '/' . $routeAction, ['id' => $id], ['query' => $currentQuery]) :
+                    $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);
+            endif;
+
+        else:
+            if ($id):
+                if (!($item = $this->em->getRepository($this->mainEntity)->find($id))):
+                    $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Item do not exist')));
+                    return $this->redirect()->toRoute($this->listRoute);
+                endif;
+
+                $fieldTypes = [
+                    'manytomanyfields' => ['terms'],
+                    'datefields' => ['dateOfBirth'],
+                ];
+
+
+                $form->bindForm($item, $fieldTypes);
+
             endif;
         endif;
 
@@ -194,14 +226,33 @@ class DelegatesController extends AbstractApplicationController {
             'currentQuery' => $currentQuery,
             'item' => $item,
             'form' => $form,
+            'title' => ($id) ? $this->translator->translate('Edit Delegate') : $this->translator->translate('Add Delegate'),
             'config' => $this->config['settings']
         );
     }
 
-    // Phương thức xóa Đại biểu
-    public function deleteAction() {
-        // Tên Entity Đại biểu
-        return $this->deleteEntity(AppDelegates::class, 'home/delegates');
-    }
+    public function deleteAction()
+    {
+        $params = $this->params();
+        $cid = (array) $params->fromQuery('cid', array()) ?: (array) $params->fromPost('cid', array());
 
+        if (empty($cid)):
+            $cid = (array) $params->fromRoute('id', array());
+        endif;
+
+        if (empty($cid)):
+            $this->flashMessenger()->addErrorMessage('Please select at least an item');
+            return $this->redirect()->toRoute($this->listRoute);
+        endif;
+
+        $qb = $this->em->createQueryBuilder()->delete($this->mainEntity, 'au');
+
+
+        $qb->where('au.id IN (' . implode(',', $cid) . ') ')->getQuery()->execute();
+
+
+        $this->flashMessenger()->addSuccessMessage('Xóa thành công');
+
+        return $this->redirect()->toRoute($this->listRoute);
+    }
 }

@@ -9,7 +9,8 @@ use Doctrine\ORM\EntityManager;
 
 // we can use Interface injection like this, but not need, we have many ways to do
 // class IndexController extends AbstractApplicationController implements ElasticSearchAwareInterface {
-class PostsController extends AbstractApplicationController {
+class PostsController extends AbstractApplicationController
+{
 
     use \AppKernel\Traits\Utils,
         \AppKernel\Traits\UsersAwareTrait,
@@ -22,7 +23,8 @@ class PostsController extends AbstractApplicationController {
     protected $mainEntity;
     protected $listRoute;
 
-    public function __construct(EntityManager $em, $translator, $config, $container) {
+    public function __construct(EntityManager $em, $translator, $config, $container)
+    {
         $this->em = $em;
         $this->translator = $translator;
         $this->config = $config;
@@ -31,7 +33,8 @@ class PostsController extends AbstractApplicationController {
         $this->listRoute = 'home/posts';
     }
 
-    public function listAction() {
+    public function listAction()
+    {
         $user = $this->identity();
         if (!$user):
             return $this->redirect()->toRoute('home/login');
@@ -42,7 +45,7 @@ class PostsController extends AbstractApplicationController {
         $limit = (!isset($datas['limit']) || ((int) $datas['limit'] < 1)) ? $default_limit : (int) $datas['limit'];
         $author = (!isset($datas['author']) || ((int) $datas['author'] < 1)) ? "" : (int) $datas['author'];
         $status = (!isset($datas['status']) || (trim($datas['status']) == '' || trim($datas['status']) == 'all')) ? '' : (int) $datas['status'];
-//        $language = (!isset($datas['language']) || (trim($datas['language']) == '' || trim($datas['language']) == 'all')) ? '' : trim($datas['language']);
+        //        $language = (!isset($datas['language']) || (trim($datas['language']) == '' || trim($datas['language']) == 'all')) ? '' : trim($datas['language']);
 
         $from_date = (!isset($datas['from-date'])) ? "" : $datas['from-date'];
         $to_date = (!isset($datas['to-date'])) ? "" : $datas['to-date'];
@@ -70,11 +73,11 @@ class PostsController extends AbstractApplicationController {
         endif;
         list($order, $typeOrder) = explode(' ', $ordering, 2);
         $search = (isset($datas['search']) && trim($datas['search'])) ? trim($datas['search']) : '';
-//        $qb->leftJoin('a.user', 'u');
+        //        $qb->leftJoin('a.user', 'u');
         $firstResult = ($limit > -1) ? ($page - 1) * $limit : 0;
         if ($search) :
             $qb->andWhere('a.name LIKE :like or a.excerpt LIKE :like or a.content LIKE :like')
-                    ->setParameter('like', '%' . $search . '%');
+                ->setParameter('like', '%' . $search . '%');
         endif;
         if ($category) :
             $qb->andWhere("a.category =$category");
@@ -90,23 +93,23 @@ class PostsController extends AbstractApplicationController {
             $to_date = new \DateTime($to_date);
             $qb->andWhere("a.created <= :todate")->setParameter('todate', $to_date->format('Y-m-d 23:59:59'));
         endif;
-//        if ($to_date) :
-//            $from_date = date("Y-m-d H:i:s",strtotime($from_date));
-//            $to_date = date("Y-m-d H:i:s",strtotime($to_date));
-//            $qb->andWhere("a.created > '$from_date' AND a.created < '$to_date'");
-//        endif;
+        //        if ($to_date) :
+        //            $from_date = date("Y-m-d H:i:s",strtotime($from_date));
+        //            $to_date = date("Y-m-d H:i:s",strtotime($to_date));
+        //            $qb->andWhere("a.created > '$from_date' AND a.created < '$to_date'");
+        //        endif;
         if ($status !== ''):
             $qb->andWhere('a.status=' . $status);
         endif;
-//        if ($language !== ''):
-//            $qb->andWhere("a.language='$language'");
-//        endif;
+        //        if ($language !== ''):
+        //            $qb->andWhere("a.language='$language'");
+        //        endif;
         if (($limit > -1) && (int) $limit):
             $qb->setMaxResults($limit);
         endif;
         $qb->orderBy('a.id', 'desc');
         $items = $qb->addOrderBy($order, $typeOrder)->getQuery()->setFirstResult($firstResult)->getResult();
-//        echo $items = $qb->addOrderBy($order, $typeOrder)->getQuery()->setFirstResult($firstResult)->getSQL();die;
+        //        echo $items = $qb->addOrderBy($order, $typeOrder)->getQuery()->setFirstResult($firstResult)->getSQL();die;
         $total = $qb->select('count(a.id)')->getQuery()->setFirstResult(0)->setMaxResults(null)->getSingleResult();
         if ($total):
             $total = (int) array_shift($total);
@@ -129,7 +132,8 @@ class PostsController extends AbstractApplicationController {
         return $this->display($variables);
     }
 
-    public function approveAction() {
+    public function approveAction()
+    {
 
 
         $id = $this->params()->fromRoute('id', '');
@@ -149,7 +153,8 @@ class PostsController extends AbstractApplicationController {
         return $this->display($variables);
     }
 
-    public function form($id = 0) {
+    public function form($id = 0)
+    {
         $router = $this->params()->fromRoute();
         $request = $this->getRequest();
         $currentQuery = $request->getQuery()->toArray();
@@ -233,8 +238,8 @@ class PostsController extends AbstractApplicationController {
                     $content = $user->getName() . ' vừa từ chối bài "' . $item->getName() . '" của bạn';
                     $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
                     // ghi log
-                    $change_fields=['action'=>'reject'];
-                    $this->writeSystemLog(['entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
+                    $change_fields = ['action' => 'reject'];
+                    $this->writeSystemLog(['entity' => $this->mainEntity, 'entityId' => $id], $change_fields);
                     return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
                 if (in_array($router['action'], ['add', 'edit-own', 'edit'])):
@@ -264,7 +269,7 @@ class PostsController extends AbstractApplicationController {
                     if ($publishedTo != $data['publishedTo']):
                         $change_fields['publishedTo'] = ['before' => $publishedTo?->format('Y-m-d H:i:s') ?: '', 'after' => $data['publishedTo']?->format('Y-m-d H:i:s') ?: ''];
                     endif;
-                    $change_fields=['action'=>'approve'];
+                    $change_fields = ['action' => 'approve'];
                 endif;
                 if ($changetoapprove):
                     $data['status'] = 2;
@@ -290,8 +295,8 @@ class PostsController extends AbstractApplicationController {
                     $this->em->persist($item);
                     $this->flush(['app-posts']);
                     $id = $item->id;
-                    $change_fields=['action'=>'cancelreview'];
-                    $this->writeSystemLog(['entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
+                    $change_fields = ['action' => 'cancelreview'];
+                    $this->writeSystemLog(['entity' => $this->mainEntity, 'entityId' => $id], $change_fields);
                     return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
                 unset($data['id']);
@@ -354,7 +359,7 @@ class PostsController extends AbstractApplicationController {
                     $qbcheck = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a');
                     $qbcheck->select('count(a.id) counter');
                     $qbcheck->where('a.alias =:alias')
-                            ->setParameter('alias', $data['alias']);
+                        ->setParameter('alias', $data['alias']);
                     $check = $qbcheck->andWhere("a.id!= $id")->setMaxResults(1)->getQuery()->getOneOrNullResult();
                     if ($check && $check['counter']):
                         $data['alias'] = $data['alias'] . '_' . $this->random(5);
@@ -392,12 +397,12 @@ class PostsController extends AbstractApplicationController {
                 else:
                     unset($data['category']);
                 endif;
-//                $data['likes'] = (int) $data['likes'];
+                //                $data['likes'] = (int) $data['likes'];
                 foreach ($data as $key => $value):
                     $field = 'set' . ucfirst($key);
                     $getfield = 'get' . ucfirst($key);
                     if (method_exists($item, $field)):
-                        if (($router['action'] != 'add') && in_array($key, ['name','image','featured','type','ordering','status','note'])):
+                        if (($router['action'] != 'add') && in_array($key, ['name', 'image', 'featured', 'type', 'ordering', 'status', 'note'])):
                             $old = $item?->$getfield() ?? '';
                             if ($old != $value):
                                 $change_fields[$key] = ['before' => $old, 'after' => $value];
@@ -409,7 +414,7 @@ class PostsController extends AbstractApplicationController {
                 $this->em->persist($item);
                 $this->flush(['app-posts']);
                 $id = $item->id;
-                 $this->writeSystemLog(['name'=>$item->name,'entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
+                $this->writeSystemLog(['name' => $item->name, 'entity' => $this->mainEntity, 'entityId' => $id], $change_fields);
                 $this->saveImage($item, $data);
                 if (isset($data['autosave']) && $data['autosave'] == 1):
                     echo $id;
@@ -422,10 +427,10 @@ class PostsController extends AbstractApplicationController {
                     $this->flashMessenger()->addSuccessMessage('Sent for review, please wait');
 
                     $adminUsers = $this->em->getRepository(\AppEntity\AppAdminUsers::class)->createQueryBuilder('a', 'a.id')
-                                    ->leftJoin('a.roles', 'r')
-                                    ->where('a.state = 1')
-                                    ->andWhere("(a.isAdmin=1 or FIND_IN_SET('home/posts/approve', r.activeRules) > 0)")
-                                    ->getQuery()->getResult();
+                        ->leftJoin('a.roles', 'r')
+                        ->where('a.state = 1')
+                        ->andWhere("(a.isAdmin=1 or FIND_IN_SET('home/posts/approve', r.activeRules) > 0)")
+                        ->getQuery()->getResult();
                     if ($adminUsers) :
                         $heading = 'Có bài viết mới cần duyệt.';
                         $content = $user->getName() . ' vừa gửi bài "' . $item->getName() . '"';
@@ -442,7 +447,7 @@ class PostsController extends AbstractApplicationController {
                     return $this->redirect()->toRoute($this->listRoute);
                 endif;
 
-                return (isset($data['return'])) ? ($allowApprove?$this->redirect()->toRoute($this->listRoute . '/edit', ['id' => $id], ['query' => $currentQuery]):$this->redirect()->toRoute($this->listRoute . '/edit-own', ['id' => $id], ['query' => $currentQuery])) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);
+                return (isset($data['return'])) ? ($allowApprove ? $this->redirect()->toRoute($this->listRoute . '/edit', ['id' => $id], ['query' => $currentQuery]) : $this->redirect()->toRoute($this->listRoute . '/edit-own', ['id' => $id], ['query' => $currentQuery])) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);
             endif;
         else:
 
@@ -482,7 +487,8 @@ class PostsController extends AbstractApplicationController {
         );
     }
 
-    public function deleteAction() {
+    public function deleteAction()
+    {
         $params = $this->params();
         $cid = (array) $params->fromQuery('cid', array()) ?: (array) $params->fromPost('cid', array());
         if (empty($cid)):
@@ -499,9 +505,10 @@ class PostsController extends AbstractApplicationController {
         return $this->redirect()->toRoute($this->listRoute);
     }
 
-    public function abilityAction() {
+    public function abilityAction()
+    {
         $item = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a')
-                        ->getQuery()->getResult();
+            ->getQuery()->getResult();
         foreach ($item as $value):
             $ability = "";
             if ($value->getContent()):
@@ -516,7 +523,8 @@ class PostsController extends AbstractApplicationController {
         return $this->display("");
     }
 
-    public function everything_in_tags($string, $tagname, $case) {
+    public function everything_in_tags($string, $tagname, $case)
+    {
         switch ($case) {
             case 'h':
                 $pattern = "#<\s*?$tagname\b[^>]*>(.*?)</$tagname\b[^>]*>#s";
@@ -567,7 +575,8 @@ class PostsController extends AbstractApplicationController {
         }
     }
 
-    public function getability($Content) {
+    public function getability($Content)
+    {
         $explode_paragraph = $this->everything_in_tags($Content, "p", "p");
 
         $explode_content = "";

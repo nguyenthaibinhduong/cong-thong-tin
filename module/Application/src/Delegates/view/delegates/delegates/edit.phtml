@@ -1,6 +1,4 @@
-
 <?php
-$title = $this->translate('Edit');
 $this->headTitle($this->translate($title));
 $currentRouter = $this->Utils()->getCurrentRouter();
 
@@ -12,11 +10,23 @@ $attribute = array(
 );
 $form->setAttributes($attribute);
 $form->prepare();
+$nocontrol = false;
+$itemStatus = (int)$item->getStatus();
+if($itemStatus>0):
+   $nocontrol=true; 
+endif;
+
+
+$statusText = $config['postcategory-statuses'][$itemStatus];
 ?><div class="card">
     <div class="card-inner">
-        <h5 class="card-title"><?php echo $title ?></h5>
+        <h5 class="card-title">
+            <?php echo $title ?>
+            <span class="badge badge-primary"><?php echo $this->translate($statusText); ?></span>
+        </h5>
         <?php
         echo $this->partial('form2col', ['form' => $form, 'config' => $config, 'currentRouter' => $currentRouter, 'currentQuery' => $currentQuery, 'item' => $item]);
         ?>
+
     </div>
 </div>

@@ -1,6 +1,6 @@
 <?php
 
-namespace Application\Medias;
+namespace Application\Delegates;
 
 use AppKernel\Module\AbstractModule;
 
