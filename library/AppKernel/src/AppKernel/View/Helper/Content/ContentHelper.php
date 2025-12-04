@@ -679,6 +679,8 @@ class ContentHelper extends AbstractHelper {
                 ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
                 ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
                 ->setMaxResults(4)
+                ->orderBy('a.ordering', 'asc')
+                    ->addOrderBy('a.id', 'asc')
                 ->getQuery()
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top1')
