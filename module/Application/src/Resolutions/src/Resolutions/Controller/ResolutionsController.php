@@ -256,15 +256,30 @@ class ResolutionsController extends AbstractApplicationController {
                                             $items[$code]->setCreated(new \DateTime());
 
                                         endif;
-                                        $_docFileName = trim($importData[5]);
+                                        $_docFileName = trim($importData[5]??'');
+                                        if ($_docFileName):
 
-                                        $_docFileMoved = sprintf('%s/%s/%s', $this->config['settings']['media']['mediapath'], 'resolutions', $_docFileName);
-                                        $pathinfo = pathinfo($_docFileMoved);
-                                        $_docFileNameSafe = $this->makeSafe($pathinfo['filename']) . '.' . $pathinfo['extension'];
-                                        if (!file_exists(PATH_ROOT . DS . $pathinfo['dirname'])):
-                                            mkdir(PATH_ROOT . DS . $pathinfo['dirname'], 0777, true);
+
+                                            $_docFileMoved = sprintf('%s/%s/%s', $this->config['settings']['media']['mediapath'], 'resolutions', $_docFileName);
+                                            $pathinfo = pathinfo($_docFileMoved);
+                                            $_docFileNameSafe = $this->makeSafe($pathinfo['filename']) . '.' . $pathinfo['extension'];
+
+                                            if (!file_exists(PATH_ROOT . DS . $pathinfo['dirname'])):
+                                                mkdir(PATH_ROOT . DS . $pathinfo['dirname'], 0777, true);
+                                            endif;
+                                            $_docFileMoved = sprintf('%s/%s', $pathinfo['dirname'], $_docFileNameSafe);
+                                            if ($hasDocumentsFolder):
+                                                $_sourceFile = $dest . DS . sprintf('%s/%s', $folder . DS . 'documents', $_docFileName);
+
+                                                $_dstFile = sprintf('%s/%s', PATH_ROOT, $_docFileMoved);
+                                                if (is_file($_sourceFile)):
+                                                    if (!is_file($_dstFile) || $isOverride):
+                                                        copy($_sourceFile, $_dstFile);
+                                                    endif;
+                                                    @unlink($_sourceFile);
+                                                endif;
+                                            endif;
                                         endif;
-                                        $_docFileMoved = sprintf('%s/%s', $pathinfo['dirname'], $_docFileNameSafe);
                                         if ($isNew || $isUpdateItem):
                                             $items[$code]->setShortDesc($this->normalize(trim($importData[1])));
                                             $items[$code]->setDateOfIssue($this->dateClean($importData[2]));
@@ -273,17 +288,7 @@ class ResolutionsController extends AbstractApplicationController {
                                             $items[$code]->setDocumentFile($_docFileMoved);
                                         endif;
                                         $this->em->persist($items[$code]);
-                                        if ($hasDocumentsFolder):
-                                            $_sourceFile = $dest . DS . sprintf('%s/%s', $folder . DS . 'documents', $_docFileName);
 
-                                            $_dstFile = sprintf('%s/%s', PATH_ROOT, $_docFileMoved);
-                                            if (is_file($_sourceFile)):
-                                                if (!is_file($_dstFile) || $isOverride):
-                                                    copy($_sourceFile, $_dstFile);
-                                                endif;
-                                                @unlink($_sourceFile);
-                                            endif;
-                                        endif;
                                     endforeach;
                                 endif;
                             else:
