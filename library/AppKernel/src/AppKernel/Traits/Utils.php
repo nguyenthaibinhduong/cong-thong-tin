@@ -186,6 +186,7 @@ END;
         return \Normalizer::normalize(\Normalizer::normalize(\Normalizer::normalize(\Normalizer::normalize($str, \Normalizer::NFD), \Normalizer::NFKD), \Normalizer::NFC), \Normalizer::NFKC);
     }
 
+    // copy tất cả các file trong thư mục $src sang thư mục $dst
     public function copyDirectory($src, $dst) {
         $dir = opendir($src);
         if (!is_dir($dst)) {
@@ -224,6 +225,38 @@ END;
             }
         }
         rmdir($dir);
+    }
+
+    public function convertToBytes($value) {
+        $value = trim($value);
+        $last = strtolower($value[strlen($value) - 1]);
+        $number = (int) $value;
+
+        switch ($last) {
+            case 'g':
+                $number *= 1024;
+            case 'm':
+                $number *= 1024;
+            case 'k':
+                $number *= 1024;
+        }
+
+        return $number;
+    }
+
+    public function formatBytes(int $bytes, int $precision = 2): string {
+        $units = ['B', 'KB', 'MB', 'GB', 'TB'];
+
+        if ($bytes <= 0) {
+            return '0 B';
+        }
+
+        $power = floor(log($bytes, 1024));
+        $power = min($power, count($units) - 1);
+
+        $value = $bytes / pow(1024, $power);
+
+        return round($value, $precision) . ' ' . $units[$power];
     }
 
     public static function createAlias($str, $separator = '-') {

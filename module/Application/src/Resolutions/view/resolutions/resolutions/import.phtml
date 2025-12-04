@@ -1,11 +1,14 @@
 <?php
 $this->headTitle($this->translate($title));
 $currentRouter = $this->Utils()->getCurrentRouter();
+$uploadMax   = $this->Utils()->convertToBytes(ini_get('upload_max_filesize'));
+$postMax     = $this->Utils()->convertToBytes(ini_get('post_max_size'));
+$maxUpload   = min($uploadMax, $postMax);
 ?><div class="card">
     <div class="card-inner">
         <div class="d-flex">
             <h5 class="card-title"><?php echo $title ?> </h5>
-            <a href="/assets/demo-import-nghi-quyet.zip" download title="tải file demo"> Tải file demo</a>
+            <a href="/assets/demo-import-nghi-quyet.zip" download title="tải file demo">&nbsp;&nbsp;&nbsp;&nbsp;Tải file demo</a>
         </div>
         <form method="post" enctype="multipart/form-data">
             <div id="import" class="accordion border mb-3">
@@ -82,15 +85,26 @@ $currentRouter = $this->Utils()->getCurrentRouter();
             <div class="p-3 border">
                 <div class="form-group">
                     <label>Hành động khi tìm thấy nghị quyết đã có (trùng số/ ký hiệu)</label>
-                    <select class="form-control selectpicker" required="" value="action">
+                    <select class="form-control selectpicker" required="" name="actionitem">
                         <option value="">Vui lòng chọn</option>
                         <option value="override">Cập nhật nếu đã có</option>
                         <option value="skip">Bỏ qua nếu đã có</option>
                     </select>
                 </div>
                 <div class="form-group">
+                    <label>Hành động khi tìm thấy tài liệu đã có (trùng tên tệp)</label>
+                    <select class="form-control selectpicker" required="" name="actionfile">
+                        <option value="">Vui lòng chọn</option>
+                        <option value="override">Ghi đè nếu đã có</option>
+                        <option value="skip">Bỏ qua nếu đã có</option>
+                    </select>
+                </div>
+                <div class="form-group">
                     <label>Chọn tệp import</label>
                     <input type="file" required accept=".zip" name="importfile" />
+                    <p class="text-danger">
+                        Cho phép tải file dung lượng tối đa là: <?php echo  $this->Utils()->formatBytes($maxUpload)?><br/>
+                    </p>
                 </div>
                  <button class="btn btn-warning" type="submit">Nhập dữ liệu</button>
             </div>

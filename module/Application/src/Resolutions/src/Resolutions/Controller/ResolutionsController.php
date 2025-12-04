@@ -161,6 +161,8 @@ class ResolutionsController extends AbstractApplicationController {
             $data = $this->request->getPost()->toArray();
             $adapter = new \Laminas\File\Transfer\Adapter\Http();
             $_files = $adapter->getFileInfo();
+            $isUpdateItem = (($data['actionitem'] ?? '') == 'override');
+            $isOverride = (($data['actionfile'] ?? '') == 'override');
             if (!empty($_files)) :
                 $allowed = ['zip'];
                 foreach ($_files as $key => $files) :
@@ -213,10 +215,10 @@ class ResolutionsController extends AbstractApplicationController {
                                         $_ext = str_replace('import.', '', $_fileMath);
                                     endif;
                                 endfor;
-                                if (!$hasDocumentsFolder):
-                                    $this->flashMessenger()->addErrorMessage('Không tìm thấy thư mục documents');
-                                    return $this->redirect()->toRoute($this->listRoute . '/import');
-                                endif;
+//                                if (!$hasDocumentsFolder):
+//                                    $this->flashMessenger()->addErrorMessage('Không tìm thấy thư mục documents');
+//                                    return $this->redirect()->toRoute($this->listRoute . '/import');
+//                                endif;
                                 if (!$_fileMath):
                                     $this->flashMessenger()->addErrorMessage('Không tìm thấy tệp import.xls hoặc import.xlsx');
                                     return $this->redirect()->toRoute($this->listRoute . '/import');
@@ -235,6 +237,7 @@ class ResolutionsController extends AbstractApplicationController {
                                     $organizations = [];
                                     foreach ($spreadsheet as $importData) :
                                         $code = trim($importData[0]);
+                                        $isNew = false;
                                         $organizationName = $this->normalize(trim($importData[3]));
                                         if (!isset($organizations[$organizationName])):
                                             $organizations[$organizationName] = $this->em->getRepository(\AppEntity\AppOrganization::class)->findOneBy(['name' => $organizationName, 'type' => 1]);
@@ -246,16 +249,40 @@ class ResolutionsController extends AbstractApplicationController {
                                             endif;
                                         endif;
                                         $items[$code] = $this->em->getRepository($this->mainEntity)->findOneBy(['code' => $code]);
-
                                         if (!$items[$code]):
+                                            $isNew = true;
                                             $items[$code] = new $this->mainEntity();
+                                            $items[$code]->setCode($code);
                                             $items[$code]->setCreated(new \DateTime());
+
+                                        endif;
+                                        $_docFileName = trim($importData[5]);
+
+                                        $_docFileMoved = sprintf('%s/%s/%s', $this->config['settings']['media']['mediapath'], 'resolutions', $_docFileName);
+                                        $pathinfo = pathinfo($_docFileMoved);
+                                        $_docFileNameSafe = $this->makeSafe($pathinfo['filename']) . '.' . $pathinfo['extension'];
+                                        if (!file_exists(PATH_ROOT . DS . $pathinfo['dirname'])):
+                                            mkdir(PATH_ROOT . DS . $pathinfo['dirname'], 0777, true);
+                                        endif;
+                                        $_docFileMoved = sprintf('%s/%s', $pathinfo['dirname'], $_docFileNameSafe);
+                                        if ($isNew || $isUpdateItem):
                                             $items[$code]->setShortDesc($this->normalize(trim($importData[1])));
                                             $items[$code]->setDateOfIssue($this->dateClean($importData[2]));
                                             $items[$code]->setOrganization($organizations[$organizationName]);
                                             $items[$code]->setStatus((int) $importData[4]);
-                                            $items[$code]->getDocumentFile($importData[5]);
-                                            $this->em->persist($items[$code]);
+                                            $items[$code]->setDocumentFile($_docFileMoved);
+                                        endif;
+                                        $this->em->persist($items[$code]);
+                                        if ($hasDocumentsFolder):
+                                            $_sourceFile = $dest . DS . sprintf('%s/%s', $folder . DS . 'documents', $_docFileName);
+
+                                            $_dstFile = sprintf('%s/%s', PATH_ROOT, $_docFileMoved);
+                                            if (is_file($_sourceFile)):
+                                                if (!is_file($_dstFile) || $isOverride):
+                                                    copy($_sourceFile, $_dstFile);
+                                                endif;
+                                                @unlink($_sourceFile);
+                                            endif;
                                         endif;
                                     endforeach;
                                 endif;
@@ -263,18 +290,14 @@ class ResolutionsController extends AbstractApplicationController {
                                 $this->flashMessenger()->addErrorMessage('Không thể giải nén');
                                 return $this->redirect()->toRoute($this->listRoute . '/import');
                             endif;
-                            echo '<pre>';
-                            print_r('ok');
-                            echo '</pre>';
-                            exit;
+
                         endif;
                     endif;
                 endforeach;
+                $this->flush();
             endif;
-            echo '<pre>';
-            print_r('exit');
-            echo '</pre>';
-            exit;
+            $this->flashMessenger()->addSuccessMessage('Nhập liệu thành công');
+            return $this->redirect()->toRoute($this->listRoute);
         endif;
         return $this->display(['config' => $this->config['settings']]);
     }
