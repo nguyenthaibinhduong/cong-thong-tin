@@ -1,26 +1,38 @@
 <?php
+// Lấy các biến cần thiết từ Controller
 $currentRouter = $this->Utils()->getCurrentRouter();
 $allows = $this->User()->getRolesInlist($user, $currentRouter);
 
+// Chuẩn bị options cho Term
 $termOptions = ['' => $this->translate('All Terms')];
 foreach ($terms as $term):
     $termOptions[$term->getId()] = $term->getName();
 endforeach;
 
+// Chuẩn bị options cho Committee (MỚI)
+$committeeOptions = ['' => $this->translate('All Committees')];
+foreach ($committees as $committee): // Biến $committees được truyền từ Controller listAction
+    $committeeOptions[$committee->getId()] = $committee->getName();
+endforeach;
+
 $statusOptions = $settings['statuses'];
 
-
+// Các biến lọc hiện tại
+$currentTermId = $currentQuery['term'] ?? '';
+$currentCommitteeId = $currentQuery['committee'] ?? '';
+$currentStatus = $currentQuery['status'] ?? '';
 ?>
 <form method="GET" class="adminForm" action="">
     <div class="container-fluid">
         <div class="nk-content-inner">
             <div class="nk-content-body">
-                <?php echo $this->partial('blocks/head-list', ['title' => $this->translate('Delegates Management'), 'total' => $total, 'currentRouter' => $currentRouter, 'allows' => $allows]) ?>
+                <?php echo $this->partial('blocks/head-list', ['title' => $this->translate('Delegates'), 'total' => $total, 'currentRouter' => $currentRouter, 'allows' => $allows]) ?>
                 <div class="nk-block">
                     <div class="card card-stretch">
                         <div class="card-inner-group">
 
                             <?php
+                            // Cập nhật bộ lọc để thêm Committee
                             echo $this->partial('blocks/filter', [
                                 'currentQuery' => $currentQuery,
                                 'allows' => $allows,
@@ -28,13 +40,15 @@ $statusOptions = $settings['statuses'];
                                 'limit' => $limit,
                                 'ordering' => $ordering,
                                 'extraFilters' => [
-                                    'term' => ['label' => $this->translate('Term'), 'type' => 'select', 'options' => $termOptions, 'value' => $currentQuery['term'] ?? ''],
-                                    'status' => ['label' => $this->translate('Status'), 'type' => 'select', 'options' => $statusOptions, 'value' => $currentQuery['status'] ?? ''],
+                                    'term' => ['label' => $this->translate('Term'), 'type' => 'select', 'options' => $termOptions, 'value' => $currentTermId],
+                                    'committee' => ['label' => $this->translate('Committee'), 'type' => 'select', 'options' => $committeeOptions, 'value' => $currentCommitteeId], // Committee Filter MỚI
+                                    'status' => ['label' => $this->translate('Status'), 'type' => 'select', 'options' => $statusOptions, 'value' => $currentStatus],
                                 ]
                             ])
                             ?>
 
                             <?php
+                            // Cập nhật cấu trúc hiển thị danh sách item
                             echo $this->partial('list-items', [
                                 'currentRouter' => $currentRouter,
                                 'page' => $page,
@@ -46,43 +60,44 @@ $statusOptions = $settings['statuses'];
                                     'isAllowDelete' => $allows['delete']
                                 ],
                                 'fields' => [
+                                    // 1. Cột Đại biểu & Thông tin cá nhân (Đã gộp)
                                     'image' => [
-                                        'title' => $this->translate('Đại biểu'),
-                                        'className' => 'd-flex gx-2 max-w-80',
+                                        'title' => $this->translate('Đại biểu / Thông tin cá nhân'),
+                                        'className' => 'd-flex gx-2 max-w-120', // Tăng max-width để chứa nhiều thông tin
                                         'showtype' => 'image',
-                                        'subfieldInline' => true,
+                                        'subfieldInline' => false, // Hiển thị subfield theo chiều dọc
                                         'subfields' => [
-                                            'name' => ['label' => '<b>' . $this->translate('Họ và tên') . '</b>'],
+                                            'name' => ['label' => '<b>' . $this->translate('Họ và tên') . '</b>', 'className' => 'fw-bold'],
+                                            'position' => ['label' => $this->translate('Chức vụ')], // Di chuyển Chức vụ vào đây
+                                            'dateOfBirth' => ['label' => $this->translate('Ngày sinh')], // Hiển thị ngày sinh
+                                            'birthPlace' => ['label' => $this->translate('Quê quán')], // Hiển thị quê quán
                                         ]
                                     ],
 
-                                    'position' => [
-                                        'title' => $this->translate('Chức vụ'),
-                                    ],
-
+                                    // 2. Cột Trình độ học vấn (Giữ nguyên)
                                     'educationLevel' => [
                                         'title' => $this->translate('Trình độ học vấn'),
                                     ],
+                                    
+                                    // 3. Cột Committees (MỚI)
+                                    'committees' => [
+                                        'title' => $this->translate('Ban/Ủy ban'),
+                                    ],
 
+                                    // 4. Cột Nhiệm kỳ (Giữ nguyên)
                                     'terms' => [
                                         'title' => $this->translate('Nhiệm kỳ'),
                                     ],
+                                    
+                                    // Bỏ cột dateOfBirth cũ vì đã gộp vào cột image
 
-                                    'dateOfBirth' => [
-                                        'title' => $this->translate('Thông tin cá nhân'),
-                                        'label' => '<b>' . $this->translate('Ngày sinh') . '</b>',
-                                        'showtype' => 'date',
-                                        'subfieldInline' => true,
-                                        'subfields' => [
-                                            'birthPlace' => ['label' => '<b>' . $this->translate('Quê quán') . '</b>'],
-                                        ]
-                                    ],
-
+                                    // 5. Cột Trạng thái (Giữ nguyên)
                                     'status' => [
                                         'title' => $this->translate('Trạng thái'),
                                         'text' => $statusOptions
                                     ],
 
+                                    // 6. Cột Ordering (Giữ nguyên)
                                     'ordering' => [
                                         'title' => $this->translate('Ordering')
                                     ],

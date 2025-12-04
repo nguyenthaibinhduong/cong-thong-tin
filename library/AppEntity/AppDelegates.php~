@@ -95,7 +95,7 @@ class AppDelegates extends AbstractEntityModel
 
     // --- Mối quan hệ MANY-TO-MANY với Nhiệm kỳ (Term) ---
     /**
-     * @var Collection<\AppEntity\AppTerms>
+     * @var \Doctrine\Common\Collections\Collection
      *
      * @ORM\ManyToMany(targetEntity="AppEntity\AppTerms")
      * @ORM\Cache(usage="READ_WRITE", region="app_terms")
@@ -120,10 +120,6 @@ class AppDelegates extends AbstractEntityModel
         // Khởi tạo Collection cho mối quan hệ Many-to-Many
         $this->terms = new ArrayCollection();
     }
-
-    // **********************************************
-    // ************ GETTERS AND SETTERS *************
-    // **********************************************
 
     public function getId()
     {
@@ -222,7 +218,7 @@ class AppDelegates extends AbstractEntityModel
     /**
      * @return Collection<\AppEntity\AppTerms>
      */
-    public function getTerms(): Collection
+    public function getTerms()
     {
         return $this->terms;
     }
@@ -249,18 +245,7 @@ class AppDelegates extends AbstractEntityModel
         return $this;
     }
 
-    /**
-     * Set the entire collection of terms (use with caution, usually prefer add/remove)
-     * @param Collection<\AppEntity\AppTerms> $terms
-     * @return self
-     */
-    public function setTerms(Collection $terms): self
-    {
-        $this->terms = $terms;
-        return $this;
-    }
 
-    // --- status (Trạng thái) ---
     public function getStatus()
     {
         return $this->status;

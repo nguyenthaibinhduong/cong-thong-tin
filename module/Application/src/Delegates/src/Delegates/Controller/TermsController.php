@@ -128,6 +128,12 @@ class TermsController extends AbstractApplicationController
                     $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Error initializing item.')));
                     return $this->redirect()->toRoute($this->listRoute);
                 }
+
+                if (!trim($data['alias'])):
+                    $data['alias'] = $this->createAlias($data['name']);
+                else:
+                    $data['alias'] = $this->createAlias(trim($data['alias']));
+                endif;
                 
                 foreach ($data as $key => $value):
                     $field = 'set' . ucfirst($key);

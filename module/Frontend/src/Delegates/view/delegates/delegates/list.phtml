@@ -1,0 +1,296 @@
+<?php
+$routename = 'home/delegates';
+$locale = (isset($_COOKIE['flang'])) ? $_COOKIE['flang'] : 'vi';
+
+$title = $this->translate('Bộ máy tổ chức');
+$routeParams = [];
+
+if (!empty($currentCommittee)) {
+    $title = $currentCommittee->getName();
+    $routeParams['committee_alias'] = $currentCommittee->getAlias();
+} elseif (!empty($currentTerm)) {
+    $title = $currentTerm->getName();
+}
+
+$this->partial('blocks/seo', [
+    'title' => $title,
+    'desc' => '',
+    'ogurl' => $this->url(null, [], ['force_canonical' => true]),
+    'keywords' => '',
+    'img' => ''
+]);
+
+$assetsPath = $this->basePath('assets');
+$method = ($locale != 'vi') ? 'getName' . $locale : 'getName';
+
+$delegates = $delegates ?? [];
+$committees = $committees ?? [];
+$terms = $terms ?? [];
+$currentQuery = $currentQuery ?? [];
+$settings = $settings ?? [];
+
+$total = $total ?? 0;
+$limit = $limit ?? 50;
+$page = $page ?? 1;
+
+$committeeAlias = $currentCommittee->getAlias() ?? ($routeParams['committee_alias'] ?? '');
+$termAlias = $currentTerm?->getAlias() ?? ($currentQuery['term'] ?? '');
+?>
+
+<nav aria-label="breadcrumb" class="breadcrumb-nav">
+    <div class="container">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a href="/"><i class="icon-home"></i> <?= $this->translate('Home') ?></a>
+            </li>
+
+            <li class="breadcrumb-item">
+                <a href="<?= $this->url($routename) ?>">
+                    <?= $this->translate('Bộ máy tổ chức') ?>
+                </a>
+            </li>
+
+            <?php if (!empty($currentCommittee)): ?>
+                <li class="breadcrumb-item active"><?= $title ?></li>
+            <?php elseif (!empty($currentTerm)): ?>
+                <li class="breadcrumb-item active"><?= $title ?></li>
+            <?php endif; ?>
+        </ol>
+    </div>
+</nav>
+
+<div class="container">
+    <div class="row">
+        <div class="col-lg-9">
+            <h2 class="title text-center mb-4"><?= $title ?></h2>
+
+            <div class="delegate-section row">
+
+                <?php if ($currentTotalDelegates = count($delegates)): ?>
+
+                    <?php foreach ($delegates as $delegate):
+
+                        $delegateName = method_exists($delegate, 'getFullName')
+                            ? ($delegate->getFullName() ?: $delegate->getName())
+                            : ($delegate->getName() ?? $this->translate('Đại biểu'));
+
+                        $position = $delegate->getPosition();
+                        $image = $delegate->getImage();
+                        $imagesrc = $image ? '/' . ($settings['media']['mediapath'] ?? 'media') . '/' . $image : '';
+                    ?>
+
+                        <div class="col-md-6 col-lg-4 mb-4" itemscope itemtype="https://schema.org/Person">
+                            <div class="delegate-item text-center h-100 p-3 border rounded shadow-sm">
+                                <figure class="delegate-media mb-3">
+                                    <a href="#delegate-detail-<?= $delegate->getId() ?>"
+                                       class="d-block"
+                                       data-bs-toggle="modal"
+                                       data-bs-target="#delegateModal-<?= $delegate->getId() ?>">
+                                        <img src="<?= $imagesrc ?: $assetsPath . '/images/placeholder/delegate.jpg' ?>"
+                                             alt="<?= $delegateName ?>"
+                                             class="img-fluid rounded-circle mx-auto"
+                                             style="width:120px;height:120px;object-fit:cover;">
+                                    </a>
+                                </figure>
+
+                                <div class="delegate-body">
+                                    <h3 class="delegate-title h5">
+                                        <a href="#delegate-detail-<?= $delegate->getId() ?>"
+                                           data-bs-toggle="modal"
+                                           data-bs-target="#delegateModal-<?= $delegate->getId() ?>">
+                                            <?= $delegateName ?>
+                                        </a>
+                                    </h3>
+
+                                    <div class="delegate-meta text-muted small">
+                                        <?= $position ?>
+                                    </div>
+
+                                    <button class="btn btn-sm btn-outline-primary mt-2"
+                                            data-bs-toggle="modal"
+                                            data-bs-target="#delegateModal-<?= $delegate->getId() ?>">
+                                        <?= $this->translate('Xem chi tiết') ?>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="modal fade"
+                                 id="delegateModal-<?= $delegate->getId() ?>"
+                                 tabindex="-1"
+                                 aria-labelledby="delegateModalLabel-<?= $delegate->getId() ?>"
+                                 aria-hidden="true">
+
+                                <div class="modal-dialog modal-dialog-centered">
+                                    <div class="modal-content">
+
+                                        <div class="modal-header">
+                                            <h5 class="modal-title">
+                                                <?= $delegateName ?>
+                                            </h5>
+                                            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                                        </div>
+
+                                        <div class="modal-body text-start">
+                                            <div class="row">
+                                                <div class="col-md-4 text-center mb-3">
+                                                    <img src="<?= $imagesrc ?: $assetsPath . '/images/placeholder/delegate.jpg' ?>"
+                                                         alt="<?= $delegateName ?>"
+                                                         class="img-fluid rounded shadow-sm"
+                                                         style="max-height:150px;object-fit:cover;">
+                                                </div>
+
+                                                <div class="col-md-8">
+                                                    <p><strong><?= $this->translate('Chức vụ') ?>:</strong> <?= $delegate->getPosition() ?></p>
+                                                    <p><strong><?= $this->translate('Ngày sinh') ?>:</strong> <?= $delegate->getDateOfBirth() ? $delegate->getDateOfBirth()->format('d/m/Y') : 'N/A' ?></p>
+                                                    <p><strong><?= $this->translate('Quê quán') ?>:</strong> <?= $delegate->getBirthPlace() ?></p>
+                                                    <p><strong><?= $this->translate('Trình độ') ?>:</strong> <?= $delegate->getEducationLevel() ?></p>
+
+                                                    <p><strong><?= $this->translate('Nhiệm kỳ') ?>:</strong>
+                                                        <?php
+                                                            echo (method_exists($delegate, 'getTerm') && $delegate->getTerm())
+                                                                ? $delegate->getTerm()->getName()
+                                                                : 'N/A';
+                                                        ?>
+                                                    </p>
+
+                                                    <p><strong><?= $this->translate('Ban/Ủy ban') ?>:</strong>
+                                                        <?php
+                                                            echo (method_exists($delegate, 'getCommittee') && $delegate->getCommittee())
+                                                                ? $delegate->getCommittee()->getName()
+                                                                : 'N/A';
+                                                        ?>
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="modal-footer">
+                                            <button type="button" class="btn btn-secondary"
+                                                    data-bs-dismiss="modal">
+                                                <?= $this->translate('Đóng') ?>
+                                            </button>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    <?php endforeach; ?>
+
+                <?php else: ?>
+
+                    <div class="text-center w-100 p-5">
+                        <img src="<?= $assetsPath ?>/images/no-result.svg"
+                             class="img-fluid"
+                             style="max-width:300px;">
+                        <p class="mt-3 h5"><?= $this->translate('Không tìm thấy Đại biểu nào') ?></p>
+                    </div>
+
+                <?php endif; ?>
+
+                <?php if ($total > $limit): ?>
+                    <div class="blog-toolbar w-100">
+                        <?= $this->partial('blocks/pagination', [
+                            'route' => $routename,
+                            'routeParams' => $routeParams,
+                            'page' => $page,
+                            'total' => $total,
+                            'totalPage' => ceil($total / $limit),
+                            'limit' => $limit,
+                            'query' => $currentQuery
+                        ]) ?>
+                    </div>
+                <?php endif; ?>
+
+            </div>
+        </div>
+
+        <div class="sidebar-toggle custom-sidebar-toggle">
+            <i class="fas fa-sliders-h"></i>
+        </div>
+        <div class="sidebar-overlay"></div>
+
+        <aside class="sidebar mobile-sidebar col-lg-3">
+            <div class="sidebar-wrapper">
+
+                <?php if (!empty($terms)): ?>
+                    <div class="widget widget-categories">
+                        <h4 class="widget-title"><?= $this->translate('Lọc theo Nhiệm kỳ') ?></h4>
+
+                        <ul class="list">
+                            <?php
+                                $termNameMethod = ($locale != 'vi') ? 'getName' . $locale : 'getName';
+                                $currentTermAlias = $currentTerm?->getAlias() ?? ($currentQuery['term'] ?? '');
+                            ?>
+
+                            <li class="<?= ($currentTermAlias === '') ? 'fw-bold' : '' ?>">
+                                <a href="<?= $this->url($routename, ['committee_alias' => $committeeAlias]) ?>">
+                                    <span><?= $this->translate('Tất cả Nhiệm kỳ') ?></span>
+                                </a>
+                            </li>
+
+                            <?php foreach ($terms as $termItem): ?>
+                                <?php
+                                    $termItemName = method_exists($termItem, $termNameMethod)
+                                        ? $termItem->$termNameMethod()
+                                        : $termItem->getName();
+
+                                    $url = $this->url($routename, $routeParams, [
+                                        'query' => ['term' => $termItem->getAlias()]
+                                    ]);
+                                ?>
+                                <li class="<?= ($currentTerm && $currentTerm->getId() === $termItem->getId()) ? 'fw-bold' : '' ?>">
+                                    <a href="<?= $url ?>">
+                                        <span><?= $termItemName ?></span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+                    </div>
+                <?php endif; ?>
+
+
+                <?php if (!empty($committees)): ?>
+                    <div class="widget widget-categories">
+                        <h4 class="widget-title"><?= $this->translate('Lọc theo Ban/Ủy ban') ?></h4>
+
+                        <ul class="list">
+                            <?php
+                                $committeeNameMethod = ($locale != 'vi') ? 'getName' . $locale : 'getName';
+                                $currentCommitteeAlias = $currentCommittee->getAlias() ?? '';
+                            ?>
+
+                            <li class="<?= ($currentCommitteeAlias === '') ? 'fw-bold' : '' ?>">
+                                <a href="<?= $this->url($routename, [], ['query' => ['term' => $termAlias]]) ?>">
+                                    <span><?= $this->translate('Tất cả Ban/Ủy ban') ?></span>
+                                </a>
+                            </li>
+
+                            <?php foreach ($committees as $committeeItem): ?>
+                                <?php
+                                    $committeeItemName = method_exists($committeeItem, $committeeNameMethod)
+                                        ? $committeeItem->$committeeNameMethod()
+                                        : $committeeItem->getName();
+
+                                    $url = $this->url($routename, ['committee_alias' => $committeeItem->getAlias()], [
+                                        'query' => ['term' => $termAlias]
+                                    ]);
+                                ?>
+                                <li class="<?= ($currentCommittee && $currentCommittee->getId() === $committeeItem->getId()) ? 'fw-bold' : '' ?>">
+                                    <a href="<?= $url ?>">
+                                        <span><?= $committeeItemName ?></span>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </ul>
+
+                    </div>
+                <?php endif; ?>
+
+            </div>
+        </aside>
+
+    </div>
+</div>

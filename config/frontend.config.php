@@ -14,6 +14,7 @@ $modules[]='Frontend\Dashboard';
 $modules[]='Frontend\Seller';
 $modules[]='Frontend\Products';
 $modules[]='Frontend\Users';
+
 if (!defined('APPLICATION_ENV')):
     $env = getenv('APPLICATION_ENV') ?: 'production';
 else:

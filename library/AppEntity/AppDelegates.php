@@ -93,15 +93,18 @@ class AppDelegates extends AbstractEntityModel
      */
     protected $level = 1;
 
-    // --- Mối quan hệ MANY-TO-MANY với Nhiệm kỳ (Term) ---
     /**
-     * @var Collection<\AppEntity\AppTerms>
+     * @var \Doctrine\Common\Collections\Collection
      *
      * @ORM\ManyToMany(targetEntity="AppEntity\AppTerms")
      * @ORM\Cache(usage="READ_WRITE", region="app_terms")
-     * @ORM\JoinTable(name="app_delegate_term",
-     * joinColumns={@ORM\JoinColumn(name="delegate_id", referencedColumnName="id", onDelete="CASCADE")},
-     * inverseJoinColumns={@ORM\JoinColumn(name="term_id", referencedColumnName="id", onDelete="CASCADE")}
+     * @ORM\JoinTable(name="app__delegate_term",
+     * joinColumns={
+     * @ORM\JoinColumn(name="delegate_id", referencedColumnName="id", onDelete="CASCADE")
+     * },
+     * inverseJoinColumns={
+     * @ORM\JoinColumn(name="term_id", referencedColumnName="id", onDelete="CASCADE")
+     * }
      * )
      */
     protected $terms;
@@ -115,15 +118,31 @@ class AppDelegates extends AbstractEntityModel
      */
     protected $status = 1;
 
+
+
+    /**
+     * @var \Doctrine\Common\Collections\Collection
+     *
+     * @ORM\ManyToMany(targetEntity="AppEntity\AppCommittees", inversedBy="delegates")
+     * @ORM\Cache(usage="READ_WRITE", region="app_committees")
+     * @ORM\JoinTable(name="app__delegate_committee",
+     * joinColumns={
+     * @ORM\JoinColumn(name="delegate_id", referencedColumnName="id", onDelete="CASCADE")
+     * },
+     * inverseJoinColumns={
+     * @ORM\JoinColumn(name="committee_id", referencedColumnName="id", onDelete="CASCADE")
+     * }
+     * )
+     */
+    protected $committees;
+
     public function __construct()
     {
         // Khởi tạo Collection cho mối quan hệ Many-to-Many
         $this->terms = new ArrayCollection();
-    }
+        $this->committees = new ArrayCollection(); // Khởi tạo Committees
 
-    // **********************************************
-    // ************ GETTERS AND SETTERS *************
-    // **********************************************
+    }
 
     public function getId()
     {
@@ -218,15 +237,15 @@ class AppDelegates extends AbstractEntityModel
     }
 
     // --- Nhiệm kỳ (Terms) - Many-to-Many ---
-    
+
     /**
      * @return Collection<\AppEntity\AppTerms>
      */
-    public function getTerms(): Collection
+    public function getTerms()
     {
         return $this->terms;
     }
-    
+
     /**
      * @param \AppEntity\AppTerms $term
      * @return self
@@ -238,7 +257,7 @@ class AppDelegates extends AbstractEntityModel
         }
         return $this;
     }
-    
+
     /**
      * @param \AppEntity\AppTerms $term
      * @return self
@@ -257,6 +276,45 @@ class AppDelegates extends AbstractEntityModel
     public function setStatus($status = null)
     {
         $this->status = $status;
+        return $this;
+    }
+
+    public function getCommittees(): Collection
+    {
+        return $this->committees;
+    }
+
+    /**
+     * @param Collection $committees
+     * @return self
+     */
+    public function setCommittees(Collection $committees): self
+    {
+        $this->committees = $committees;
+        return $this;
+    }
+
+    /**
+     * @param AppCommittees $committee
+     * @return self
+     */
+    public function addCommittee(AppCommittees $committee): self
+    {
+        if (!$this->committees->contains($committee)) {
+            $this->committees->add($committee);
+        }
+        return $this;
+    }
+
+    /**
+     * @param AppCommittees $committee
+     * @return self
+     */
+    public function removeCommittee(AppCommittees $committee): self
+    {
+        if ($this->committees->contains($committee)) {
+            $this->committees->removeElement($committee);
+        }
         return $this;
     }
 }

@@ -40,8 +40,13 @@ class AppTerms extends AbstractEntityModel
     protected $status = 1;
 
 
+    /**
+     * @var string
+     *
+     * @ORM\Column(name="alias", type="string", length=255, nullable=true)
+     */
+    protected $alias;
 
-        // --- BỔ SUNG: Thứ tự sắp xếp ---
     /**
      * Thứ tự sắp xếp
      * @var integer
@@ -111,6 +116,17 @@ class AppTerms extends AbstractEntityModel
     public function setOrdering($ordering = null)
     {
         $this->ordering = $ordering;
+        return $this;
+    }
+
+    public function getAlias(): ?string
+    {
+        return $this->alias;
+    }
+
+    public function setAlias(?string $alias): self
+    {
+        $this->alias = $alias;
         return $this;
     }
 }

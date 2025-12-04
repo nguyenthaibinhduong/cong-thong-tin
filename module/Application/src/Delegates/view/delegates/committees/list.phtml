@@ -1,0 +1,89 @@
+<?php
+// Tên file: Application/Committees/View/committee/list.phtml
+// Các biến được truyền từ CommitteeController::listAction()
+$user = $this->user;
+$currentRouter = $this->Utils()->getCurrentRouter();
+$allows = $this->User()->getRolesInlist($user, $currentRouter);
+
+// Khởi tạo Status options
+$statusOptions = $this->settings['statuses'];
+// Thêm 'All Statuses' vào đầu
+$statusOptions = ['' => $this->translate('All Statuses')] + $statusOptions;
+
+?>
+<form method="GET" class="adminForm" action="">
+    <div class="container-fluid">
+        <div class="nk-content-inner">
+            <div class="nk-content-body">
+                <?php
+                // Sử dụng partial head-list để hiển thị tiêu đề và nút Add
+                echo $this->partial('blocks/head-list', [
+                    'title' => $this->translate('Quản lý Ban/Ủy ban'),
+                    'total' => $this->total,
+                    'currentRouter' => $currentRouter,
+                    'allows' => $allows
+                ])
+                ?>
+                <div class="nk-block">
+                    <div class="card card-stretch">
+                        <div class="card-inner-group">
+
+                            <?php
+                            // Filter chỉ bao gồm Status và Search (tương tự như Delegate, nhưng bỏ Term)
+                            echo $this->partial('blocks/filter', [
+                                'currentQuery' => $this->currentQuery,
+                                'allows' => $allows,
+                                'currentRouter' => $currentRouter,
+                                'limit' => $this->limit,
+                                'ordering' => $this->ordering,
+                                'extraFilters' => [
+                                    // Filter theo Status
+                                    'status' => [
+                                        'label' => $this->translate('Trạng thái'),
+                                        'type' => 'select',
+                                        'options' => $statusOptions,
+                                        'value' => $this->currentQuery['status'] ?? ''
+                                    ],
+                                ]
+                            ])
+                            ?>
+
+                            <?php
+                            // Hiển thị danh sách các Ban
+                            echo $this->partial('list-items', [
+                                'currentRouter' => $currentRouter,
+                                'page' => $this->page,
+                                'total' => $this->total,
+                                'limit' => $this->limit,
+                                'items' => $this->items,
+                                'rules' => [
+                                    'isAllowEdit' => $allows['edit'],
+                                    'isAllowDelete' => $allows['delete']
+                                ],
+                                'fields' =>  [
+                                    'name' => [
+                                        'title' => $this->translate('Tên Ban/Ủy ban'),
+                                        'className' => 'font-bold max-w-sm',
+                                    ],
+                                    'alias' => ['title' => $this->translate('Alias')],
+
+                                    'status' => [
+                                        'title' => $this->translate('Trạng thái'),
+                                        'text' => $this->settings['statuses'], // Lấy từ config settings
+                                        'className' => 'text-center w-26',
+                                    ],
+                                    'ordering' => [
+                                        'title' => $this->translate('Ordering')
+                                    ],
+                                ],
+                                'currentQuery' => $this->currentQuery,
+                                'settings' => $this->settings
+                            ])
+                            ?>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

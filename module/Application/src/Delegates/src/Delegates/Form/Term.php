@@ -24,19 +24,12 @@ class Term extends AbstractForm
             $this->addElement([
                 'name' => 'name',
                 'options' => ['label' => 'Term Name'],
-                'attributes' => ['data-class' => 'col-xs-12 col-sm-12']
+                'attributes' => ['data-class' => 'col-xs-12 col-sm-6']
             ])
-
             ->addElement([
-                'name' => 'ordering',
-                'type' => 'number',
-                'options' => ['label' => 'Ordering Index'],
-                'attributes' => [
-                    'data-class' => 'col-xs-12 col-sm-12',
-                    'min' => '1',
-                    'value' => 1,
-                    'data-col' => 'right'
-                ]
+                'name' => 'alias',
+                'options' => ['label' => 'Alias'],
+                'attributes' => ['data-class' => 'col-xs-12 col-sm-6']
             ])
             ->addElement([
                 'name' => 'status',
@@ -46,7 +39,20 @@ class Term extends AbstractForm
                     'value_options' => $statuses
                 ],
                 'attributes' => ['data-col' => 'right']
-            ]);
+            ])
+
+            ->addElement([
+                'name' => 'ordering',
+                'type' => 'number',
+                'options' => ['label' => 'Ordering'],
+                'attributes' => [
+                    'data-class' => 'col-xs-12 col-sm-12',
+                    'min' => '1',
+                    'value' => 1,
+                    'data-col' => 'right'
+                ]
+                ]);
+    
         }
     }
 }

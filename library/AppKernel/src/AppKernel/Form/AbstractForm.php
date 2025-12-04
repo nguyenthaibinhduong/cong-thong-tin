@@ -393,7 +393,16 @@ class AbstractForm extends Form
                     endif;
                     $elem->setValue(implode(',', $_val));
                 elseif (in_array($key, $manytomanyfields)) :
-                    $_val = ($_fieldData) ? $_fieldData->getKeys() : [];
+                    $_val = [];
+                    if ($_fieldData instanceof \Doctrine\Common\Collections\Collection):
+                        foreach ($_fieldData as $entity):
+                            if (method_exists($entity, 'getId')):
+                                $_val[] = $entity->getId();
+                            endif;
+                        endforeach;
+                    else:
+                        $_val = ($_fieldData) ? $_fieldData->getKeys() : [];
+                    endif;
                     $elem->setValue($_val);
                 elseif (in_array($key, $floatfields)) :
                     $_val = (float) $_fieldData;
@@ -804,6 +813,28 @@ class AbstractForm extends Form
     {
 
         $qb = $this->em->getRepository('AppEntity\AppTerms')->createQueryBuilder('t', 't.id');
+
+        $cates = $qb
+            ->orderBy('t.ordering', 'asc')
+            ->addOrderBy('t.id', 'desc')
+            ->getQuery()->getResult();
+
+        $data = [];
+        if ($cates) {
+            foreach ($cates as $term) {
+                $data[$term->getId()] = $term->getName();
+            }
+        }
+
+
+        return  $data;
+    }
+
+
+    public function getCommitteeOptions()
+    {
+
+        $qb = $this->em->getRepository('AppEntity\AppCommittees')->createQueryBuilder('t', 't.id');
 
         $cates = $qb
             ->orderBy('t.ordering', 'asc')

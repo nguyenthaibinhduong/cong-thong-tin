@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Laminas\Router\Http\Segment;
 use Application\Delegates\Controller\DelegatesController;
 use Application\Delegates\Controller\TermsController;
+use Application\Delegates\Controller\CommitteesController; 
 
 return [
     'router' => [
@@ -22,7 +23,7 @@ return [
                         'parent' => '',
                         'options' => [
                             'route' => '/delegates',
-                            'label' => 'Thư viện ảnh',
+                            'label' => 'Thư viện ảnh', // Có thể cần đổi lại thành 'Quản lý Đại biểu'
                             'defaults' => [
                                 'controller' => DelegatesController::class,
                                 'action' => 'list',
@@ -107,7 +108,6 @@ return [
                                 'type' => Segment::class,
                                 'label' => 'Edit',
                                 'group' => 'List Terms', 
-
                                 'options' => [
                                     'route' => '/edit[/:id]',
                                     'constraints' => ['id' => '[0-9]+'],
@@ -121,12 +121,71 @@ return [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
                                 'group' => 'List Terms', 
-
                                 'options' => [
                                     'route' => '/delete[/:id]',
                                     'constraints' => ['id' => '[0-9]+'],
                                     'defaults' => [
                                         'controller' => TermsController::class,
+                                        'action' => 'delete'
+                                    ],
+                                ],
+                            ],
+                        ],
+                    ],
+                    // Thêm route cho Committees
+                    'committees' => [
+                        'type' => Segment::class,
+                        'label' => 'List Committees',
+                        'group' => 'List Committees',
+                        'menu' => ['left'],
+                        'icon' => 'fa fa-sitemap', // Icon cho Ban/Ủy ban
+                        'parent' => 'home/delegates', // Menu parent: Nhóm dưới Delegates
+                        'level' => 1,
+                        'position' => 3, // Sau Terms
+                        'options' => [
+                            'route' => '/committees',
+                            'label' => 'Quản lý Ban/Ủy ban',
+                            'defaults' => [
+                                'controller' => CommitteesController::class,
+                                'action' => 'list',
+                            ],
+                        ],
+                        'may_terminate' => true,
+                        'child_routes' => [
+                            'add' => [
+                                'type' => Segment::class,
+                                'label' => 'Add',
+                                'group' => 'List Committees',
+                                'options' => [
+                                    'route' => '/add',
+                                    'defaults' => [
+                                        'controller' => CommitteesController::class,
+                                        'action' => 'add'
+                                    ],
+                                ],
+                            ],
+                            'edit' => [
+                                'type' => Segment::class,
+                                'label' => 'Edit',
+                                'group' => 'List Committees',
+                                'options' => [
+                                    'route' => '/edit[/:id]',
+                                    'constraints' => ['id' => '[0-9]+'],
+                                    'defaults' => [
+                                        'controller' => CommitteesController::class,
+                                        'action' => 'edit'
+                                    ],
+                                ],
+                            ],
+                            'delete' => [
+                                'type' => Segment::class,
+                                'label' => 'Delete',
+                                'group' => 'List Committees',
+                                'options' => [
+                                    'route' => '/delete[/:id]',
+                                    'constraints' => ['id' => '[0-9]+'],
+                                    'defaults' => [
+                                        'controller' => CommitteesController::class,
                                         'action' => 'delete'
                                     ],
                                 ],

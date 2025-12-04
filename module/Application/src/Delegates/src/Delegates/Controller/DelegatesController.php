@@ -9,6 +9,7 @@ use Doctrine\ORM\EntityManager;
 
 use AppEntity\AppDelegates;
 use AppEntity\AppTerms;
+use AppEntity\AppCommittees; // Import Entity mới
 
 class DelegatesController extends AbstractApplicationController
 {
@@ -53,6 +54,9 @@ class DelegatesController extends AbstractApplicationController
 
         // Lấy termId
         $termId = (!isset($datas['term']) || ((int) $datas['term'] < 1)) ? 0 : (int) $datas['term'];
+        
+        // Lấy committeeId mới
+        $committeeId = (!isset($datas['committee']) || ((int) $datas['committee'] < 1)) ? 0 : (int) $datas['committee'];
 
         if (!$page || $page < 0):
             $page = 1;
@@ -61,6 +65,7 @@ class DelegatesController extends AbstractApplicationController
         $qb = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a', 'a.id');
 
         $qb->leftJoin('a.terms', 't');
+        $qb->leftJoin('a.committees', 'c'); // Join với Committees
 
         $ordering = isset($datas['ordering']) ? $datas['ordering'] : 'a.id DESC';
         list($order, $typeOrder) = explode(' ', $ordering, 2);
@@ -69,21 +74,29 @@ class DelegatesController extends AbstractApplicationController
         $firstResult = ($limit > -1) ? ($page - 1) * $limit : 0;
 
         if ($search) :
-            $qb->andWhere('a.name LIKE :like OR t.name LIKE :like')
+            // Cập nhật tìm kiếm để bao gồm cả Committees
+            $qb->andWhere('a.name LIKE :like OR t.name LIKE :like OR c.name LIKE :like')
                 ->setParameter('like', '%' . $search . '%');
         endif;
 
         if ($termId) :
-
+            // Lọc theo Term
             $qb->andWhere(':termMember OF a.terms')
                 ->setParameter('termMember', $termId);
         endif;
+
+        if ($committeeId) :
+            // Lọc theo Committee (MỚI)
+            $qb->andWhere(':committeeMember OF a.committees')
+                ->setParameter('committeeMember', $committeeId);
+        endif;
+
 
         if ($status !== ''):
             $qb->andWhere('a.status=' . $status);
         endif;
 
-        if ($termId || $search) {
+        if ($termId || $committeeId || $search) { // Cập nhật điều kiện DISTINCT
             $qb->distinct();
         }
 
@@ -98,6 +111,8 @@ class DelegatesController extends AbstractApplicationController
         $total = $totalQb->select('count(a.id)')->setMaxResults(null)->setFirstResult(0)->getQuery()->getSingleScalarResult();
 
         $terms = $this->em->getRepository(AppTerms::class)->findBy(['status' => 1], ['name' => 'ASC']);
+        $committees = $this->em->getRepository(AppCommittees::class)->findBy(['status' => 1], ['name' => 'ASC']); // Lấy danh sách Committees
+
 
         $variables = array(
             'user' => $user,
@@ -105,6 +120,7 @@ class DelegatesController extends AbstractApplicationController
             'currentQuery' => $datas,
             'status' => $status,
             'termId' => $termId,
+            'committeeId' => $committeeId, // Thêm committeeId
             'limit' => $limit,
             'total' => $total,
             'page' => $page,
@@ -112,6 +128,7 @@ class DelegatesController extends AbstractApplicationController
             'ordering' => $ordering,
             'items' => $items,
             'terms' => $terms,
+            'committees' => $committees, // Thêm committees
             'settings' => $this->config['settings'],
         );
         return $this->display($variables);
@@ -136,7 +153,7 @@ class DelegatesController extends AbstractApplicationController
         if ($request->isPost()) :
             $data = $request->getPost()->toArray();
 
-            // Form data chứa 'term' là mảng IDs
+            // Form data chứa 'term' và 'committees' là mảng IDs
             $form->setData($data);
 
             if ($form->isValid()):
@@ -151,7 +168,10 @@ class DelegatesController extends AbstractApplicationController
                     $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Error initializing item.')));
                     return $this->redirect()->toRoute($this->listRoute);
                 }
-
+                
+                // ===============================================
+                // Xử lý Mối quan hệ Many-to-Many: Terms
+                // ===============================================
                 if ($item->getTerms()->count() > 0) {
                     foreach ($item->getTerms() as $term) {
                         $item->removeTerm($term);
@@ -167,6 +187,25 @@ class DelegatesController extends AbstractApplicationController
                         endif;
                     endforeach;
                 endif;
+                
+                // ===============================================
+                // Xử lý Mối quan hệ Many-to-Many: Committees (MỚI)
+                // ===============================================
+                if ($item->getCommittees()->count() > 0) {
+                    foreach ($item->getCommittees() as $committee) {
+                        $item->removeCommittee($committee);
+                    }
+                }
+
+                if (isset($data['committees']) && $data['committees']) :
+                    foreach ($data['committees'] as $committeeId) :
+                        $committee = $this->em->getRepository(AppCommittees::class)->find($committeeId);
+            
+                        if ($committee) :
+                            $item->addCommittee($committee);
+                        endif;
+                    endforeach;
+                endif;
 
 
                 // Xử lý DateOfBirth
@@ -174,16 +213,20 @@ class DelegatesController extends AbstractApplicationController
                     try {
                         $data['dateOfBirth'] = new \DateTime($data['dateOfBirth']);
                     } catch (\Exception $e) {
-                        // Nếu lỗi, sử dụng ngày hiện tại hoặc null, sau đó thông báo lỗi và redirect
-                        $data['dateOfBirth'] = null; // Hoặc new \DateTime() tùy theo yêu cầu nghiệp vụ
-                        // Thêm thông báo lỗi ở đây nếu muốn
+                        $data['dateOfBirth'] = null;
+                        // Bạn có thể thêm flashMessenger ở đây nếu cần thông báo lỗi định dạng ngày
                     }
                 } else {
-                    $data['dateOfBirth'] = null; // Hoặc new \DateTime()
+                    $data['dateOfBirth'] = null;
                 }
 
 
                 foreach ($data as $key => $value):
+                    // Bỏ qua các trường many-to-many đã được xử lý riêng
+                    if (in_array($key, ['terms', 'committees'])): 
+                        continue;
+                    endif;
+
                     $field = 'set' . ucfirst($key);
                     if (method_exists($item, $field)):
                         $item->$field($value);
@@ -212,7 +255,8 @@ class DelegatesController extends AbstractApplicationController
                 endif;
 
                 $fieldTypes = [
-                    'manytomanyfields' => ['terms'],
+                    // Thêm 'committees' vào đây để bind dữ liệu từ Entity ra Form
+                    'manytomanyfields' => ['terms', 'committees'], 
                     'datefields' => ['dateOfBirth'],
                 ];
 

@@ -1,17 +1,19 @@
 <?php
 $this->inlineScript()
-//        ->appendFile('https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js', 'text/javascript')
-//        ->appendFile('https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.bundle.min.js', 'text/javascript')
-//        ->appendFile($this->basePath('/assets/js/fontawesome5-3-1.min.js'), 'text/javascript')
-        ->appendFile($this->basePath('/assets/js/bootstrap-iconpicker.min.js'), 'text/javascript')
-        ->appendFile($this->basePath('/assets/js/jquery-menu-editor.js'), 'text/javascript');
+    //        ->appendFile('https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js', 'text/javascript')
+    //        ->appendFile('https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.bundle.min.js', 'text/javascript')
+    //        ->appendFile($this->basePath('/assets/js/fontawesome5-3-1.min.js'), 'text/javascript')
+    ->appendFile($this->basePath('/assets/js/bootstrap-iconpicker.min.js'), 'text/javascript')
+    ->appendFile($this->basePath('/assets/js/jquery-menu-editor.js'), 'text/javascript');
 $this->headLink()->appendStylesheet($this->basePath('/assets/css/bootstrap-iconpicker.min.css'));
 $menucontent = ($item) ? $item->getMenucontent() : '';
 $pageOptions = $this->Entity()->getPageOptions();
 //$productCategories = $this->Entity()->getTreeProductCategoriesOptions();
-$postCategories = $this->Entity()->getCategoriesOptions(['contenttype'=>'post','limit'=>1000]);
+$postCategories = $this->Entity()->getCategoriesOptions(['contenttype' => 'post', 'limit' => 1000]);
+$committees = $this->Entity()->getCommitteeOptions();
+
 ?>
-<div class="col-xs-12 <?php echo $class ?>" >
+<div class="col-xs-12 <?php echo $class ?>">
     <div class="row">
         <div class="col-xs-12 col-12">
 
@@ -47,6 +49,7 @@ $postCategories = $this->Entity()->getCategoriesOptions(['contenttype'=>'post','
                                         <select class="selectpicker form-control item-menu" name="type" data-trigger="change" onchange="App.changeMenutype(this)">
                                             <option value="page"><?php echo $this->translate('Page'); ?></option>
                                             <option value="post-category"><?php echo $this->translate('Post categories'); ?></option>
+                                            <option value="list-delegates"><?php echo $this->translate('List Delegates'); ?></option>
                                             <option value=""><?php echo $this->translate('Custom URL'); ?></option>
                                         </select>
                                     </div>
@@ -55,7 +58,7 @@ $postCategories = $this->Entity()->getCategoriesOptions(['contenttype'=>'post','
                                         <select class="selectpicker form-control item-menu" name="page" onchange="App.changeMenuUrl('page', this)">
                                             <?php if ($pageOptions): ?>
                                                 <?php foreach ($pageOptions as $pageOption): ?>
-                                                    <option value="/<?php echo ($pageOption['isHome'])?'':$pageOption['alias'] ?>"><?php echo $pageOption['name'] ?></option>
+                                                    <option value="/<?php echo ($pageOption['isHome']) ? '' : $pageOption['alias'] ?>"><?php echo $pageOption['name'] ?></option>
                                                 <?php endforeach; ?>
                                             <?php endif ?>
                                         </select>
@@ -65,7 +68,17 @@ $postCategories = $this->Entity()->getCategoriesOptions(['contenttype'=>'post','
                                         <select class="selectpicker form-control item-menu" name="postcategory" onchange="App.changeMenuUrl('post-category', this)" data-live-search="1" data-size="8">
                                             <?php if ($postCategories): ?>
                                                 <?php foreach ($postCategories as $postCategory): ?>
-                                                    <option value="/tin-tuc/<?php echo $postCategory['alias'] ?>"><?php echo  str_repeat('⟼', (int)$postCategory['level']). $postCategory['name'] ?></option>
+                                                    <option value="/tin-tuc/<?php echo $postCategory['alias'] ?>"><?php echo  str_repeat('⟼', (int)$postCategory['level']) . $postCategory['name'] ?></option>
+                                                <?php endforeach; ?>
+                                            <?php endif ?>
+                                        </select>
+                                    </div>
+                                    <div class="form-group menutype menutype-list-delegates">
+                                        <label for="text"><?php echo $title = $this->translate('Show with List Committees'); ?></label>
+                                        <select class="selectpicker form-control item-menu" name="listdelegates" onchange="App.changeMenuUrl('list-delegates', this)" data-live-search="1" data-size="8">
+                                            <?php if ($committees): ?>
+                                                <?php foreach ($committees as $co): ?>
+                                                    <option value="/bo-may-to-chuc/<?php echo $co['alias'] ?? "/" ?>"><?php echo   $co['name'] ?></option>
                                                 <?php endforeach; ?>
                                             <?php endif ?>
                                         </select>
@@ -103,31 +116,34 @@ $postCategories = $this->Entity()->getCategoriesOptions(['contenttype'=>'post','
         <?php endif ?>
     </div>
     <script>
-        jQuery(document).ready(function () {
+        jQuery(document).ready(function() {
             /* =============== DEMO =============== */
             // sortable list options
             var sortableListOptions = {
-                placeholderCss: {'background-color': "#cccccc"}
+                placeholderCss: {
+                    'background-color': "#cccccc"
+                }
             };
             var arrayjson = <?php
-        if ($menucontent) {
-            echo $menucontent;
-        } else {
-            echo '[]';
-        }
-        ?>;
+                            if ($menucontent) {
+                                echo $menucontent;
+                            } else {
+                                echo '[]';
+                            }
+                            ?>;
             App.menuEditor('myEditor', sortableListOptions, arrayjson);
 
 
         });
     </script>
     <style type="text/css">
-        span.txt{
+        span.txt {
             padding-right: 5px;
             line-height: 28px
         }
-        .float-right{
-            float:right
+
+        .float-right {
+            float: right
         }
     </style>
 </div>

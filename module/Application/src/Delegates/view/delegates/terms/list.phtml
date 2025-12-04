@@ -50,34 +50,22 @@ $statusOptions = $settings['statuses'];
                                 ],
                                 'fields' =>  [
                                     'name' => [
-                                        'title' => $this->translate('Delegate Name'), // Tên Đại biểu
+                                        'title' => $this->translate('Term Name'), 
                                         'className' => 'font-bold max-w-sm',
                                     ],
-                                    // Bổ sung hiển thị Nhiệm kỳ
-                                    'terms' => [
-                                        'title' => $this->translate('Terms'), 
-                                        'className' => 'w-30',
-                                        // Thêm một callback hoặc logic để hiển thị danh sách tên Term
-                                        'callback' => function($item) {
-                                            $termNames = [];
-                                            if ($item->getTerms() && $item->getTerms()->count() > 0) {
-                                                foreach ($item->getTerms() as $term) {
-                                                    $termNames[] = $term->getName();
-                                                }
-                                            }
-                                            return implode(', ', $termNames);
-                                        }
+
+                                    'alias' => ['title' => $this->translate('Alias')],
+
+
+                                    'status' => [
+                                        'title' => $this->translate('Status'),
+                                        'text' => $statusOptions,
+                                        'className' => 'text-center w-26',
                                     ],
 
                                     'ordering' => [
-                                        'title' => $this->translate('Ordering Index'), // Thứ tự sắp xếp
+                                        'title' => $this->translate('Ordering'), 
                                         'className' => 'text-center w-24',
-                                    ],
-
-                                    'status' => [
-                                        'title' => $this->translate('Status'), 
-                                        'text' => $statusOptions, 
-                                        'className' => 'text-center w-26',
                                     ],
 
                                 ],
