@@ -76,7 +76,7 @@ return [
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
-                                'group' => 'Reflects',
+                                'group' => 'Resolutions',
                                 'options' => [
                                     'route' => '/delete[/:id]',
                                     'constraints' => [
