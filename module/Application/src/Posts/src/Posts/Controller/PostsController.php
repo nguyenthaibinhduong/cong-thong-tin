@@ -42,7 +42,8 @@ class PostsController extends AbstractApplicationController {
         $limit = (!isset($datas['limit']) || ((int) $datas['limit'] < 1)) ? $default_limit : (int) $datas['limit'];
         $author = (!isset($datas['author']) || ((int) $datas['author'] < 1)) ? "" : (int) $datas['author'];
         $status = (!isset($datas['status']) || (trim($datas['status']) == '' || trim($datas['status']) == 'all')) ? '' : (int) $datas['status'];
-//        $language = (!isset($datas['language']) || (trim($datas['language']) == '' || trim($datas['language']) == 'all')) ? '' : trim($datas['language']);
+        $featured = ($datas['featured'] ?? null) ? (array) ($datas['featured']) : null;
+        $types = ($datas['type'] ?? null) ? (array) ($datas['type']) : null;
 
         $from_date = (!isset($datas['from-date'])) ? "" : $datas['from-date'];
         $to_date = (!isset($datas['to-date'])) ? "" : $datas['to-date'];
@@ -78,6 +79,12 @@ class PostsController extends AbstractApplicationController {
         endif;
         if ($category) :
             $qb->andWhere("a.category =$category");
+        endif;
+        if ($featured) :
+            $qb->andWhere("a.featured in(:features)")->setParameter('features', $featured);
+        endif;
+        if ($types) :
+            $qb->andWhere("a.type in(:types)")->setParameter('types', $types);
         endif;
         if ($author) :
             $qb->andWhere("a.createdBy =$author");
@@ -125,6 +132,15 @@ class PostsController extends AbstractApplicationController {
             'ordering' => $ordering,
             'items' => $items,
             'settings' => $this->config['settings'],
+            'categories' => $this->em->getRepository(\AppEntity\AppCategories::class)
+                    ->createQueryBuilder('a')
+                    ->where("a.contenttype = 'post'")
+                    ->andWhere('a.mainSystem = :mainsystem')
+                    ->setParameter('mainsystem', CURRENT_SYSTEM)
+                    ->select('a.id value,a.name label')
+                    ->orderBy('a.name', 'asc')
+                    ->getQuery()
+                    ->getResult()
         );
         return $this->display($variables);
     }
@@ -233,8 +249,8 @@ class PostsController extends AbstractApplicationController {
                     $content = $user->getName() . ' vừa từ chối bài "' . $item->getName() . '" của bạn';
                     $this->sendNotification($adminUsers, $heading, $content, '/admin/posts/edit-own/' . $id);
                     // ghi log
-                    $change_fields=['action'=>'reject'];
-                    $this->writeSystemLog(['entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
+                    $change_fields = ['action' => 'reject'];
+                    $this->writeSystemLog(['entity' => $this->mainEntity, 'entityId' => $id], $change_fields);
                     return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
                 if (in_array($router['action'], ['add', 'edit-own', 'edit'])):
@@ -264,7 +280,7 @@ class PostsController extends AbstractApplicationController {
                     if ($publishedTo != $data['publishedTo']):
                         $change_fields['publishedTo'] = ['before' => $publishedTo?->format('Y-m-d H:i:s') ?: '', 'after' => $data['publishedTo']?->format('Y-m-d H:i:s') ?: ''];
                     endif;
-                    $change_fields=['action'=>'approve'];
+                    $change_fields = ['action' => 'approve'];
                 endif;
                 if ($changetoapprove):
                     $data['status'] = 2;
@@ -290,8 +306,8 @@ class PostsController extends AbstractApplicationController {
                     $this->em->persist($item);
                     $this->flush(['app-posts']);
                     $id = $item->id;
-                    $change_fields=['action'=>'cancelreview'];
-                    $this->writeSystemLog(['entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
+                    $change_fields = ['action' => 'cancelreview'];
+                    $this->writeSystemLog(['entity' => $this->mainEntity, 'entityId' => $id], $change_fields);
                     return $this->redirect()->toRoute($this->listRoute . '/' . $router['action'], ['id' => $id]);
                 endif;
                 unset($data['id']);
@@ -397,7 +413,7 @@ class PostsController extends AbstractApplicationController {
                     $field = 'set' . ucfirst($key);
                     $getfield = 'get' . ucfirst($key);
                     if (method_exists($item, $field)):
-                        if (($router['action'] != 'add') && in_array($key, ['name','image','featured','type','ordering','status','note'])):
+                        if (($router['action'] != 'add') && in_array($key, ['name', 'image', 'featured', 'type', 'ordering', 'status', 'note'])):
                             $old = $item?->$getfield() ?? '';
                             if ($old != $value):
                                 $change_fields[$key] = ['before' => $old, 'after' => $value];
@@ -409,7 +425,7 @@ class PostsController extends AbstractApplicationController {
                 $this->em->persist($item);
                 $this->flush(['app-posts']);
                 $id = $item->id;
-                 $this->writeSystemLog(['name'=>$item->name,'entity'=>$this->mainEntity,'entityId'=> $id], $change_fields);
+                $this->writeSystemLog(['name' => $item->name, 'entity' => $this->mainEntity, 'entityId' => $id], $change_fields);
                 $this->saveImage($item, $data);
                 if (isset($data['autosave']) && $data['autosave'] == 1):
                     echo $id;
@@ -442,7 +458,7 @@ class PostsController extends AbstractApplicationController {
                     return $this->redirect()->toRoute($this->listRoute);
                 endif;
 
-                return (isset($data['return'])) ? ($allowApprove?$this->redirect()->toRoute($this->listRoute . '/edit', ['id' => $id], ['query' => $currentQuery]):$this->redirect()->toRoute($this->listRoute . '/edit-own', ['id' => $id], ['query' => $currentQuery])) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);
+                return (isset($data['return'])) ? ($allowApprove ? $this->redirect()->toRoute($this->listRoute . '/edit', ['id' => $id], ['query' => $currentQuery]) : $this->redirect()->toRoute($this->listRoute . '/edit-own', ['id' => $id], ['query' => $currentQuery])) : $this->redirect()->toRoute($this->listRoute, [], ['query' => $currentQuery]);
             endif;
         else:
 

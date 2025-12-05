@@ -21,7 +21,8 @@ $proSettings = [
     'settings' =>
     [
         'pathpdf' => (strtoupper(substr(PHP_OS, 0, 3)) === 'WIN') ? 'C:\wkhtmltox\bin\wkhtmltopdf' : '/usr/local/bin/wkhtmltopdf',
-        'pathmysqldump' => '/usr/local/mysql/bin/mysqldump'
+        'pathmysqldump' => '/usr/bin/mysqldump'
+//        'pathmysqldump' => '/usr/local/mysql/bin/mysqldump'
     ]
 ];
 $settings=[

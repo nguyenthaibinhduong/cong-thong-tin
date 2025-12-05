@@ -1,0 +1,95 @@
+<?php
+$title = $this->translate('Resolutions');
+//$postExcerpt = $post->excerpt;
+//$categoryName = ''; //$category?->getName() ?: '';
+//$image = $post->youtubeThumbnail;
+//$pid = $post->getId();
+$link = $this->serverUrl(true);
+$this->partial('blocks/seo', ['title' => $title, 'desc' => '', 'ogurl' => $link, 'keywords' => '', 'img' => '']);
+
+if (MAINCOLOR == 'blue'):
+    $aClass = 'hover:text-blue-600 visited:text-blue-900';
+    $titleClass = "bg-blue-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-blue-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-sky-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+elseif (MAINCOLOR == 'gray'):
+    $aClass = 'hover:text-blue-600 visited:text-gray-400';
+    $titleClass = "bg-gray-600 text-white px-3 py-1 after:content-[''] after:absolute after:top-0 after:left-full after:w-4 after:h-full after:bg-gray-600 after:[clip-path:polygon(0_0,100%_100%,0_100%)] after:content-[''] before:absolute before:bottom-0 before:left-full before:w-6 before:h-5/6 before:bg-gray-400 before:[clip-path:polygon(0_0,35%_0,100%_100%,0_100%)]";
+endif;
+$year = date('Y');
+?>
+
+
+<section class="py-10 md:py-7 sm:py-5 post single">
+    <div class="wraper">
+
+        <div class="grid grid-cols-12 gap-3">
+            <div class="<?php echo $releated ? 'col-span-8' : 'col-span-12' ?> md:col-span-12">
+                <div class="p-3 bg-gray-50 mb-4">
+                    <h3 class="text-2xl font-semibold mb-5  font-robotoslab">
+                        Tìm kiếm văn bản
+                    </h3>
+                    <form>
+                        <div class="grid grid-cols-12">
+                            <div class="col-span-7">
+                                <label class="font-semibold">Từ khoá tìm kiếm:</label>
+                                <input name="search" class="bg-white w-full h-10 pl-3 pr-10 focus-visible:outline-0 border border-gray" type="text" value="<?php echo $_REQUEST['search'] ?? '' ?>" placeholder="Nhập từ khoá cần tìm" />
+                            </div>
+                            <div class="col-span-3">
+                                <label class="font-semibold">Năm ban hành:</label>
+                                <select class="w-full form-control p-3 rounded-md" name="year">
+                                    <option value=""><?php echo $this->translate('All'); ?></option>
+                                    <?php for($i=$year;$i>1945;$i--):?>
+                                    <option value="<?php echo $i?>" <?php echo (($_REQUEST['year'] ?? '')==$i)?'selected':''?>><?php echo $i?></option>
+                                    <?php endfor;?>
+                                </select>
+                            </div>
+                            <div class="col-span-2">
+                                <label class="font-semibold">&nbsp;</label>
+                                <button type="submit" class="w-full bg-sky-600 py-2 px-3 rounded-md text-white h-10 hover:bg-sky-400"><i class="fa fa-search"></i> Tìm kiếm</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <article class="mb-8" itemtype="https://schema.org/Article">
+                    <?php if ($posts): ?>
+                        <h3 class="text-2xl font-semibold mb-5 border-b pb-3 font-robotoslab uppercase">Tất cả văn bản</h3>
+                        <table class="min-w-full border border-gray-200 overflow-hidden w-full">
+                            <thead class="bg-blue-500 text-white font-semibold font-robotoslab">
+                                <tr>
+                                    <th class="w-40 px-4 py-2 text-left">Số ký hiệu</th>
+                                    <th class="w-40 px-4 py-2 text-left">Ngày ban hành</th>
+                                    <th class="px-4 py-2 text-center">Trích yếu</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-200">
+                                <?php foreach ($posts as $post): ?>
+                                    <tr class="odd:bg-white even:bg-gray-50 hover:bg-gray-100 transition">
+                                        <td class="px-4 py-2 text-gray-700"><?php echo $post->code ?></td>
+                                        <td class="px-4 py-2 text-gray-800"><?php echo ($dateOfIssue = $post->dateOfIssue) ? $dateOfIssue->format('d/m/Y') : '' ?></td>
+                                        <td class="px-4 py-2 text-left text-gray-800">
+                                            <?php echo $post->shortDesc ?>
+                                            <?php if ($documentFile = $post->documentFile): ?>
+                                                <div>
+                                                    <a class="text-white hover:text-green-800 px-2 py-1 rounded bg-sky-300 inline-block" title="Tải xuống" href="<?php echo $this->url('home/resolutions/download', ['alias' => $post->id]) ?>" >
+                                                        <i class="fas fa-download"></i> Tải xuống
+                                                    </a>
+                                                </div>
+                                            <?php endif ?>
+                                        </td>
+                                    </tr>
+                                <?php endforeach; ?>
+                            </tbody>
+                        </table>
+                    <?php else: ?>
+                        <p><?php echo $this->translate('Empty list'); ?></p>
+                    <?php endif; ?>
+                         <?php if ($total > $limit) :
+                             ?>
+            <?php echo $pagination = $this->partial('blocks/pagination', array('route' => $currentRoute, 'routeParams' => [], 'page' => $page, 'total' => $total, 'totalPage' => ceil($total / $limit), 'limit' => $limit, 'query' =>[])); ?>
+
+        <?php endif ?>
+                </article>
+            </div>
+
+        </div>
+    </div>
+</section>

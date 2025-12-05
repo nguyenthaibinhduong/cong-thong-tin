@@ -679,6 +679,8 @@ class ContentHelper extends AbstractHelper {
                 ->andWhere("(a.publishedTo >= :tocreateddate or a.publishedTo is null)")
                 ->setParameter('tocreateddate', $now->format('Y-m-d H:i:s'))
                 ->setMaxResults(4)
+                ->orderBy('a.ordering', 'asc')
+                    ->addOrderBy('a.id', 'asc')
                 ->getQuery()
                 ->useQueryCache(true)
                 ->useResultCache($this->cacheEnable, $this->cacheTime, 'app-posts-top1')
@@ -986,39 +988,41 @@ class ContentHelper extends AbstractHelper {
             endif;
         endif;
         foreach ($_urlRss as $urlRss):
-            $fetcher = new \AppKernel\Plugin\Rss\RssFetcher($urlRss);
+            if ($urlRss):
+                $fetcher = new \AppKernel\Plugin\Rss\RssFetcher($urlRss);
 
-            $articles = $fetcher->fetch();
-            if ($articles):
-                $this->em->createQueryBuilder()->delete(\AppEntity\AppFeeds::class, 'au')->where('au.category = ' . $category->getId())->getQuery()->execute();
-                foreach ($articles as $counter => $article):
-                    if ($modulus):
-                        if ($floor == ($counter - 1)):
-                            break; // mỗi url lấy đủ bài
+                $articles = $fetcher->fetch();
+                if ($articles):
+                    $this->em->createQueryBuilder()->delete(\AppEntity\AppFeeds::class, 'au')->where('au.category = ' . $category->getId())->getQuery()->execute();
+                    foreach ($articles as $counter => $article):
+                        if ($modulus):
+                            if ($floor == ($counter - 1)):
+                                break; // mỗi url lấy đủ bài
+                            endif;
+                        else:
+                            if ($floor == ($counter)):
+                                break; // mỗi url lấy đủ bài
+                            endif;
                         endif;
-                    else:
-                        if ($floor == ($counter)):
-                            break; // mỗi url lấy đủ bài
-                        endif;
-                    endif;
-                    $article['content'] = $article['description'];
-                    $article['description'] = html_entity_decode(strip_tags($article['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8');
-                    $article['pubDate'] = ($article['pubDate'] ?? false) ? new \DateTime($article['pubDate']) : null;
-                    $article['updated'] = ($article['updated'] ?? false) ? new \DateTime($article['updated']) : null;
-                    $article['category'] = $category;
+                        $article['content'] = $article['description'];
+                        $article['description'] = html_entity_decode(strip_tags($article['description']), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+                        $article['pubDate'] = ($article['pubDate'] ?? false) ? new \DateTime($article['pubDate']) : null;
+                        $article['updated'] = ($article['updated'] ?? false) ? new \DateTime($article['updated']) : null;
+                        $article['category'] = $category;
 
-                    $item = new \AppEntity\AppFeeds();
-                    foreach ($article as $key => $value):
-                        $field = 'set' . ucfirst($key);
-                        if (method_exists($item, $field)):
-                            $item->$field($value);
-                        endif;
+                        $item = new \AppEntity\AppFeeds();
+                        foreach ($article as $key => $value):
+                            $field = 'set' . ucfirst($key);
+                            if (method_exists($item, $field)):
+                                $item->$field($value);
+                            endif;
+                        endforeach;
+                        $this->em->persist($item);
+
                     endforeach;
-                    $this->em->persist($item);
-
-                endforeach;
-                if ($modulus):
-                    $modulus--;
+                    if ($modulus):
+                        $modulus--;
+                    endif;
                 endif;
             endif;
         endforeach;

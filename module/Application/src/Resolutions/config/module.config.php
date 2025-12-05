@@ -61,10 +61,22 @@ return [
                                     ),
                                 ],
                             ],
+                            'import' => [
+                                'type' => Segment::class,
+                                'label' => 'Import',
+                                'group' => 'Resolutions',
+                                'options' => [
+                                    'route' => '/import',
+                                    'defaults' => array(
+                                        'controller' => ResolutionsController::class,
+                                        'action' => 'import',
+                                    ),
+                                ],
+                            ],
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
-                                'group' => 'Reflects',
+                                'group' => 'Resolutions',
                                 'options' => [
                                     'route' => '/delete[/:id]',
                                     'constraints' => [

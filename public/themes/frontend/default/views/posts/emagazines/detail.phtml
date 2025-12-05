@@ -53,7 +53,7 @@ $sections = $post->getSections() ?: null;
                             src="https://www.youtube-nocookie.com/embed/' . $_data['youtubeId'] . '" 
                             frameborder="0" 
                             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                            allowfullscreen>
+                            allowfullscreen referrerpolicy="strict-origin-when-cross-origin">
                         </iframe></div>' . $closeSection;
             endif;
             ?>
