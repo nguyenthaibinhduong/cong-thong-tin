@@ -29,7 +29,7 @@ $devDoctrine = [
                     'port' => '3306',
                     'user' => 'root',
                     'password' => '',
-                    'dbname' => 'congthongtin',
+                    'dbname' => 'ctt_db',
                     'charset' => 'utf8mb4', // extra
                     'driverOptions' => [
                         PDO::MYSQL_ATTR_INIT_COMMAND => 'SET NAMES \'utf8mb4\''
@@ -39,7 +39,7 @@ $devDoctrine = [
         ],
         'configuration' => [
             'orm_default' => [
-                'metadata_cache' =>'filesystem',
+                'metadata_cache' => 'filesystem',
                 'query_cache' => 'filesystem',
                 'result_cache' => 'filesystem',
                 'hydration_cache' => 'filesystem',
@@ -50,13 +50,13 @@ $devDoctrine = [
 
 $doctrine = [
     'doctrine' => array_merge(
-            $defaultDoctrine['doctrine'],
-            [
-        'connection' => array_merge($defaultDoctrine['doctrine']['connection'], $devDoctrine['doctrine']['connection']),
-        'configuration' => [
-            'orm_default' => array_merge($defaultDoctrine['doctrine']['configuration']['orm_default'], $devDoctrine['doctrine']['configuration']['orm_default'])
+        $defaultDoctrine['doctrine'],
+        [
+            'connection' => array_merge($defaultDoctrine['doctrine']['connection'], $devDoctrine['doctrine']['connection']),
+            'configuration' => [
+                'orm_default' => array_merge($defaultDoctrine['doctrine']['configuration']['orm_default'], $devDoctrine['doctrine']['configuration']['orm_default'])
+            ]
         ]
-    ]
     )
 ];
 return $doctrine;

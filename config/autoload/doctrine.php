@@ -76,8 +76,8 @@ $result = [
                     'DAYOFWEEK' => AppKernel\DoctrineExtension\DQL\DayOfWeek::class,
                     'SUBSTRING_INDEX' => AppKernel\DoctrineExtension\DQL\SubstringIndex::class,
                     'FIND_IN_SET' => AppKernel\DoctrineExtension\DQL\FindInSet::class,
-//                     'FIELD' => AppKernel\DoctrineExtension\DQL\Field,
-//                     'MATCH_AGAINST' => \AppKernel\DoctrineExtension\DQL\MatchAgainstFunction::class,
+                    //                     'FIELD' => AppKernel\DoctrineExtension\DQL\Field,
+                    //                     'MATCH_AGAINST' => \AppKernel\DoctrineExtension\DQL\MatchAgainstFunction::class,
                 ],
                 'numeric_functions' => array(
                     'RAND' => AppKernel\DoctrineExtension\DQL\Rand::class
@@ -88,36 +88,36 @@ $result = [
                     'default_lifetime' => 86400,
                     'default_lock_lifetime' => 86400,
                     'file_lock_region_directory' => PATH_DATA . '/cache/level2',
-//                'key_pattern' => '/^[a-zA-Z0-9_\+\-\[\]\.\\\\$#]*$/',
+                    //                'key_pattern' => '/^[a-zA-Z0-9_\+\-\[\]\.\\\\$#]*$/',
                     'regions' => [
                         'default_region' => [
                             'lifetime' => 86400,
                             'cache_provider' => 'filesystem',
-//                            'key_pattern' => '/^[a-zA-Z0-9_\+\-\[\]\.\\\\$#]*$/',
+                            //                            'key_pattern' => '/^[a-zA-Z0-9_\+\-\[\]\.\\\\$#]*$/',
                             'cache' => 'filesystem_cache',
-//                            'usage' => 'READ_ONLY',
-//                            'lock' => true,
+                            //                            'usage' => 'READ_ONLY',
+                            //                            'lock' => true,
                         ],
-                    //         'My\FirstRegion\Name' => [
-                    //             'lifetime' => 800,
-                    //             'lock_lifetime' => 1000
-                    //         ],
-                    //         'My\SecondRegion\Name' => [
-                    //             'lifetime' => 10,
-                    //             'lock_lifetime' => 20
-//                         ],
+                        //         'My\FirstRegion\Name' => [
+                        //             'lifetime' => 800,
+                        //             'lock_lifetime' => 1000
+                        //         ],
+                        //         'My\SecondRegion\Name' => [
+                        //             'lifetime' => 10,
+                        //             'lock_lifetime' => 20
+                        //                         ],
                     ],
                 ],
             ],
         ],
-//        'cache' => [
-//            'filesystem_cache' => [
-//                'class' => \AppKernel\DoctrineCache\SecondLevelCacheConfigurationFactory::class,
-//                'file_permission' => false, // hoặc đặt là null
-//                'namespace' => 'doctrine_second_level',
-//                'directory' => PATH_DATA . '/data/cache',
-//            ],
-//        ],
+        //        'cache' => [
+        //            'filesystem_cache' => [
+        //                'class' => \AppKernel\DoctrineCache\SecondLevelCacheConfigurationFactory::class,
+        //                'file_permission' => false, // hoặc đặt là null
+        //                'namespace' => 'doctrine_second_level',
+        //                'directory' => PATH_DATA . '/data/cache',
+        //            ],
+        //        ],
         // Metadata Mapping driver configuration
         'driver' => [
             // defines an annotation driver with two paths, and names it `jobsin_annotation_driver`
@@ -135,7 +135,7 @@ $result = [
                 'drivers' => [
                     // register `jobsin_annotation_driver` for any entity under namespace `My\Namespace`
                     'AppEntity\\' => 'minara_annotation_driver',
-                // 'CrawlerEntity\\' => 'jobsin_annotation_driver_crawler', // we can loading other entity right here, but we should separate to other section as below
+                    // 'CrawlerEntity\\' => 'jobsin_annotation_driver_crawler', // we can loading other entity right here, but we should separate to other section as below
                 ],
             ],
         ],

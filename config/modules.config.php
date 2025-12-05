@@ -30,4 +30,5 @@ return [
     'Laminas\Cache\Storage\Adapter\Memory',
     'DoctrineModule',
     'DoctrineORMModule',
+    'Laminas\DeveloperTools',
 ];

@@ -4,6 +4,7 @@ $currentRouter = $this->Utils()->getCurrentRouter();
 $allows = $this->User()->getRolesInlist($user, $currentRouter);
 
 // Chuẩn bị options cho Term
+$termOptions = [];
 foreach ($terms as $term):
     $termOptions[$term->getId()] = $term->getName();
 endforeach;
@@ -16,7 +17,7 @@ $termOptions = array_map(
     $termOptions
 );
 
-
+$committeeOptions = [];
 foreach ($committees as $committee) {
     $committeeOptions[$committee->getId()] = $committee->getName();
 }
