@@ -8,38 +8,53 @@ parse_str($parsed['query'] ?? '', $params);
 $params['view'] = 'grid';
 $gridViewUrl = $parsed['path'] . '?' . http_build_query($params);
 
-$params['view'] = 'level';
-$levelViewUrl = $parsed['path'] . '?' . http_build_query($params);
+// $params['view'] = 'level';
+// $levelViewUrl = $parsed['path'] . '?' . http_build_query($params);
+
+$params['view'] = 'list';
+$listViewUrl = $parsed['path'] . '?' . http_build_query($params);
 ?>
 
 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
-    <div class="mb-4 md:mb-0">
-        <h1 class="text-3xl font-extrabold text-gray-900"><?= $title ?></h1>
-        <p class="text-base text-gray-500 mt-1">
-            <?= $this->translate('Tổng cộng') ?>: 
-            <span class="font-bold text-indigo-600"><?= number_format($total) ?></span> 
-            <?= $this->translate('Đại biểu') ?>
-        </p>
+    <div class="mb-10 md:mb-0">
+
     </div>
-    
+
     <div class="flex items-center space-x-3">
-        <div class="inline-flex rounded-lg border border-gray-300 p-1 bg-white shadow-sm">
+        <span class="text-sm font-medium text-gray-700 mr-2"><?= $this->translate('Chế độ xem') ?>:</span>
+        <div
+            class="inline-flex  border border-gray-200 p-1.5 bg-white shadow-sm hover:shadow-md transition-shadow duration-200">
             <a href="<?= $gridViewUrl ?>"
-               class="p-2 rounded-lg transition-colors duration-200 
-                      <?= $currentView === 'grid' ? 'bg-indigo-600 text-white shadow-md' : 'text-gray-600 hover:bg-gray-100' ?>"
-               title="<?= $this->translate('Hiển thị dạng Lưới (Grid)') ?>">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                class="group relative px-4 py-2.5  transition-all duration-300 ease-in-out flex items-center gap-2
+                      <?= $currentView === 'grid' ? 'bg-sky-600 text-white shadow-lg shadow-blue-500/30' : 'text-gray-600 hover:bg-gray-50 hover:text-blue-500' ?>"
+                title="<?= $this->translate('Hiển thị dạng Lưới (Grid)') ?>">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 transition-transform duration-300 <?= $currentView === 'grid' ? '' : 'group-hover:scale-110' ?>"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
                 </svg>
+                <span class="text-sm font-medium hidden sm:inline"><?= $this->translate('Lưới') ?></span>
+                <?php if ($currentView === 'grid'): ?>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 bg-white "></span>
+                <?php endif; ?>
             </a>
-            <a href="<?= $levelViewUrl ?>"
-               class="p-2 rounded-lg transition-colors duration-200 
-                      <?= $currentView === 'level' ? 'bg-indigo-600 text-white shadow-md' : 'text-gray-600 hover:bg-gray-100' ?>"
-               title="<?= $this->translate('Hiển thị dạng Phân cấp (Level)') ?>">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                    </svg>
+
+            <a href="<?= $listViewUrl ?>"
+                class="group relative px-4 py-2.5  transition-all duration-300 ease-in-out flex items-center gap-2
+                      <?= $currentView === 'list' ? 'bg-sky-600 text-white shadow-lg shadow-blue-500/30' : 'text-gray-600 hover:bg-gray-50 hover:text-blue-500' ?>"
+                title="<?= $this->translate('Hiển thị dạng Danh sách (List)') ?>">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                    class="h-5 w-5 transition-transform duration-300 <?= $currentView === 'list' ? '' : 'group-hover:scale-110' ?>"
+                    fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                </svg>
+                <span class="text-sm font-medium hidden sm:inline"><?= $this->translate('Danh sách') ?></span>
+                <?php if ($currentView === 'list'): ?>
+                    <span class="absolute -top-1 -right-1 w-2 h-2 bg-white "></span>
+                <?php endif; ?>
             </a>
         </div>
-        </div>
+    </div>
 </div>
