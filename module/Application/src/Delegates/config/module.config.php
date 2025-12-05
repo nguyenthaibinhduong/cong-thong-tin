@@ -5,7 +5,7 @@ declare(strict_types=1);
 use Laminas\Router\Http\Segment;
 use Application\Delegates\Controller\DelegatesController;
 use Application\Delegates\Controller\TermsController;
-use Application\Delegates\Controller\CommitteesController; 
+use Application\Delegates\Controller\CommitteesController;
 
 return [
     'router' => [
@@ -58,6 +58,20 @@ return [
                                     ],
                                 ],
                             ],
+
+                            'import' => [
+                                'type' => Segment::class,
+                                'label' => 'Import',
+                                'group' => 'List Delegates',
+                                'options' => [
+                                    'route' => '/import',
+                                    'defaults' => array(
+                                        'controller' => DelegatesController::class,
+                                        'action' => 'import',
+                                    ),
+                                ],
+                            ],
+
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
@@ -77,7 +91,7 @@ return [
                     'terms' => [
                         'type' => Segment::class,
                         'label' => 'List Terms',
-                        'group' => 'List Terms', 
+                        'group' => 'List Terms',
                         'menu' => ['left'],
                         'icon' => 'fa fa-calendar-check-o',
                         'parent' => 'home/delegates',
@@ -95,7 +109,7 @@ return [
                             'add' => [
                                 'type' => Segment::class,
                                 'label' => 'Add',
-                                'group' => 'List Terms', 
+                                'group' => 'List Terms',
                                 'options' => [
                                     'route' => '/add',
                                     'defaults' => [
@@ -107,7 +121,7 @@ return [
                             'edit' => [
                                 'type' => Segment::class,
                                 'label' => 'Edit',
-                                'group' => 'List Terms', 
+                                'group' => 'List Terms',
                                 'options' => [
                                     'route' => '/edit[/:id]',
                                     'constraints' => ['id' => '[0-9]+'],
@@ -120,7 +134,7 @@ return [
                             'delete' => [
                                 'type' => Segment::class,
                                 'label' => 'Delete',
-                                'group' => 'List Terms', 
+                                'group' => 'List Terms',
                                 'options' => [
                                     'route' => '/delete[/:id]',
                                     'constraints' => ['id' => '[0-9]+'],

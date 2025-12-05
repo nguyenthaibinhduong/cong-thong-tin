@@ -38,99 +38,107 @@ class DelegatesController extends AbstractApplicationController
 
     public function listAction()
     {
-
         $user = $this->identity();
-        if (!$user):
+        if (!$user) {
             return $this->redirect()->toRoute('home/login');
-        endif;
+        }
 
         $request = $this->getRequest();
-        $default_limit = 20;
         $datas = $request->getQuery()->toArray();
-        $limit = (!isset($datas['limit']) || ((int) $datas['limit'] < 1)) ? $default_limit : (int) $datas['limit'];
-        $page = (!isset($datas['page']) || ((int) $datas['page'] < 1)) ? 1 : (int) $datas['page'];
 
-        $status = (!isset($datas['status']) || (trim($datas['status']) == '' || trim($datas['status']) == 'all')) ? '' : (int) $datas['status'];
+        $default_limit = 20;
+        $limit = (!isset($datas['limit']) || (int)$datas['limit'] < 1) ? $default_limit : (int)$datas['limit'];
+        $page  = (!isset($datas['page'])  || (int)$datas['page']  < 1) ? 1 : (int)$datas['page'];
 
-        // Lấy termId
-        $termId = (!isset($datas['term']) || ((int) $datas['term'] < 1)) ? 0 : (int) $datas['term'];
-        
-        // Lấy committeeId mới
-        $committeeId = (!isset($datas['committee']) || ((int) $datas['committee'] < 1)) ? 0 : (int) $datas['committee'];
+        $status = (!isset($datas['status']) || $datas['status'] === '' || $datas['status'] === 'all')
+            ? ''
+            : (int)$datas['status'];
 
-        if (!$page || $page < 0):
-            $page = 1;
-        endif;
+        $termId = (!isset($datas['term']) || (int)$datas['term'] < 1)
+            ? 0
+            : (int)$datas['term'];
 
-        $qb = $this->em->getRepository($this->mainEntity)->createQueryBuilder('a', 'a.id');
-
-        $qb->leftJoin('a.terms', 't');
-        $qb->leftJoin('a.committees', 'c'); // Join với Committees
+        $committeeId = (!isset($datas['committee']) || (int)$datas['committee'] < 1)
+            ? 0
+            : (int)$datas['committee'];
 
         $ordering = isset($datas['ordering']) ? $datas['ordering'] : 'a.id DESC';
         list($order, $typeOrder) = explode(' ', $ordering, 2);
+
         $search = (isset($datas['search']) && trim($datas['search'])) ? trim($datas['search']) : '';
 
         $firstResult = ($limit > -1) ? ($page - 1) * $limit : 0;
 
-        if ($search) :
-            // Cập nhật tìm kiếm để bao gồm cả Committees
-            $qb->andWhere('a.name LIKE :like OR t.name LIKE :like OR c.name LIKE :like')
-                ->setParameter('like', '%' . $search . '%');
-        endif;
 
-        if ($termId) :
-            // Lọc theo Term
-            $qb->andWhere(':termMember OF a.terms')
-                ->setParameter('termMember', $termId);
-        endif;
+        $qb = $this->em->getRepository($this->mainEntity)
+            ->createQueryBuilder('a', 'a.id');
 
-        if ($committeeId) :
-            // Lọc theo Committee (MỚI)
-            $qb->andWhere(':committeeMember OF a.committees')
-                ->setParameter('committeeMember', $committeeId);
-        endif;
+        $qb->leftJoin('a.terms', 't')
+            ->leftJoin('a.committees', 'c');
 
+        if ($search) {
+            $qb->andWhere('a.name LIKE :s OR t.name LIKE :s OR c.name LIKE :s')
+                ->setParameter('s', '%' . $search . '%');
+        }
 
-        if ($status !== ''):
-            $qb->andWhere('a.status=' . $status);
-        endif;
+        if ($termId) {
+            $qb->andWhere('t.id = :termId')
+                ->setParameter('termId', $termId);
+        }
 
-        if ($termId || $committeeId || $search) { // Cập nhật điều kiện DISTINCT
+        if ($committeeId) {
+            $qb->andWhere('c.id = :committeeId')
+                ->setParameter('committeeId', $committeeId);
+        }
+
+        if ($status !== '') {
+            $qb->andWhere('a.status = :status')
+                ->setParameter('status', $status);
+        }
+
+        if ($termId || $committeeId || $search) {
             $qb->distinct();
         }
 
-        $qb->orderBy('a.id', 'desc');
-        $items = $qb->addOrderBy($order, $typeOrder)
+        $qb->orderBy('a.id', 'DESC')
+            ->addOrderBy($order, $typeOrder)
             ->setMaxResults($limit)
-            ->getQuery()
-            ->setFirstResult($firstResult)
-            ->getResult();
+            ->setFirstResult($firstResult);
+
+        $items = $qb->getQuery()->getResult();
 
         $totalQb = clone $qb;
-        $total = $totalQb->select('count(a.id)')->setMaxResults(null)->setFirstResult(0)->getQuery()->getSingleScalarResult();
+        $total   = $totalQb->select('COUNT(DISTINCT a.id)')
+            ->setMaxResults(null)
+            ->setFirstResult(0)
+            ->getQuery()
+            ->getSingleScalarResult();
 
-        $terms = $this->em->getRepository(AppTerms::class)->findBy(['status' => 1], ['name' => 'ASC']);
-        $committees = $this->em->getRepository(AppCommittees::class)->findBy(['status' => 1], ['name' => 'ASC']); // Lấy danh sách Committees
+        $terms = $this->em->getRepository(AppTerms::class)
+            ->findBy(['status' => 1], ['name' => 'ASC']);
+
+        $committees = $this->em->getRepository(AppCommittees::class)
+            ->findBy(['status' => 1], ['name' => 'ASC']);
 
 
-        $variables = array(
-            'user' => $user,
-            'search' => $search,
+        $variables = [
+            'user'         => $user,
+            'search'       => $search,
             'currentQuery' => $datas,
-            'status' => $status,
-            'termId' => $termId,
-            'committeeId' => $committeeId, // Thêm committeeId
-            'limit' => $limit,
-            'total' => $total,
-            'page' => $page,
-            'from' => $firstResult,
-            'ordering' => $ordering,
-            'items' => $items,
-            'terms' => $terms,
-            'committees' => $committees, // Thêm committees
-            'settings' => $this->config['settings'],
-        );
+            'status'       => $status,
+            'termId'       => $termId,
+            'committeeId'  => $committeeId,
+            'limit'        => $limit,
+            'total'        => $total,
+            'page'         => $page,
+            'from'         => $firstResult,
+            'ordering'     => $ordering,
+            'items'        => $items,
+            'terms'        => $terms,
+            'committees'   => $committees,
+            'settings'     => $this->config['settings'],
+        ];
+
         return $this->display($variables);
     }
 
@@ -147,13 +155,11 @@ class DelegatesController extends AbstractApplicationController
         $item = ($id) ? $this->em->getRepository($this->mainEntity)->find($id) : null;
         $router = $this->params()->fromRoute();
 
-        // Khởi tạo Form
         $form = new \Application\Delegates\Form\Delegate($this->em, $item, $this->config);
 
         if ($request->isPost()) :
             $data = $request->getPost()->toArray();
 
-            // Form data chứa 'term' và 'committees' là mảng IDs
             $form->setData($data);
 
             if ($form->isValid()):
@@ -168,7 +174,7 @@ class DelegatesController extends AbstractApplicationController
                     $this->flashMessenger()->addErrorMessage(sprintf($this->translator->translate('Error initializing item.')));
                     return $this->redirect()->toRoute($this->listRoute);
                 }
-                
+
                 // ===============================================
                 // Xử lý Mối quan hệ Many-to-Many: Terms
                 // ===============================================
@@ -181,13 +187,13 @@ class DelegatesController extends AbstractApplicationController
                 if (isset($data['terms']) && $data['terms']) :
                     foreach ($data['terms'] as $termId) :
                         $term = $this->em->getRepository(AppTerms::class)->find($termId);
-            
+
                         if ($term) :
                             $item->addTerm($term);
                         endif;
                     endforeach;
                 endif;
-                
+
                 // ===============================================
                 // Xử lý Mối quan hệ Many-to-Many: Committees (MỚI)
                 // ===============================================
@@ -200,7 +206,7 @@ class DelegatesController extends AbstractApplicationController
                 if (isset($data['committees']) && $data['committees']) :
                     foreach ($data['committees'] as $committeeId) :
                         $committee = $this->em->getRepository(AppCommittees::class)->find($committeeId);
-            
+
                         if ($committee) :
                             $item->addCommittee($committee);
                         endif;
@@ -223,7 +229,7 @@ class DelegatesController extends AbstractApplicationController
 
                 foreach ($data as $key => $value):
                     // Bỏ qua các trường many-to-many đã được xử lý riêng
-                    if (in_array($key, ['terms', 'committees'])): 
+                    if (in_array($key, ['terms', 'committees'])):
                         continue;
                     endif;
 
@@ -256,7 +262,7 @@ class DelegatesController extends AbstractApplicationController
 
                 $fieldTypes = [
                     // Thêm 'committees' vào đây để bind dữ liệu từ Entity ra Form
-                    'manytomanyfields' => ['terms', 'committees'], 
+                    'manytomanyfields' => ['terms', 'committees'],
                     'datefields' => ['dateOfBirth'],
                 ];
 
@@ -298,5 +304,225 @@ class DelegatesController extends AbstractApplicationController
         $this->flashMessenger()->addSuccessMessage('Xóa thành công');
 
         return $this->redirect()->toRoute($this->listRoute);
+    }
+
+
+    public function importAction()
+    {
+        if ($this->request->isPost()):
+            $data = $this->request->getPost()->toArray();
+            $adapter = new \Laminas\File\Transfer\Adapter\Http();
+            $_files = $adapter->getFileInfo();
+            // Tùy chọn: Cập nhật Delegate nếu đã tồn tại (dựa trên tên, vì Delegate không có mã duy nhất 'code' như Resolution,
+            // hoặc bạn có thể chọn một trường duy nhất khác như 'email' nếu có, hoặc dùng 'name' và 'birthPlace' kết hợp)
+            $isUpdateItem = (($data['actionitem'] ?? '') == 'override');
+
+            if (!empty($_files)) :
+                $allowed = ['zip'];
+                foreach ($_files as $key => $files) :
+
+                    if ($files['error'] == 0) :
+
+                        $fileInfo = pathinfo($files["name"]);
+                        $ext = strtolower($fileInfo['extension']);
+                        $fileName = $this->makeSafe($fileInfo['filename']) . '.' . $ext;
+
+                        if (!in_array(strtolower($ext), $allowed)) :
+                            $this->flashMessenger()->addErrorMessage('The file is not in the correct format');
+                            return $this->redirect()->toRoute($this->listRoute . '/import');
+                        endif;
+
+                        // Đường dẫn tạm thời để lưu file zip và giải nén
+                        $dest = realpath(PATH_DATA . '/tmp');
+                        $folder = 'import-delegates'; // Thay đổi thư mục tạm
+                        $path = $dest . DS . $folder;
+                        if (!file_exists($path)) :
+                            mkdir($path, 0755, true);
+                        endif;
+
+                        $file = sprintf('%s/%s', $folder, $fileName);
+                        $adapter->addFilter(
+                            'Rename',
+                            array(
+                                'target' => $dest . DS . $file,
+                                'overwrite' => true
+                            ),
+                            $files['name']
+                        );
+
+                        if (!$adapter->receive($files['name'])) :
+                            $this->flashMessenger()->addErrorMessage('Không thể tải tệp lên');
+                            return $this->redirect()->toRoute($this->listRoute . '/import');
+                        else :
+                            $zip = new \ZipArchive;
+                            if ($zip->open($dest . DS . $file) === TRUE):
+                                $extractedFiles = [];
+                                $_fileMath = '';
+                                $_ext = '';
+
+                                // Kiểm tra file import.xls/xlsx bên trong file zip
+                                for ($i = 0; $i < $zip->numFiles; $i++):
+                                    $stat = $zip->statIndex($i);
+                                    $extractedFiles[] = $stat['name'];
+                                    // Kiểm tra tên file Excel
+                                    if (in_array($stat['name'], ['import.xlsx', 'import.xls'])):
+                                        $_fileMath = $stat['name'];
+                                        $_ext = str_replace('import.', '', $_fileMath);
+                                    endif;
+                                endfor;
+
+                                if (!$_fileMath):
+                                    $this->flashMessenger()->addErrorMessage('Không tìm thấy tệp import.xls hoặc import.xlsx');
+                                    $zip->close();
+                                    @unlink($dest . DS . $file);
+                                    return $this->redirect()->toRoute($this->listRoute . '/import');
+                                endif;
+
+                                $zip->extractTo($dest . DS . $folder); // Giải nén vào thư mục tạm
+                                $zip->close();
+                                unlink($dest . DS . $file); // Xóa file zip đã tải lên
+
+                                $excelFile = $dest . DS . sprintf('%s/%s', $folder, $_fileMath);
+
+                                // Đọc file Excel
+                                $reader = \PhpOffice\PhpSpreadsheet\IOFactory::createReader(ucfirst($_ext));
+                                $spreadsheet = $reader->load($excelFile)->getActiveSheet()->toArray();
+
+                                if ($spreadsheet) :
+                                    unset($spreadsheet[0]); // Bỏ qua hàng tiêu đề
+                                endif;
+
+                                if ($spreadsheet):
+                                    $items = [];
+                                    // Khởi tạo Entity Manager cho các mối quan hệ nếu cần (ví dụ Terms/Committees)
+                                    $termRepository = $this->em->getRepository(\AppEntity\AppTerms::class);
+                                    $committeeRepository = $this->em->getRepository(\AppEntity\AppCommittees::class);
+
+                                    foreach ($spreadsheet as $importData) :
+                                        // Cột 0: Tên Đại biểu (Name)
+                                        $name = trim($importData[0] ?? '');
+                                        if (!$name) {
+                                            continue; // Bỏ qua nếu không có tên
+                                        }
+
+                                        // Cột 1: Ngày sinh (DateOfBirth) - Yêu cầu định dạng 'dd/mm/yyyy'
+                                        $dateOfBirth = $this->dateClean($importData[1] ?? '');
+
+                                        // Cột 2: Quê quán/Nơi sinh (BirthPlace)
+                                        $birthPlace = $this->normalize(trim($importData[2] ?? ''));
+
+                                        // Cột 3: Trình độ học vấn (EducationLevel)
+                                        $educationLevel = $this->normalize(trim($importData[3] ?? ''));
+
+                                        // Cột 4: Chức vụ (Position)
+                                        $position = $this->normalize(trim($importData[4] ?? ''));
+
+                                        // Cột 5: Thứ tự sắp xếp (Ordering)
+                                        $ordering = (int) ($importData[5] ?? 1);
+
+                                        // Cột 6: Cấp bậc (Level)
+                                        $level = (int) ($importData[6] ?? 1);
+
+                                        // Cột 7: Tình trạng (Status)
+                                        $status = (int) ($importData[7] ?? 1);
+
+                                        // Cột 8: Nhiệm kỳ (Terms - VD: 2021-2026,2016-2021) - Có thể là chuỗi ngăn cách bởi dấu phẩy
+                                        $termNames = array_map('trim', explode(',', $importData[8] ?? ''));
+
+                                        // Cột 9: Ban/Ủy ban (Committees - VD: Ban Văn hóa, Ban Xã hội)
+                                        $committeeNames = array_map('trim', explode(',', $importData[9] ?? ''));
+
+
+                                        $isNew = false;
+                                        // Tìm kiếm Đại biểu đã tồn tại (có thể dựa trên Name và BirthPlace để tăng độ chính xác)
+                                        // Hoặc chỉ dựa trên Name nếu bạn chắc chắn Name là duy nhất
+                                        $delegateKey = md5($name . $birthPlace);
+
+                                        if (!isset($items[$delegateKey])) {
+                                            $items[$delegateKey] = $this->em->getRepository($this->mainEntity)->findOneBy(['name' => $name, 'birthPlace' => $birthPlace]);
+
+                                            if (!$items[$delegateKey]) {
+                                                $isNew = true;
+                                                $items[$delegateKey] = new $this->mainEntity();
+                                                $items[$delegateKey]->setName($name);
+                                            }
+                                        }
+
+                                        // Chỉ cập nhật nếu là mới hoặc được chọn 'override'
+                                        if ($isNew || $isUpdateItem) {
+                                            $item = $items[$delegateKey];
+
+                                            $item->setDateOfBirth($dateOfBirth);
+                                            $item->setBirthPlace($birthPlace);
+                                            $item->setEducationLevel($educationLevel);
+                                            $item->setPosition($position);
+                                            $item->setOrdering($ordering);
+                                            $item->setLevel($level);
+                                            $item->setStatus($status);
+                                            // Image column (cột 5 trong mẫu Nghị quyết) bị bỏ qua
+
+                                            // Xử lý Mối quan hệ Many-to-Many: Terms
+                                            // Xóa mối quan hệ cũ trước khi thêm cái mới (nếu cập nhật)
+                                            if (!$isNew) {
+                                                foreach ($item->getTerms() as $term) {
+                                                    $item->removeTerm($term);
+                                                }
+                                            }
+
+                                            foreach ($termNames as $termName) {
+                                                if ($termName) {
+                                                    // Tìm hoặc tạo mới Term (chưa rõ logic tạo mới có cần không)
+                                                    // Giả định bạn đã có hàm findOrCreateByField hoặc chỉ tìm kiếm
+                                                    $term = $termRepository->findOneBy(['name' => $termName]);
+                                                    if ($term) {
+                                                        $item->addTerm($term);
+                                                    }
+                                                }
+                                            }
+
+                                            // Xử lý Mối quan hệ Many-to-Many: Committees
+                                            if (!$isNew) {
+                                                foreach ($item->getCommittees() as $committee) {
+                                                    $item->removeCommittee($committee);
+                                                }
+                                            }
+
+                                            foreach ($committeeNames as $committeeName) {
+                                                if ($committeeName) {
+                                                    $committee = $committeeRepository->findOneBy(['name' => $committeeName]);
+                                                    if ($committee) {
+                                                        $item->addCommittee($committee);
+                                                    }
+                                                }
+                                            }
+
+                                            $this->em->persist($item);
+                                        }
+
+                                    endforeach;
+                                endif;
+                            else:
+                                $this->flashMessenger()->addErrorMessage('Không thể giải nén');
+                                return $this->redirect()->toRoute($this->listRoute . '/import');
+                            endif;
+
+                        endif;
+                    endif;
+                endforeach;
+                $this->flush(['app-delegates']); // Xóa cache liên quan nếu có
+            endif;
+
+            // Dọn dẹp thư mục tạm sau khi hoàn thành
+            if (isset($path) && is_dir($path)) {
+                // Hàm xóa thư mục đệ quy (chưa có trong code mẫu, cần tự thêm hoặc sử dụng thư viện)
+                // Ví dụ: $this->rmdirRecursive($path);
+            }
+
+            $this->flashMessenger()->addSuccessMessage('Nhập liệu thành công');
+            return $this->redirect()->toRoute($this->listRoute);
+        endif;
+
+        // Nếu là GET request, hiển thị form import
+        return $this->display(['config' => $this->config['settings']]);
     }
 }

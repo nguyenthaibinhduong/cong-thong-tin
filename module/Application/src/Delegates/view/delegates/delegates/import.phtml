@@ -1,0 +1,102 @@
+<?php
+$this->headTitle($this->translate($title));
+$currentRouter = $this->Utils()->getCurrentRouter();
+$uploadMax  = $this->Utils()->convertToBytes(ini_get('upload_max_filesize'));
+$postMax = $this->Utils()->convertToBytes(ini_get('post_max_size'));
+$maxUpload = min($uploadMax, $postMax);
+?>
+<div class="card">
+    <div class="card-inner">
+        <div class="d-flex">
+            <h5 class="card-title"><?php echo $title ?> - Đại biểu</h5>
+            <a href="/assets/demo-import-dai-bieu.zip" download title="tải file demo">&nbsp;&nbsp;&nbsp;&nbsp;Tải file demo</a>
+        </div>
+        <form method="post" enctype="multipart/form-data">
+            <div id="import" class="accordion border mb-3">
+
+                <div class="accordion-item">
+                    <a href="#" class="accordion-head" data-toggle="collapse" data-target="#import-q1" aria-expanded="false">
+                        <h6 class="title">Xem hướng dẫn</h6>
+                        <span class="accordion-icon"></span>
+                    </a>
+                    <div class="accordion-body collapse" id="import-q1" data-parent="#import" style="">
+                        <div class="accordion-inner">
+                            <p>1. Chuẩn bị file excel đổi tên thành **import.xls** hoặc **import.xlsx** có cấu trúc như sau</p>
+                            <table class="table preview-reference">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th class="overline-title">Họ và tên</th>
+                                        <th class="overline-title">Ngày sinh (dd/mm/yyyy)</th>
+                                        <th class="overline-title">Quê quán/Nơi sinh</th>
+                                        <th class="overline-title">Trình độ học vấn</th>
+                                        <th class="overline-title">Chức vụ</th>
+                                        <th class="overline-title">Thứ tự sắp xếp</th>
+                                        <th class="overline-title">Cấp bậc</th>
+                                        <th class="overline-title">Tình trạng (1=Hoạt động)</th>
+                                        <th class="overline-title">Nhiệm kỳ (Phân cách bằng dấu phẩy)</th>
+                                        <th class="overline-title">Ban/Ủy ban (Phân cách bằng dấu phẩy)</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><code>Nguyễn Văn A</code></td>
+                                        <td><code>15/05/1970</code></td>
+                                        <td><code>TP Hồ Chí Minh</code></td>
+                                        <td><code>Thạc sĩ Kinh tế</code></td>
+                                        <td><code>Chủ tịch</code></td>
+                                        <td><code>1</code></td>
+                                        <td><code>1</code></td>
+                                        <td><code>1</code></td>
+                                        <td><code>2021-2026, 2016-2021</code></td>
+                                        <td><code>Ban Pháp chế, Ban Văn hóa</code></td>
+                                    </tr>
+                                    <tr>
+                                        <td><code>Trần Thị B</code></td>
+                                        <td><code>20/10/1985</code></td>
+                                        <td><code>Hà Nội</code></td>
+                                        <td><code>Tiến sĩ Luật</code></td>
+                                        <td><code>Phó Chủ tịch</code></td>
+                                        <td><code>2</code></td>
+                                        <td><code>2</code></td>
+                                        <td><code>1</code></td>
+                                        <td><code>2021-2026</code></td>
+                                        <td><code>Ban Kinh tế</code></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p>2. Nén thành 1 file</p>
+                            <p>Chọn **file excel** trên và **nén lại thành 1 file định dạng .zip**.</p>
+                            <p><b class="text-danger">Lưu ý:</b></p>
+                            <p>- Tên Đại biểu và Quê quán/Nơi sinh được dùng để kiểm tra trùng lặp (duy nhất).</p>
+                            <p>- Nếu Đại biểu đã tồn tại, dữ liệu sẽ được **cập nhật** hoặc **bỏ qua** tùy theo lựa chọn bên dưới.</p>
+                            <p>- Định dạng ngày sinh là **ngày/tháng/năm**, hãy định dạng sang kiểu văn bản (**Text**) trong Excel.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="p-3 border">
+                <div class="form-group">
+                    <label>Hành động khi tìm thấy Đại biểu đã có (trùng Họ tên + Nơi sinh)</label>
+                    <select class="form-control selectpicker" required="" name="actionitem">
+                        <option value="">Vui lòng chọn</option>
+                        <option value="override">Cập nhật nếu đã có</option>
+                        <option value="skip">Bỏ qua nếu đã có</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Chọn tệp import (.zip chứa file excel)</label>
+                    <input type="file" required accept=".zip" name="importfile" />
+                    <p class="text-danger">
+                        Cho phép tải file dung lượng tối đa là: <?php echo $this->Utils()->formatBytes($maxUpload) ?><br />
+                    </p>
+                </div>
+
+                <button class="btn btn-warning" type="submit">Nhập dữ liệu</button>
+            </div>
+
+        </form>
+
+    </div>
+</div>

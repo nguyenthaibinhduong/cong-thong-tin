@@ -4,23 +4,49 @@ $currentRouter = $this->Utils()->getCurrentRouter();
 $allows = $this->User()->getRolesInlist($user, $currentRouter);
 
 // Chuẩn bị options cho Term
-$termOptions = ['' => $this->translate('All Terms')];
 foreach ($terms as $term):
     $termOptions[$term->getId()] = $term->getName();
 endforeach;
 
-// Chuẩn bị options cho Committee (MỚI)
-$committeeOptions = ['' => $this->translate('All Committees')];
-foreach ($committees as $committee): // Biến $committees được truyền từ Controller listAction
-    $committeeOptions[$committee->getId()] = $committee->getName();
-endforeach;
+$termOptions = array_map(
+    function ($value, $label) {
+        return ['value' => $value, 'label' => $label];
+    },
+    array_keys($termOptions),
+    $termOptions
+);
 
+
+foreach ($committees as $committee) {
+    $committeeOptions[$committee->getId()] = $committee->getName();
+}
+
+$committeeOptions = array_map(
+    function ($value, $label) {
+        return ['value' => $value, 'label' => $label];
+    },
+    array_keys($committeeOptions),
+    $committeeOptions
+);
 $statusOptions = $settings['statuses'];
 
-// Các biến lọc hiện tại
+$_statusOptions = array_map(
+    function ($key, $label) {
+        return [
+            'value' => $key,
+            'label' => $label
+        ];
+    },
+    array_keys($statusOptions),
+    $statusOptions
+);
+
+
+
 $currentTermId = $currentQuery['term'] ?? '';
 $currentCommitteeId = $currentQuery['committee'] ?? '';
 $currentStatus = $currentQuery['status'] ?? '';
+
 ?>
 <form method="GET" class="adminForm" action="">
     <div class="container-fluid">
@@ -32,23 +58,39 @@ $currentStatus = $currentQuery['status'] ?? '';
                         <div class="card-inner-group">
 
                             <?php
-                            // Cập nhật bộ lọc để thêm Committee
+                            $filter = [
+                                'term' => [
+                                    'label' => $this->translate('Term'),
+                                    'type' => 'select',
+                                    'options' => $termOptions,
+                                    'value' => $currentTermId
+                                ],
+                                'committees' => [
+                                    'label' => $this->translate('Committee'),
+                                    'type' => 'select',
+                                    'options' => $committeeOptions,
+                                    'value' => $currentCommitteeId
+                                ],
+                                'status' => [
+                                    'label' => $this->translate('Status'),
+                                    'type' => 'select',
+                                    'options' => $_statusOptions,
+                                    'value' => $currentStatus
+                                ],
+                            ];
+
                             echo $this->partial('blocks/filter', [
                                 'currentQuery' => $currentQuery,
                                 'allows' => $allows,
                                 'currentRouter' => $currentRouter,
                                 'limit' => $limit,
                                 'ordering' => $ordering,
-                                'extraFilters' => [
-                                    'term' => ['label' => $this->translate('Term'), 'type' => 'select', 'options' => $termOptions, 'value' => $currentTermId],
-                                    'committee' => ['label' => $this->translate('Committee'), 'type' => 'select', 'options' => $committeeOptions, 'value' => $currentCommitteeId], // Committee Filter MỚI
-                                    'status' => ['label' => $this->translate('Status'), 'type' => 'select', 'options' => $statusOptions, 'value' => $currentStatus],
-                                ]
-                            ])
+                                'filter' => $filter
+                            ]);
                             ?>
 
+
                             <?php
-                            // Cập nhật cấu trúc hiển thị danh sách item
                             echo $this->partial('list-items', [
                                 'currentRouter' => $currentRouter,
                                 'page' => $page,
@@ -70,7 +112,6 @@ $currentStatus = $currentQuery['status'] ?? '';
                                             'name' => ['label' => '<b>' . $this->translate('Họ và tên') . '</b>', 'className' => 'fw-bold'],
                                             'position' => ['label' => $this->translate('Chức vụ')], // Di chuyển Chức vụ vào đây
                                             'dateOfBirth' => ['label' => $this->translate('Ngày sinh')], // Hiển thị ngày sinh
-                                            'birthPlace' => ['label' => $this->translate('Quê quán')], // Hiển thị quê quán
                                         ]
                                     ],
 
@@ -78,7 +119,7 @@ $currentStatus = $currentQuery['status'] ?? '';
                                     'educationLevel' => [
                                         'title' => $this->translate('Trình độ học vấn'),
                                     ],
-                                    
+
                                     // 3. Cột Committees (MỚI)
                                     'committees' => [
                                         'title' => $this->translate('Ban/Ủy ban'),
@@ -88,7 +129,7 @@ $currentStatus = $currentQuery['status'] ?? '';
                                     'terms' => [
                                         'title' => $this->translate('Nhiệm kỳ'),
                                     ],
-                                    
+
                                     // Bỏ cột dateOfBirth cũ vì đã gộp vào cột image
 
                                     // 5. Cột Trạng thái (Giữ nguyên)

@@ -1,0 +1,75 @@
+<?php
+$delegateName = $delegateName ?? '';
+$imageSrc = $imageSrc ?? '';
+$delegateId = $delegate->getId();
+
+// Giả lập dữ liệu ngày sinh (nếu $delegate->getDateOfBirth() trả về DateTime object)
+$dateOfBirth = $delegate->getDateOfBirth() instanceof \DateTime ? $delegate->getDateOfBirth()->format('d/m/Y') : 'N/A';
+?>
+
+<dialog id="modal-<?= $delegateId ?>" class="backdrop:bg-black/60 modal-backdrop fixed inset-0 z-50 bg-transparent flex items-center justify-center p-4 rounded-xl">
+    <form method="dialog" class="bg-white rounded-2xl p-6 shadow-2xl max-w-2xl w-full transform transition-all relative border-t-8 border-indigo-600">
+
+        <!-- Header Modal -->
+        <div class="flex justify-between items-center border-b pb-4 mb-5">
+            <h3 class="text-2xl font-extrabold text-indigo-700"><?= $this->translate('Hồ sơ Đại biểu') ?></h3>
+            <!-- Nút đóng Modal -->
+            <button class="text-gray-400 hover:text-gray-700 text-4xl leading-none transition" type="submit">&times;</button>
+        </div>
+
+        <!-- Nội dung Chi tiết -->
+        <div class="flex flex-col sm:flex-row gap-6">
+            <!-- Ảnh -->
+            <img src="<?= $imageSrc ?>"
+                 class="w-36 h-44 rounded-xl object-cover shadow-lg flex-shrink-0 border-4 border-indigo-100 mx-auto sm:mx-0"
+                 alt="<?= $delegateName ?>"
+                 onerror="this.onerror=null; this.src='https://placehold.co/150x187/57534e/ffffff?text=No+Photo';">
+
+            <div class="flex-1 space-y-3 text-base text-gray-700">
+                <h4 class="text-xl font-bold text-gray-900 mb-2 border-b border-indigo-100 pb-1"><?= $delegateName ?></h4>
+                
+                <p><strong><?= $this->translate('Chức vụ') ?>:</strong> <span class="text-indigo-600 font-bold"><?= $delegate->getPosition() ?></span></p>
+                <p><strong><?= $this->translate('Ngày sinh') ?>:</strong> <?= $dateOfBirth ?></p>
+                <p><strong><?= $this->translate('Quê quán') ?>:</strong> <?= $delegate->getBirthPlace() ?? 'N/A' ?></p>
+                <p><strong><?= $this->translate('Trình độ') ?>:</strong> <span class="italic font-medium text-gray-800"><?= $delegate->getEducationLevel() ?? 'N/A' ?></span></p>
+
+                <!-- Tags Nhiệm kỳ -->
+                <div class="pt-2">
+                    <strong><?= $this->translate('Nhiệm kỳ') ?>:</strong>
+                    <?php
+                        $terms = $delegate->getTerms();
+                        if ($terms && count($terms)) {
+                            echo implode('', array_map(fn($t) => '<span class="inline-block bg-indigo-100 text-xs font-medium text-indigo-700 px-3 py-1 rounded-full mr-2 mb-1 shadow-sm">' . $t->getName() . '</span>', $terms->toArray()));
+                        } else {
+                            echo '<span class="text-sm text-gray-500">N/A</span>';
+                        }
+                    ?>
+                </div>
+
+                <!-- Tags Ủy ban -->
+                <div class="pt-1">
+                    <strong><?= $this->translate('Ủy ban') ?>:</strong>
+                    <?php
+                        $committees = $delegate->getCommittees(); 
+                        if ($committees && count($committees)) {
+                            echo implode('', array_map(fn($c) => '<span class="inline-block bg-green-100 text-xs font-medium text-green-700 px-3 py-1 rounded-full mr-2 mb-1 shadow-sm">' . $c->getName() . '</span>', $committees->toArray()));
+                        } else {
+                            echo '<span class="text-sm text-gray-500">N/A</span>';
+                        }
+                    ?>
+                </div>
+                
+                <p><strong><?= $this->translate('Cấp bậc') ?>:</strong> <span class="text-red-500 font-extrabold text-lg"><?= $delegate->getLevel() ?></span></p>
+
+            </div>
+        </div>
+
+        <!-- Footer Modal -->
+        <div class="mt-6 text-right border-t pt-4">
+            <button type="submit" class="px-5 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition font-semibold">
+                <?= $this->translate('Đóng') ?>
+            </button>
+        </div>
+
+    </form>
+</dialog>

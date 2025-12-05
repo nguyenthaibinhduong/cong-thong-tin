@@ -1,0 +1,45 @@
+<?php
+$currentUrl = $this->serverUrl(true);
+
+$parsed = parse_url($currentUrl);
+
+parse_str($parsed['query'] ?? '', $params);
+
+$params['view'] = 'grid';
+$gridViewUrl = $parsed['path'] . '?' . http_build_query($params);
+
+$params['view'] = 'level';
+$levelViewUrl = $parsed['path'] . '?' . http_build_query($params);
+?>
+
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6">
+    <div class="mb-4 md:mb-0">
+        <h1 class="text-3xl font-extrabold text-gray-900"><?= $title ?></h1>
+        <p class="text-base text-gray-500 mt-1">
+            <?= $this->translate('Tổng cộng') ?>: 
+            <span class="font-bold text-indigo-600"><?= number_format($total) ?></span> 
+            <?= $this->translate('Đại biểu') ?>
+        </p>
+    </div>
+    
+    <div class="flex items-center space-x-3">
+        <div class="inline-flex rounded-lg border border-gray-300 p-1 bg-white shadow-sm">
+            <a href="<?= $gridViewUrl ?>"
+               class="p-2 rounded-lg transition-colors duration-200 
+                      <?= $currentView === 'grid' ? 'bg-indigo-600 text-white shadow-md' : 'text-gray-600 hover:bg-gray-100' ?>"
+               title="<?= $this->translate('Hiển thị dạng Lưới (Grid)') ?>">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                </svg>
+            </a>
+            <a href="<?= $levelViewUrl ?>"
+               class="p-2 rounded-lg transition-colors duration-200 
+                      <?= $currentView === 'level' ? 'bg-indigo-600 text-white shadow-md' : 'text-gray-600 hover:bg-gray-100' ?>"
+               title="<?= $this->translate('Hiển thị dạng Phân cấp (Level)') ?>">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                    </svg>
+            </a>
+        </div>
+        </div>
+</div>
