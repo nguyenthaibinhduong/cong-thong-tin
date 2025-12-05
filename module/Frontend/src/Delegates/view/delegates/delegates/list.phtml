@@ -73,13 +73,13 @@ $assetPath = '/';
             <div class="p-6">
                 <?php if ($total > 0): ?>
 
-                <?php if ($currentView === 'grid'): ?>
-                <!-- Sơ đồ tổng quan phân cấp -->
-                <!--  -->
+                    <?php if ($currentView === 'grid'): ?>
+                        <!-- Sơ đồ tổng quan phân cấp -->
+                        <!--  -->
 
-                <!-- Danh sách theo level -->
-                <div class="space-y-8">
-                    <?php
+                        <!-- Danh sách theo level -->
+                        <div class="space-y-8">
+                            <?php
                             $levelColors = [
                                 1 => ['bg' => 'from-red-50 to-red-100', 'border' => 'border-red-500', 'text' => 'text-red-700'],
                                 2 => ['bg' => 'from-orange-50 to-orange-100', 'border' => 'border-orange-500', 'text' => 'text-orange-700'],
@@ -93,43 +93,43 @@ $assetPath = '/';
                                 $color = $levelColors[$level] ?? ['bg' => 'from-gray-50 to-gray-100', 'border' => 'border-gray-500', 'text' => 'text-gray-700'];
                                 $count = count($delegatesAtLevel);
                             ?>
-                    <div
-                        class="bg-gradient-to-br <?= $color['bg'] ?> border-l-4 <?= $color['border'] ?> rounded-xl shadow-sm overflow-hidden">
-                        <!-- Level Header -->
+                                <div
+                                    class="bg-gradient-to-br <?= $color['bg'] ?> border-l-4 <?= $color['border'] ?> rounded-xl shadow-sm overflow-hidden">
+                                    <!-- Level Header -->
 
 
-                        <!-- Cards - centered in one row -->
-                        <div class="p-5">
-                            <div class="flex flex-wrap justify-center gap-6">
-                                <?php foreach ($delegatesAtLevel as $delegate):
+                                    <!-- Cards - centered in one row -->
+                                    <div class="p-5">
+                                        <div class="flex flex-wrap justify-center gap-6">
+                                            <?php foreach ($delegatesAtLevel as $delegate):
                                                 $imageSrc = $assetPath . ($delegate->getImage() ?? '/path/to/default-avatar.jpg');
                                                 $delegateName = $delegate->getName();
                                                 $position = $delegate->getPosition();
                                             ?>
-                                <?php echo $this->partial('delegates/delegates/partial/delegate-grid-item', compact('delegate', 'imageSrc', 'delegateName', 'position')); ?>
-                                <?php endforeach; ?>
-                            </div>
+                                                <?php echo $this->partial('delegates/delegates/partial/delegate-grid-item', compact('delegate', 'imageSrc', 'delegateName', 'position')); ?>
+                                            <?php endforeach; ?>
+                                        </div>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
                         </div>
-                    </div>
-                    <?php endforeach; ?>
-                </div>
 
 
 
-                <?php elseif ($currentView === 'list'): ?>
-                <!-- Hiển thị dạng danh sách - full hình bên trái, thông tin bên phải -->
-                <div class="space-y-0">
-                    <?php foreach ($delegates as $delegate):
+                    <?php elseif ($currentView === 'list'): ?>
+                        <!-- Hiển thị dạng danh sách - full hình bên trái, thông tin bên phải -->
+                        <div class="space-y-0 grid grid-cols-5 gap-4">
+                            <?php foreach ($delegates as $delegate):
                                 $imageSrc = $assetPath . ($delegate->getImage() ?? '/path/to/default-avatar.jpg');
                                 $delegateName = $delegate->getName();
                                 $position = $delegate->getPosition();
                             ?>
-                    <?php echo $this->partial('delegates/delegates/partial/delegate-list-item', compact('delegate', 'imageSrc', 'delegateName', 'position')); ?>
-                    <?php endforeach; ?>
-                </div>
-                <?php endif; ?>
+                                <?php echo $this->partial('delegates/delegates/partial/delegate-list-item', compact('delegate', 'imageSrc', 'delegateName', 'position')); ?>
+                            <?php endforeach; ?>
+                        </div>
+                    <?php endif; ?>
 
-                <?php echo $this->partial('blocks/pagination', [
+                    <?php echo $this->partial('blocks/pagination', [
                         'currentQuery' => $currentQuery,
                         'total' => $total,
                         'limit' => $limit,
@@ -138,16 +138,16 @@ $assetPath = '/';
                     ]) ?>
 
                 <?php else: ?>
-                <div class="text-center py-10 text-gray-500">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-3 text-indigo-400" fill="none"
-                        viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <p class="text-lg font-semibold"><?= $this->translate('Không tìm thấy Đại biểu nào.') ?></p>
-                    <p class="text-sm"><?= $this->translate('Xin vui lòng thử lại với các tiêu chí tìm kiếm khác.') ?>
-                    </p>
-                </div>
+                    <div class="text-center py-10 text-gray-500">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12 mx-auto mb-3 text-indigo-400" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <p class="text-lg font-semibold"><?= $this->translate('Không tìm thấy Đại biểu nào.') ?></p>
+                        <p class="text-sm"><?= $this->translate('Xin vui lòng thử lại với các tiêu chí tìm kiếm khác.') ?>
+                        </p>
+                    </div>
                 <?php endif; ?>
             </div>
         </div>
